@@ -1,0 +1,19 @@
+{
+ "date":"2026-11-22",
+ "label":"22 novembre 2026",
+ "title":"Taux : la BCE a remonté la barre",
+ "market":[
+  ["Taux de dépôt BCE","2,50 %","Relevé de 25 pb le 10 septembre 2026 face à la hausse des prix de l'énergie, maintenu le 29 octobre. Prochaine réunion en décembre."],
+  ["Euribor 3 mois","2,79 %","Au 6 novembre 2026, contre environ 2,03 % début janvier : la base des prêts LBO en euros a renchéri de près de 0,8 point cette année."],
+  ["Coût d'une dette LBO type","≈ 7,3 %","Ordre de grandeur : Euribor 3 mois + une marge de 450 pb, avant frais et couverture."],
+  ["TRI net du LBO en France","14,1 %","Depuis l'origine, selon l'étude France Invest / EY 2025 : le segment le plus performant du non coté français."]
+ ],
+ "sources":["BCE, décisions de politique monétaire (sept. et oct. 2026)","Banque de Finlande, taux Euribor quotidiens","France Invest / EY 2025"],
+ "cards":[
+  ["taux",2,"2026 : la BCE remonte ses taux","Après huit baisses entre juin 2024 et juin 2025, la BCE a relevé ses taux de 25 pb en septembre 2026, portant le taux de dépôt à 2,50 %, puis les a maintenus en octobre. L'Euribor 3 mois a suivi, autour de 2,8 % début novembre. Pour un LBO financé à taux variable, chaque hausse de la référence réduit directement le cash disponible pour rembourser la dette.","Référence en hausse = moins de désendettement.","Un prêt LBO à Euribor 3 mois + 450 pb, avec un Euribor à 2,8 %, coûte environ…",["4,5 %","5,3 %","7,3 %","9,8 %"],2,"2,8 % + 4,5 % = 7,3 %, avant frais d'arrangement et coût de couverture.","w2026-47-1"]
+ ],
+ "deals":[],
+ "oral":[
+  ["Marché",2,"Quel est le niveau des taux aujourd'hui et qu'est-ce que ça change pour un LBO ?","Les chiffres d'abord : taux de dépôt de la BCE à 2,50 % depuis la hausse de septembre 2026, Euribor 3 mois autour de 2,8 %. Une dette LBO type coûte donc environ 7 % tout compris.\nConséquences : moins de levier supportable à couverture des intérêts égale, désendettement plus lent, donc le rendement doit venir davantage de la croissance de l'EBITDA. Les fonds couvrent une plus grande part de la dette par des swaps ou des caps, et les écarts de prix entre vendeurs et acheteurs persistent.","Donner des chiffres d'il y a deux ans ou ne citer aucun chiffre.","w2026-47-o1"]
+ ]
+}
