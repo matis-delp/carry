@@ -1,19 +1,222 @@
 {
- "date":"2026-11-22",
- "label":"22 novembre 2026",
- "title":"Taux : la BCE a remonté la barre",
- "market":[
-  ["Taux de dépôt BCE","2,50 %","Relevé de 25 pb le 10 septembre 2026 face à la hausse des prix de l'énergie, maintenu le 29 octobre. Prochaine réunion en décembre."],
-  ["Euribor 3 mois","2,79 %","Au 6 novembre 2026, contre environ 2,03 % début janvier : la base des prêts LBO en euros a renchéri de près de 0,8 point cette année."],
-  ["Coût d'une dette LBO type","≈ 7,3 %","Ordre de grandeur : Euribor 3 mois + une marge de 450 pb, avant frais et couverture."],
-  ["TRI net du LBO en France","14,1 %","Depuis l'origine, selon l'étude France Invest / EY 2025 : le segment le plus performant du non coté français."]
+ "date": "2026-11-23",
+ "label": "23 novembre 2026",
+ "title": "Taux : l'OAT frôle 4,9 %, la BCE prépare décembre",
+ "market": [
+  [
+   "Taux de dépôt BCE",
+   "2,50 %",
+   "Maintenu le 29 octobre 2026. Prochaine réunion le 17 décembre : au 18 novembre, les marchés jugeaient une hausse de 25 pb très probable (LSEG)."
+  ],
+  [
+   "Euribor 3 mois",
+   "2,849 %",
+   "Au 20 novembre 2026, plus haut de l'année, contre 2,029 % le 2 janvier : +0,8 point sur la base des prêts LBO en euros."
+  ],
+  [
+   "OAT 10 ans",
+   "≈ 4,9 %",
+   "Repassée juste sous 4,9 % le 20 novembre après l'avoir franchi la veille ; elle était à 4,70 % le 10 novembre, plus bas depuis septembre."
+  ],
+  [
+   "Coût d'une dette LBO type",
+   "≈ 7,3 %",
+   "Ordre de grandeur : Euribor 3 mois (2,85 %) + une marge de 450 pb, avant frais et couverture."
+  ],
+  [
+   "Capital-investissement France, S1 2026",
+   "14,4 Md€ investis",
+   "Et 16,8 Md€ levés au premier semestre ; cessions en hausse de 24 % sur un an (France Invest, 21 octobre 2026)."
+  ]
  ],
- "sources":["BCE, décisions de politique monétaire (sept. et oct. 2026)","Banque de Finlande, taux Euribor quotidiens","France Invest / EY 2025"],
- "cards":[
-  ["taux",2,"2026 : la BCE remonte ses taux","Après huit baisses entre juin 2024 et juin 2025, la BCE a relevé ses taux de 25 pb en septembre 2026, portant le taux de dépôt à 2,50 %, puis les a maintenus en octobre. L'Euribor 3 mois a suivi, autour de 2,8 % début novembre. Pour un LBO financé à taux variable, chaque hausse de la référence réduit directement le cash disponible pour rembourser la dette.","Référence en hausse = moins de désendettement.","Un prêt LBO à Euribor 3 mois + 450 pb, avec un Euribor à 2,8 %, coûte environ…",["4,5 %","5,3 %","7,3 %","9,8 %"],2,"2,8 % + 4,5 % = 7,3 %, avant frais d'arrangement et coût de couverture.","w2026-47-1"]
+ "sources": [
+  "BCE, décision de politique monétaire du 29 octobre 2026 (via Banque de France)",
+  "euribor-rates.eu / Banque de Finlande, Euribor 3 mois au 20/11/2026",
+  "Trading Economics, rendement OAT 10 ans (10, 18, 19 et 20 novembre 2026)",
+  "France Invest, activité du capital-investissement S1 2026 (21/10/2026)",
+  "CFNEWS, Finyear, GlobeNewswire (Plesio), Grocery Gazette, Dredgewire (deals de novembre 2026)"
  ],
- "deals":[],
- "oral":[
-  ["Marché",2,"Quel est le niveau des taux aujourd'hui et qu'est-ce que ça change pour un LBO ?","Les chiffres d'abord : taux de dépôt de la BCE à 2,50 % depuis la hausse de septembre 2026, Euribor 3 mois autour de 2,8 %. Une dette LBO type coûte donc environ 7 % tout compris.\nConséquences : moins de levier supportable à couverture des intérêts égale, désendettement plus lent, donc le rendement doit venir davantage de la croissance de l'EBITDA. Les fonds couvrent une plus grande part de la dette par des swaps ou des caps, et les écarts de prix entre vendeurs et acheteurs persistent.","Donner des chiffres d'il y a deux ans ou ne citer aucun chiffre.","w2026-47-o1"]
+ "cards": [
+  [
+   "taux",
+   2,
+   "2026 : la BCE remonte ses taux",
+   "Après huit baisses entre juin 2024 et juin 2025, la BCE a relevé ses taux de 25 pb en septembre 2026, portant le taux de dépôt à 2,50 %, puis les a maintenus en octobre. L'Euribor 3 mois a suivi, autour de 2,8 % début novembre. Pour un LBO financé à taux variable, chaque hausse de la référence réduit directement le cash disponible pour rembourser la dette.",
+   "Référence en hausse = moins de désendettement.",
+   "Un prêt LBO à Euribor 3 mois + 450 pb, avec un Euribor à 2,8 %, coûte environ…",
+   [
+    "4,5 %",
+    "5,3 %",
+    "7,3 %",
+    "9,8 %"
+   ],
+   2,
+   "2,8 % + 4,5 % = 7,3 %, avant frais d'arrangement et coût de couverture.",
+   "w2026-47-1"
+  ],
+  [
+   "taux",
+   2,
+   "OAT à près de 4,9 % : l'effet sur les valorisations",
+   "Le rendement de l'OAT 10 ans a évolué entre 4,7 % et un peu plus de 4,9 % en novembre 2026. C'est le taux sans risque utilisé dans le coût des fonds propres (MEDAF) et donc dans le WACC. Quand il monte, les flux futurs sont actualisés plus fort : les valeurs DCF baissent et, en général, les multiples aussi, surtout pour les actifs de croissance dont la valeur est loin dans le temps.",
+   "Taux sans risque ↑ = WACC ↑ = valeur ↓.",
+   "Toutes choses égales par ailleurs, une hausse de l'OAT 10 ans…",
+   [
+    "augmente la valeur DCF d'une société",
+    "réduit le coût des fonds propres",
+    "augmente le WACC et réduit la valeur DCF",
+    "n'a aucun effet sur les valorisations"
+   ],
+   2,
+   "Le taux sans risque est la première brique du coût des fonds propres ; plus il est élevé, plus le taux d'actualisation l'est aussi.",
+   "w2026-48-1"
+  ],
+  [
+   "lbo",
+   2,
+   "Le LBO sponsorless",
+   "Dans un LBO sponsorless, il n'y a pas de fonds de private equity : les dirigeants et salariés rachètent eux-mêmes le capital via une holding, financée surtout par de la dette bancaire. En novembre 2026, le cabinet de conseil mc2i (environ 220 M€ de chiffre d'affaires) a monté son troisième LBO sponsorless, avec un pool de six banques mené par LCL.",
+   "Pas de fonds : managers + banques.",
+   "Qu'est-ce qui caractérise un LBO sponsorless ?",
+   [
+    "Il est financé uniquement en fonds propres",
+    "Aucun fonds de PE n'entre au capital : le management rachète avec de la dette",
+    "Il est réservé aux sociétés cotées",
+    "La banque devient actionnaire majoritaire"
+   ],
+   1,
+   "Le management garde le contrôle et tout l'upside, mais porte seul le risque et doit convaincre les banques sans l'appui d'un sponsor.",
+   "w2026-48-2"
+  ],
+  [
+   "dette",
+   3,
+   "Debt-for-equity swap : le cas Plesio",
+   "Quand une société ne peut plus porter sa dette, les créanciers peuvent en convertir une partie en capital. Chez Plesio (ex-Casino), l'accord de novembre 2026 ramène le Term Loan B de 1,4 Md€ à 800 M€, prévoit 390 M€ d'argent frais apportés par l'actionnaire FRH et convertit le reste de la dette en actions. Les actionnaires existants sont dilués à moins de 0,1 %.",
+   "Dans une restructuration, les actionnaires paient en premier.",
+   "Dans un debt-for-equity swap, qui subit la plus forte dilution ?",
+   [
+    "Les créanciers seniors",
+    "Les actionnaires existants",
+    "Les salariés",
+    "L'État"
+   ],
+   1,
+   "Le capital est le dernier rang de la structure : les créanciers convertis deviennent actionnaires et les anciens actionnaires sont quasi effacés.",
+   "w2026-48-3"
+  ]
+ ],
+ "deals": [
+  [
+   2026,
+   "Sodikart : Latour Capital reprend la main en LBO ter",
+   "Le 20 novembre 2026, Latour Capital entre en négociations exclusives pour devenir majoritaire du fabricant nantais de karts Sodikart, détenu depuis 2023 par Siparex. Siparex réinvestit en minoritaire et le management renforce sa participation. Le chiffre d'affaires est attendu au-delà de 125 M€ en 2026, contre 80 M€ en 2023, dont environ 70 % à l'export. Montant non publié.",
+   "Un vendeur qui réinvestit envoie un signal de confiance.",
+   "Que signifie « LBO ter » ?",
+   [
+    "Un LBO financé en trois tranches de dette",
+    "Le troisième LBO successif sur la même société",
+    "Un LBO réalisé par trois fonds",
+    "Un LBO d'une durée de trois ans"
+   ],
+   1,
+   "Chaque LBO secondaire ou tertiaire suppose que le nouvel acquéreur voit encore de la croissance à financer, ici l'export et les nouvelles marques.",
+   "LBO ter",
+   "w2026-48-d1"
+  ],
+  [
+   2026,
+   "mc2i : le salariat rachète encore",
+   "Annoncé le 20 novembre 2026, le cabinet de conseil en transformation numérique mc2i (environ 220 M€ de chiffre d'affaires) réalise un nouveau LBO sans fonds d'investissement, son troisième en sponsorless. La dette est apportée par six banques, avec LCL en chef de file aux côtés de BNP Paribas, CIC, Crédit Agricole IDF, La Banque Postale et Banque Populaire Rives de Paris. Montant non publié.",
+   "Une société de conseil rentable et peu capitalistique peut se passer d'un fonds.",
+   "Qui finance principalement un LBO sponsorless comme celui de mc2i ?",
+   [
+    "Un fonds de private equity majoritaire",
+    "Des banques, aux côtés des managers et salariés",
+    "Une introduction en Bourse",
+    "Une subvention publique"
+   ],
+   1,
+   "Sans sponsor, le levier vient de la dette bancaire ; les managers apportent les fonds propres.",
+   "LBO sponsorless",
+   "w2026-48-d2"
+  ],
+  [
+   2026,
+   "Evos : Adani Ports rachète un actif d'infrastructure à Igneo",
+   "Le 9 novembre 2026, l'indien Adani Ports & SEZ annonce le rachat d'Evos, opérateur indépendant de stockage de liquides (8 terminaux aux Pays-Bas, en Allemagne, en Espagne, en Belgique et à Malte), auprès du fonds Igneo Infrastructure Partners. Valeur d'entreprise : 2,56 Md€, valeur des titres : 1,18 Md€, pour un EBITDA 2025 de 219 M€. Le prix est payé en cash, financé par de la dette souscrite par MUFG.",
+   "EV = valeur des titres + dette nette.",
+   "Quel multiple EV/EBITDA 2025 ressort de l'opération Evos ?",
+   [
+    "5,4x",
+    "8,2x",
+    "11,7x",
+    "14,0x"
+   ],
+   2,
+   "2 560 / 219 ≈ 11,7x. L'écart entre EV et valeur des titres (environ 1,4 Md€) correspond à la dette nette reprise.",
+   "M&A",
+   "w2026-48-d3"
+  ],
+  [
+   2026,
+   "Plesio (ex-Casino) : nouvelle restructuration financière",
+   "Accord de principe annoncé le 10 novembre 2026 entre Plesio, son actionnaire FRH et les prêteurs du Term Loan B (environ 90 % du nominal). La dette TLB passe de 1,4 Md€ à 800 M€, FRH apporte 390 M€ d'argent frais par augmentation de capital et le solde de la dette est converti en actions. Mise en œuvre via la modification des plans de sauvegarde accélérée, objectif fin mars 2027.",
+   "La sauvegarde accélérée permet d'imposer un plan aux classes de créanciers.",
+   "De combien la dette Term Loan B de Plesio est-elle réduite ?",
+   [
+    "De 200 M€",
+    "De 390 M€",
+    "De 600 M€",
+    "De 1,4 Md€"
+   ],
+   2,
+   "1,4 Md€ − 800 M€ = 600 M€ ; cette part est convertie en capital, ce qui dilue les actionnaires existants à moins de 0,1 %.",
+   "Restructuration",
+   "w2026-48-d4"
+  ],
+  [
+   2026,
+   "Mondelez cède Heudebert, Cracotte et Grany à Princes",
+   "Le 17 novembre 2026, Mondelez entre en négociations exclusives pour céder au britannique Princes Group ses marques Heudebert, Pelletier, Cracotte et Grany, avec trois usines en France. Le périmètre a réalisé 119,2 M€ de ventes en 2025 pour 17,7 M€ d'EBITDA ajusté. La presse britannique évoque un prix de 80 M€ payé sur la trésorerie de Princes, montant non confirmé par toutes les sources. Clôture attendue au premier semestre 2027.",
+   "Un groupe recentre son portefeuille en cédant des marques non stratégiques.",
+   "Comment appelle-t-on la cession d'une division ou de marques par un grand groupe ?",
+   [
+    "Un spin-off coté",
+    "Un carve-out",
+    "Un LBO secondaire",
+    "Une OPA"
+   ],
+   1,
+   "Le carve-out impose de séparer le périmètre (usines, systèmes, contrats) : c'est souvent là que se cache le risque d'exécution.",
+   "Carve-out",
+   "w2026-48-d5"
+  ]
+ ],
+ "oral": [
+  [
+   "Marché",
+   2,
+   "Quel est le niveau des taux aujourd'hui et qu'est-ce que ça change pour un LBO ?",
+   "Les chiffres d'abord : taux de dépôt de la BCE à 2,50 % depuis la hausse de septembre 2026, Euribor 3 mois autour de 2,8 %. Une dette LBO type coûte donc environ 7 % tout compris.\nConséquences : moins de levier supportable à couverture des intérêts égale, désendettement plus lent, donc le rendement doit venir davantage de la croissance de l'EBITDA. Les fonds couvrent une plus grande part de la dette par des swaps ou des caps, et les écarts de prix entre vendeurs et acheteurs persistent.",
+   "Donner des chiffres d'il y a deux ans ou ne citer aucun chiffre.",
+   "w2026-47-o1"
+  ],
+  [
+   "Marché",
+   2,
+   "Parle-moi d'un deal récent qui t'a marqué.",
+   "Exemple : Sodikart, novembre 2026. Latour Capital entre en exclusivité pour devenir majoritaire de ce fabricant nantais de karts, détenu par Siparex depuis 2023 : c'est un LBO ter.\nPourquoi c'est intéressant : forte croissance (chiffre d'affaires de 80 M€ en 2023 à plus de 125 M€ attendus en 2026), 70 % à l'export, Siparex qui réinvestit en minoritaire, management qui monte au capital.\nLa thèse du repreneur : poursuivre l'international et le buy-and-build. Le point de vigilance : le prix d'un troisième LBO et le levier dans un contexte d'Euribor proche de 2,85 %.",
+   "Raconter le deal sans thèse d'investissement ni point de risque, ou inventer un multiple non publié.",
+   "w2026-48-o1"
+  ],
+  [
+   "Dette",
+   3,
+   "Explique la restructuration de Plesio (ex-Casino) annoncée en novembre 2026.",
+   "Le constat : la dette Term Loan B de 1,4 Md€ n'est plus soutenable.\nLe plan : la dette est ramenée à 800 M€, l'actionnaire FRH apporte 390 M€ d'argent frais et le reste de la dette est converti en actions ; les actionnaires actuels sont dilués à moins de 0,1 %.\nLe cadre : modification des plans de sauvegarde accélérée, vote des classes de créanciers et homologation par le tribunal, objectif fin mars 2027.\nLa leçon : dans une restructuration, la valeur remonte la structure du capital en partant des créanciers seniors.",
+   "Dire que les actionnaires sont protégés, ou confondre sauvegarde accélérée et liquidation.",
+   "w2026-48-o2"
+  ]
  ]
 }
