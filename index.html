@@ -169,6 +169,57 @@ nav.tabs button.on svg{stroke:var(--acc)}
 textarea.field{font:400 16px/1.5 "Instrument Sans";min-height:96px;padding:12px 14px;resize:vertical}
 input.field{font-size:18px}
 .mydeal{background:var(--ink2);border-radius:16px;padding:14px 16px;margin-bottom:10px}
+/* cours */
+.cont{display:flex;flex-direction:column;gap:4px;width:100%;border:0;border-radius:20px;padding:18px;text-align:left;color:#fff;margin-bottom:24px}
+.cont small{font-size:12px;font-weight:600;opacity:.85}.cont b{font-size:21px;line-height:1.2}.cont span{font-size:13px;opacity:.85}
+.mod{margin-bottom:28px}
+.modh{display:grid;grid-template-columns:8px minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:8px}
+.modh i{align-self:stretch;border-radius:4px}.modh h3{margin:0;font-size:19px}.modh p{margin:2px 0 0;font-size:13px;color:var(--mute)}.modh em{font-style:normal;color:var(--mute);font-variant-numeric:tabular-nums}
+.pgb{height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;margin-bottom:12px}.pgb i{display:block;height:100%}
+.exitem.lock{opacity:.5}.okc{color:var(--ok);font-weight:700}
+.btn.ink{background:#12141b;color:#fff}
+.lprog{position:fixed;top:0;left:0;right:0;height:3px;z-index:13;pointer-events:none}.lprog i{display:block;height:100%;width:0;background:var(--acc)}
+.lesson{background:var(--paper);color:#12141b;min-height:100dvh;padding-bottom:calc(30px + var(--bot))}
+.lhead{color:#fff;padding:calc(var(--top) + 72px) clamp(18px,6vw,40px) 28px}
+.lhead>*{max-width:680px;margin-left:auto;margin-right:auto}
+.lhead h1{font-size:clamp(32px,9vw,48px);margin-top:14px;margin-bottom:10px}
+.lhead .story{margin-bottom:16px}
+.lhead .key ul{margin:6px 0 0;padding-left:18px;font-weight:500}
+.toc{display:flex;flex-direction:column;margin-top:16px}
+.toc button{background:none;border:0;border-bottom:1px solid rgba(255,255,255,.22);color:#fff;text-align:left;padding:9px 0;font-size:14px;font-weight:600;min-height:40px}
+.lbody,.lexw{max-width:680px;margin:0 auto;padding:6px clamp(18px,6vw,40px) 24px}
+.lbody section{padding-top:14px;scroll-margin-top:calc(var(--top) + 64px)}
+.lbody h2,.lexw h2{font-size:clamp(23px,6vw,29px);margin:18px 0 12px}
+.lbody h2 span{color:var(--lc);margin-right:10px;font-variant-numeric:tabular-nums}
+.lbody p,.lbody li{font:400 18.5px/1.62 Newsreader,Georgia,serif}
+.lbody p{margin:0 0 14px}.lbody ul,.lbody ol{margin:0 0 14px;padding-left:22px}.lbody li{margin-bottom:6px}
+.lbody b{font-family:"Instrument Sans";font-weight:700;font-size:.92em}
+.lf{background:#fff;border-left:4px solid var(--lc);border-radius:10px;padding:12px 14px;margin:0 0 14px;font-weight:600;font-variant-numeric:tabular-nums;overflow-x:auto}
+.lt{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch;border-radius:12px;border:1px solid #e2e5ee}
+.lt table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.4;font-variant-numeric:tabular-nums;background:#fff}
+.lt th,.lt td{padding:9px 10px;text-align:left;border-bottom:1px solid #eceef4;vertical-align:top}
+.lt th{background:#eceef4;font-weight:700}.lt tr:last-child td{border-bottom:0}
+.lex{background:#eef2ff;border-radius:14px;padding:14px 16px;margin:0 0 16px}.lex>b{display:block;margin-bottom:8px;font-size:15px}
+.lbody .lex li{font:500 15px/1.55 "Instrument Sans";font-variant-numeric:tabular-nums}
+.lw,.ln,.ld{border-radius:14px;padding:12px 14px;margin:0 0 16px;font-size:15.5px;line-height:1.5}
+.lw{background:#fff1f2}.lw>b{display:block;color:#be123c;font-size:12px;margin-bottom:3px}
+.ln{background:#ecfdf5}.ln>b{display:block;color:#047857;font-size:12px;margin-bottom:3px}
+.ld{background:#fff;border:1px solid #e2e5ee}
+.lret{background:#12141b;color:#fff;border-radius:18px;padding:4px 18px 8px;margin-top:24px}
+.lbody .lret li{font:500 16px/1.5 "Instrument Sans"}
+.lq{background:#fff;border-radius:12px;padding:13px 15px;margin-bottom:10px;border:1px solid #e2e5ee}
+.lq summary{font-weight:700;cursor:pointer;line-height:1.35}.lq p{margin:10px 0 0!important}
+.lgo{text-align:center;padding:22px 0 6px}
+.lx{background:#fff;border-radius:18px;padding:16px;margin-bottom:14px;display:flex;flex-direction:column;gap:12px;border:1px solid #e2e5ee}
+.lx .lab{color:#5a6175}.lx .pill{border-color:#c9cdd8}
+.lx h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
+.lx .opt{background:#f6f7fb}
+.lnf,.nf{display:flex;gap:8px;flex-wrap:wrap}
+.lnf .field,.nf .field{flex:1 1 150px;background:#fff;color:#12141b;border-color:#cfd3de;font-size:18px;min-height:52px}
+.lnf .field:disabled,.nf .field:disabled{opacity:.7}
+.lres{border-radius:20px;padding:20px;color:#fff;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.lres .big{font:700 64px/1 "Instrument Sans";letter-spacing:-.04em}
+.lcard{color:#fff}
 .mydeal h3{margin:0 0 6px}.mydeal p{margin:0 0 6px;font-size:15px}.mydeal p b{color:var(--mute);font-weight:600}
 </style>
 </head>
@@ -177,10 +228,7 @@ input.field{font-size:18px}
 
 <section class="view feed on" id="v-today"></section>
 
-<section class="view" id="v-themes"><div class="page">
-  <h1>Thèmes</h1><p class="sub">Parcours par sujet. Chaque fiche est suivie de sa question.</p>
-  <div class="grid" id="tiles"></div>
-</div></section>
+<section class="view" id="v-cours"><div class="page" id="cours"></div></section>
 
 <section class="view" id="v-exos"><div class="page" id="prep"></div></section>
 
@@ -195,7 +243,7 @@ input.field{font-size:18px}
 
 <nav class="tabs" aria-label="Navigation">
   <button data-tab="today" class="on"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Aujourd'hui</button>
-  <button data-tab="themes"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Thèmes</button>
+  <button data-tab="cours"><svg viewBox="0 0 24 24"><path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>Cours</button>
   <button data-tab="exos"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8 6.5h8M8.5 11h1M12 11h0M15.5 11h0M8.5 14.5h0M12 14.5h0M15.5 14.5h0M8.5 18h0M12 18h3.5"/></svg>Entretien</button>
   <button data-tab="review"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span id="rbadge"></span>Réviser</button>
   <button data-tab="me"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Progrès</button>
@@ -446,7 +494,7 @@ const WEEKLY_DEFAULT={"date": "2026-11-22", "label": "22 novembre 2026", "title"
 {
 /* ===== état ===== */
 const KEY="carry-v1";
-let st={seen:{},q:{},days:[],daily:{},ex:{},lvl:"all",mm:{best:0,n:0},my:[]};
+let st={seen:{},q:{},days:[],daily:{},ex:{},lvl:"all",mm:{best:0,n:0},my:[],les:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r)st=Object.assign(st,r)}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=id=>document.getElementById(id);
@@ -474,7 +522,14 @@ function mergeWeekly(w){if(!w||!w.date)return;WEEK=w;MARKET=w.market||null;
 function buildQ(){for(const k in Q)delete Q[k];
  CARDS.forEach((c,i)=>Q[cid(i)]={id:cid(i),q:c[5],o:c[6],a:c[7],e:c[8],ctx:c[2],col:c[0]});
  DEALS.forEach((d,i)=>Q[did(i)]={id:did(i),q:d[4],o:d[5],a:d[6],e:d[7],ctx:d[1],col:"deals"});
- ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]})}
+ ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]});lessonQ()}
+/* ===== cours : données ===== */
+let LES={version:"",modules:[],lessons:[]};
+function setLessons(d){if(!d||!Array.isArray(d.lessons)||!Array.isArray(d.modules))return false;const ord=Object.fromEntries(d.modules.map((m,i)=>[m.id,i]));
+ d.lessons=d.lessons.filter(l=>l&&l.id&&ord[l.module]!=null&&Array.isArray(l.sections)&&Array.isArray(l.exos));d.lessons.sort((a,b)=>(ord[a.module]-ord[b.module])||a.n-b.n);LES=d;return true}
+const lxid=(l,i)=>"L-"+l.id+"-"+i;
+function lessonQ(){LES.lessons.forEach(l=>l.exos.forEach((x,i)=>{const id=lxid(l,i);Q[id]=x.t==="num"?{id,num:1,q:x.q,r:x.r,tol:x.tol,u:x.u,e:x.e,ctx:l.titre,col:l.module}:{id,q:x.q,o:x.o,a:x.a,e:x.e,ctx:l.titre,col:l.module}}))}
+try{setLessons(JSON.parse(localStorage.getItem("carry-lessons")||"null"))}catch(e){}
 mergeWeekly(WEEKLY_DEFAULT);
 try{mergeWeekly(JSON.parse(localStorage.getItem("carry-weekly")||"null"))}catch(e){}
 buildQ();
@@ -501,6 +556,11 @@ function sQ(id,label){const q=Q[id],seed=hash(id+dkey()),r=rng(seed);const ord=q
 return`<div class="slide qs"><div class="in"><div class="lab"><span class="pill">${label||"Question"}</span><span>${esc(q.ctx)}</span></div>
 <h2>${esc(q.q)}</h2><div class="opts">${ord.map(i=>`<button class="opt" data-act="ans" data-q="${id}" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><div class="exp"></div></div></div>`}
 
+const numOf=raw=>parseFloat(String(raw).replace(/\s/g,"").replace(/−/g,"-").replace(",",".").replace(/[^0-9.\-]/g,""));
+const fnum=v=>Number.isInteger(v)?v.toLocaleString("fr-FR"):v.toLocaleString("fr-FR",{maximumFractionDigits:4});
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
+function sNum(id,label){const q=Q[id];return`<div class="slide qs"><div class="in"><div class="lab"><span class="pill">${label||"Calcul"}</span><span>${esc(q.ctx)}</span></div>
+<h2 style="font-size:clamp(20px,5.4vw,26px);line-height:1.3">${fmt(q.q)}</h2><form class="nf" data-q="${id}" autocomplete="off"><input class="field" inputmode="decimal" placeholder="Ta réponse${q.u?" ("+esc(q.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form><div class="exp"></div></div></div>`}
 function sOral(i,label){const o=ORAL[i],id=oid(i);const body=o[3].split("\n").map(l=>`<p>${esc(l)}</p>`).join("");
 return`<div class="slide oral" data-seen="${id}"><div class="in"><div class="lab"><span class="pill">${label||"Oral"} · ${esc(o[0])}</span><span>${LV[o[1]]}</span></div>
 <h2>${esc(o[2])}</h2><p class="say">Réponds à voix haute, puis compare.</p>
@@ -579,14 +639,14 @@ function renderToday(){const D=pickDaily(),now=new Date(),n=streak();
 const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return st.days.includes(dkey(d))});
 let h=`<div class="slide cover"><div class="in"><div class="lab"><span class="pill">Ta dose du jour</span><span>${now.toLocaleDateString("fr-FR",{weekday:"long"})}</span></div>
 <div class="day">${now.getDate()}</div><div class="mon">${now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>
-<p class="story" style="color:var(--mute)">Le marché, une histoire, trois fiches, une question d'oral, un exercice. Environ six minutes.</p>
+<p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, un exercice.</p>
 <div class="dots" aria-label="Les 7 derniers jours">${week.map(w=>`<i class="${w?"on":""}"></i>`).join("")}</div>
 <div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div></div><div class="hint">Glisse vers le haut</div></div>`;
-h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
+h+=sLessonCard();h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
 D.cards.forEach(i=>{h+=sFiche(i)+sQ(cid(i),"Question")});
 if(D.oral!=null&&ORAL[D.oral])h+=sOral(D.oral,"Oral du jour");h+=sEx(D.ex,D.seed,false);
 h+=`<div class="slide end" data-end="1"><div class="in" style="align-items:center"><div class="big">C'est fait.</div><p class="story">Dose terminée. Reviens demain pour garder ta série.</p>
-<div class="row"><button class="btn" data-act="tab" data-t="themes">Explorer un thème</button><button class="btn ghost" data-act="tab" data-t="exos">Faire un exercice</button></div></div></div>`;
+<div class="row"><button class="btn" data-act="tab" data-t="cours">Suivre un cours</button><button class="btn ghost" data-act="tab" data-t="exos">Faire un exercice</button></div></div></div>`;
 $("v-today").innerHTML=h;observe($("v-today"))}
 
 /* ===== observation des slides ===== */
@@ -601,8 +661,70 @@ function openCol(id){let h="";if(id==="deals"){DEALS.map((d,i)=>i).sort((a,b)=>D
 else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CARDS[b][1]).forEach(i=>{h+=sFiche(i)+sQ(cid(i))})}
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
-function openPanel(title,html,feed=true){const p=$("panel");p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
+function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
 function closePanel(){$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+
+/* ===== cours : affichage ===== */
+const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
+const modLessons=m=>LES.lessons.filter(l=>l.module===m);
+const isDone=l=>!!(st.les[l.id]&&st.les[l.id].done);
+function unlocked(l){if(l.n<=1)return true;const p=LES.lessons.find(x=>x.module===l.module&&x.n===l.n-1);return !p||isDone(p)}
+function nextLesson(){return LES.lessons.find(l=>!isDone(l)&&unlocked(l))}
+function sLessonCard(){const l=nextLesson();if(!l)return"";const m=modOf(l.module),ls=modLessons(l.module),d=ls.filter(isDone).length;
+return`<div class="slide lcard" style="background:${m.col}"><div class="in"><div class="lab"><span class="pill">Ton cours</span><span>${esc(m.n)} · ${d}/${ls.length} validées</span></div>
+<h2>${esc(l.titre)}</h2><p class="story">${esc(l.sous)}</p><div class="key"><b>Leçon ${l.n} · ${l.duree} min</b>Le cours complet, puis ${l.exos.length} exercices.</div>
+<div class="row" style="justify-content:flex-start"><button class="btn" data-act="lopen" data-id="${l.id}">${st.les[l.id]?"Reprendre":"Commencer"} la leçon</button></div></div><div class="hint">Glisse pour la suite de ta dose</div></div>`}
+function renderCours(){const nx=nextLesson();let h=`<h1>Cours</h1><p class="sub">Des leçons complètes, dans l'ordre : le cours d'abord, puis les exercices. 70 % de bonnes réponses valident la leçon et débloquent la suivante.</p>`;
+ if(!LES.lessons.length)h+=`<div class="card"><h3>Chargement des leçons…</h3><p class="sub" style="margin:0">Une connexion est nécessaire au premier chargement.</p></div>`;
+ else if(nx){const m=modOf(nx.module);h+=`<button class="cont" style="background:${m.col}" data-act="lopen" data-id="${nx.id}"><small>${st.les[nx.id]?"Reprendre":"Continuer"} · ${esc(m.n)}</small><b>Leçon ${nx.n} : ${esc(nx.titre)}</b><span>${nx.duree} min · ${nx.exos.length} exercices</span></button>`}
+ else h+=`<div class="card"><h3>Tout est validé</h3><p class="sub" style="margin:0">De nouvelles leçons arrivent chaque semaine.</p></div>`;
+ LES.modules.forEach(m=>{const ls=modLessons(m.id);if(!ls.length)return;const d=ls.filter(isDone).length;
+  h+=`<div class="mod"><div class="modh"><i style="background:${m.col}"></i><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div><em>${d}/${ls.length}</em></div><div class="pgb"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div>
+  <div class="exlist">${ls.map(l=>{const s=st.les[l.id],u=unlocked(l);return`<button class="exitem${u?"":" lock"}" data-act="${u?"lopen":"llock"}" data-id="${l.id}"><div><b>${l.n}. ${esc(l.titre)}</b><span>${u?esc(l.sous):"Valide la leçon "+(l.n-1)+" pour la débloquer"}</span></div><em>${s&&s.done?`<span class="okc">✓</span> ${Math.round(s.best*100)} %`:s?Math.round(s.best*100)+" %":u?l.duree+" min":"Verrouillée"}</em></button>`}).join("")}</div></div>`});
+ h+=`<div class="sec">Fiches express par thème</div><p class="sub">Une notion par écran, suivie de sa question. Pour réviser entre deux cours.</p><div class="grid" id="tiles"></div>`;
+ $("cours").innerHTML=h;renderThemes()}
+function blk(b){if(typeof b==="string")return`<p>${fmt(b)}</p>`;const [k,v]=Object.entries(b)[0]||[];
+ if(k==="ul"||k==="ol")return`<${k}>${v.map(i=>`<li>${fmt(i)}</li>`).join("")}</${k}>`;
+ if(k==="formule")return`<div class="lf">${fmt(v)}</div>`;
+ if(k==="table")return`<div class="lt"><table><thead><tr>${v.cols.map(c=>`<th>${fmt(c)}</th>`).join("")}</tr></thead><tbody>${v.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+ if(k==="ex")return`<div class="lex"><b>${fmt(v.t)}</b><ol>${v.l.map(i=>`<li>${fmt(i)}</li>`).join("")}</ol></div>`;
+ if(k==="warn")return`<div class="lw"><b>Piège</b>${fmt(v)}</div>`;
+ if(k==="note")return`<div class="ln"><b>En pratique</b>${fmt(v)}</div>`;
+ if(k==="def")return`<div class="ld"><b>${fmt(v[0])}</b> : ${fmt(v[1])}</div>`;return""}
+let LS=null;
+function openLesson(id){const l=LES.lessons.find(x=>x.id===id);if(!l)return;const m=modOf(l.module),n=modLessons(l.module).length;LS={l,res:[]};
+ const h=`<div class="lprog"><i id="lbar"></i></div><div class="lesson" style="--lc:${m.col}">
+<header class="lhead" style="background:${m.col}"><div class="lab"><span class="pill">${esc(m.n)}</span><span>Leçon ${l.n}/${n} · ${l.duree} min · ${LV[l.niveau]}</span></div><h1>${esc(l.titre)}</h1><p class="story">${esc(l.sous)}</p>
+<div class="key"><b>À la fin, tu sauras</b><ul>${l.objectifs.map(o=>`<li>${fmt(o)}</li>`).join("")}</ul></div>
+<nav class="toc" aria-label="Sommaire">${l.sections.map((s,i)=>`<button data-act="ltoc" data-i="${i}">${i+1}. ${esc(s.h)}</button>`).join("")}<button data-act="ltoc" data-i="x">Exercices (${l.exos.length})</button></nav></header>
+<article class="lbody">${l.sections.map((s,i)=>`<section id="ls${i}"><h2><span>${i+1}</span>${esc(s.h)}</h2>${s.b.map(blk).join("")}</section>`).join("")}
+<section class="lret"><h2>À retenir</h2><ul>${l.retenir.map(r=>`<li>${fmt(r)}</li>`).join("")}</ul></section>
+${(l.entretien||[]).length?`<section><h2>En entretien</h2><p class="sub" style="color:#5a6175;font:500 14px 'Instrument Sans'">Réponds dans ta tête, puis ouvre la réponse modèle.</p>${l.entretien.map(e=>`<details class="lq"><summary>${esc(e.q)}</summary><p>${fmt(e.r)}</p></details>`).join("")}</section>`:""}
+<div class="lgo"><button class="btn ink" data-act="lexos">Passer aux exercices (${l.exos.length})</button></div></article>
+<div id="lexos"></div></div>`;
+ openPanel(m.n,h,false);$("ptitle").classList.remove("on");const p=$("panel");p.onscroll=()=>{const b=$("lbar");if(b)b.style.width=Math.min(100,p.scrollTop/Math.max(1,p.scrollHeight-p.clientHeight)*100)+"%"}}
+function lExos(){const l=LS.l;LS.res=[];const r=rng((Math.random()*1e9)|0);
+ $("lexos").innerHTML=`<div class="lexw" id="lsx"><h2>Exercices</h2><p class="sub" style="color:#5a6175">Réponds à tout. 70 % de bonnes réponses valident la leçon. Chaque question rejoint ensuite ta pile de révision.</p>
+${l.exos.map((x,i)=>{const hd=`<div class="lab"><span class="pill">${i+1}/${l.exos.length}</span><span>${x.t==="num"?"Calcul":"QCM"}</span></div><h3>${fmt(x.q)}</h3>`;
+ if(x.t==="num")return`<div class="lx">${hd}<form class="lnf" data-i="${i}" autocomplete="off"><input class="field" inputmode="decimal" placeholder="Ta réponse${x.u?" ("+esc(x.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form><div class="exp"></div></div>`;
+ const ord=[0,1,2,3].sort(()=>r()-.5);return`<div class="lx">${hd}<div class="opts">${ord.map(j=>`<button class="opt" data-act="lans" data-x="${i}" data-i="${j}">${esc(x.o[j])}</button>`).join("")}</div><div class="exp"></div></div>`}).join("")}
+<div id="lres"></div></div>`;
+ setTimeout(()=>{const t=$("lsx");if(t)t.scrollIntoView({behavior:"smooth"})},30)}
+function lRec(i,ok){if(!LS||LS.res[i]!=null)return;LS.res[i]=ok;grade(lxid(LS.l,i),ok);if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}
+ const l=LS.l;if(LS.res.filter(v=>v!=null).length<l.exos.length)return;
+ const k=LS.res.filter(Boolean).length,sc=k/l.exos.length,pass=sc>=.7,prev=st.les[l.id]||{};
+ st.les[l.id]={done:!!prev.done||pass,best:Math.max(prev.best||0,sc),at:Date.now()};save();if(pass)markDay();
+ const nx=LES.lessons.find(x=>x.module===l.module&&x.n===l.n+1),m=modOf(l.module);
+ $("lres").innerHTML=`<div class="lres" style="background:${pass?m.col:"#12141b"}"><div class="big">${k}/${l.exos.length}</div><p class="story">${pass?"Leçon validée.":"Pas encore : il faut 70 %. Relis les sections liées à tes erreurs, puis refais la série."}</p>
+<div class="row">${pass&&nx?`<button class="btn" data-act="lopen" data-id="${nx.id}">Leçon suivante</button>`:""}<button class="btn ${pass&&nx?"ghost":""}" data-act="lexos">Refaire les exercices</button><button class="btn ghost" data-act="close">Retour aux cours</button></div></div>`;
+ setTimeout(()=>{const t=$("lres");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},400)}
+function numCheck(f,x,done){const inp=f.querySelector("input"),v=numOf(inp.value),box=f.parentNode.querySelector(".exp");
+ if(!isFinite(v)){box.innerHTML="<strong>Entre un nombre.</strong>";return}
+ const ok=Math.abs(v-x.r)<=x.tol+1e-9;inp.disabled=true;f.querySelector("button").disabled=true;inp.style.borderColor=ok?"#16a34a":"#e11d48";
+ box.innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> Réponse : ${fnum(x.r)}${x.u?" "+esc(x.u):""}. ${fmt(x.e)}`;done(ok)}
+document.addEventListener("submit",e=>{const f=e.target;
+ if(f.classList.contains("lnf")){e.preventDefault();const i=+f.dataset.i;if(!LS||LS.res[i]!=null)return;numCheck(f,LS.l.exos[i],ok=>lRec(i,ok))}
+ else if(f.classList.contains("nf")){e.preventDefault();const q=Q[f.dataset.q];if(!q||f.dataset.done)return;numCheck(f,q,ok=>{f.dataset.done=1;grade(q.id,ok)})}});
 
 /* ===== exos ===== */
 const OCATS=[...new Set(ORAL.map(o=>o[0]))];
@@ -659,7 +781,7 @@ function renderReview(){const d=due(),tot=Object.keys(st.q).length,mast=Object.v
 $("revpage").innerHTML=`<h1>Réviser</h1><p class="sub">Une question ratée revient le lendemain. Une question réussie revient de plus en plus tard : 1, 3, 7, 16, 35, puis 90 jours.</p>
 <div class="card" style="background:${d.length?"var(--acc)":"var(--ink2)"};color:#fff"><h3 style="font-size:28px">${d.length?d.length+" question"+(d.length>1?"s":"")+" à revoir":"Tout est à jour"}</h3><p class="sub" style="color:rgba(255,255,255,.85);margin:6px 0 14px">${d.length?"Environ "+Math.max(1,Math.round(d.length*.25))+" min.":tot?"Reviens demain, ou avance dans un thème.":"Réponds à des questions pour remplir ta pile de révision."}</p>${d.length?'<button class="btn" data-act="revgo">Commencer</button>':""}</div>
 <div class="stats"><div class="stat"><b>${tot}</b><span>dans la pile</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${tot-mast}</b><span>en cours</span></div></div>`}
-function startReview(){const d=due().sort((a,b)=>st.q[a].b-st.q[b].b).slice(0,30);let h=d.map(id=>Q[id].oral!=null?sOral(Q[id].oral,"Révision"):sQ(id,"Révision")).join("");h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Révisé.</div><p class="story">Les prochaines reviendront au bon moment.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;openPanel("Révision",h)}
+function startReview(){const d=due().sort((a,b)=>st.q[a].b-st.q[b].b).slice(0,30);let h=d.map(id=>Q[id].oral!=null?sOral(Q[id].oral,"Révision"):Q[id].num?sNum(id,"Révision"):sQ(id,"Révision")).join("");h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Révisé.</div><p class="story">Les prochaines reviendront au bon moment.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;openPanel("Révision",h)}
 
 /* ===== progrès ===== */
 function renderMe(){const n=streak(),best=bestStreak(),seenC=CARDS.filter((c,i)=>st.seen[cid(i)]).length,qs=Object.values(st.q),ok=qs.reduce((s,c)=>s+c.ok,0),tt=qs.reduce((s,c)=>s+c.n,0);
@@ -667,17 +789,18 @@ const rows=[...COLLS,{id:"deals",n:"Histoires",col:"#ff5a4e"},{id:"oral",n:"Oral
 const exr=EXS.filter(e=>st.ex[e.id]).map(e=>{const s=st.ex[e.id];return`<div><span>${esc(e.n)}</span><div class="t"><i style="width:${s.ok/s.n*100}%;background:var(--ok)"></i></div><em>${Math.round(s.ok/s.n*100)} %</em></div>`}).join("");
 $("mepage").innerHTML=`<h1>Progrès</h1><p class="sub">${n?`Série de ${n} jour${n>1?"s":""}. Record : ${best}.`:"Termine ta dose du jour pour démarrer une série."}</p>
 <div class="stats"><div class="stat"><b>${n}</b><span>jours de série</span></div><div class="stat"><b>${seenC}</b><span>fiches lues / ${CARDS.length}</span></div><div class="stat"><b>${tt?Math.round(ok/tt*100)+"%":"—"}</b><span>bonnes réponses</span></div></div>
-<div class="card"><h3>Par thème</h3><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
+${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons validées.</p><div class="bars">${LES.modules.map(m=>{const ls=modLessons(m.id);if(!ls.length)return"";const d=ls.filter(isDone).length;return`<div><span>${esc(m.n)}</span><div class="t"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div><em>${d}/${ls.length}</em></div>`}).join("")}</div></div>`:""}
+<div class="card"><h3>Par thème</h3><p class="sub" style="margin-top:-2px">Fiches express.</p><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
-<p class="note">${CARDS.length} fiches, ${DEALS.length} histoires, ${ORAL.length} questions d'oral, ${EXS.length} types d'exercices.${WEEK?" Dernière mise à jour : "+esc(WEEK.label)+".":""} Progression enregistrée sur cet appareil.</p>`}
+<p class="note">${LES.lessons.length} leçons, ${CARDS.length} fiches, ${DEALS.length} histoires, ${ORAL.length} questions d'oral, ${EXS.length} types d'exercices.${WEEK?" Dernière mise à jour : "+esc(WEEK.label)+".":""} Progression enregistrée sur cet appareil.</p>`}
 function bestStreak(){const s=[...st.days].sort();let b=0,c=0,p=null;for(const k of s){const d=new Date(k+"T12:00");c=p&&(d-p)/864e5<1.5?c+1:1;b=Math.max(b,c);p=d}return b}
 
 /* ===== navigation ===== */
 let tab="today";
 function go(t){tab=t;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));refresh()}
-function refresh(){if(tab==="themes")renderThemes();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
+function refresh(){if(tab==="cours")renderCours();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
 
 /* ===== interactions ===== */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data-tab]");if(!b)return;
@@ -699,13 +822,18 @@ else if(a==="dealdel"){st.my.splice(+b.dataset.i,1);save();renderMyDeals()}
 else if(a==="dealcopy"){const d=st.my[+b.dataset.i];const t=d.n+"\n"+PITCH_STEPS.map((p,j)=>p[0]+" : "+(d.f[j]||"")).join("\n");try{navigator.clipboard.writeText(t).then(()=>{b.textContent="Copié"},()=>{b.textContent="Copie impossible"})}catch(_){b.textContent="Copie impossible"}}
 else if(a==="market")openMarket();
 else if(a==="col")openCol(b.dataset.c);
+else if(a==="lopen")openLesson(b.dataset.id);
+else if(a==="llock"){if(confirm("Cette leçon s'appuie sur la précédente. L'ouvrir quand même ?"))openLesson(b.dataset.id)}
+else if(a==="lexos")lExos();
+else if(a==="ltoc"){const t=b.dataset.i==="x"?(LS&&!$("lsx")&&lExos(),$("lsx")||document.querySelector(".lgo")):$("ls"+b.dataset.i);if(t)t.scrollIntoView({behavior:"smooth"})}
+else if(a==="lans"){if(!LS)return;const i=+b.dataset.x,x=LS.l.exos[i];if(LS.res[i]!=null)return;const box=b.closest(".lx"),j=+b.dataset.i,ok=j===x.a;box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.a)o.classList.add("good")});if(!ok)b.classList.add("bad");box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> ${fmt(x.e)}`;lRec(i,ok)}
 else if(a==="close"){if(MM)clearInterval(MM.tm);closePanel()}
 else if(a==="revgo")startReview();
 else if(a==="tab")go(b.dataset.t);
 else if(a==="lvl"){st.lvl=b.dataset.v;save();renderMe()}
 else if(a==="reset")$("modal").classList.add("on");
 else if(a==="modal-no")$("modal").classList.remove("on");
-else if(a==="modal-yes"){st={seen:{},q:{},days:[],daily:{},ex:{},lvl:"all",mm:{best:0,n:0},my:[]};save();$("modal").classList.remove("on");renderToday();refresh()}
+else if(a==="modal-yes"){st={seen:{},q:{},days:[],daily:{},ex:{},lvl:"all",mm:{best:0,n:0},my:[],les:{}};save();$("modal").classList.remove("on");renderToday();refresh()}
 });
 $("close").onclick=()=>{if(MM)clearInterval(MM.tm);closePanel()};
 
@@ -715,6 +843,7 @@ let lastDay=dkey();document.addEventListener("visibilitychange",()=>{if(!documen
 renderToday();refresh();
 /* mise à jour hebdomadaire : weekly.json à côté de l'app */
 try{if(location.protocol.startsWith("http"))fetch("weekly.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(w=>{if(!w||!w.date||(WEEK&&WEEK.date>=w.date))return;try{localStorage.setItem("carry-weekly",JSON.stringify(w))}catch(e){}mergeWeekly(w);buildQ();renderToday();refresh()}).catch(()=>{})}catch(e){}
+try{if(location.protocol.startsWith("http"))fetch("lessons.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||(LES.version===d.version&&LES.lessons.length===(d.lessons||[]).length))return;if(setLessons(d)){try{localStorage.setItem("carry-lessons",JSON.stringify(d))}catch(e){}buildQ();if(!$("panel").classList.contains("on"))renderToday();refresh()}}).catch(()=>{})}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
 }
 </script>
