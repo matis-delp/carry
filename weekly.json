@@ -1,40 +1,46 @@
 {
- "date": "2026-11-23",
- "label": "23 novembre 2026",
- "title": "Taux : l'OAT frôle 4,9 %, la BCE prépare décembre",
+ "date": "2026-11-30",
+ "label": "30 novembre 2026",
+ "title": "France sous surveillance : S&P passe en perspective négative",
  "market": [
   [
    "Taux de dépôt BCE",
    "2,50 %",
-   "Maintenu le 29 octobre 2026. Prochaine réunion le 17 décembre : au 18 novembre, les marchés jugeaient une hausse de 25 pb très probable (LSEG)."
+   "Inchangé depuis le 29 octobre 2026. Prochaine décision le 17 décembre ; fin novembre, les marchés intégraient encore deux hausses de 25 pb d'ici juin 2027 (LSEG)."
   ],
   [
    "Euribor 3 mois",
-   "2,849 %",
-   "Au 20 novembre 2026, plus haut de l'année, contre 2,029 % le 2 janvier : +0,8 point sur la base des prêts LBO en euros."
+   "2,791 %",
+   "Au 27 novembre 2026, en léger repli après le plus haut de l'année à 2,849 % le 20 novembre (2,714 % le 2 novembre)."
   ],
   [
    "OAT 10 ans",
-   "≈ 4,9 %",
-   "Repassée juste sous 4,9 % le 20 novembre après l'avoir franchi la veille ; elle était à 4,70 % le 10 novembre, plus bas depuis septembre."
+   "≈ 4,74 %",
+   "Stable autour de 4,74 % du 25 au 27 novembre, proche de son plus bas depuis fin septembre, malgré un PIB du T3 à -0,2 %."
   ],
   [
-   "Coût d'une dette LBO type",
-   "≈ 7,3 %",
-   "Ordre de grandeur : Euribor 3 mois (2,85 %) + une marge de 450 pb, avant frais et couverture."
+   "Note de la France (S&P)",
+   "A+, perspective négative",
+   "Note confirmée le 27 novembre 2026 mais perspective abaissée : dette publique en hausse, croissance faible, risque politique après 2027."
   ],
   [
-   "Capital-investissement France, S1 2026",
-   "14,4 Md€ investis",
-   "Et 16,8 Md€ levés au premier semestre ; cessions en hausse de 24 % sur un an (France Invest, 21 octobre 2026)."
+   "Sorties PE en Europe, fin T3 2026",
+   "243,5 Md€",
+   "+6,5 % sur un an en valeur, mais -4,9 % en nombre : moins de sorties, plus grosses (PitchBook, via VRC, 5 novembre 2026)."
+  ],
+  [
+   "Défauts spéculatifs en Europe",
+   "3,5 %",
+   "Taux d'août 2026 ; S&P projette un reflux à 3,0 % d'ici juin 2027 (via VRC, 5 novembre 2026)."
   ]
  ],
  "sources": [
-  "BCE, décision de politique monétaire du 29 octobre 2026 (via Banque de France)",
-  "euribor-rates.eu / Banque de Finlande, Euribor 3 mois au 20/11/2026",
-  "Trading Economics, rendement OAT 10 ans (10, 18, 19 et 20 novembre 2026)",
-  "France Invest, activité du capital-investissement S1 2026 (21/10/2026)",
-  "CFNEWS, Finyear, GlobeNewswire (Plesio), Grocery Gazette, Dredgewire (deals de novembre 2026)"
+  "Comparaja (3/11/2026) et BCE : décision du 29 octobre 2026, réunion des 16-17 décembre",
+  "euribor-rates.eu, Euribor 3 mois au 27/11/2026",
+  "Trading Economics, rendement OAT 10 ans (25, 26 et 27 novembre 2026)",
+  "Reuters via Boursorama, S&P confirme la note A+ de la France avec perspective négative (27/11/2026)",
+  "Valuation Research Corporation, European Private Market Update Q3 2026 (5/11/2026, données PitchBook, S&P, Fitch)",
+  "AFP via Boursorama (Chronodrive, 26/11/2026), Expedia Group et Skift (Kiwi.com, 25/11/2026), Newsquawk et Octagon (Orkla, EQT, 27/11/2026), Financial Times via Private Equity Wire (H.I.G., 23/11/2026)"
  ],
  "cards": [
   [
@@ -104,6 +110,57 @@
    1,
    "Le capital est le dernier rang de la structure : les créanciers convertis deviennent actionnaires et les anciens actionnaires sont quasi effacés.",
    "w2026-48-3"
+  ],
+  [
+   "taux",
+   2,
+   "Note et perspective : ce que S&P a dit de la France",
+   "Une agence de notation donne une note (la qualité de crédit) et une perspective (la direction probable à 12-24 mois). Le 27 novembre 2026, S&P a confirmé la France à A+ mais a passé la perspective en négative : dette publique qui continue de monter, croissance molle, risque de fragmentation politique après la présidentielle de 2027. Une perspective négative ne change rien tout de suite, mais signale qu'une dégradation est plus probable.",
+   "La perspective annonce la prochaine note : les marchés la lisent autant que la note elle-même.",
+   "Que signifie une perspective négative assortie à une note confirmée ?",
+   [
+    "La note est abaissée immédiatement",
+    "Une dégradation devient plus probable à moyen terme",
+    "La note est suspendue en attendant des informations",
+    "L'État doit rembourser sa dette par anticipation"
+   ],
+   1,
+   "La note reste A+ ; la perspective indique le sens du prochain mouvement possible. Pour un financier, c'est un risque de hausse du spread OAT-Bund, donc du coût du capital des actifs français.",
+   "w2026-49-1"
+  ],
+  [
+   "fonds",
+   3,
+   "Continuation funds : quand le GP est des deux côtés",
+   "Dans un continuation fund, un gérant cède un actif d'un de ses anciens fonds à un nouveau véhicule qu'il gère aussi. Il est donc vendeur et acheteur à la fois. Selon le Financial Times (23 novembre 2026), H.I.G. a transféré une partie du grec Maillis Group vers un autre de ses fonds ; le co-investisseur minoritaire Michael Maillis conteste, estimant avoir été forcé de vendre. Une fairness opinion bancaire aurait été obtenue.",
+   "Le prix d'un continuation fund doit être validé par un tiers, car le GP est en conflit d'intérêts.",
+   "Quel outil sert d'abord à rassurer les LP sur le prix dans un continuation fund ?",
+   [
+    "Une fairness opinion indépendante et un processus concurrentiel avec un lead secondaire",
+    "Une introduction en bourse simultanée",
+    "Un covenant de levier sur la dette",
+    "Une garantie d'actif et de passif du management"
+   ],
+   0,
+   "Les LP choisissent entre vendre ou rouler leur participation. Pour que ce choix soit juste, le prix est fixé par un acheteur secondaire tiers et validé par une fairness opinion, avec l'accord du comité consultatif (LPAC).",
+   "w2026-49-2"
+  ],
+  [
+   "ma",
+   2,
+   "Prix cash free, debt free",
+   "Le 27 novembre 2026, Orkla a annoncé céder sa participation dans Health and Sports Nutrition Group à WeSports pour 600 MSEK sur une base cash free, debt free. Cette convention signifie que le prix est une valeur d'entreprise : l'acheteur reprend la société sans trésorerie ni dette financière. Si la cible a de la dette à la clôture, elle vient en déduction du prix payé au vendeur ; si elle a du cash, il s'ajoute.",
+   "Cash free, debt free : on négocie une VE, le vendeur touche VE - dette nette (+/- ajustement de BFR normatif).",
+   "Une cible est vendue 100 M€ cash free, debt free. À la clôture, elle a 30 M€ de dette et 10 M€ de trésorerie. Combien touche le vendeur, avant ajustement de BFR ?",
+   [
+    "100 M€",
+    "70 M€",
+    "80 M€",
+    "120 M€"
+   ],
+   2,
+   "Prix des titres = 100 - (30 - 10) = 80 M€. On passe de la valeur d'entreprise à la valeur des titres en retirant la dette nette, et on ajuste ensuite le BFR par rapport à un niveau normatif.",
+   "w2026-49-3"
   ]
  ],
  "deals": [
@@ -191,6 +248,74 @@
    "Le carve-out impose de séparer le périmètre (usines, systèmes, contrats) : c'est souvent là que se cache le risque d'exécution.",
    "Carve-out",
    "w2026-48-d5"
+  ],
+  [
+   2026,
+   "Chronodrive : Auchan cède le drive aux Mousquetaires",
+   "Le 25 novembre 2026, Auchan entre en négociations exclusives pour céder le contrôle de Chronodrive au groupement Les Mousquetaires (Intermarché). Chronodrive, c'est 55 drives autonomes, 2 800 salariés, 466 M€ de chiffre d'affaires en 2025 et une perte de 6 M€. Le prix n'est pas communiqué ; la réalisation pourrait intervenir en 2027.",
+   "Un acheteur stratégique peut payer pour un actif déficitaire s'il en tire des synergies (achats, logistique, densité de réseau).",
+   "Pourquoi la valorisation d'un actif comme Chronodrive ne peut-elle pas reposer sur un multiple d'EBITDA classique ?",
+   [
+    "Parce qu'il n'est pas coté",
+    "Parce que sa rentabilité est négative : on raisonne plutôt en multiple de CA ou en valeur des synergies",
+    "Parce que la loi interdit les multiples dans la distribution",
+    "Parce que la cession porte sur des actifs immobiliers uniquement"
+   ],
+   1,
+   "Avec une perte nette, un multiple d'EBITDA n'a guère de sens. L'acquéreur valorise ce qu'il peut en faire : économies d'achats, mutualisation logistique. Les contrôles de concurrence restent à surveiller vu la taille des deux acteurs.",
+   "Deal récent",
+   "w2026-49-d1"
+  ],
+  [
+   2026,
+   "Expedia rachète Kiwi.com, sortie de General Atlantic",
+   "Le 25 novembre 2026, Expedia Group annonce l'acquisition de l'agence de voyage en ligne tchèque Kiwi.com, fondée en 2012. Prix non communiqué. Kiwi a réalisé 227 M€ de chiffre d'affaires en 2025 (contre 284 M€ en 2023) et un résultat d'exploitation de 15 M€, après de fortes baisses de coûts. L'opération offre une sortie à General Atlantic, actionnaire majoritaire depuis 2019. Clôture attendue au premier semestre 2027.",
+   "La vente à un industriel (trade sale) reste la voie de sortie la plus classique pour un fonds.",
+   "Comment appelle-t-on la sortie d'un fonds par cession à un acquéreur industriel ?",
+   [
+    "Un secondary buyout",
+    "Une IPO",
+    "Une trade sale",
+    "Un continuation fund"
+   ],
+   2,
+   "La trade sale permet souvent d'obtenir un meilleur prix car l'industriel valorise les synergies. Ici, le redressement de la marge avant la vente a rendu l'actif plus attractif.",
+   "Sortie",
+   "w2026-49-d2"
+  ],
+  [
+   2026,
+   "EQT prend la majorité de Kelso Pharma",
+   "Le 27 novembre 2026, EQT, via sa stratégie Healthcare Growth, signe un accord définitif pour acquérir une participation majoritaire dans le groupe pharmaceutique britannique Kelso Pharma. Le montant n'est pas publié.",
+   "La santé reste l'un des secteurs favoris du PE : demande peu cyclique et consolidation possible.",
+   "Qu'est-ce qui distingue en général un fonds de growth d'un fonds de LBO classique ?",
+   [
+    "Il n'investit que dans des sociétés cotées",
+    "Il utilise plus de levier que le LBO",
+    "Il prend uniquement des participations minoritaires sans gouvernance",
+    "Il cible des sociétés en forte croissance avec peu ou pas de levier, le rendement venant de la croissance"
+   ],
+   3,
+   "En growth, la création de valeur vient surtout de la croissance du chiffre d'affaires et de l'EBITDA, avec une dette limitée. Les fonds peuvent être majoritaires ou minoritaires selon les cas.",
+   "Deal récent",
+   "w2026-49-d3"
+  ],
+  [
+   2026,
+   "Orkla cède sa participation dans HSNG à WeSports",
+   "Le 27 novembre 2026, le norvégien Orkla annonce la vente de toute sa participation dans Health and Sports Nutrition Group à WeSports, pour 600 MSEK sur une base cash free, debt free.",
+   "Un conglomérat recentre son portefeuille en cédant des activités minoritaires ou non stratégiques.",
+   "Sur une base cash free, debt free, que représente le prix annoncé ?",
+   [
+    "Une valeur d'entreprise, avant déduction de la dette nette",
+    "La valeur des titres après dette",
+    "Le chiffre d'affaires de la cible",
+    "Le montant de la dette reprise"
+   ],
+   0,
+   "Le prix cash free, debt free est une valeur d'entreprise ; le vendeur reçoit ce montant diminué de la dette nette réelle à la clôture, avec un ajustement de BFR.",
+   "Carve-out",
+   "w2026-49-d4"
   ]
  ],
  "oral": [
@@ -217,6 +342,22 @@
    "Le constat : la dette Term Loan B de 1,4 Md€ n'est plus soutenable.\nLe plan : la dette est ramenée à 800 M€, l'actionnaire FRH apporte 390 M€ d'argent frais et le reste de la dette est converti en actions ; les actionnaires actuels sont dilués à moins de 0,1 %.\nLe cadre : modification des plans de sauvegarde accélérée, vote des classes de créanciers et homologation par le tribunal, objectif fin mars 2027.\nLa leçon : dans une restructuration, la valeur remonte la structure du capital en partant des créanciers seniors.",
    "Dire que les actionnaires sont protégés, ou confondre sauvegarde accélérée et liquidation.",
    "w2026-48-o2"
+  ],
+  [
+   "Marché",
+   2,
+   "S&P vient de placer la France sous perspective négative. Quel impact pour le private equity français ?",
+   "Les faits : le 27 novembre 2026, S&P confirme la note A+ mais passe la perspective en négative, en citant la dette, la croissance faible et le risque politique.\nCanal taux : un risque de dégradation peut élargir l'écart OAT-Bund ; l'OAT 10 ans est déjà vers 4,7 %, ce qui relève le taux sans risque utilisé dans les WACC et pèse sur les valorisations.\nCanal dette : les prêts LBO sont indexés sur l'Euribor, peu lié à la note de la France, mais les prêteurs peuvent exiger des marges plus élevées sur les actifs exposés au marché domestique.\nCanal activité : l'incertitude budgétaire et fiscale ralentit les décisions de cession et accentue l'écart de prix acheteur-vendeur.\nConclusion : effet surtout indirect, via les valorisations et le sentiment, plus fort pour les actifs très domestiques.",
+   "Confondre perspective et dégradation, ou affirmer que la dette LBO est indexée sur l'OAT.",
+   "w2026-49-o1"
+  ],
+  [
+   "M&A",
+   2,
+   "Pourquoi Intermarché rachèterait-il Chronodrive, qui perd de l'argent ?",
+   "Les chiffres : 55 drives, 2 800 salariés, 466 M€ de CA en 2025 pour une perte de 6 M€ (AFP).\nLa logique : un acheteur industriel valorise les synergies plutôt que le résultat actuel ; achats mutualisés, logistique, et un réseau de drive qui complète ses magasins.\nLa valorisation : faute d'EBITDA positif, on raisonne en multiple de CA ou en valeur actualisée des synergies, en partageant une partie avec le vendeur.\nLes risques : intégration des équipes, coûts de transformation, et examen par l'Autorité de la concurrence.\nCôté Auchan : recentrage et cession d'un actif déficitaire qui consomme du cash.",
+   "Appliquer un multiple d'EBITDA à une société déficitaire, ou oublier le contrôle des concentrations.",
+   "w2026-49-o2"
   ]
  ]
 }
