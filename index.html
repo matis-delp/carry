@@ -221,6 +221,12 @@ input.field{font-size:18px}
 .lres .big{font:700 64px/1 "Instrument Sans";letter-spacing:-.04em}
 .lcard{color:#fff}
 .mydeal h3{margin:0 0 6px}.mydeal p{margin:0 0 6px;font-size:15px}.mydeal p b{color:var(--mute);font-weight:600}
+.mkw .in{max-width:none;display:flex;flex-direction:column;gap:14px}
+.mkq{background:var(--paper);color:#12141b;border-radius:20px;padding:18px}
+.mkq .lab{color:#5a6175}.mkq .pill{border-color:#c9cdd8}.mkq h2{font-size:clamp(22px,6vw,28px);line-height:1.2}
+.mkq .exp{font:400 16px/1.45 Newsreader,serif}
+.mkcomp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mkcomp div{background:var(--ink2);border-radius:14px;padding:12px;text-align:center}.mkcomp b{display:block;font-size:26px;color:var(--acc)}.mkcomp span{font-size:12px;color:var(--mute)}
+.mkmiss{border-top:1px solid var(--ink3);padding:10px 0;display:flex;flex-direction:column;gap:3px}.mkmiss small{color:var(--acc);font-weight:700;font-size:12px}.mkmiss b{font-size:15px;line-height:1.35}.mkmiss span{font-size:14px;color:var(--mute);line-height:1.4}
 </style>
 </head>
 <body>
@@ -662,7 +668,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -730,7 +736,8 @@ document.addEventListener("submit",e=>{const f=e.target;
 const OCATS=[...new Set(ORAL.map(o=>o[0]))];
 function renderExos(){const oc=c=>ORAL.filter(o=>o[0]===c).length;
 $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande en entretien PE / M&A : l'oral, les calculs, ton deal et le marché.</p>
-<div class="hub"><button style="background:#17121f;border:1px solid var(--ink3)" data-act="oral" data-c="all"><b>Oral : tout</b><span>${ORAL.length} questions, réponse modèle et piège</span></button>
+<div class="hub"><button style="background:linear-gradient(135deg,#ff5a4e,#be185d);grid-column:1/-1;min-height:104px" data-act="mock"><b>Entretien blanc</b><span>8 questions chronométrées : oral, QCM, calcul, puis bilan${st.mock&&st.mock.n?" · record "+st.mock.best+"/8":""}</span></button>
+<button style="background:#17121f;border:1px solid var(--ink3)" data-act="oral" data-c="all"><b>Oral : tout</b><span>${ORAL.length} questions, réponse modèle et piège</span></button>
 <button style="background:var(--acc)" data-act="mm"><b>Calcul mental</b><span>10 questions chronométrées${st.mm.best?" · record "+st.mm.best+"/10":""}</span></button>
 <button style="background:#0f766e" data-act="mydeal"><b>Mon deal</b><span>${st.my.length?st.my.length+" deal"+(st.my.length>1?"s":"")+" préparé"+(st.my.length>1?"s":""):"Prépare « parle-moi d'un deal »"}</span></button>
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
@@ -765,6 +772,67 @@ function mmCheck(timeout){if(MM.done)return;MM.done=true;clearInterval(MM.tm);co
  const ok=!timeout&&isFinite(v)&&Math.abs(v-g.a)<=g.tol+1e-9;if(ok)MM.ok++;
  const fb=$("fb");fb.className="fb "+(ok?"ok":"ko");fb.textContent=(ok?"Exact. ":timeout?"Temps écoulé. ":"Raté. ")+"Réponse : "+f1(g.a,Math.abs(g.a)>=100||Number.isInteger(g.a)?0:g.a<10?2:1)+(g.u?" "+g.u:"");
  MM.i++;setTimeout(mmNext,ok?900:2200)}
+/* entretien blanc : 8 questions mêlant oral, QCM et calcul, chronométrées, avec bilan */
+const MKSEQ=["oral","qcm","calc","oral","qcm","calc","oral","qcm"],MKT={oral:90,qcm:40,calc:120},MKL={oral:"Oral",qcm:"QCM",calc:"Calcul"};
+let MK=null;
+const mkClock=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const mkWeak=id=>{const c=st.q[id];return !c?.5:c.b>=4?1.5:c.ok<c.n?0:.8};
+function mkIntro(){const m=st.mock||{};
+ openPanel("Entretien blanc",`<div class="mm"><div class="lab" style="color:var(--mute)">Simulation</div><div class="qq">Entretien blanc</div>
+ <p class="sub" style="margin:0">8 questions enchaînées comme face à un jury : 3 questions d'oral, 3 QCM techniques, 2 cas chiffrés. Chaque question est chronométrée ; le bilan te montre tes points faibles.</p>
+ <div class="mkcomp"><div><b>3</b><span>Oral · 1 min 30</span></div><div><b>3</b><span>QCM · 40 s</span></div><div><b>2</b><span>Calcul · 2 min</span></div></div>
+ <p class="sub" style="margin:0">Les questions déjà ratées passent en priorité. Pour l'oral, réponds à voix haute avant de voir la réponse modèle, puis note-toi honnêtement.</p>
+ ${m.n?`<p class="sub" style="margin:0">${m.n} entretien${m.n>1?"s":""} blanc${m.n>1?"s":""} · record ${m.best}/8 · dernier ${m.last?m.last.s+"/8":"—"}</p>`:""}
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="mkstart">Commencer</button><button class="btn ghost" data-act="close">Plus tard</button></div></div>`,false)}
+function mkStart(){if(MK)clearInterval(MK.tm);const r=rng((Math.random()*1e9)|0);
+ const pick=(arr,n,sc)=>arr.map(x=>[x,sc(x)+r()]).sort((a,b)=>a[1]-b[1]).slice(0,n).map(a=>a[0]);
+ let op=ORAL.map((_,i)=>i).filter(i=>lvlOk(ORAL[i][1]));if(op.length<3)op=ORAL.map((_,i)=>i);
+ let qp=CARDS.map((c,i)=>i).filter(i=>lvlOk(CARDS[i][1])).map(cid).concat(DEALS.map((_,i)=>did(i))).filter(id=>Q[id]&&Q[id].o);
+ const orals=pick(op,3,i=>mkWeak(oid(i))),qcms=pick(qp,3,mkWeak);
+ const calcs=pick(EXS.map(e=>e.id),2,id=>{const s=st.ex[id];return !s?.5:s.ok<s.n?.2*s.ok/s.n:1});
+ const c={oral:0,qcm:0,calc:0};
+ const list=MKSEQ.map(k=>{const j=c[k]++;return k==="oral"?{k,i:orals[j]}:k==="qcm"?{k,id:qcms[j]}:{k,x:makeEx(calcs[j],(r()*1e9)|0)}}).filter(it=>it.k!=="oral"||it.i!=null).filter(it=>it.k!=="qcm"||it.id);
+ MK={list,i:0,res:[],r,t0:Date.now()};mkShow()}
+function mkShow(){clearInterval(MK.tm);if(MK.i>=MK.list.length)return mkEnd();
+ const it=MK.list[MK.i],k=it.k,lim=MKT[k];MK.q0=Date.now();MK.done=false;let body="";
+ if(k==="oral"){const o=ORAL[it.i];body=`<div class="lab"><span class="pill">Oral · ${esc(o[0])}</span><span>${LV[o[1]]}</span></div><h2>${esc(o[2])}</h2><p class="say" style="margin:0">Réponds à voix haute, comme face au jury.</p>
+  <div class="row" id="mkr" style="justify-content:flex-start"><button class="btn ink" data-act="mkreveal">J'ai répondu : voir la réponse modèle</button></div><div id="mka"></div>`}
+ else if(k==="qcm"){const q=Q[it.id],ord=q.o.map((_,i)=>i).sort(()=>MK.r()-.5);body=`<div class="lab"><span class="pill">QCM · ${esc(q.col==="deals"?"Histoires":(COL[q.col]||{n:""}).n)}</span><span>${esc(q.ctx)}</span></div><h2>${esc(q.q)}</h2>
+  <div class="opts">${ord.map(i=>`<button class="opt" data-act="mkans" data-i="${i}">${esc(q.o[i])}</button>`).join("")}</div><div class="exp"></div>`}
+ else{const x=it.x;body=`<div class="lab"><span class="pill">Calcul</span><span>${esc(x.def.n)}</span></div><h2>${esc(x.t)}</h2><div class="data">${x.data.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("")}</div>
+  <div class="opts">${x.opts.map((o,i)=>`<button class="opt" data-act="mkans" data-i="${i}">${esc(o)}</button>`).join("")}</div><div class="sol">${x.sol}</div>`}
+ const p=$("panel");p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>Question ${MK.i+1}/${MK.list.length} · ${MKL[k]}</span><span id="mkc">${mkClock(0)} / ${mkClock(lim)}</span></div>
+ <div class="timer"><i id="mkb"></i></div><div class="mkq"><div class="in">${body}</div></div><div class="row" id="mkn" style="justify-content:flex-start"><button class="btn ghost" data-act="mkquit">Arrêter</button></div></div>`;p.scrollTop=0;
+ MK.tm=setInterval(()=>{const el=(Date.now()-MK.q0)/1000,b=$("mkb"),cl=$("mkc");if(!b){clearInterval(MK.tm);return}
+  b.style.width=Math.max(0,100-el/lim*100)+"%";if(cl)cl.textContent=mkClock(Math.min(el,k==="oral"?el:lim))+" / "+mkClock(lim);
+  if(el>=lim){if(k==="oral"){b.style.width="100%";b.style.background="var(--ko)"}else mkAnswer(-1)}},250)}
+function mkRec(ok,extra){const it=MK.list[MK.i];MK.res[MK.i]=Object.assign({k:it.k,ok,t:Math.round((Date.now()-MK.q0)/1000)},extra);MK.done=true;clearInterval(MK.tm);
+ if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}
+ const last=MK.i>=MK.list.length-1;$("mkn").innerHTML=`<button class="btn" data-act="mknext">${last?"Voir le bilan":"Question suivante"}</button><button class="btn ghost" data-act="mkquit">Arrêter</button>`}
+function mkAnswer(j){if(!MK||MK.done)return;const it=MK.list[MK.i],box=document.querySelector(".mkq .in");if(!box)return;
+ const good=it.k==="qcm"?Q[it.id].a:it.x.ans,ok=j===good;
+ box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===good)o.classList.add("good");if(+o.dataset.i===j&&!ok)o.classList.add("bad")});
+ if(it.k==="qcm"){const q=Q[it.id];grade(q.id,ok);box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":j<0?"Temps écoulé.":"Raté."}</strong> ${esc(q.e)}`;mkRec(ok,{q:q.q,a:q.o[q.a],e:q.e,to:j<0})}
+ else{const x=it.x;box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;save();
+  if(j<0)box.querySelector(".sol").insertAdjacentHTML("afterbegin","<p><b>Temps écoulé.</b></p>");mkRec(ok,{q:x.def.n+" : "+x.t,a:x.opts[x.ans],e:"",to:j<0})}}
+function mkReveal(){if(!MK||MK.done)return;const it=MK.list[MK.i],o=ORAL[it.i];clearInterval(MK.tm);MK.rt=Math.round((Date.now()-MK.q0)/1000);
+ $("mkr").style.display="none";$("mka").innerHTML=`<div class="ans on">${o[3].split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}<p class="trap">Piège : ${esc(o[4])}</p>
+ <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn ink" data-act="mkself" data-v="1">Je savais</button><button class="btn ghost" data-act="mkself" data-v="0">À revoir</button></div></div>`}
+function mkSelf(ok){if(!MK||MK.done)return;const it=MK.list[MK.i],o=ORAL[it.i];grade(oid(it.i),ok);const q0=MK.q0;MK.q0=Date.now()-MK.rt*1000;mkRec(ok,{q:o[2],a:"",e:"Piège : "+o[4]});MK.q0=q0;
+ const rw=document.querySelector("#mka .row");if(rw)rw.innerHTML=`<span class="say" style="color:#12141b;opacity:.8">${ok?"Noté.":"Noté. Elle reviendra demain dans Réviser."}</span>`}
+function mkEnd(){clearInterval(MK.tm);const R=MK.res.filter(Boolean),n=MK.list.length,s=R.filter(x=>x.ok).length,tt=R.reduce((a,x)=>a+x.t,0);
+ const m=st.mock||{n:0,best:0};st.mock={n:(m.n||0)+1,best:Math.max(m.best||0,s),last:{d:dkey(),s,t:tt}};save();markDay();
+ const by=k=>{const a=R.filter(x=>x.k===k);return{ok:a.filter(x=>x.ok).length,n:MK.list.filter(x=>x.k===k).length}};
+ const miss=R.filter(x=>!x.ok),slow=R.filter(x=>x.ok&&x.t>MKT[x.k]*.8);
+ const verdict=s>=7?"Solide. Tu tiens le rythme d'un vrai entretien.":s>=5?"Correct, mais quelques trous à boucher avant le jour J.":"Il reste du travail : reprends les points ci-dessous, puis refais un entretien blanc.";
+ const weakest=["oral","qcm","calc"].map(k=>[k,by(k)]).filter(([,b])=>b.n).sort((a,b)=>a[1].ok/a[1].n-b[1].ok/b[1].n)[0];
+ $("panel").innerHTML=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Bilan de l'entretien blanc</div>
+ <div class="qq" style="font:700 clamp(64px,20vw,96px)/1 'Instrument Sans';letter-spacing:-.04em;color:var(--acc);margin:8px 0">${s}/${n}</div><p class="sub">${verdict}${weakest&&weakest[1].ok<weakest[1].n?" Point faible du jour : "+MKL[weakest[0]].toLowerCase()+".":""}</p>
+ <div class="stats"><div class="stat"><b>${mkClock(tt)}</b><span>temps total</span></div><div class="stat"><b>${R.length?mkClock(tt/R.length):"—"}</b><span>par question</span></div><div class="stat"><b>${st.mock.best}/8</b><span>record</span></div></div>
+ <div class="card"><h3>Par type</h3><div class="bars" style="margin-top:10px">${["oral","qcm","calc"].map(k=>{const b=by(k);return b.n?`<div><span>${MKL[k]}</span><div class="t"><i style="width:${b.ok/b.n*100}%;background:${b.ok/b.n>=.67?"var(--ok)":"var(--ko)"}"></i></div><em>${b.ok}/${b.n}</em></div>`:""}).join("")}</div></div>
+ ${miss.length?`<div class="card"><h3>À retravailler</h3><p class="sub">Ces questions reviennent dans Réviser.</p>${miss.map(x=>`<div class="mkmiss"><small>${MKL[x.k]}${x.to?" · temps écoulé":""}</small><b>${esc(x.q)}</b>${x.a?`<span>Bonne réponse : ${esc(x.a)}</span>`:""}${x.e?`<span>${esc(x.e)}</span>`:""}</div>`).join("")}</div>`:""}
+ ${slow.length?`<div class="card"><h3>Juste, mais lent</h3><p class="sub" style="margin:0">${slow.map(x=>esc(MKL[x.k])+" ("+mkClock(x.t)+")").join(", ")}. En entretien, vise une réponse plus directe.</p></div>`:""}
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="mkstart">Nouvel entretien</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;$("panel").scrollTop=0;MK=null}
 /* mon deal */
 function renderMyDeals(edit){let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Mon deal</h1><p class="sub">Prépare 2 deals à raconter en 2 minutes : un récent sur le marché, un sur lequel tu as travaillé.</p>`;
  if(edit!=null){const d=st.my[edit]||{n:"",f:["","","","",""]};h+=`<form id="dealf"><input class="field" id="dn" placeholder="Nom du deal (ex. rachat de X par Y)" value="${esc(d.n)}" style="margin-bottom:12px">${PITCH_STEPS.map((p,i)=>`<label class="sec" style="display:block;margin:14px 0 6px">${i+1}. ${esc(p[0])}</label><textarea class="field" id="df${i}" placeholder="${esc(p[1])}">${esc(d.f[i]||"")}</textarea>`).join("")}
@@ -791,6 +859,7 @@ $("mepage").innerHTML=`<h1>Progrès</h1><p class="sub">${n?`Série de ${n} jour$
 <div class="stats"><div class="stat"><b>${n}</b><span>jours de série</span></div><div class="stat"><b>${seenC}</b><span>fiches lues / ${CARDS.length}</span></div><div class="stat"><b>${tt?Math.round(ok/tt*100)+"%":"—"}</b><span>bonnes réponses</span></div></div>
 ${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons validées.</p><div class="bars">${LES.modules.map(m=>{const ls=modLessons(m.id);if(!ls.length)return"";const d=ls.filter(isDone).length;return`<div><span>${esc(m.n)}</span><div class="t"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div><em>${d}/${ls.length}</em></div>`}).join("")}</div></div>`:""}
 <div class="card"><h3>Par thème</h3><p class="sub" style="margin-top:-2px">Fiches express.</p><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
+${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
@@ -813,6 +882,13 @@ else if(a==="exopen")openEx(b.dataset.id);
 else if(a==="reveal"){b.closest(".in").querySelector(".ans").classList.add("on");b.parentNode.style.display="none"}
 else if(a==="oralok"||a==="oralko"){grade(b.dataset.q,a==="oralok");const rw=b.parentNode;rw.innerHTML=`<span class="say" style="color:#12141b;opacity:.8">${a==="oralok"?"Noté. Elle reviendra plus tard.":"Noté. Elle reviendra demain."}</span>`}
 else if(a==="oral")openOral(b.dataset.c);
+else if(a==="mock")mkIntro();
+else if(a==="mkstart"){if(!$("panel").classList.contains("on"))openPanel("Entretien blanc","",false);$("ptitle").textContent="Entretien blanc";mkStart()}
+else if(a==="mkans")mkAnswer(+b.dataset.i);
+else if(a==="mkreveal")mkReveal();
+else if(a==="mkself")mkSelf(b.dataset.v==="1");
+else if(a==="mknext"){if(MK){MK.i++;mkShow()}}
+else if(a==="mkquit"){if(MK&&MK.res.some(Boolean)){MK.list=MK.list.slice(0,MK.res.length);mkEnd()}else{if(MK)clearInterval(MK.tm);MK=null;closePanel()}}
 else if(a==="mm"){openPanel("Calcul mental","",false);mmStart()}
 else if(a==="mmok")mmCheck();
 else if(a==="mmskip"){const i=$("mmi");if(i)i.value="";mmCheck(true)}
