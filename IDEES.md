@@ -9,5 +9,5 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [ ] Favoris : marquer une fiche, un deal ou une question d'oral et les retrouver dans une liste
 - [ ] Nouveaux générateurs d'exercices : PPA et goodwill, impôts différés, waterfall avec catch-up partiel, prix d'une obligation
 - [ ] Glossaire FR/EN des termes de finance (avec recherche)
-- [x] Synchronisation Mac / iPhone par code à copier-coller, avec fusion des progressions (04/12/2026)
+- [x] Synchronisation automatique Mac / iPhone (compte Supabase, fusion sans perte) — code prêt, à activer avec l’URL et la clé du projet (04/12/2026)
 - [ ] Rappel visuel de la série (calendrier du mois, alerte si la dose du jour n'est pas faite le soir)

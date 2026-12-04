@@ -156,3 +156,7 @@ Module culture (#57534e) — Culture PE & grands deals
 - [ ] culture-2 Les grands LBO et leurs leçons (succès et faillites)
 - [ ] culture-3 Le private equity en France depuis les années 1980
 - [ ] culture-4 Les grands acteurs mondiaux et français et leurs stratégies
+
+## Synchronisation entre appareils (Supabase)
+
+La progression (`st`) est synchronisée via un projet Supabase gratuit : compte e-mail + mot de passe, une table `progress` (script `supabase.sql`, protégée par RLS : chaque compte ne lit et n'écrit que sa ligne). Dans `index.html`, renseigner `const SB={url:"https://<projet>.supabase.co",key:"<clé anon publique>"}`. Tant que `SB` est vide, la synchronisation est masquée. À chaque ouverture et quelques secondes après chaque réponse, l'app récupère la version en ligne, la fusionne avec la locale (union, sans perte) et renvoie le résultat. « Remettre à zéro » pose `st.rz` (horodatage) : la version la plus récemment remise à zéro l'emporte.
