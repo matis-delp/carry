@@ -835,7 +835,7 @@ function mkEnd(){clearInterval(MK.tm);const R=MK.res.filter(Boolean),n=MK.list.l
  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="mkstart">Nouvel entretien</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;$("panel").scrollTop=0;MK=null}
 /* ===== synchronisation automatique (Supabase) =====
    Renseigner l'URL du projet et la clé publique « anon » (publique par nature : la sécurité vient des règles RLS de la table progress). */
-const SB={url:"",key:""};
+const SB={url:"https://bpkelqxmljocmavhyekf.supabase.co",key:"sb_publishable_FC4qWBr3Wjj3GvOVzKE-HA_ml61yzFl"};
 const SBON=()=>!!(SB.url&&SB.key);
 let AU=null;try{AU=JSON.parse(localStorage.getItem("carry-auth")||"null")}catch(e){}
 const auSave=()=>{try{AU?localStorage.setItem("carry-auth",JSON.stringify(AU)):localStorage.removeItem("carry-auth")}catch(e){}};
