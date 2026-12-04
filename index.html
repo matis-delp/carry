@@ -833,6 +833,27 @@ function mkEnd(){clearInterval(MK.tm);const R=MK.res.filter(Boolean),n=MK.list.l
  ${miss.length?`<div class="card"><h3>À retravailler</h3><p class="sub">Ces questions reviennent dans Réviser.</p>${miss.map(x=>`<div class="mkmiss"><small>${MKL[x.k]}${x.to?" · temps écoulé":""}</small><b>${esc(x.q)}</b>${x.a?`<span>Bonne réponse : ${esc(x.a)}</span>`:""}${x.e?`<span>${esc(x.e)}</span>`:""}</div>`).join("")}</div>`:""}
  ${slow.length?`<div class="card"><h3>Juste, mais lent</h3><p class="sub" style="margin:0">${slow.map(x=>esc(MKL[x.k])+" ("+mkClock(x.t)+")").join(", ")}. En entretien, vise une réponse plus directe.</p></div>`:""}
  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="mkstart">Nouvel entretien</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;$("panel").scrollTop=0;MK=null}
+/* synchronisation entre appareils : code à copier, fusion sans perte */
+function syncCode(){const j=JSON.stringify(st);return"CARRY1:"+btoa(unescape(encodeURIComponent(j)))}
+function syncRead(t){t=String(t||"").trim();const m=t.match(/CARRY1:([A-Za-z0-9+/=\s]+)/);if(!m)throw new Error("code");const o=JSON.parse(decodeURIComponent(escape(atob(m[1].replace(/\s/g,"")))));if(!o||typeof o!=="object"||!o.q)throw new Error("code");return o}
+function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{};let add=0;
+ for(const[k,v]of Object.entries(ob(o.seen)))if(!st.seen[k]){st.seen[k]=v;add++}else st.seen[k]=Math.min(st.seen[k],v);
+ for(const[k,v]of Object.entries(ob(o.q))){const c=st.q[k];if(!c){st.q[k]=v;add++}else if((v.n||0)>(c.n||0)||((v.n||0)===(c.n||0)&&(v.due||0)>(c.due||0)))st.q[k]=v}
+ const days=new Set(st.days);(Array.isArray(o.days)?o.days:[]).forEach(d=>{if(!days.has(d)){days.add(d);add++}});st.days=[...days].sort();
+ for(const[k,v]of Object.entries(ob(o.daily)))if(!st.daily[k])st.daily[k]=v;
+ for(const[k,v]of Object.entries(ob(o.ex))){const c=st.ex[k];if(!c||(v.n||0)>(c.n||0)){st.ex[k]=v;if(!c)add++}}
+ const mm=ob(o.mm);st.mm={best:Math.max(st.mm.best||0,mm.best||0),n:Math.max(st.mm.n||0,mm.n||0)};
+ const mine=new Set(st.my.map(d=>JSON.stringify(d)));(Array.isArray(o.my)?o.my:[]).forEach(d=>{if(d&&!mine.has(JSON.stringify(d))){st.my.push(d);add++}});
+ for(const[k,v]of Object.entries(ob(o.les))){const c=st.les[k];if(!c){st.les[k]=v;add++}else st.les[k]={done:!!(c.done||v.done),best:Math.max(c.best||0,v.best||0),at:Math.max(c.at||0,v.at||0)}}
+ if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
+ save();return add}
+function openSync(){const code=syncCode();
+ openPanel("Synchroniser",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Synchroniser</h1><p class="sub">Ta progression est enregistrée sur chaque appareil. Pour réunir celle de ton iPhone et de ton Mac, copie le code d'un côté et colle-le de l'autre : les deux progressions sont <b style="color:var(--txt)">fusionnées</b>, rien n'est effacé.</p>
+ <div class="card"><h3>1. Sur ton iPhone</h3><p class="sub">Copie ton code (${Math.round(code.length/1024)||1} Ko). Avec le même identifiant Apple, il est aussitôt collable sur ton Mac ou ton iPhone (presse-papiers universel). Sinon, envoie-le-toi par message.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="synccopy">Copier mon code</button></div><textarea class="field" id="synco" readonly style="margin-top:12px;font-size:12px;min-height:70px;display:none">${code}</textarea></div>
+ <div class="card"><h3>2. Sur ton Mac</h3><p class="sub">Colle le code ici puis fusionne.</p><textarea class="field" id="synci" placeholder="CARRY1:…" style="font-size:13px"></textarea>
+ <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn" data-act="syncin">Fusionner</button></div><p class="fb" id="syncfb"></p></div>
+ <p class="note">Pour que les deux appareils soient identiques, refais l'opération dans l'autre sens.</p></div>`,false)}
 /* mon deal */
 function renderMyDeals(edit){let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Mon deal</h1><p class="sub">Prépare 2 deals à raconter en 2 minutes : un récent sur le marché, un sur lequel tu as travaillé.</p>`;
  if(edit!=null){const d=st.my[edit]||{n:"",f:["","","","",""]};h+=`<form id="dealf"><input class="field" id="dn" placeholder="Nom du deal (ex. rachat de X par Y)" value="${esc(d.n)}" style="margin-bottom:12px">${PITCH_STEPS.map((p,i)=>`<label class="sec" style="display:block;margin:14px 0 6px">${i+1}. ${esc(p[0])}</label><textarea class="field" id="df${i}" placeholder="${esc(p[1])}">${esc(d.f[i]||"")}</textarea>`).join("")}
@@ -862,6 +883,7 @@ ${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons val
 ${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
+<div class="card"><h3>Mac et iPhone</h3><p class="sub">Réunis la progression de tes appareils avec un code à copier-coller.</p><button class="btn" data-act="sync">Synchroniser</button></div>
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
 <p class="note">${LES.lessons.length} leçons, ${CARDS.length} fiches, ${DEALS.length} histoires, ${ORAL.length} questions d'oral, ${EXS.length} types d'exercices.${WEEK?" Dernière mise à jour : "+esc(WEEK.label)+".":""} Progression enregistrée sur cet appareil.</p>`}
 function bestStreak(){const s=[...st.days].sort();let b=0,c=0,p=null;for(const k of s){const d=new Date(k+"T12:00");c=p&&(d-p)/864e5<1.5?c+1:1;b=Math.max(b,c);p=d}return b}
@@ -889,6 +911,9 @@ else if(a==="mkreveal")mkReveal();
 else if(a==="mkself")mkSelf(b.dataset.v==="1");
 else if(a==="mknext"){if(MK){MK.i++;mkShow()}}
 else if(a==="mkquit"){if(MK&&MK.res.some(Boolean)){MK.list=MK.list.slice(0,MK.res.length);mkEnd()}else{if(MK)clearInterval(MK.tm);MK=null;closePanel()}}
+else if(a==="sync")openSync();
+else if(a==="synccopy"){const t=$("synco");t.style.display="block";t.select();const ok=()=>{b.textContent="Copié ✓"},ko=()=>{try{document.execCommand("copy");b.textContent="Copié ✓"}catch(_){b.textContent="Sélectionne le texte et copie-le"}};try{navigator.clipboard.writeText(t.value).then(ok,ko)}catch(_){ko()}}
+else if(a==="syncin"){const fb=$("syncfb");try{const n=syncMerge(syncRead($("synci").value));fb.className="fb ok";fb.textContent=n?"Fusion faite : "+n+" élément"+(n>1?"s":"")+" ajouté"+(n>1?"s":"")+".":"Fusion faite : rien de nouveau, tout était déjà là.";$("synci").value="";renderToday()}catch(err){fb.className="fb ko";fb.textContent="Code illisible. Recopie-le en entier, depuis CARRY1:."}}
 else if(a==="mm"){openPanel("Calcul mental","",false);mmStart()}
 else if(a==="mmok")mmCheck();
 else if(a==="mmskip"){const i=$("mmi");if(i)i.value="";mmCheck(true)}
@@ -920,7 +945,7 @@ renderToday();refresh();
 /* mise à jour hebdomadaire : weekly.json à côté de l'app */
 try{if(location.protocol.startsWith("http"))fetch("weekly.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(w=>{if(!w||!w.date||(WEEK&&WEEK.date>=w.date))return;try{localStorage.setItem("carry-weekly",JSON.stringify(w))}catch(e){}mergeWeekly(w);buildQ();renderToday();refresh()}).catch(()=>{})}catch(e){}
 try{if(location.protocol.startsWith("http"))fetch("lessons.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||(LES.version===d.version&&LES.lessons.length===(d.lessons||[]).length))return;if(setLessons(d)){try{localStorage.setItem("carry-lessons",JSON.stringify(d))}catch(e){}buildQ();if(!$("panel").classList.contains("on"))renderToday();refresh()}}).catch(()=>{})}catch(e){}
-try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}
 }
 </script>
 </body>
