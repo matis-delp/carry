@@ -879,11 +879,20 @@ function openSync(msg){const pg=`<div class="page" style="padding-top:calc(var(-
   <p class="note">Se déconnecter garde ta progression sur cet appareil.</p></div>`,false);return}
  openPanel("Synchronisation",pg+`<p class="sub">Crée un compte une fois, puis connecte-toi avec les mêmes identifiants sur ton iPhone et sur ton Mac. Ta progression actuelle est conservée et fusionnée avec celle de tes autres appareils.</p>
  <form id="authf" class="card" autocomplete="on"><input class="field" id="aue" type="email" autocomplete="username" placeholder="E-mail" required style="margin-bottom:10px"><input class="field" id="aup" type="password" autocomplete="current-password" placeholder="Mot de passe (6 caractères min.)" required minlength="6">
- <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="submit">Se connecter</button><button class="btn ghost" type="button" data-act="signup">Créer un compte</button></div><p class="fb" id="aufb">${msg?esc(msg):""}</p></form></div>`,false);
+ <div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn" type="submit">Se connecter</button><button class="btn ghost" type="button" data-act="signup">Créer un compte</button></div><button type="button" class="chip" data-act="resend" style="margin-top:12px">Renvoyer l'e-mail de confirmation</button><p class="fb" id="aufb">${msg?esc(msg):""}</p></form></div>`,false);
  $("authf").onsubmit=async e=>{e.preventDefault();const em=$("aue").value.trim(),pw=$("aup").value,fb=$("aufb");fb.className="fb";fb.textContent="Connexion…";
-  try{const j=await sbAuth("token?grant_type=password",{email:em,password:pw});auSet(j,em);await cloudSync();openSync()}catch(err){fb.className="fb ko";fb.textContent=/confirm/i.test(err.message)?"Confirme d'abord ton e-mail (lien reçu), puis reconnecte-toi.":/invalid/i.test(err.message)?"E-mail ou mot de passe incorrect.":err.message}}}
+  try{const j=await sbAuth("token?grant_type=password",{email:em,password:pw});auSet(j,em);await cloudSync();openSync()}catch(err){fb.className="fb ko";fb.textContent=/confirm/i.test(err.message)?"Confirme d'abord ton e-mail avec le lien reçu, puis reconnecte-toi. Lien expiré ? Touche « Renvoyer l'e-mail de confirmation ».":/invalid/i.test(err.message)?"E-mail ou mot de passe incorrect.":err.message}}}
 async function signUp(){const em=($("aue")||{}).value,pw=($("aup")||{}).value,fb=$("aufb");if(!em||!pw||pw.length<6){fb.className="fb ko";fb.textContent="Indique un e-mail et un mot de passe de 6 caractères minimum.";return}
- fb.className="fb";fb.textContent="Création…";try{const j=await sbAuth("signup",{email:em.trim(),password:pw});if(auSet(j,em.trim())){await cloudSync();openSync()}else{fb.className="fb ok";fb.textContent="Compte créé. Ouvre le lien reçu par e-mail pour le confirmer, puis reviens ici et touche « Se connecter »."}}catch(err){fb.className="fb ko";fb.textContent=err.message}}
+ fb.className="fb";fb.textContent="Création…";try{const j=await sbAuth("signup?redirect_to="+encodeURIComponent(location.origin+location.pathname),{email:em.trim(),password:pw});if(auSet(j,em.trim())){await cloudSync();openSync()}else{fb.className="fb ok";fb.textContent="Compte créé. Ouvre le lien reçu par e-mail pour le confirmer, puis reviens ici et touche « Se connecter »."}}catch(err){fb.className="fb ko";fb.textContent=err.message}}
+async function resendMail(){const em=(($("aue")||{}).value||"").trim(),fb=$("aufb");if(!em){fb.className="fb ko";fb.textContent="Indique ton e-mail.";return}
+ fb.className="fb";fb.textContent="Envoi…";try{await sbAuth("resend?redirect_to="+encodeURIComponent(location.origin+location.pathname),{type:"signup",email:em});fb.className="fb ok";fb.textContent="E-mail renvoyé. Ouvre le lien une seule fois, dans l'heure."}catch(err){fb.className="fb ko";fb.textContent=/already|confirmed/i.test(err.message)?"Ton e-mail est déjà confirmé : connecte-toi.":err.message}}
+/* retour du lien de confirmation (#access_token=… ou #error=…) */
+async function authFromHash(){if(!SBON()||!/access_token=|error_code=/.test(location.hash))return;const h=new URLSearchParams(location.hash.slice(1));
+ try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+ if(h.get("access_token")){const j={access_token:h.get("access_token"),refresh_token:h.get("refresh_token"),expires_in:+h.get("expires_in")||3600};let em="";
+  try{const r=await fetch(SB.url+"/auth/v1/user",{headers:{apikey:SB.key,Authorization:"Bearer "+j.access_token}});const u=await r.json();em=u.email||"";j.user=u}catch(_){}
+  auSet(j,em);go("me");await cloudSync();openSync();return}
+ go("me");openSync(h.get("error_code")==="otp_expired"?"Ce lien a expiré ou a déjà servi. Essaie de te connecter : si on te demande de confirmer ton e-mail, touche « Renvoyer l'e-mail de confirmation ».":"Lien de confirmation invalide : "+(h.get("error_description")||"").replace(/\+/g," "))}
 /* mon deal */
 function renderMyDeals(edit){let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Mon deal</h1><p class="sub">Prépare 2 deals à raconter en 2 minutes : un récent sur le marché, un sur lequel tu as travaillé.</p>`;
  if(edit!=null){const d=st.my[edit]||{n:"",f:["","","","",""]};h+=`<form id="dealf"><input class="field" id="dn" placeholder="Nom du deal (ex. rachat de X par Y)" value="${esc(d.n)}" style="margin-bottom:12px">${PITCH_STEPS.map((p,i)=>`<label class="sec" style="display:block;margin:14px 0 6px">${i+1}. ${esc(p[0])}</label><textarea class="field" id="df${i}" placeholder="${esc(p[1])}">${esc(d.f[i]||"")}</textarea>`).join("")}
@@ -943,6 +952,7 @@ else if(a==="mknext"){if(MK){MK.i++;mkShow()}}
 else if(a==="mkquit"){if(MK&&MK.res.some(Boolean)){MK.list=MK.list.slice(0,MK.res.length);mkEnd()}else{if(MK)clearInterval(MK.tm);MK=null;closePanel()}}
 else if(a==="sync")openSync();
 else if(a==="signup")signUp();
+else if(a==="resend")resendMail();
 else if(a==="syncnow"){const x=$("syst");SY.busy?0:(x&&(x.textContent="Synchronisation…"),cloudSync())}
 else if(a==="syncout"){AU=null;auSave();SY.last=0;SY.err="";openSync()}
 else if(a==="mm"){openPanel("Calcul mental","",false);mmStart()}
@@ -973,7 +983,7 @@ $("close").onclick=()=>{if(MM)clearInterval(MM.tm);closePanel()};
 let lastDay=dkey();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dkey()!==lastDay){lastDay=dkey();renderToday();refresh()}});
 
 renderToday();refresh();
-cloudSync();document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudSync();else if(SY.tm){clearTimeout(SY.tm);cloudSync()}});window.addEventListener("online",()=>cloudSync());
+if(/access_token=|error_code=/.test(location.hash))authFromHash();else cloudSync();document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudSync();else if(SY.tm){clearTimeout(SY.tm);cloudSync()}});window.addEventListener("online",()=>cloudSync());
 /* mise à jour hebdomadaire : weekly.json à côté de l'app */
 try{if(location.protocol.startsWith("http"))fetch("weekly.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(w=>{if(!w||!w.date||(WEEK&&WEEK.date>=w.date))return;try{localStorage.setItem("carry-weekly",JSON.stringify(w))}catch(e){}mergeWeekly(w);buildQ();renderToday();refresh()}).catch(()=>{})}catch(e){}
 try{if(location.protocol.startsWith("http"))fetch("lessons.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||(LES.version===d.version&&LES.lessons.length===(d.lessons||[]).length))return;if(setLessons(d)){try{localStorage.setItem("carry-lessons",JSON.stringify(d))}catch(e){}buildQ();if(!$("panel").classList.contains("on"))renderToday();refresh()}}).catch(()=>{})}catch(e){}
