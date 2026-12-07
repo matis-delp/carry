@@ -1,46 +1,45 @@
 {
- "date": "2026-11-30",
- "label": "30 novembre 2026",
- "title": "France sous surveillance : S&P passe en perspective négative",
+ "date": "2026-12-07",
+ "label": "7 décembre 2026",
+ "title": "BCE : une hausse quasi actée pour le 17 décembre, l'OAT au plus bas depuis septembre",
  "market": [
   [
    "Taux de dépôt BCE",
    "2,50 %",
-   "Inchangé depuis le 29 octobre 2026. Prochaine décision le 17 décembre ; fin novembre, les marchés intégraient encore deux hausses de 25 pb d'ici juin 2027 (LSEG)."
+   "Inchangé depuis le 29 octobre. Décision le 17 décembre : début décembre, une hausse à 2,75 % était intégrée à environ 96 % (CNBC, via Admiral Markets, 2/12/2026)."
+  ],
+  [
+   "Inflation zone euro (flash)",
+   "3,7 %",
+   "Estimation flash de novembre publiée le 1er décembre 2026, après 4,0 % en octobre : toujours loin de la cible de 2 %."
   ],
   [
    "Euribor 3 mois",
-   "2,791 %",
-   "Au 27 novembre 2026, en léger repli après le plus haut de l'année à 2,849 % le 20 novembre (2,714 % le 2 novembre)."
+   "2,745 %",
+   "Au 4 décembre 2026, en repli depuis 2,811 % le 26 novembre : le marché avait déjà intégré la hausse de décembre."
   ],
   [
    "OAT 10 ans",
-   "≈ 4,74 %",
-   "Stable autour de 4,74 % du 25 au 27 novembre, proche de son plus bas depuis fin septembre, malgré un PIB du T3 à -0,2 %."
+   "4,57 %",
+   "Clôture du 4 décembre 2026 (4,74 % le 27 novembre). Plus bas depuis le 22 septembre, après un sondage Ifop publié le 1er décembre."
   ],
   [
-   "Note de la France (S&P)",
-   "A+, perspective négative",
-   "Note confirmée le 27 novembre 2026 mais perspective abaissée : dette publique en hausse, croissance faible, risque politique après 2027."
+   "Spread OAT-Bund 10 ans",
+   "132,8 pb",
+   "Au 4 décembre 2026 (Bund à 3,24 %), contre 145,1 pb le 27 novembre : la prime de risque française se resserre."
   ],
   [
    "Sorties PE en Europe, fin T3 2026",
    "243,5 Md€",
-   "+6,5 % sur un an en valeur, mais -4,9 % en nombre : moins de sorties, plus grosses (PitchBook, via VRC, 5 novembre 2026)."
-  ],
-  [
-   "Défauts spéculatifs en Europe",
-   "3,5 %",
-   "Taux d'août 2026 ; S&P projette un reflux à 3,0 % d'ici juin 2027 (via VRC, 5 novembre 2026)."
+   "+6,5 % sur un an en valeur mais -4,9 % en nombre : moins de sorties, plus grosses (PitchBook, via VRC, 5/11/2026)."
   ]
  ],
  "sources": [
-  "Comparaja (3/11/2026) et BCE : décision du 29 octobre 2026, réunion des 16-17 décembre",
-  "euribor-rates.eu, Euribor 3 mois au 27/11/2026",
-  "Trading Economics, rendement OAT 10 ans (25, 26 et 27 novembre 2026)",
-  "Reuters via Boursorama, S&P confirme la note A+ de la France avec perspective négative (27/11/2026)",
-  "Valuation Research Corporation, European Private Market Update Q3 2026 (5/11/2026, données PitchBook, S&P, Fitch)",
-  "AFP via Boursorama (Chronodrive, 26/11/2026), Expedia Group et Skift (Kiwi.com, 25/11/2026), Newsquawk et Octagon (Orkla, EQT, 27/11/2026), Financial Times via Private Equity Wire (H.I.G., 23/11/2026)"
+  "Admiral Markets, « Taux BCE : décision du 17 décembre 2026 » (mis à jour le 2/12/2026 ; Nordea, sondage Reuters, CNBC, flash inflation Eurostat)",
+  "euribor-rates.eu, Euribor 3 mois du 23/11 au 04/12/2026",
+  "ideal-investisseur.fr, OAT, Bund et spread au 04/12/2026 ; France Épargne (3/12/2026) ; Trading Economics (2-4/12/2026)",
+  "Valuation Research Corporation, European Private Market Update Q3 2026 (5/11/2026, données PitchBook)",
+  "Safran, communiqué THEON (3/12/2026) ; Cinven, communiqué Sicame (1/12/2026) et Freshfields (2/12/2026) ; Ara (MatHolding-Netafim, 4/12/2026) ; Alliance News via AJ Bell (Spire Healthcare, 3/12/2026) ; Private Equity International (DevCo-Bluefors, 3/12/2026)"
  ],
  "cards": [
   [
@@ -161,6 +160,57 @@
    2,
    "Prix des titres = 100 - (30 - 10) = 80 M€. On passe de la valeur d'entreprise à la valeur des titres en retirant la dette nette, et on ajuste ensuite le BFR par rapport à un niveau normatif.",
    "w2026-49-3"
+  ],
+  [
+   "ma",
+   2,
+   "La reverse termination fee",
+   "Le 3 décembre 2026, Safran a annoncé le rachat de 70,1 % de THEON, spécialiste grec et chypriote de l'optronique de défense. Le communiqué prévoit qu'en cas d'échec des autorisations réglementaires (concurrence, contrôle des investissements étrangers), Safran versera une indemnité de 5 à 7 % de la valeur des titres. C'est une reverse termination fee : c'est l'acheteur, et non la cible, qui paie si le deal capote.",
+   "Reverse break fee : l'acheteur indemnise le vendeur si l'opération échoue pour une raison qui relève de son risque, typiquement réglementaire ou de financement.",
+   "Pourquoi un vendeur exige-t-il une reverse termination fee quand l'acheteur est un industriel exposé au contrôle des concentrations ?",
+   [
+    "Pour réduire l'impôt sur la plus-value de cession",
+    "Pour compenser l'immobilisation de la cible et le risque d'échec réglementaire porté par l'acheteur",
+    "Pour financer les frais de conseil de l'acheteur",
+    "Parce que la loi l'impose dans toute offre publique"
+   ],
+   1,
+   "Pendant de longs mois (closing attendu au S2 2027), la cible est gelée : pas d'autre acheteur, management distrait, information sensible partagée. Si l'opération échoue pour un risque propre à l'acheteur, l'indemnité compense ce coût et incite l'acheteur à proposer des remèdes aux autorités.",
+   "w2026-50-1"
+  ],
+  [
+   "ma",
+   2,
+   "Le scheme of arrangement britannique",
+   "Spire Healthcare, groupe d'hôpitaux privés britannique, est retiré de la cote par un consortium mené par Toscafund, avec Three Hills et Ares, pour 1,03 Md£ de valeur des titres (250 pence par action). Le tribunal a homologué l'opération le 3 décembre 2026. Au Royaume-Uni, la plupart des take-private passent par un scheme of arrangement plutôt que par une offre classique : les actionnaires votent, puis le juge homologue, et le résultat s'impose à tous.",
+   "Scheme of arrangement : vote des actionnaires (majorité en nombre et 75 % en valeur des votants) puis homologation judiciaire ; 100 % du capital est acquis d'un coup.",
+   "Quel est le principal avantage d'un scheme of arrangement pour un fonds qui retire une société de la cote ?",
+   [
+    "Il évite tout vote des actionnaires",
+    "Il permet de payer en dessous du cours de bourse",
+    "Une fois homologué, il s'impose à tous les actionnaires et donne 100 % du capital, sans seuil de retrait obligatoire à atteindre",
+    "Il dispense de l'autorisation des autorités de concurrence"
+   ],
+   2,
+   "Avec une offre classique, il faut atteindre un seuil élevé pour forcer les minoritaires à vendre. Le scheme lie tous les actionnaires dès qu'il est approuvé et homologué : le fonds obtient 100 % du capital, ce qui facilite le financement LBO (sûretés, intégration fiscale ou équivalent).",
+   "w2026-50-2"
+  ],
+  [
+   "fonds",
+   2,
+   "Le continuation fund",
+   "Le 3 décembre 2026, Private Equity International rapporte que Coller et EQT ont co-mené un véhicule de continuation de 1,1 Md€ monté par DevCo Partners autour de Bluefors, fabricant finlandais de systèmes cryogéniques. Dans un continuation fund, le GP vend un actif de son ancien fonds à un nouveau véhicule qu'il gère lui-même, financé par des investisseurs secondaires. Les LP de l'ancien fonds choisissent de récupérer leur cash ou de rouler leur participation.",
+   "Continuation fund : le GP garde un actif performant plus longtemps ; les LP ont le choix entre liquidité et réinvestissement ; un prix validé par un secondaire tiers limite le conflit d'intérêts.",
+   "Quel est le principal conflit d'intérêts d'un continuation fund ?",
+   [
+    "Le GP est à la fois vendeur (ancien fonds) et acheteur (nouveau véhicule) de l'actif",
+    "Les banques financent à la fois l'acheteur et le vendeur",
+    "Le management ne peut pas réinvestir",
+    "L'actif doit être coté pour être transféré"
+   ],
+   0,
+   "Le GP fixe un prix auquel il vend à lui-même. D'où la présence d'un investisseur secondaire chef de file (ici Coller et EQT) qui négocie le prix, souvent d'une fairness opinion, et du choix laissé aux LP de vendre ou de rouler.",
+   "w2026-50-3"
   ]
  ],
  "deals": [
@@ -316,6 +366,91 @@
    "Le prix cash free, debt free est une valeur d'entreprise ; le vendeur reçoit ce montant diminué de la dette nette réelle à la clôture, avec un ajustement de BFR.",
    "Carve-out",
    "w2026-49-d4"
+  ],
+  [
+   2026,
+   "Safran prend le contrôle de THEON",
+   "Le 3 décembre 2026, Safran annonce l'acquisition de 70,1 % de THEON (optronique de défense, vision nocturne) auprès de son fondateur, à 47 € par action, soit environ 2,59 Md€ pour le bloc. Valeur des titres 3,65 Md€, valeur d'entreprise d'environ 3,92 Md€, soit près de 18,3x l'EBITDA ajusté 2027 attendu avant synergies, et une prime de 62 % sur le cours moyen à 3 mois. Financement sur trésorerie disponible ; une offre publique obligatoire suivra sur le solde, au même prix, avec un retrait de la cote visé. Closing attendu au second semestre 2027.",
+   "Acheter un bloc de contrôle déclenche une offre obligatoire sur le reste du capital : l'acheteur doit financer 100 % dès le départ.",
+   "Pourquoi Safran devra-t-il lancer une offre sur les actions restantes de THEON ?",
+   [
+    "Parce que Safran veut faire baisser le cours",
+    "Parce que l'acquisition d'un bloc de contrôle oblige à proposer aux minoritaires de sortir au même prix",
+    "Parce que les banques l'exigent pour prêter",
+    "Parce que THEON est déficitaire"
+   ],
+   1,
+   "Franchir le seuil de contrôle d'une société cotée déclenche une offre publique obligatoire, au même prix que le bloc : les minoritaires bénéficient de la prime de contrôle. C'est le même principe qu'en France (seuil de 30 %).",
+   "Deal récent",
+   "w2026-50-d1"
+  ],
+  [
+   2026,
+   "Cinven en négociations exclusives pour Sicame",
+   "Le 1er décembre 2026, Cinven annonce être entré en négociations exclusives pour acquérir Sicame, groupe français fondé en 1955 qui fabrique des équipements pour les réseaux électriques (environ 3 800 salariés, une trentaine de sites, clients dans plus de 150 pays). Le management et la famille fondatrice Brahimi-Lachaud réinvestissent significativement. Montant non communiqué ; Freshfields conseille Cinven sur la dette d'acquisition. L'opération reste soumise à la consultation des instances représentatives du personnel.",
+   "En France, on signe d'abord une offre ferme et une exclusivité (promesse unilatérale), puis le SPA après consultation du CSE.",
+   "Pourquoi annonce-t-on des « négociations exclusives » plutôt qu'un SPA signé lors d'un rachat en France ?",
+   [
+    "Parce que le prix n'est pas encore fixé",
+    "Parce que l'AMF doit d'abord valider l'opération",
+    "Parce que les instances représentatives du personnel doivent être consultées avant tout engagement définitif",
+    "Parce que la dette n'est jamais trouvée avant le SPA"
+   ],
+   2,
+   "Le droit du travail français impose la consultation du CSE avant la décision. L'acheteur remet donc une offre ferme irrévocable avec exclusivité ; le vendeur ne signe le SPA (en exerçant la promesse) qu'après l'avis du CSE.",
+   "LBO",
+   "w2026-50-d2"
+  ],
+  [
+   2026,
+   "MatHolding et Tikehau rachètent 70 % de Netafim",
+   "Le 4 décembre 2026, le groupe catalan MatHolding signe l'acquisition de 70 % de l'israélien Netafim (irrigation goutte-à-goutte) auprès du mexicain Orbia, sur une valorisation de 1,2 Md$, soit près de 776 M€ pour la participation. Tikehau Capital entre comme partenaire en capital, via sa stratégie dédiée à l'agriculture régénératrice. Netafim a réalisé 1 095 M$ de CA et 136 M$ d'EBITDA en 2025. Closing attendu mi-2027.",
+   "Un fonds peut accompagner un industriel dans une acquisition transformante au lieu d'acheter seul : c'est du build-up financé en partie en fonds propres par un sponsor.",
+   "Sur la base des chiffres publiés, quel multiple d'EBITDA 2025 la valorisation de 1,2 Md$ représente-t-elle environ ?",
+   [
+    "4,5x",
+    "13,0x",
+    "1,1x",
+    "8,8x"
+   ],
+   3,
+   "1 200 / 136 ≈ 8,8x. Attention : l'article ne précise pas s'il s'agit d'une valeur d'entreprise ou d'une valeur des titres ; il faudrait connaître la dette nette pour conclure.",
+   "Deal récent",
+   "w2026-50-d3"
+  ],
+  [
+   2026,
+   "Spire Healthcare retiré de la cote",
+   "Le 3 décembre 2026, le tribunal homologue le rachat de Spire Healthcare (hôpitaux privés britanniques) par Tulip UK Bidco, véhicule de Toscafund, Three Hills et Ares, à 250 pence par action, soit 1,03 Md£ de valeur des titres. Le cours a terminé exactement au prix de l'offre, signe qu'il ne restait plus de risque d'exécution.",
+   "Quand le cours rejoint le prix d'offre, le marché ne voit plus de risque : l'écart (spread d'arbitrage) mesure la probabilité perçue d'échec.",
+   "Que signifie un cours de bourse qui converge vers le prix d'offre juste avant la réalisation ?",
+   [
+    "Le risque de non-réalisation perçu par le marché est devenu quasi nul",
+    "Le marché anticipe une surenchère",
+    "L'acheteur a renoncé à l'offre",
+    "La société va verser un dividende exceptionnel"
+   ],
+   0,
+   "L'écart entre cours et prix d'offre rémunère l'arbitragiste pour le risque d'échec et le temps restant. À l'homologation, il ne reste ni l'un ni l'autre : le cours colle au prix.",
+   "Take-private",
+   "w2026-50-d4"
+  ],
+  [
+   2026,
+   "Continuation fund de 1,1 Md€ pour Bluefors",
+   "Selon Private Equity International (3 décembre 2026), Coller et EQT ont co-mené un véhicule de continuation de 1,1 Md€ pour DevCo Partners, afin de conserver Bluefors, fabricant finlandais de systèmes cryogéniques utilisés notamment en informatique quantique.",
+   "Le continuation fund est devenu une voie de sortie à part entière quand les IPO et les ventes classiques sont rares.",
+   "Dans un continuation fund, quelle option est offerte aux LP de l'ancien fonds ?",
+   [
+    "Obligatoirement réinvestir dans le nouveau véhicule",
+    "Récupérer leur part en cash ou la rouler dans le nouveau véhicule",
+    "Convertir leur part en dette senior",
+    "Racheter la société en direct au GP"
+   ],
+   1,
+   "Les LP existants choisissent : liquidité immédiate au prix fixé avec l'investisseur secondaire chef de file, ou réinvestissement (rollover) pour profiter de la suite du plan.",
+   "Secondaire",
+   "w2026-50-d5"
   ]
  ],
  "oral": [
@@ -358,6 +493,22 @@
    "Les chiffres : 55 drives, 2 800 salariés, 466 M€ de CA en 2025 pour une perte de 6 M€ (AFP).\nLa logique : un acheteur industriel valorise les synergies plutôt que le résultat actuel ; achats mutualisés, logistique, et un réseau de drive qui complète ses magasins.\nLa valorisation : faute d'EBITDA positif, on raisonne en multiple de CA ou en valeur actualisée des synergies, en partageant une partie avec le vendeur.\nLes risques : intégration des équipes, coûts de transformation, et examen par l'Autorité de la concurrence.\nCôté Auchan : recentrage et cession d'un actif déficitaire qui consomme du cash.",
    "Appliquer un multiple d'EBITDA à une société déficitaire, ou oublier le contrôle des concentrations.",
    "w2026-49-o2"
+  ],
+  [
+   "Marché",
+   2,
+   "La BCE devrait remonter son taux de dépôt à 2,75 % le 17 décembre. Qu'est-ce que cela change pour un fonds de LBO ?",
+   "Les faits : taux de dépôt à 2,50 %, hausse de 25 pb quasi entièrement intégrée par le marché début décembre ; inflation flash de novembre à 3,7 %.\nLa dette : la dette LBO est surtout à taux variable indexé sur l'Euribor ; l'Euribor 3 mois (2,745 % au 4 décembre) a déjà intégré la hausse, donc l'impact immédiat est limité si elle est confirmée.\nLe modèle : frais financiers plus élevés, moins de cash pour rembourser, couverture des intérêts sous pression, donc levier soutenable plus faible et prix payé en baisse à TRI constant.\nLes protections : caps et swaps de taux, couvertures souvent exigées par les banques sur une partie de la dette.\nLa sortie : des taux plus hauts pèsent aussi sur les multiples de sortie, qu'il faut prendre prudents.",
+   "Dire que la hausse fera bondir l'Euribor le jour J alors que le marché l'anticipe déjà, ou oublier l'effet sur le multiple de sortie.",
+   "w2026-50-o1"
+  ],
+  [
+   "M&A",
+   2,
+   "Safran paie THEON près de 18x l'EBITDA 2027 attendu. Comment justifier ce prix ?",
+   "Les chiffres : valeur d'entreprise d'environ 3,92 Md€, 18,3x l'EBITDA ajusté 2027 avant synergies, prime de 62 % sur le cours moyen à 3 mois.\nLa croissance : CA 2025 de 443 M€ (+26 %), environ 600 M€ visés en 2026, carnet de commandes de 2,3 Md€ : le multiple baisse vite si la croissance se confirme.\nLes synergies : environ 100 M€ d'EBIT attendus à cinq ans ; capitalisées, elles justifient une partie de la prime.\nLe stratégique : actif rare en optronique de défense dans un contexte de réarmement européen.\nLes risques : intégration, autorisations réglementaires (concurrence, investissements étrangers), dépendance aux budgets de défense.",
+   "Juger le prix sur l'EBITDA de l'année passée, ou présenter les synergies comme acquises alors que l'acheteur les partage avec le vendeur via la prime.",
+   "w2026-50-o2"
   ]
  ]
 }
