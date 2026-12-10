@@ -7,7 +7,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [ ] Paper LBO complet en saisie libre (entrée, dette, croissance, sortie, TRI et MOIC à calculer étape par étape)
 - [x] Recherche plein texte dans les fiches, deals, oral et leçons (10/12/2026)
 - [x] Favoris : marquer une fiche, un deal ou une question d'oral et les retrouver dans une liste (10/12/2026)
-- [ ] Nouveaux générateurs d'exercices : PPA et goodwill, impôts différés, waterfall avec catch-up partiel, prix d'une obligation
+- [x] Nouveaux générateurs d'exercices : PPA et goodwill, impôts différés, waterfall avec catch-up partiel, prix d'une obligation (10/12/2026)
 - [x] Glossaire FR/EN des termes de finance (avec recherche) (10/12/2026)
 - [x] Synchronisation automatique Mac / iPhone (compte Supabase, fusion sans perte) (activée le 04/12/2026)
 - [ ] Rappel visuel de la série (calendrier du mois, alerte si la dose du jour n'est pas faite le soir)
