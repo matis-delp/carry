@@ -131,7 +131,7 @@ Module dette (#b91c1c) — Dette & financement
 Module taux (#0e7490) — Taux & marchés
 - [x] taux-1 La courbe des taux, la BCE et la transmission monétaire
 - [x] taux-2 Obligations : prix, rendement, duration, convexité
-- [ ] taux-3 Swaps, caps et couverture du risque de taux en LBO
+- [x] taux-3 Swaps, caps et couverture du risque de taux en LBO
 - [ ] taux-4 Marchés actions et indices : ce qu'un financier doit suivre
 
 Module corp (#4338ca) — Corporate finance

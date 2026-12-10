@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10o",
+ "version": "2026-12-10p",
  "modules": [
   {
    "id": "compta",
@@ -13904,6 +13904,337 @@
      "tol": 0.02,
      "u": "M€",
      "e": "5,5 × 1,2 % = 6,6 % ; 6,6 % × 50 = 3,30 M€."
+    }
+   ]
+  },
+  {
+   "id": "taux-3",
+   "module": "taux",
+   "n": 3,
+   "titre": "Swaps, caps et couverture du risque de taux en LBO",
+   "sous": "Comment un fonds protège une société endettée à taux variable contre la hausse des taux, et ce que coûte cette protection.",
+   "duree": 17,
+   "niveau": 3,
+   "objectifs": [
+    "Comprendre le risque de taux d'une dette à taux variable",
+    "Calculer les flux d'un swap de taux et son effet sur le coût de la dette",
+    "Comprendre le fonctionnement et le coût d'un cap",
+    "Choisir une stratégie de couverture et lire ses effets dans un modèle LBO"
+   ],
+   "sections": [
+    {
+     "h": "Le risque de taux d'un LBO",
+     "b": [
+      "La dette d'un LBO est le plus souvent à **taux variable** : Euribor plus une marge. Si l'Euribor monte, les intérêts montent, le cash-flow disponible baisse, la couverture des intérêts se dégrade, et le remboursement de la dette ralentit. Entre 2022 et 2023, l'Euribor est passé d'environ 0 % à près de 4 % : pour une société endettée à 5x son EBITDA, cela représente une hausse des intérêts de l'ordre de 20 % de l'EBITDA.",
+      "C'est pourquoi les prêteurs exigent souvent qu'une partie de la dette soit **couverte** (par exemple 50 à 75 % pendant deux ou trois ans), et pourquoi les fonds décident d'une stratégie de couverture dès l'acquisition.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'exposition sans couverture",
+        "l": [
+         "Dette de 400 M€ à Euribor + 4,5 %. EBITDA de 80 M€.",
+         "Euribor à 0,5 % : coût de 5,0 %, intérêts de 20 M€, couverture des intérêts de 4,0x.",
+         "Euribor à 3,5 % : coût de 8,0 %, intérêts de 32 M€, couverture de 2,5x.",
+         "Les 12 M€ d'intérêts supplémentaires sont 12 M€ de moins pour rembourser la dette chaque année."
+        ]
+       }
+      },
+      {
+       "note": "La couverture ne cherche pas à gagner de l'argent sur les taux, mais à rendre le service de la dette prévisible, pour que le plan de remboursement et les covenants restent tenables."
+      }
+     ]
+    },
+    {
+     "h": "Le swap de taux : transformer du variable en fixe",
+     "b": [
+      "Un **swap de taux d'intérêt** est un contrat par lequel deux parties échangent des flux d'intérêts calculés sur un même **notionnel** (montant de référence, qui n'est jamais échangé). Pour couvrir une dette variable, l'emprunteur **paie un taux fixe** à la banque et **reçoit l'Euribor**.",
+      {
+       "formule": "Coût net de la dette = (Euribor + marge) − Euribor reçu + taux fixe payé = taux fixe du swap + marge"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un swap sur 300 M€",
+        "l": [
+         "Dette de 300 M€ à Euribor + 4,5 %. Swap sur 300 M€ : la société paie 2,5 % fixe et reçoit l'Euribor.",
+         "Si l'Euribor est à 3,5 % : la société paie 8,0 % sur la dette, reçoit 3,5 % du swap, paie 2,5 % fixe : coût net de 7,0 %.",
+         "Si l'Euribor est à 1,0 % : elle paie 5,5 % sur la dette, reçoit 1,0 %, paie 2,5 % : coût net toujours de 7,0 %.",
+         "Le swap rend le coût certain : il protège si les taux montent, mais fait perdre le bénéfice d'une baisse."
+        ]
+       }
+      },
+      "Le taux fixe d'un swap à la signature reflète les anticipations de taux du marché sur sa durée (la courbe des taux à terme). Signer un swap ne coûte rien à l'origine, mais sa **valeur de marché** varie ensuite : si les taux montent, le swap prend de la valeur pour celui qui paie le fixe ; s'ils baissent, il en perd.",
+      {
+       "warn": "Un swap doit être adossé à une dette réelle. Si la dette est remboursée par anticipation (cession, refinancement), le swap reste en place et doit être dénoué à sa valeur de marché, qui peut être un coût important si les taux ont baissé entre-temps."
+      }
+     ]
+    },
+    {
+     "h": "Le cap : une assurance contre la hausse",
+     "b": [
+      "Un **cap** est une option : en échange d'une **prime** payée d'avance, l'emprunteur est remboursé de la différence chaque fois que l'Euribor dépasse un **taux plafond** (strike). Il conserve le bénéfice d'une baisse des taux.",
+      {
+       "formule": "Paiement du cap à chaque période = max(0 ; Euribor − strike) × notionnel × durée de la période"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un cap à 3 %",
+        "l": [
+         "Dette de 300 M€ à Euribor + 4,5 %. Cap sur 300 M€ avec un strike de 3,0 %, prime de 4 M€ payée à l'origine pour trois ans.",
+         "Euribor à 4,0 % : la société paie 8,5 % sur la dette mais reçoit 1,0 % du cap : coût de 7,5 %, plafonné.",
+         "Euribor à 1,5 % : le cap ne paie rien ; la société paie 6,0 % et profite de la baisse.",
+         "Coût de la protection : 4 M€, soit environ 0,44 % par an sur le notionnel, à ajouter au coût de la dette."
+        ]
+       }
+      },
+      "La prime d'un cap dépend du niveau du strike par rapport aux taux anticipés, de la durée, du notionnel et de la **volatilité** des taux : quand le marché est très incertain, les caps sont chers.",
+      {
+       "def": [
+        "Collar",
+        "Combinaison d'un cap acheté et d'un floor vendu : l'emprunteur est protégé au-delà d'un plafond, mais renonce au bénéfice d'une baisse sous un plancher. La prime du floor vendu réduit, voire annule, le coût du cap."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Swap ou cap : comment choisir",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Critère",
+         "Swap",
+         "Cap"
+        ],
+        "rows": [
+         [
+          "Coût initial",
+          "Nul",
+          "Prime payée d'avance"
+         ],
+         [
+          "Protection en cas de hausse",
+          "Totale : coût fixe",
+          "Totale au-delà du strike"
+         ],
+         [
+          "Bénéfice en cas de baisse",
+          "Aucun",
+          "Conservé"
+         ],
+         [
+          "Risque en cas de remboursement anticipé",
+          "Dénouement à la valeur de marché, parfois coûteux",
+          "Aucun : on perd au pire la prime"
+         ],
+         [
+          "Usage typique",
+          "Dette conservée longtemps, visibilité maximale",
+          "LBO avec une sortie possible à moyen terme, besoin de flexibilité"
+         ]
+        ]
+       }
+      },
+      "Dans un LBO, les fonds préfèrent souvent les **caps**, malgré leur coût initial, parce qu'ils sont compatibles avec une sortie ou un refinancement anticipé : il n'y a jamais de pénalité à payer. Quand les caps deviennent très chers (volatilité élevée), certains combinent swaps et caps, ou couvrent une part plus faible de la dette.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : comparer trois scénarios sur un an",
+        "l": [
+         "Dette de 300 M€, marge 4,5 %. Swap à 2,5 % fixe ; ou cap au strike de 3,0 % avec une prime annuelle équivalente de 0,45 %.",
+         "Euribor à 4,0 % : non couvert 8,5 % ; swap 7,0 % ; cap 7,5 % + 0,45 % = 7,95 %.",
+         "Euribor à 2,0 % : non couvert 6,5 % ; swap 7,0 % ; cap 6,5 % + 0,45 % = 6,95 %.",
+         "Le swap gagne quand les taux montent fortement ; le cap offre un compromis ; ne rien couvrir est le pari le plus risqué."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La couverture dans le modèle LBO",
+     "b": [
+      "Dans un modèle, on projette l'Euribor avec la **courbe des taux à terme** (forward), puis on modélise la couverture :",
+      {
+       "ul": [
+        "La part couverte par un swap porte un taux fixe (taux du swap + marge).",
+        "La part couverte par un cap porte au plus strike + marge, plus l'amortissement de la prime.",
+        "La part non couverte suit l'Euribor projeté + marge.",
+        "On teste ensuite des scénarios de hausse de taux (par exemple +2 points) pour vérifier la couverture des intérêts et les covenants."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une dette couverte à 60 %",
+        "l": [
+         "Dette de 500 M€, marge 4,0 %. 60 % couverts par un swap à 2,5 %, 40 % non couverts.",
+         "Euribor à 3,5 % : partie couverte (300 M€) à 6,5 %, soit 19,5 M€ ; partie non couverte (200 M€) à 7,5 %, soit 15,0 M€.",
+         "Intérêts totaux : 34,5 M€, soit un coût moyen de 6,9 %.",
+         "Sans couverture : 500 × 7,5 % = 37,5 M€. La couverture économise 3 M€ cette année-là."
+        ]
+       }
+      },
+      {
+       "warn": "La couverture a une durée limitée (souvent 2 à 3 ans) alors que la dette dure 6 à 7 ans : au-delà, la société redevient exposée. Le modèle doit en tenir compte, et le fonds doit prévoir le renouvellement des couvertures."
+      }
+     ]
+    },
+    {
+     "h": "Valeur de marché et comptabilité de couverture",
+     "b": [
+      "Un swap ou un cap a une **valeur de marché** (mark-to-market) qui évolue avec les taux. Un swap payeur de fixe prend de la valeur quand les taux montent (il permet de payer moins que le marché) ; un cap prend de la valeur quand les taux montent ou quand la volatilité augmente.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la valeur d'un swap après une hausse des taux",
+        "l": [
+         "Swap de 300 M€, la société paie 2,0 % fixe pour 3 ans.",
+         "Un an plus tard, le taux d'un swap équivalent de 2 ans est de 3,5 %.",
+         "La société économise 1,5 % par an pendant 2 ans par rapport au marché : environ 4,5 M€ par an.",
+         "Actualisée, cette économie donne au swap une valeur positive d'environ 8 à 9 M€ : un actif au bilan."
+        ]
+       }
+      },
+      "En comptabilité (IFRS 9), ces variations de valeur passeraient en principe par le compte de résultat, ce qui rendrait le résultat très volatil. La **comptabilité de couverture** permet, si la relation entre la dette et l'instrument est documentée et efficace, d'enregistrer les variations en capitaux propres (autres éléments du résultat global) jusqu'à ce que les intérêts couverts affectent le résultat.",
+      {
+       "note": "Pour un analyste, l'important est de savoir lire ces lignes : une variation de juste valeur des instruments de couverture n'est ni un gain ni une perte de cash ; seuls les flux d'intérêts échangés le sont."
+      }
+     ]
+    },
+    {
+     "h": "Mettre en place la couverture",
+     "b": [
+      {
+       "ul": [
+        "**Quand ?** Souvent dès la signature du financement, voire avant le closing avec des instruments conditionnels, pour ne pas subir une hausse des taux pendant le délai d'obtention des autorisations.",
+        "**Avec qui ?** En général avec les banques prêteuses ou d'autres banques de premier plan ; la couverture partage souvent les sûretés de la dette senior.",
+        "**Combien ?** Le contrat de crédit fixe un minimum (par exemple 50 % de la dette senior pendant 3 ans) ; le fonds peut couvrir davantage selon sa vision des taux et sa tolérance au risque.",
+        "**Quel coût ?** Au-delà de la prime ou du taux fixe, la banque intègre une marge de crédit et de liquidité ; mettre plusieurs banques en concurrence réduit ce coût."
+       ]
+      },
+      "La décision de couverture est aussi un pari implicite : couvrir beaucoup quand les taux sont déjà hauts peut coûter cher si les taux baissent ensuite ; ne pas couvrir quand ils sont bas expose à une hausse brutale. C'est pourquoi de nombreux fonds suivent une politique simple et constante (par exemple 60 à 75 % de la dette couverte sur 3 ans), plutôt que de tenter d'anticiper les taux.",
+      {
+       "warn": "Une couverture mal calibrée (notionnel supérieur à la dette restante après des remboursements, durée trop longue) devient une position spéculative, qui peut coûter cher lors d'un remboursement anticipé ou d'un refinancement."
+      }
+     ]
+    },
+    {
+     "h": "Autres risques de marché à couvrir",
+     "b": [
+      "Le taux n'est pas le seul risque financier d'une société en LBO :",
+      {
+       "ul": [
+        "**Change** : une société qui vend en dollars et produit en euros, ou une dette en devise différente de ses revenus, couvre son exposition par des contrats à terme ou des options de change.",
+        "**Matières premières et énergie** : un industriel peut fixer à l'avance le prix d'une partie de ses achats (contrats à terme, contrats d'achat d'électricité de long terme).",
+        "**Inflation** : des contrats indexés côté clients peuvent compenser la hausse des coûts."
+       ]
+      },
+      "La logique reste la même : protéger le plan d'affaires et la capacité de remboursement contre des variables que l'entreprise ne contrôle pas, à un coût raisonnable."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Question type : « Comment un fonds protège-t-il un LBO contre la hausse des taux ? ». Réponse : en couvrant une partie de la dette variable, soit par un swap (on paie un taux fixe et on reçoit l'Euribor, ce qui fixe le coût), soit par un cap (on paie une prime pour plafonner l'Euribor, en gardant le bénéfice d'une baisse). Les caps sont souvent préférés en LBO car ils n'entraînent aucun coût de sortie en cas de remboursement anticipé.",
+      {
+       "note": "Retiens l'image : le swap, c'est passer à un prêt à taux fixe ; le cap, c'est une assurance contre la hausse, avec une prime."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "La dette des LBO est surtout à taux variable : une hausse de l'Euribor réduit le cash-flow et dégrade la couverture des intérêts.",
+    "Swap : on paie un fixe et on reçoit l'Euribor ; coût net = taux du swap + marge ; pas de coût initial mais une valeur de marché qui varie.",
+    "Cap : prime payée d'avance ; remboursement de l'Euribor au-delà du strike ; on garde le bénéfice d'une baisse.",
+    "Collar : cap acheté + floor vendu pour réduire la prime.",
+    "Les fonds préfèrent souvent les caps, compatibles avec un remboursement anticipé sans pénalité.",
+    "Dans le modèle : courbe forward, part couverte, durée de la couverture, scénarios de hausse."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle différence entre un swap et un cap ?",
+     "r": "Avec un swap, l'emprunteur paie un taux fixe et reçoit l'Euribor : son coût de dette devient fixe, il est protégé contre la hausse mais ne profite pas d'une baisse, et le swap peut coûter cher à dénouer si la dette est remboursée tôt. Avec un cap, il paie une prime d'avance pour être remboursé quand l'Euribor dépasse un plafond : il est protégé au-delà du strike, garde le bénéfice d'une baisse, et ne risque au pire que la prime."
+    },
+    {
+     "q": "Pourquoi les prêteurs exigent-ils une couverture de taux dans un LBO ?",
+     "r": "Parce qu'une forte hausse des taux augmenterait les intérêts d'une dette à taux variable, réduirait le cash-flow disponible pour rembourser et pourrait faire franchir les covenants. En imposant de couvrir une part de la dette pendant quelques années, ils rendent le service de la dette plus prévisible et réduisent le risque de défaut."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Dette de 200 M€ à Euribor + 5 %, swap sur 200 M€ : la société paie 2,8 % fixe et reçoit l'Euribor. Quel est le coût net de la dette (en %) ?",
+     "r": 7.8,
+     "tol": 0.01,
+     "u": "%",
+     "e": "Coût net = taux du swap + marge = 2,8 % + 5 % = 7,8 %, quel que soit l'Euribor."
+    },
+    {
+     "t": "num",
+     "q": "Cap au strike de 3 % sur 250 M€. L'Euribor de l'année est de 4,2 %. Combien le cap rapporte-t-il sur l'année (en M€) ?",
+     "r": 3,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "(4,2 % − 3 %) × 250 = 1,2 % × 250 = 3 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même cap, Euribor à 2,4 %. Combien rapporte-t-il (en M€) ?",
+     "r": 0,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "L'Euribor est sous le strike : max(0 ; 2,4 − 3) = 0."
+    },
+    {
+     "t": "num",
+     "q": "Prime d'un cap de 6 M€ pour trois ans sur un notionnel de 400 M€. Quel coût annuel moyen en % du notionnel (deux décimales) ?",
+     "r": 0.5,
+     "tol": 0.01,
+     "u": "%",
+     "e": "6 / 3 = 2 M€ par an ; 2 / 400 = 0,50 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel instrument laisse à l'emprunteur le bénéfice d'une baisse des taux ?",
+     "o": [
+      "Le swap payeur de fixe",
+      "Le cap",
+      "Le prêt à taux fixe",
+      "Aucun"
+     ],
+     "a": 1,
+     "e": "Le cap ne paie que si l'Euribor dépasse le strike ; si les taux baissent, l'emprunteur paie moins d'intérêts."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi un swap peut-il coûter cher en cas de remboursement anticipé de la dette ?",
+     "o": [
+      "Parce qu'il faut rembourser le notionnel",
+      "Parce qu'il faut le dénouer à sa valeur de marché, négative si les taux ont baissé",
+      "Parce que la prime est perdue",
+      "Parce que l'AMF impose une pénalité"
+     ],
+     "a": 1,
+     "e": "Le swap a une valeur de marché ; si les taux ont baissé, celui qui paie le fixe doit verser cette valeur pour sortir."
+    },
+    {
+     "t": "num",
+     "q": "Dette de 400 M€, marge 4 %, 75 % couverts par un swap à 2 %, le reste non couvert. Euribor à 3 %. Quels intérêts annuels (en M€) ?",
+     "r": 25,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Couvert : 300 × (2 % + 4 %) = 18 M€. Non couvert : 100 × (3 % + 4 %) = 7 M€. Total : 25 M€."
+    },
+    {
+     "t": "num",
+     "q": "Dette de 300 M€ à Euribor + 4,5 %, EBITDA 75 M€. Couverture des intérêts si l'Euribor est à 3,5 % sans couverture (deux décimales) ?",
+     "r": 3.13,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Intérêts : 300 × 8 % = 24 M€ ; 75 / 24 ≈ 3,13x."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : même dette, swap à 2,0 % sur 100 % du notionnel. Quelle couverture des intérêts (deux décimales) ?",
+     "r": 3.85,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Coût fixe : 2,0 % + 4,5 % = 6,5 % ; intérêts : 19,5 M€ ; 75 / 19,5 ≈ 3,85x."
     }
    ]
   },
