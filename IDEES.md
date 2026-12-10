@@ -23,4 +23,4 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] S'enregistrer à l'oral et se réécouter (10/12/2026)
 - [x] Révision espacée du glossaire (10/12/2026)
 - [x] Brainteasers et probabilités d'entretien (10/12/2026)
-- [ ] Plan de préparation J-7 avant un entretien
+- [x] Plan de préparation J-7 avant un entretien (10/12/2026)

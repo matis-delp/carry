@@ -263,6 +263,8 @@ kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);bord
 @media(prefers-reduced-motion:no-preference){.recb.on .dot{animation:pulse 1s infinite}}
 .recp{display:flex;flex-direction:column;gap:6px}.recp audio{width:100%;max-width:420px}.recp span{font-size:13px;opacity:.75}
 .qs .recb,.oral .recb{color:inherit}
+.pl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--ink3);font-size:15px}
+.plc{width:30px;height:30px;border-radius:8px;border:2px solid var(--ink3);background:transparent;color:#fff;font-weight:700;padding:0}.plc.on{background:var(--ok);border-color:var(--ok);color:#0b0d12}
 </style>
 </head>
 <body>
@@ -751,7 +753,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -1079,9 +1081,9 @@ function renderApps(edit){let h=`<div class="page" style="padding-top:calc(var(-
  const L=apps(),cnt=APS.map(x=>[x,L.filter(a=>a.s===x[0]).length]);
  h+=L.length?`<div class="chips" style="margin-bottom:14px">${cnt.filter(c=>c[1]).map(([x,n])=>`<span class="chip" style="border-color:${x[2]};display:inline-flex;align-items:center">${x[1]} · ${n}</span>`).join("")}</div>`:`<div class="card"><h3>Commence ta liste</h3><p class="sub" style="margin:0">Ajoute les fonds où tu veux postuler. Pour chacun, note la stratégie et deux deals récents : c'est la base de « pourquoi notre fonds ? ».</p></div>`;
  const ord={itw:0,offer:1,sent:2,todo:3,ko:4};
- h+=L.sort((a,b)=>(ord[a.s]-ord[b.s])||((a.d||"9")>(b.d||"9")?1:-1)).map(a=>{const x=apS(a.s),dd=dayDiff(a.d);return`<button class="exitem appi" data-act="apedit" data-id="${a.id}" style="border-left:4px solid ${x[2]};width:100%;margin-bottom:10px"><div><b>${esc(a.f)}</b><span>${esc(a.r||"")}${a.r?" · ":""}<span style="color:${x[2]};font-weight:700">${x[1]}</span></span>${a.nx||a.d?`<span>${esc(a.nx||"Prochaine étape")}${a.d?" · "+new Date(a.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" ("+whenTxt(dd)+")":""}</span>`:""}</div><em style="${dd!=null&&dd>=0&&dd<=3?"color:var(--acc);font-weight:700":""}">${dd!=null&&dd>=0?(dd===0?"J":"J-"+dd):""}</em></button>`}).join("");
+ h+=L.sort((a,b)=>(ord[a.s]-ord[b.s])||((a.d||"9")>(b.d||"9")?1:-1)).map(a=>{const x=apS(a.s),dd=dayDiff(a.d);return`<button class="exitem appi" data-act="apedit" data-id="${a.id}" style="border-left:4px solid ${x[2]};width:100%;margin-bottom:10px"><div><b>${esc(a.f)}</b><span>${esc(a.r||"")}${a.r?" · ":""}<span style="color:${x[2]};font-weight:700">${x[1]}</span></span>${a.nx||a.d?`<span>${esc(a.nx||"Prochaine étape")}${a.d?" · "+new Date(a.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" ("+whenTxt(dd)+")":""}</span>`:""}</div><em style="${dd!=null&&dd>=0&&dd<=3?"color:var(--acc);font-weight:700":""}">${dd!=null&&dd>=0?(dd===0?"J":"J-"+dd):""}</em></button>${a.s==="itw"&&dd!=null&&dd>=0&&dd<=7?`<button class="chip" data-act="plan" data-id="${a.id}" style="margin:-4px 0 12px">Plan J-7 pour ${esc(a.f)}</button>`:""}`}).join("");
  h+=`<button class="btn" data-act="apedit" data-id="">Ajouter une candidature</button></div>`;openPanel("Candidatures",h,false)}
-function itwBanner(){const a=nextItw();if(!a)return"";const n=dayDiff(a.d);return`<button class="itwb" data-act="apps"><small>${n===0?"Entretien aujourd'hui":n===1?"Entretien demain":"Entretien dans "+n+" jours"}</small><b>${esc(a.f)}${a.nx?" · "+esc(a.nx):""}</b><span>${n<=2?"Dernière ligne droite : un entretien blanc et tes notes sur le fonds.":"Garde le rythme : dose du jour + un entretien blanc tous les deux jours."}</span></button>`}
+function itwBanner(){const a=nextItw();if(!a)return"";const n=dayDiff(a.d);return`<button class="itwb" data-act="plan" data-id="${a.id}"><small>${n===0?"Entretien aujourd'hui":n===1?"Entretien demain":"Entretien dans "+n+" jours"}</small><b>${esc(a.f)}${a.nx?" · "+esc(a.nx):""}</b><span>${n<=2?"Dernière ligne droite : ouvre ton plan et relis tes notes sur le fonds.":"Ouvre ton plan J-7 : deux tâches par jour jusqu'à l'entretien."}</span></button>`}
 /* ===== questions de fit ===== */
 const FIT=[
 ["pres","Présente-toi en 2 minutes.","Fil chronologique court : formation, 2-3 expériences, ce qui t'a mené vers le PE / M&A, pourquoi ce poste maintenant.","Ne récite pas ton CV ligne à ligne ; finis par le lien avec le poste. 90 secondes à 2 minutes, pas plus."],
@@ -1213,6 +1215,19 @@ async function toggleRec(b){if(REC&&REC.btn===b){try{REC.mr.stop()}catch(_){}ret
 function recStop(){if(REC){try{REC.mr.stop()}catch(_){}try{REC.stream.getTracks().forEach(t=>t.stop())}catch(_){}clearInterval(REC.tm)}}
 function openBrain(){const ids=BRAIN.map(b=>"B-"+b[0]).sort((a,b)=>{const A=st.q[a],B=st.q[b];return(A?A.b+1:0)-(B?B.b+1:0)||Math.random()-.5}).slice(0,8);
  openPanel("Brainteasers",ids.map(id=>sNum(id,"Brainteaser")).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fini.</div><p class="story">Ce qui compte en entretien : poser le raisonnement à voix haute, pas seulement le résultat. Les ratés reviennent dans Réviser.</p><div class="row"><button class="btn" data-act="brain">Une autre série</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
+/* ===== plan J-7 ===== */
+const PLAN=[[7,[["Relis tes notes sur le fonds : stratégie, taille de tickets, 2 deals récents","apps"],["Entretien blanc complet","mock"]]],
+[6,[["Paper LBO guidé","plbo"],["Rédige « Pourquoi notre fonds ? » pour ce fonds","fit"]]],
+[5,[["Travaille ton point faible du moment","weakgo"],["Calcul mental : une série de 10","mm"]]],
+[4,[["Oral technique : questions LBO et dette","oral"],["Prépare « parle-moi d'un deal »","mydeal"]]],
+[3,[["Entretien blanc complet","mock"],["Lis le marché de la semaine et les deals récents","market"]]],
+[2,[["Fit à l'oral, en t'enregistrant","fitgo"],["Prépare 3 questions à poser au recruteur","fit"]]],
+[1,[["Révision légère : tes favoris et le glossaire","favs"],["Vérifie l'heure, le lieu ou le lien, et dors bien","none"]]],
+[0,[["Relis tes notes et tes réponses de fit","apps"],["Échauffement : une série de calcul mental","mm"]]]];
+function openPlan(id){const A=apps().find(a=>a.id===id);if(!A||!A.d)return renderApps();const dd=dayDiff(A.d),done=(st.plan&&st.plan[id])||{};
+ const rows=PLAN.filter(([d])=>d<=Math.max(dd,0)||dd<0).map(([d,ts])=>{const cur=d===dd,past=d>dd;return`<div class="card" style="${cur?"outline:2px solid var(--acc)":""}${past?";opacity:.55":""}"><h3>${d===0?"Le jour J":"J-"+d}${cur?" · aujourd'hui":""}</h3>${ts.map((t,j)=>{const k=d+"-"+j,on=!!done[k];return`<div class="pl"><button class="plc ${on?"on":""}" data-act="plcheck" data-id="${id}" data-k="${k}" aria-pressed="${on}" aria-label="Fait">${on?"✓":""}</button><span>${esc(t[0])}</span>${t[1]!=="none"?`<button class="chip" data-act="plgo" data-v="${t[1]}">Y aller</button>`:""}</div>`}).join("")}</div>`}).join("");
+ openPanel("Plan d'entretien",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>${esc(A.f)}</h1><p class="sub">${esc(A.nx||"Entretien")} · ${new Date(A.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} (${whenTxt(dd)}). Un plan sur 7 jours, deux tâches par jour.</p>${A.n?`<div class="card"><h3>Tes notes</h3><p class="sub" style="margin:0;white-space:pre-wrap">${esc(A.n)}</p></div>`:""}${rows}<button class="btn ghost" data-act="apedit" data-id="${id}">Modifier la candidature</button></div>`,false)}
+function planGo(v){const m={apps:()=>renderApps(),mock:()=>mkIntro(),plbo:()=>{openPanel("Paper LBO","",false);plStart()},fit:()=>renderFit(),fitgo:()=>{renderFit();fitGo()},weakgo:()=>{const w=weakest();w?openWeak(w.k):startReview()},mm:()=>{openPanel("Calcul mental","",false);mmStart()},oral:()=>openOral("LBO"),mydeal:()=>renderMyDeals(),market:()=>openMarket(),favs:()=>openFavs()};(m[v]||(()=>{}))()}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1332,6 +1347,9 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="plan")openPlan(b.dataset.id);
+else if(a==="plcheck"){st.plan=st.plan||{};const P_=st.plan[b.dataset.id]=st.plan[b.dataset.id]||{};P_[b.dataset.k]=!P_[b.dataset.k];save();b.classList.toggle("on",P_[b.dataset.k]);b.textContent=P_[b.dataset.k]?"✓":""}
+else if(a==="plgo")planGo(b.dataset.v);
 else if(a==="brain")openBrain();
 else if(a==="rec")toggleRec(b);
 else if(a==="est")renderEst();
