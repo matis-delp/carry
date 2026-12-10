@@ -847,7 +847,7 @@ r=>{const w=[.3,.4,.5][Math.floor(r()*3)],ke=[9,10,11,12][Math.floor(r()*4)],kd=
 r=>{const p=(2+Math.floor(r()*9))*10,t=[8,10,12][Math.floor(r()*3)];return{q:`${p} M€ de PIK à ${t} % pendant 2 ans : montant final ?`,a:p*(1+t/100)**2,tol:.6,u:"M€"}}];
 let MM=null;
 function mmStart(){MM={i:0,ok:0,r:rng((Math.random()*1e9)|0),list:[]};mmNext()}
-function mmNext(){clearInterval(MM&&MM.tm);if(MM.i>=10){const b=Math.max(st.mm.best,MM.ok);st.mm={best:b,n:(st.mm.n||0)+1};save();
+function mmNext(){clearInterval(MM&&MM.tm);if(!$("panel").classList.contains("on"))return;if(MM.i>=10){const b=Math.max(st.mm.best,MM.ok);st.mm={best:b,n:(st.mm.n||0)+1};save();
  $("panel").innerHTML=`<div class="mm" style="text-align:center;justify-content:center"><div class="qq" style="font-size:72px;color:var(--acc)">${MM.ok}/10</div><p class="sub">${MM.ok>=8?"Prêt pour l'entretien.":MM.ok>=5?"Correct. Refais-en une série demain.":"Révise les repères de TRI et de MOIC."} Record : ${b}/10.</p><div class="row"><button class="btn" data-act="mm">Rejouer</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;return}
  const g=MMT[Math.floor(MM.r()*MMT.length)](MM.r);MM.cur=g;MM.t0=Date.now();MM.done=false;
  $("panel").innerHTML=`<div class="mm"><div class="lab" style="color:var(--mute)">Question ${MM.i+1}/10 · ${MM.ok} bonne${MM.ok>1?"s":""}</div><div class="timer"><i id="tb"></i></div><div class="qq">${esc(g.q)}</div>
@@ -1228,6 +1228,11 @@ function openPlan(id){const A=apps().find(a=>a.id===id);if(!A||!A.d)return rende
  const rows=PLAN.filter(([d])=>d<=Math.max(dd,0)||dd<0).map(([d,ts])=>{const cur=d===dd,past=d>dd;return`<div class="card" style="${cur?"outline:2px solid var(--acc)":""}${past?";opacity:.55":""}"><h3>${d===0?"Le jour J":"J-"+d}${cur?" · aujourd'hui":""}</h3>${ts.map((t,j)=>{const k=d+"-"+j,on=!!done[k];return`<div class="pl"><button class="plc ${on?"on":""}" data-act="plcheck" data-id="${id}" data-k="${k}" aria-pressed="${on}" aria-label="Fait">${on?"✓":""}</button><span>${esc(t[0])}</span>${t[1]!=="none"?`<button class="chip" data-act="plgo" data-v="${t[1]}">Y aller</button>`:""}</div>`}).join("")}</div>`}).join("");
  openPanel("Plan d'entretien",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>${esc(A.f)}</h1><p class="sub">${esc(A.nx||"Entretien")} · ${new Date(A.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} (${whenTxt(dd)}). Un plan sur 7 jours, deux tâches par jour.</p>${A.n?`<div class="card"><h3>Tes notes</h3><p class="sub" style="margin:0;white-space:pre-wrap">${esc(A.n)}</p></div>`:""}${rows}<button class="btn ghost" data-act="apedit" data-id="${id}">Modifier la candidature</button></div>`,false)}
 function planGo(v){const m={apps:()=>renderApps(),mock:()=>mkIntro(),plbo:()=>{openPanel("Paper LBO","",false);plStart()},fit:()=>renderFit(),fitgo:()=>{renderFit();fitGo()},weakgo:()=>{const w=weakest();w?openWeak(w.k):startReview()},mm:()=>{openPanel("Calcul mental","",false);mmStart()},oral:()=>openOral("LBO"),mydeal:()=>renderMyDeals(),market:()=>openMarket(),favs:()=>openFavs()};(m[v]||(()=>{}))()}
+/* ===== nouveautés ===== */
+const NEWS=[["2026-12-10",[["Paper LBO guidé","10 étapes en saisie libre, puis le pont de création de valeur (Entretien › Exercices chiffrés).","plbo"],["Questions de fit","Rédige tes réponses (pourquoi le PE, pourquoi ce fonds…) et entraîne-toi en 2 minutes, en t'enregistrant.","fit"],["Candidatures et plan J-7","Suis tes fonds cibles ; avant un entretien, un plan de 7 jours apparaît sur l'écran du jour.","apps"],["Recherche et favoris","La loupe en haut cherche dans tout le contenu ; l'étoile garde une fiche de côté.","search"],["Glossaire FR / EN","181 termes, un quiz, et les termes ratés reviennent dans Réviser.","gloss"],["Écouter et mode trajet","Le bouton haut-parleur lit fiches, réponses et leçons ; le mode trajet enchaîne les questions d'oral.","trajet"],["Estimations et brainteasers","8 cas de market sizing guidés et 18 énigmes classiques d'entretien.","est"],["Progrès","Points faibles par notion, calendrier de régularité, historique sur 30 jours.","me"],["6 nouveaux exercices chiffrés","Goodwill et PPA, impôts différés, waterfall avec catch-up, obligation, BFR, effet de levier.","exos"],["Sur Mac","Raccourcis clavier : 1-4 pour répondre, espace pour continuer, / pour chercher.","none"]]]];
+function newsHtml(items){return items.map(([t,d,a])=>`<div class="mydeal"><h3>${esc(t)}</h3><p class="sub" style="margin:0 0 8px">${esc(d)}</p>${a!=="none"?`<button class="chip" data-act="newsgo" data-v="${a}">Essayer</button>`:""}</div>`).join("")}
+function openNews(){const n=NEWS[0];st.news=n[0];save();openPanel("Nouveautés",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Nouveautés</h1><p class="sub">Mise à jour du ${new Date(n[0]+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}.</p>${newsHtml(n[1])}<button class="btn" data-act="close">C'est parti</button></div>`,false)}
+function newsGo(v){if(v==="me"||v==="exos"){closePanel();go(v);return}if(v==="search")return openSearch();if(v==="gloss")return openGloss();if(v==="trajet"){openPanel("Mode trajet","",false);return trajet("")}if(v==="est")return renderEst();if(v==="fit")return renderFit();if(v==="apps")return renderApps();if(v==="plbo"){openPanel("Paper LBO","",false);return plStart()}}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1293,6 +1298,7 @@ ${weakCardHtml()}
 ${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
 ${kbdCard()}
+<div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn ghost" data-act="news">Nouveautés</button></div>
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
 ${syncCardHtml()}
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
@@ -1347,6 +1353,8 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="news")openNews();
+else if(a==="newsgo")newsGo(b.dataset.v);
 else if(a==="plan")openPlan(b.dataset.id);
 else if(a==="plcheck"){st.plan=st.plan||{};const P_=st.plan[b.dataset.id]=st.plan[b.dataset.id]||{};P_[b.dataset.k]=!P_[b.dataset.k];save();b.classList.toggle("on",P_[b.dataset.k]);b.textContent=P_[b.dataset.k]?"✓":""}
 else if(a==="plgo")planGo(b.dataset.v);
@@ -1391,6 +1399,7 @@ $("close").onclick=()=>{if(MM)clearInterval(MM.tm);closePanel()};
 let lastDay=dkey();document.addEventListener("visibilitychange",()=>{if(!document.hidden&&dkey()!==lastDay){lastDay=dkey();renderToday();refresh()}});
 
 renderToday();refresh();
+try{if(st.news!==NEWS[0][0]&&!/access_token=|error_code=/.test(location.hash)){if(st.days.length||Object.keys(st.q).length)setTimeout(openNews,400);else{st.news=NEWS[0][0];save()}}}catch(e){}
 if(/access_token=|error_code=/.test(location.hash))authFromHash();else cloudSync();document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudSync();else if(SY.tm){clearTimeout(SY.tm);cloudSync()}});window.addEventListener("online",()=>cloudSync());
 /* mise à jour hebdomadaire : weekly.json à côté de l'app */
 try{if(location.protocol.startsWith("http"))fetch("weekly.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(w=>{if(!w||!w.date||(WEEK&&WEEK.date>=w.date))return;try{localStorage.setItem("carry-weekly",JSON.stringify(w))}catch(e){}mergeWeekly(w);buildQ();renderToday();refresh()}).catch(()=>{})}catch(e){}
