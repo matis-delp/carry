@@ -47,7 +47,7 @@ h1,h2{margin:0;font-weight:700;letter-spacing:-.02em;line-height:1.05;text-wrap:
 .fiche{color:#fff}
 /* cover */
 .cover{background:var(--ink)}
-.cover .day{font:700 clamp(120px,40vw,220px)/.8 "Instrument Sans";letter-spacing:-.06em;color:var(--acc)}
+.cover .day{font:700 clamp(96px,32vw,200px)/.8 "Instrument Sans";letter-spacing:-.06em;color:var(--acc)}
 .cover .mon{font-size:clamp(26px,7vw,36px);font-weight:700;text-transform:capitalize}
 .dots{display:flex;gap:6px;flex-wrap:wrap}
 .dots i{height:6px;flex:1;min-width:18px;border-radius:3px;background:var(--ink3)}
@@ -272,6 +272,9 @@ kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);bord
 .nbtn{margin-left:0;font-size:19px}.star+.nbtn{margin-left:0}.nbtn.on{color:#7dd3fc}
 .mynote{background:rgba(255,255,255,.12);border-left:3px solid #7dd3fc;border-radius:10px;padding:8px 12px;font-size:14px;white-space:pre-wrap}.mynote b{display:block;font-size:11px;opacity:.75;margin-bottom:2px}
 .notef{font:400 15px/1.45 "Instrument Sans";min-height:84px;background:rgba(0,0,0,.25);color:inherit;border-color:rgba(255,255,255,.3)}
+.sugg{display:flex;flex-direction:column;gap:6px}.sugg small{font-size:12px;font-weight:700;color:var(--mute)}
+.sugg button{display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left;background:var(--ink2);border:0;border-radius:12px;padding:10px 12px;min-height:44px}
+.sugg b{font-size:14px;font-weight:600}.sugg span{font-size:12px;color:var(--mute);white-space:nowrap}
 </style>
 </head>
 <body>
@@ -833,6 +836,7 @@ let h=`<div class="slide cover"><div class="in"><div class="lab"><span class="pi
 <p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, un exercice.</p>
 <div class="dots" aria-label="Les 7 derniers jours">${week.map(w=>`<i class="${w?"on":""}"></i>`).join("")}</div>
 ${goalHtml()}
+${suggestHtml()}
 <div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div>${itwBanner()}${atRisk()?`<div class="risk">Ta série de ${n} jour${n>1?"s":""} s'arrête à minuit : encore ${hoursLeft()} pour faire ta dose.</div>`:""}</div><div class="hint">Glisse vers le haut</div></div>`;
 h+=sLessonCard();h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
 D.cards.forEach(i=>{h+=sFiche(i)+sQ(cid(i),"Question")});
@@ -1449,6 +1453,16 @@ function caseShow(){const{c}=CS,p=$("panel");
  if(x.t==="num")$("csf").onsubmit=e=>{e.preventDefault();const v=numOf($("csi").value);if(!isFinite(v)||CS.res[CS.i]!=null)return;const ok=Math.abs(v-x.a)<=Math.max(Math.abs(x.a)*x.tol,.051);CS.res[CS.i]=v;if(ok)CS.ok++;logAns(ok);save();$("csi").disabled=true;
   $("csx").innerHTML=`<strong>${ok?"Exact.":"Pas tout à fait."}</strong> Réponse : ${x.u==="x"?X(x.a):x.u==="%"?f1(x.a)+" %":M1(x.a)}. ${x.sol}`;$("csn").innerHTML='<button class="btn" data-act="casenext">Suite</button>'}}
 function caseTxt(){const x=CS.c.steps[CS.i];CS.res[CS.i]=$("csi").value.trim();$("csi").disabled=true;$("csx").innerHTML=`<strong>Corrigé.</strong> <span style="white-space:pre-wrap">${esc(x.model)}</span>`;$("csn").innerHTML='<button class="btn" data-act="casenext">Suite</button>';const b=document.querySelector('[data-act="casetxt"]');if(b)b.remove()}
+/* ===== suggestions du jour ===== */
+function suggestions(){const S=[],d=due().length;
+ if(d)S.push([`${d} question${d>1?"s":""} à revoir`,"≈ "+Math.max(1,Math.round(Math.min(d,30)*.25))+" min","revgo",""]);
+ try{const w=weakest();if(w)S.push(["Point faible : "+notionName(w.k),Math.round(w.r*100)+" % de réussite","weak",w.k])}catch(_){}
+ const nl=typeof nextLesson==="function"&&LES.lessons.length?nextLesson():null;if(nl)S.push(["Leçon : "+nl.titre,nl.duree+" min","lopen",nl.id]);
+ const fw=FIT.filter(f=>fitA(f[0])).length;if(fw<3)S.push(["Rédige tes réponses de fit",fw+"/"+FIT.length+" rédigées","fit",""]);
+ const lm=st.mock&&st.mock.last&&st.mock.last.d;if(!lm||dayDiff(lm)<-6)S.push(["Entretien blanc","8 questions, 15 min","mock",""]);
+ if(!st.plbo)S.push(["Paper LBO guidé","10 étapes","plbo",""]);
+ return S.slice(0,3)}
+function suggestHtml(){const S=suggestions();if(!S.length)return"";return`<div class="sugg"><small>Pour toi aujourd'hui</small>${S.map(x=>`<button data-act="${x[2]}"${x[3]?(x[2]==="weak"?` data-k="${esc(x[3])}"`:` data-id="${esc(x[3])}"`):""}><b>${esc(x[0])}</b><span>${esc(x[1])}</span></button>`).join("")}</div>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1529,7 +1543,7 @@ function bestStreak(){const s=[...st.days].sort();let b=0,c=0,p=null;for(const k
 /* ===== navigation ===== */
 let tab="today";
 function go(t){tab=t;if(typeof stopSpeak==="function")stopSpeak();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));refresh()}
-function refresh(){if(tab==="cours")renderCours();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
+function refresh(){if(tab==="today"){try{const g=document.querySelector("#v-today .sugg");if(g){const d=document.createElement("div");d.innerHTML=suggestHtml();g.replaceWith(...(d.firstChild?[d.firstChild]:[]))}}catch(_){}}if(tab==="cours")renderCours();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
 
 /* ===== interactions ===== */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data-tab]");if(!b)return;
