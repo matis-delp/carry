@@ -24,3 +24,12 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Révision espacée du glossaire (10/12/2026)
 - [x] Brainteasers et probabilités d'entretien (10/12/2026)
 - [x] Plan de préparation J-7 avant un entretien (10/12/2026)
+- [x] Simulateurs LBO et DCF à curseurs (10/12/2026)
+- [x] Pitch « parle-moi d'un deal » chronométré avec enregistrement (10/12/2026)
+- [x] Écran Nouveautés après chaque grosse mise à jour (10/12/2026)
+- [x] Formulaire : 30 formules en cartes à retourner, en révision espacée (10/12/2026)
+- [ ] Questions techniques en anglais (entretiens à Londres)
+- [ ] Objectif quotidien réglable avec anneau de progression
+- [ ] Sauvegarde de la progression dans un fichier (export / import)
+- [ ] Reprendre une leçon là où on l'a laissée
+- [ ] Notes personnelles sur une fiche ou une question
