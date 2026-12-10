@@ -19,7 +19,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Écouter : lecture à voix haute des réponses modèles et des fiches (mode trajet) (10/12/2026)
 - [x] Raccourcis clavier sur Mac (1-4 pour répondre, espace pour révéler, flèches pour avancer) (10/12/2026)
 - [x] Historique de la justesse jour par jour (courbe des 30 derniers jours) (10/12/2026)
-- [ ] Estimations et market sizing guidés (méthode en étapes)
+- [x] Estimations et market sizing guidés (méthode en étapes) (10/12/2026)
 - [ ] S'enregistrer à l'oral et se réécouter
 - [ ] Révision espacée du glossaire
 - [ ] Brainteasers et probabilités d'entretien
