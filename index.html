@@ -877,7 +877,7 @@ function renderCours(){const nx=nextLesson();let h=`<h1>Cours</h1><p class="sub"
  else h+=`<div class="card"><h3>Tout est validé</h3><p class="sub" style="margin:0">De nouvelles leçons arrivent chaque semaine.</p></div>`;
  if(LES.modules.length>2)h+=`<div class="chips" style="margin:-8px 0 20px">${LES.modules.filter(m=>modLessons(m.id).length).map(m=>{const ls=modLessons(m.id),d=ls.filter(isDone).length;return`<button class="chip" data-act="modgo" data-m="${m.id}" style="border-color:${m.col}">${esc(m.n)} · ${d}/${ls.length}</button>`}).join("")}</div>`;
  LES.modules.forEach(m=>{const ls=modLessons(m.id);if(!ls.length)return;const d=ls.filter(isDone).length;
-  h+=`<div class="mod" id="mod-${m.id}" style="scroll-margin-top:calc(var(--top) + 60px)"><div class="modh"><i style="background:${m.col}"></i><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div><em>${d}/${ls.length}</em></div><div class="pgb"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div>
+  h+=`<div class="mod" id="mod-${m.id}" style="scroll-margin-top:calc(var(--top) + 60px)"><div class="modh"><i style="background:${m.col}"></i><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div><em>${d}/${ls.length}</em></div>${d?`<button class="chip" data-act="modpr" data-m="${m.id}" style="margin:0 0 10px;min-height:34px">S'entraîner sur ce module · 10 questions</button>`:""}<div class="pgb"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div>
   <div class="exlist">${ls.map(l=>{const s=st.les[l.id],u=unlocked(l);return`<button class="exitem${u?"":" lock"}" data-act="${u?"lopen":"llock"}" data-id="${l.id}"><div><b>${l.n}. ${esc(l.titre)}</b><span>${u?esc(l.sous):"Valide la leçon "+(l.n-1)+" pour la débloquer"}</span></div><em>${s&&s.done?`<span class="okc">✓</span> ${Math.round(s.best*100)} %`:s?Math.round(s.best*100)+" %":u?l.duree+" min":"Verrouillée"}</em></button>`}).join("")}</div></div>`});
  h+=`<div class="sec">Fiches express par thème</div><p class="sub">Une notion par écran, suivie de sa question. Pour réviser entre deux cours.</p><div class="grid" id="tiles"></div>`;
  $("cours").innerHTML=h;renderThemes()}
@@ -1465,6 +1465,9 @@ function suggestions(){const S=[],d=due().length;
  if(!st.plbo)S.push(["Paper LBO guidé","10 étapes","plbo",""]);
  return S.slice(0,3)}
 function suggestHtml(){const S=suggestions();if(!S.length)return"";return`<div class="sugg"><small>Pour toi aujourd'hui</small>${S.map(x=>`<button data-act="${x[2]}"${x[3]?(x[2]==="weak"?` data-k="${esc(x[3])}"`:` data-id="${esc(x[3])}"`):""}><b>${esc(x[0])}</b><span>${esc(x[1])}</span></button>`).join("")}</div>`}
+function modPractice(mid){const ls=modLessons(mid).filter(isDone);const ids=[];ls.forEach(l=>l.exos.forEach((x,i)=>{const id=lxid(l,i);if(Q[id])ids.push(id)}));
+ const sc=id=>{const c=st.q[id];return(c?(c.b+(c.ok/c.n)):-.5)+Math.random()*.8};const pick=ids.map(id=>[id,sc(id)]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(a=>a[0]);
+ openPanel(modOf(mid).n,pick.map(id=>slideOf(id,"Module")).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fait.</div><p class="story">Les questions ratées reviennent dans Réviser.</p><div class="row"><button class="btn" data-act="modpr" data-m="${mid}">Encore 10</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1591,6 +1594,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="modpr")modPractice(b.dataset.m);
 else if(a==="modgo"){const e=$("mod-"+b.dataset.m);if(e)e.scrollIntoView({behavior:"smooth"})}
 else if(a==="fitcopy")fitCopy(b);
 else if(a==="cases")renderCases();
