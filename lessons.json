@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10d",
+ "version": "2026-12-10e",
  "modules": [
   {
    "id": "compta",
@@ -11702,6 +11702,344 @@
      "tol": 0.1,
      "u": "M€",
      "e": "600 − 150 − 12 − 8 − (90 − 81) = 600 − 170 − 9 = 421 M€."
+    }
+   ]
+  },
+  {
+   "id": "ma-4",
+   "module": "ma",
+   "n": 4,
+   "titre": "Synergies, relution et financement d'une acquisition",
+   "sous": "Combien un industriel peut payer, comment le financer, et ce que l'opération change pour ses actionnaires.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Chiffrer des synergies et les comparer à la prime payée",
+    "Calculer l'effet relutif ou dilutif d'une acquisition sur le BPA",
+    "Comparer financement en actions, en cash et en dette",
+    "Expliquer pourquoi une opération relutive peut détruire de la valeur"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi un industriel peut payer plus qu'un fonds",
+     "b": [
+      "Dans un process de cession, un **acquéreur stratégique** (un industriel du secteur) et un **fonds** sont souvent en concurrence. L'industriel a un atout majeur : les **synergies**, c'est-à-dire la valeur supplémentaire créée en réunissant les deux sociétés. S'il en reverse une partie au vendeur sous forme de prix, il peut surenchérir sur un fonds qui ne compte que sur la société seule.",
+      {
+       "formule": "Valeur créée pour l'acheteur = valeur de la cible seule + valeur des synergies − prix payé − coûts d'intégration"
+      },
+      "Tout l'enjeu est de ne pas payer **toutes** les synergies au vendeur. Si la prime payée dépasse la valeur des synergies réalisables, l'acquisition détruit de la valeur pour les actionnaires de l'acheteur, même si elle est stratégiquement séduisante.",
+      {
+       "note": "Les études sur les fusions-acquisitions montrent qu'une part importante des acquisitions ne crée pas de valeur pour l'acheteur, souvent parce que la prime était trop élevée ou que les synergies ont été surestimées. C'est un bon argument à avoir en tête en entretien."
+      }
+     ]
+    },
+    {
+     "h": "Les synergies de coûts et de revenus",
+     "b": [
+      "On distingue deux familles de synergies, qui n'ont pas la même fiabilité.",
+      {
+       "table": {
+        "cols": [
+         "Type",
+         "Exemples",
+         "Fiabilité"
+        ],
+        "rows": [
+         [
+          "Synergies de coûts",
+          "Achats groupés, fermeture de sites en doublon, réduction des fonctions support, mutualisation de la logistique ou de l'informatique",
+          "Élevée : dépendent surtout de l'acheteur"
+         ],
+         [
+          "Synergies de revenus",
+          "Vente croisée, nouveaux pays pour les produits de la cible, hausse de prix grâce à une offre plus large",
+          "Plus faible : dépendent des clients et des concurrents"
+         ],
+         [
+          "Synergies financières",
+          "Coût de la dette plus bas, utilisation de déficits fiscaux",
+          "Variable, souvent secondaires"
+         ]
+        ]
+       }
+      },
+      "Les synergies ne sont pas immédiates : elles montent en puissance sur deux à trois ans et nécessitent des **coûts de mise en œuvre** (indemnités de départ, fermeture de sites, migration informatique), souvent de l'ordre d'une année de synergies.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : valoriser des synergies",
+        "l": [
+         "Synergies de coûts attendues : 30 M€ par an avant impôt, à plein régime à partir de l'année 3.",
+         "Après impôt à 25 % : 22,5 M€ par an.",
+         "Capitalisées comme une perpétuité au coût du capital de 9 % : 22,5 / 9 % = 250 M€ (en simplifiant la montée en puissance).",
+         "Coûts d'intégration : 40 M€ → valeur nette des synergies ≈ 210 M€.",
+         "Si l'acheteur paie une prime de 150 M€ au-dessus de la valeur de la cible seule, il conserve environ 60 M€ de valeur créée ; avec une prime de 250 M€, il en détruirait 40 M€."
+        ]
+       }
+      },
+      {
+       "warn": "Les synergies de revenus sont souvent présentées pour justifier un prix élevé. Les acheteurs prudents ne paient que pour les synergies de coûts, et considèrent les revenus comme un bonus."
+      }
+     ]
+    },
+    {
+     "h": "La relution et la dilution",
+     "b": [
+      "Pour un acheteur coté, les marchés regardent l'effet de l'opération sur le **bénéfice par action** (BPA, ou EPS). Une acquisition est **relutive** si le BPA combiné est supérieur au BPA de l'acheteur seul, **dilutive** dans le cas inverse.",
+      {
+       "formule": "BPA combiné = (résultat net acheteur + résultat net cible − coût du financement après impôt + synergies après impôt) / (actions de l'acheteur + actions nouvelles émises)"
+      },
+      "Le résultat dépend surtout du **mode de financement** : actions nouvelles (qui augmentent le dénominateur), cash disponible (qui fait perdre les produits financiers), ou dette (qui ajoute des intérêts, déductibles)."
+     ]
+    },
+    {
+     "h": "Paiement en actions : la règle des PER",
+     "b": [
+      "Quand l'acheteur paie en actions, une règle simple donne la réponse sans calcul détaillé (hors synergies) : l'opération est **relutive si le PER de l'acheteur est supérieur au PER payé pour la cible**. L'acheteur « échange » des actions chères (PER élevé) contre des bénéfices achetés moins cher.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : acquisition en actions",
+        "l": [
+         "Acheteur : résultat net 500 M€, 100 millions d'actions, BPA 5,00 €, cours 75 € (PER 15).",
+         "Cible : résultat net 60 M€, achetée 720 M€ (PER payé 12).",
+         "Actions nouvelles : 720 / 75 = 9,6 millions.",
+         "BPA combiné = (500 + 60) / (100 + 9,6) = 5,11 € : relution d'environ 2,2 %.",
+         "Comme prévu, PER de l'acheteur (15) > PER payé (12) : relutif."
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la même opération à un prix plus élevé",
+        "l": [
+         "La cible est maintenant payée 1 200 M€ (PER payé 20).",
+         "Actions nouvelles : 1 200 / 75 = 16 millions.",
+         "BPA combiné = 560 / 116 = 4,83 € : dilution d'environ 3,4 %.",
+         "Synergies après impôt nécessaires pour revenir à 5,00 € : 5 × 116 − 560 = 20 M€ par an, soit environ 26,7 M€ avant impôt."
+        ]
+       }
+      },
+      {
+       "note": "Ce calcul du « point mort de synergies » est un grand classique : il dit au conseil d'administration quel niveau de synergies il faut atteindre pour que l'opération ne dilue pas les actionnaires."
+      }
+     ]
+    },
+    {
+     "h": "Paiement en cash ou en dette",
+     "b": [
+      "En cash ou en dette, il n'y a pas d'actions nouvelles, mais un coût : les intérêts de la dette (ou les produits financiers perdus sur la trésorerie), après impôt. La règle devient : l'opération est relutive si le **rendement des bénéfices de la cible** (l'inverse du PER payé) dépasse le **coût après impôt du financement**.",
+      {
+       "formule": "Relutif en dette si 1 / PER payé > taux de la dette × (1 − taux d'impôt)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : acquisition financée par dette",
+        "l": [
+         "Même acheteur ; cible payée 720 M€ (PER 12, rendement des bénéfices 1 / 12 ≈ 8,3 %).",
+         "Dette à 5 % avant impôt, soit 3,75 % après impôt à 25 %.",
+         "Intérêts après impôt : 720 × 3,75 % = 27 M€.",
+         "BPA combiné = (500 + 60 − 27) / 100 = 5,33 € : relution de 6,6 %.",
+         "8,3 % > 3,75 % : relutif, et davantage qu'en actions."
+        ]
+       }
+      },
+      "C'est pourquoi, quand les taux sont bas, presque toutes les acquisitions financées par dette paraissent relutives. Mais la dette a un coût caché : elle augmente le risque, le levier de l'acheteur et peut menacer sa notation de crédit.",
+      {
+       "warn": "La relution n'est pas la création de valeur. Une acquisition financée par une dette très bon marché peut être relutive tout en rapportant moins que le coût du capital de l'acheteur. Le bon test est la comparaison entre la rentabilité de l'investissement (y compris les synergies) et le coût du capital, ou entre le prix payé et la valeur intrinsèque plus les synergies."
+      }
+     ]
+    },
+    {
+     "h": "Choisir le financement",
+     "b": [
+      "Le choix entre actions, cash et dette dépend de plusieurs facteurs :",
+      {
+       "ul": [
+        "**La valorisation de l'acheteur** : s'il juge son action chère, payer en actions est attractif ; s'il la juge sous-évaluée, il préfère le cash.",
+        "**Sa capacité d'endettement** : levier actuel, notation, covenants.",
+        "**Le partage du risque** : payer en actions fait des vendeurs des actionnaires du nouveau groupe, qui partagent le risque et les synergies.",
+        "**Le contrôle** : une forte émission d'actions peut diluer l'actionnaire de référence de l'acheteur.",
+        "**La fiscalité des vendeurs** : un échange de titres peut permettre un report d'imposition de la plus-value.",
+        "**Le signal envoyé au marché** : un paiement en cash signale la confiance dans la valeur de l'opération."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet sur le levier",
+        "l": [
+         "Acheteur : EBITDA 900 M€, dette nette 1 800 M€ (levier 2,0x). Cible : EBITDA 100 M€.",
+         "Acquisition de 1 200 M€ entièrement financée par dette.",
+         "Nouveau levier : (1 800 + 1 200) / (900 + 100) = 3,0x.",
+         "Pour une société notée dans la catégorie investissement, un passage de 2,0x à 3,0x peut entraîner une dégradation de la note : l'acheteur combinera souvent dette, cash et une augmentation de capital, ou cédera des actifs."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Prime de contrôle et contribution",
+     "b": [
+      "Pour une cible cotée, l'acheteur paie une **prime de contrôle** par rapport au cours de bourse, souvent de 20 à 40 %, calculée sur le cours avant l'annonce ou sur une moyenne pondérée des volumes (1, 3 ou 6 mois) pour neutraliser les rumeurs.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : prime et synergies",
+        "l": [
+         "Cible cotée : 50 millions d'actions à 40 €, capitalisation 2 000 M€.",
+         "Offre à 52 € : prime de 30 %, soit 600 M€ au-dessus de la capitalisation.",
+         "Synergies nettes estimées : 700 M€ de valeur actuelle. L'acheteur conserve environ 100 M€ de valeur créée, si les synergies se réalisent.",
+         "Les actionnaires de la cible captent ainsi l'essentiel des synergies : c'est fréquent dans les offres disputées."
+        ]
+       }
+      },
+      "Dans une fusion entre égaux, on analyse aussi la **contribution** de chaque société au groupe combiné (chiffre d'affaires, EBITDA, résultat net) et on la compare à la répartition du capital après l'opération. Une société qui apporte 45 % de l'EBITDA mais ne reçoit que 40 % du capital cède de la valeur à l'autre."
+     ]
+    },
+    {
+     "h": "Réaliser les synergies : l'intégration",
+     "b": [
+      "Les synergies promises au conseil d'administration ne valent que si elles se réalisent. L'**intégration** post-acquisition est souvent plus difficile que l'acquisition elle-même : il faut fusionner des équipes, des systèmes, des cultures, tout en continuant à servir les clients.",
+      {
+       "ul": [
+        "**Gouvernance claire** : un responsable de l'intégration, un bureau de suivi (integration management office), des objectifs chiffrés par chantier.",
+        "**Rapidité sur les décisions humaines** : organisation, nominations, départs ; l'incertitude prolongée fait partir les meilleurs talents.",
+        "**Priorité aux clients** : éviter que la réorganisation dégrade le service et profite aux concurrents.",
+        "**Suivi des synergies** : chaque synergie a un responsable, un calendrier et un indicateur, revus chaque mois."
+       ]
+      },
+      "Il faut aussi anticiper les **dis-synergies** : clients qui partent parce qu'ils ne veulent pas dépendre d'un seul fournisseur, départs de commerciaux clés, perte de contrats incompatibles avec ceux de l'acheteur, coûts informatiques imprévus.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : synergies nettes des dis-synergies",
+        "l": [
+         "Synergies de coûts : 30 M€ par an.",
+         "Synergies de revenus espérées : 20 M€ de chiffre d'affaires à 40 % de marge, soit 8 M€ de résultat.",
+         "Dis-synergie : 5 % du chiffre d'affaires de la cible (300 M€) perdu à cause de clients qui veulent garder deux fournisseurs, soit 15 M€ de chiffre d'affaires à 40 % de marge, −6 M€.",
+         "Synergies nettes : 30 + 8 − 6 = 32 M€ avant impôt, au lieu des 38 M€ affichés.",
+         "Un acheteur prudent ne paierait au vendeur que sur la base des 30 M€ de synergies de coûts, et garderait le reste comme marge de sécurité."
+        ]
+       }
+      },
+      {
+       "note": "En entretien de fonds, la même logique s'applique aux build-ups : un fonds qui rachète des concurrents pour sa société de portefeuille doit, lui aussi, intégrer, réaliser des synergies et éviter les dis-synergies. C'est l'une des raisons pour lesquelles les fonds recrutent des profils opérationnels."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions classiques : « Un acquéreur à PER 20 rachète en actions une cible à PER 15 : relutif ? » (oui), « Pourquoi une opération relutive peut-elle détruire de la valeur ? » (la relution dépend du financement et de la comptabilité, pas de la rentabilité économique), « Pourquoi un industriel peut-il payer plus qu'un fonds ? » (synergies, coût du capital).",
+      {
+       "note": "Retiens les deux règles rapides : en actions, relutif si le PER de l'acheteur dépasse le PER payé ; en dette, relutif si le rendement des bénéfices de la cible dépasse le coût après impôt de la dette. Et ajoute toujours : relutif ne veut pas dire créateur de valeur."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Un industriel peut payer plus grâce aux synergies, mais il détruit de la valeur s'il paie une prime supérieure à leur valeur nette.",
+    "Synergies de coûts plus fiables que les synergies de revenus ; montée en puissance sur 2-3 ans et coûts d'intégration.",
+    "Relution : BPA combiné supérieur au BPA de l'acheteur seul.",
+    "En actions : relutif si PER de l'acheteur > PER payé pour la cible.",
+    "En dette : relutif si 1 / PER payé > coût de la dette après impôt.",
+    "Le point mort de synergies dit quelles synergies il faut pour éviter la dilution.",
+    "Relution n'est pas création de valeur : le vrai test compare rentabilité, synergies comprises, et coût du capital."
+   ],
+   "entretien": [
+    {
+     "q": "Un acquéreur à PER 20 rachète en actions une cible à PER 15. Relutif ou dilutif ?",
+     "r": "Relutif, hors synergies et frais. L'acheteur émet des actions valorisées 20 fois leurs bénéfices pour acheter des bénéfices payés 15 fois : chaque action nouvelle lui apporte plus de bénéfices qu'elle n'en dilue. Ce serait l'inverse si le PER payé dépassait celui de l'acheteur. Mais relutif ne veut pas dire créateur de valeur : il faut aussi comparer le prix à la valeur de la cible et des synergies."
+    },
+    {
+     "q": "Pourquoi une acquisition relutive peut-elle détruire de la valeur ?",
+     "r": "Parce que la relution est un effet comptable qui dépend du mode de financement. Avec une dette très bon marché, presque toute acquisition paraît relutive, même si sa rentabilité est inférieure au coût du capital de l'acheteur, qui inclut le risque supplémentaire pris. La création de valeur se mesure en comparant le prix payé à la valeur intrinsèque de la cible plus la valeur nette des synergies."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Synergies de coûts de 40 M€ par an avant impôt, impôt 25 %, capitalisées en perpétuité à 10 %. Quelle valeur brute des synergies (en M€) ?",
+     "r": 300,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "40 × 0,75 = 30 M€ après impôt ; 30 / 10 % = 300 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même cas, avec 50 M€ de coûts d'intégration et une prime payée de 200 M€ au-dessus de la valeur de la cible seule. Quelle valeur l'acheteur crée-t-il (en M€) ?",
+     "r": 50,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "300 − 50 − 200 = 50 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Un acquéreur à PER 12 rachète en actions une cible payée à un PER de 18. Sans synergies, l'opération est…",
+     "o": [
+      "Relutive",
+      "Dilutive",
+      "Neutre",
+      "Impossible à dire sans le prix"
+     ],
+     "a": 1,
+     "e": "Le PER payé (18) dépasse celui de l'acheteur (12) : il émet des actions bon marché pour acheter des bénéfices chers, donc dilutif."
+    },
+    {
+     "t": "num",
+     "q": "Acheteur : résultat net 300 M€, 60 millions d'actions, cours 60 €. Cible : résultat net 40 M€, payée 400 M€ en actions. Quel BPA combiné (en €, deux décimales) ?",
+     "r": 5.1,
+     "tol": 0.02,
+     "u": "€",
+     "e": "BPA initial = 300 / 60 = 5,00 €. Actions nouvelles = 400 / 60 ≈ 6,67 M. BPA combiné = 340 / 66,67 ≈ 5,10 € : relutif, car le PER de l'acheteur (12) dépasse le PER payé (10)."
+    },
+    {
+     "t": "num",
+     "q": "Même acheteur (résultat 300 M€, 60 M d'actions), cible (40 M€) payée 480 M€ en dette à 6 % avant impôt, impôt 25 %. Quel BPA combiné (en €, deux décimales) ?",
+     "r": 5.31,
+     "tol": 0.02,
+     "u": "€",
+     "e": "Intérêts après impôt : 480 × 6 % × 0,75 = 21,6 M€. BPA = (300 + 40 − 21,6) / 60 = 318,4 / 60 ≈ 5,31 €, soit +6,1 %."
+    },
+    {
+     "t": "num",
+     "q": "Acheteur : résultat net 200 M€, 50 millions d'actions, cours 80 €. Cible payée 800 M€ en actions, résultat net 30 M€. Quelles synergies après impôt faut-il pour éviter toute dilution (en M€) ?",
+     "r": 10,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "BPA initial = 4,00 €. Actions nouvelles = 10 M. Pour 4,00 € : résultat requis = 4 × 60 = 240 M€ ; 240 − 200 − 30 = 10 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle condition rend une acquisition financée par dette relutive ?",
+     "o": [
+      "Le PER de l'acheteur dépasse celui de la cible",
+      "Le rendement des bénéfices de la cible (1 / PER payé) dépasse le coût de la dette après impôt",
+      "La dette est à taux variable",
+      "La cible est plus petite que l'acheteur"
+     ],
+     "a": 1,
+     "e": "On compare ce que rapporte chaque euro investi dans la cible (1 / PER payé) à ce qu'il coûte après impôt."
+    },
+    {
+     "t": "num",
+     "q": "Cible cotée : 80 millions d'actions à 25 €. Offre à 32 €. Quelle prime de contrôle (en %) ?",
+     "r": 28,
+     "tol": 0.1,
+     "u": "%",
+     "e": "32 / 25 − 1 = 28 %."
+    },
+    {
+     "t": "num",
+     "q": "Acheteur : EBITDA 500 M€, dette nette 1 000 M€. Il rachète 80 M€ d'EBITDA pour 800 M€ financés par dette. Quel est le nouveau levier (deux décimales) ?",
+     "r": 3.1,
+     "tol": 0.02,
+     "u": "x",
+     "e": "(1 000 + 800) / (500 + 80) = 1 800 / 580 ≈ 3,10x, contre 2,0x avant."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : la même cible (PER payé 10) peut être financée par dette à 7 % avant impôt (impôt 25 %). De combien de points le rendement des bénéfices dépasse-t-il le coût après impôt de la dette (en points de %, deux décimales) ?",
+     "r": 4.75,
+     "tol": 0.02,
+     "u": "pt",
+     "e": "Rendement des bénéfices = 1 / 10 = 10 % ; coût après impôt = 7 % × 0,75 = 5,25 % ; écart = 4,75 points : nettement relutif."
     }
    ]
   }
