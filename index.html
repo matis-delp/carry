@@ -704,6 +704,9 @@ function setLessons(d){if(!d||!Array.isArray(d.lessons)||!Array.isArray(d.module
 const lxid=(l,i)=>"L-"+l.id+"-"+i;
 function lessonQ(){LES.lessons.forEach(l=>l.exos.forEach((x,i)=>{const id=lxid(l,i);Q[id]=x.t==="num"?{id,num:1,q:x.q,r:x.r,tol:x.tol,u:x.u,e:x.e,ctx:l.titre,col:l.module}:{id,q:x.q,o:x.o,a:x.a,e:x.e,ctx:l.titre,col:l.module}}))}
 try{setLessons(JSON.parse(localStorage.getItem("carry-lessons")||"null"))}catch(e){}
+/* les leçons sont volumineuses : on les garde dans le Cache Storage plutôt que dans localStorage (quota limité, réservé à la progression) */
+function lesStore(d){try{if("caches" in window)caches.open("carry-data").then(c=>c.put("lessons-store",new Response(JSON.stringify(d),{headers:{"Content-Type":"application/json"}}))).then(()=>{try{localStorage.removeItem("carry-lessons")}catch(_){}}).catch(()=>{});else localStorage.setItem("carry-lessons",JSON.stringify(d))}catch(e){}}
+try{if(!LES.lessons.length&&"caches" in window)caches.open("carry-data").then(c=>c.match("lessons-store")).then(r=>r?r.json():null).then(d=>{if(d&&!LES.lessons.length&&setLessons(d)){buildQ();if(typeof renderToday==="function"&&!$("panel").classList.contains("on")){renderToday();refresh()}}}).catch(()=>{})}catch(e){}
 mergeWeekly(WEEKLY_DEFAULT);
 try{mergeWeekly(JSON.parse(localStorage.getItem("carry-weekly")||"null"))}catch(e){}
 buildQ();
@@ -1673,7 +1676,7 @@ if(/access_token=|error_code=/.test(location.hash))authFromHash();else cloudSync
 try{const gq=new URLSearchParams(location.search).get("go");if(gq){history.replaceState(null,"",location.pathname);setTimeout(()=>{if(gq==="review"){go("review");if(due().length)startReview()}else if(gq==="mock"){go("exos");mkIntro()}else if(gq==="search")openSearch();else if(gq==="plbo"){go("exos");openPanel("Paper LBO","",false);plStart()}else if(["cours","exos","me"].includes(gq))go(gq)},450)}}catch(e){}document.addEventListener("visibilitychange",()=>{if(!document.hidden)cloudSync();else if(SY.tm){clearTimeout(SY.tm);cloudSync()}});window.addEventListener("online",()=>cloudSync());
 /* mise à jour hebdomadaire : weekly.json à côté de l'app */
 try{if(location.protocol.startsWith("http"))fetch("weekly.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(w=>{if(!w||!w.date||(WEEK&&WEEK.date>=w.date))return;try{localStorage.setItem("carry-weekly",JSON.stringify(w))}catch(e){}mergeWeekly(w);buildQ();renderToday();refresh()}).catch(()=>{})}catch(e){}
-try{if(location.protocol.startsWith("http"))fetch("lessons.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||(LES.version===d.version&&LES.lessons.length===(d.lessons||[]).length))return;if(setLessons(d)){try{localStorage.setItem("carry-lessons",JSON.stringify(d))}catch(e){}buildQ();if(!$("panel").classList.contains("on"))renderToday();refresh()}}).catch(()=>{})}catch(e){}
+try{if(location.protocol.startsWith("http"))fetch("lessons.json?d="+dkey(),{cache:"no-store"}).then(r=>r.ok?r.json():null).then(d=>{if(!d||(LES.version===d.version&&LES.lessons.length===(d.lessons||[]).length))return;if(setLessons(d)){lesStore(d);buildQ();if(!$("panel").classList.contains("on"))renderToday();refresh()}}).catch(()=>{})}catch(e){}
 try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{r.update();document.addEventListener("visibilitychange",()=>{if(!document.hidden)r.update().catch(()=>{})})}).catch(()=>{})}catch(e){}
 }
 </script>
