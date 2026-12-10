@@ -25,5 +25,51 @@
    "type": "image/png",
    "purpose": "maskable"
   }
+ ],
+ "shortcuts": [
+  {
+   "name": "Réviser",
+   "short_name": "Réviser",
+   "url": "./?go=review",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Entretien blanc",
+   "short_name": "Entretien blanc",
+   "url": "./?go=mock",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Rechercher",
+   "short_name": "Rechercher",
+   "url": "./?go=search",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Paper LBO",
+   "short_name": "Paper LBO",
+   "url": "./?go=plbo",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  }
  ]
 }
