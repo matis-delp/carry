@@ -28,7 +28,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Pitch « parle-moi d'un deal » chronométré avec enregistrement (10/12/2026)
 - [x] Écran Nouveautés après chaque grosse mise à jour (10/12/2026)
 - [x] Formulaire : 30 formules en cartes à retourner, en révision espacée (10/12/2026)
-- [ ] Questions techniques en anglais (entretiens à Londres)
+- [x] Questions techniques en anglais (entretiens à Londres) (10/12/2026)
 - [ ] Objectif quotidien réglable avec anneau de progression
 - [ ] Sauvegarde de la progression dans un fichier (export / import)
 - [ ] Reprendre une leçon là où on l'a laissée
