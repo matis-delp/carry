@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10c",
+ "version": "2026-12-10d",
  "modules": [
   {
    "id": "compta",
@@ -24,6 +24,12 @@
    "n": "Fonds & industrie",
    "d": "GP et LP, frais et carried interest, waterfall, performance des fonds",
    "col": "#7c3aed"
+  },
+  {
+   "id": "ma",
+   "n": "M&A",
+   "d": "Process de cession, due diligences, SPA, synergies et offres publiques",
+   "col": "#be185d"
   }
  ],
  "lessons": [
@@ -10626,6 +10632,1076 @@
      ],
      "a": 1,
      "e": "La ligne de souscription est garantie par les engagements des LP ; le NAV financing par la valeur du portefeuille."
+    }
+   ]
+  },
+  {
+   "id": "ma-1",
+   "module": "ma",
+   "n": 1,
+   "titre": "Le process de cession",
+   "sous": "Du mandat au closing : comment une banque d'affaires organise la vente d'une société, étape par étape.",
+   "duree": 18,
+   "niveau": 1,
+   "objectifs": [
+    "Décrire les étapes d'un process d'enchères et leur calendrier",
+    "Connaître les documents clés : teaser, NDA, mémorandum, data room, VDD",
+    "Comparer des offres au-delà du prix affiché",
+    "Connaître les spécificités françaises du calendrier de cession"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi organiser un process",
+     "b": [
+      "Quand un actionnaire veut vendre sa société, il peut négocier directement avec un acheteur (vente de gré à gré) ou organiser une mise en concurrence. Pour une société de taille significative, la seconde option est la norme : une **banque d'affaires** (ou un boutique M&A) est mandatée pour organiser un **process d'enchères**.",
+      "L'objectif : obtenir le meilleur prix et les meilleures conditions, dans un calendrier maîtrisé, en préservant la confidentialité et la marche de l'entreprise. La concurrence entre acheteurs, industriels et fonds, est le principal levier du vendeur.",
+      {
+       "ul": [
+        "**Enchère large** : plusieurs dizaines d'acheteurs contactés, pour maximiser la concurrence.",
+        "**Enchère restreinte** : quelques acheteurs ciblés, pour limiter les fuites et le temps passé par le management.",
+        "**Négociation exclusive** : un seul acheteur, quand un candidat évident se présente ou pour aller vite."
+       ]
+      },
+      {
+       "note": "En stage M&A côté vendeur (sell-side), tu prépares les documents, tiens la liste des acheteurs, gères la data room et analyses les offres. Côté acheteur (buy-side), tu construis le modèle de valorisation et prépares l'offre."
+      }
+     ]
+    },
+    {
+     "h": "Étape 1 : la préparation",
+     "b": [
+      "Avant de contacter qui que ce soit, la banque passe plusieurs semaines avec le vendeur et le management.",
+      {
+       "ul": [
+        "**Mandat** : la lettre de mission fixe la rémunération de la banque, souvent une commission de succès en pourcentage de la valeur, parfois avec une prime au-delà d'un seuil de prix (ratchet), et un forfait mensuel (retainer).",
+        "**Business plan** : le management prépare un plan à 3-5 ans, que la banque challenge pour qu'il soit ambitieux mais défendable.",
+        "**Vendor due diligence** (VDD) : le vendeur commande des rapports financiers, juridiques, fiscaux, parfois stratégiques et ESG, qui seront partagés avec les acheteurs.",
+        "**Liste des acheteurs** (long list) : industriels du secteur, fonds de private equity, family offices, classés par probabilité d'intérêt et capacité à payer.",
+        "**Documents marketing** : teaser, mémorandum d'information, présentation du management."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la commission de la banque",
+        "l": [
+         "Mandat : 1,5 % de la valeur d'entreprise, plus 5 % de l'excédent au-delà de 280 M€.",
+         "La société est vendue pour une valeur d'entreprise de 300 M€.",
+         "Commission de base : 1,5 % × 300 = 4,5 M€. Ratchet : 5 % × (300 − 280) = 1,0 M€.",
+         "Total : 5,5 M€. Le ratchet incite la banque à aller chercher le prix le plus haut."
+        ]
+       }
+      },
+      {
+       "warn": "Un business plan trop optimiste peut se retourner contre le vendeur : les acheteurs le décotent, la due diligence le contredit, et la crédibilité du management en sort affaiblie au moment de négocier."
+      }
+     ]
+    },
+    {
+     "h": "Étape 2 : le premier tour",
+     "b": [
+      "La banque contacte les acheteurs avec un **teaser** : une à deux pages anonymes décrivant l'activité, les chiffres clés et la raison de la vente. Les candidats intéressés signent un **accord de confidentialité** (NDA) pour recevoir le **mémorandum d'information** (information memorandum, IM ou CIM) : une présentation détaillée de la société, de son marché, de ses résultats et de son plan.",
+      "Après trois à six semaines, les acheteurs remettent une **offre indicative** (non binding offer) : une fourchette de prix ou un prix, la structure envisagée, le financement, les conditions et les due diligences qu'ils souhaitent mener.",
+      {
+       "def": [
+        "Process letter",
+        "Lettre envoyée par la banque qui fixe les règles du tour : date limite, contenu attendu de l'offre (prix sur une base sans trésorerie ni dette, financement, conditions, approbations internes nécessaires)."
+       ]
+      },
+      "La banque compare les offres et sélectionne une **short list** de trois à six candidats pour le second tour, en tenant compte du prix mais aussi de la crédibilité de chaque acheteur.",
+      {
+       "note": "Les offres sont presque toujours exprimées « cash free / debt free » : une valeur d'entreprise, de laquelle on déduira la dette nette réelle et un ajustement de BFR pour arriver au prix des titres."
+      }
+     ]
+    },
+    {
+     "h": "Étape 3 : le second tour",
+     "b": [
+      "Les candidats retenus accèdent à la **data room** (aujourd'hui virtuelle) qui contient des centaines ou des milliers de documents : contrats, comptes détaillés, informations sur le personnel, litiges, propriété intellectuelle. Ils reçoivent les rapports de VDD, rencontrent le management lors d'une présentation, visitent les sites, posent leurs questions par écrit (Q&A).",
+      "Ils mandatent leurs propres conseils pour compléter les VDD sur les points critiques, finalisent leur valorisation, sécurisent le financement auprès des banques ou des fonds de dette, et obtiennent l'accord de leurs comités internes.",
+      "Les acheteurs sont aussi évalués sur leur **capacité à exécuter** : un industriel qui a déjà réalisé des acquisitions comparables, ou un fonds qui connaît bien le secteur et a déjà sécurisé ses prêteurs, inspire davantage confiance. Le vendeur préfère souvent un acheteur un peu moins disant mais crédible, qui ira au bout dans les délais.",
+      "Le vendeur fournit un **projet de contrat de cession** (SPA) ; chaque candidat le renvoie annoté de ses demandes de modifications. À la date fixée, les candidats remettent une **offre ferme** (binding offer) : prix, SPA annoté, preuve du financement (lettres d'engagement des prêteurs), conditions suspensives limitées.",
+      {
+       "warn": "Une offre ferme « sous réserve de due diligence complémentaire » ou « sous réserve de financement » n'est pas vraiment ferme. Le vendeur la jugera moins attractive qu'une offre légèrement inférieure mais sans condition."
+      }
+     ]
+    },
+    {
+     "h": "Comparer les offres au-delà du prix",
+     "b": [
+      "La meilleure offre n'est pas toujours la plus élevée. La banque compare plusieurs critères :",
+      {
+       "ul": [
+        "**Le prix des titres réellement perçu** : la valeur d'entreprise moins la dette nette et les ajustements demandés par l'acheteur (éléments assimilés à de la dette, BFR normatif).",
+        "**La part différée ou conditionnelle** : un earn-out ou un crédit vendeur valent moins qu'un paiement comptant.",
+        "**La certitude d'exécution** : financement engagé, peu de conditions suspensives, approbations de concurrence probables.",
+        "**Le SPA annoté** : niveau des garanties demandées, plafonds, durée, recours à une assurance W&I.",
+        "**Le calendrier** et le **projet pour l'entreprise et le management**, qui comptent pour un vendeur fondateur."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : deux offres à comparer",
+        "l": [
+         "Dette nette de la cible : 80 M€.",
+         "Offre A (industriel) : valeur d'entreprise 420 M€, dont 30 M€ d'earn-out payable dans deux ans si l'EBITDA dépasse un seuil ; autorisation de concurrence nécessaire, avec un risque réel.",
+         "Offre B (fonds) : valeur d'entreprise 400 M€, tout comptant, financement engagé, sans autre condition.",
+         "Prix des titres : A = 420 − 80 = 340 M€, dont 310 M€ comptant ; B = 400 − 80 = 320 M€ comptant.",
+         "Si l'on estime l'earn-out à 50 % de chances et qu'on l'actualise, il vaut environ 12 M€ aujourd'hui : A vaut environ 322 M€, proche de B, mais avec un risque d'exécution bien plus élevé. Beaucoup de vendeurs choisiraient B, ou utiliseraient B pour faire monter A."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Étape 4 : de la signature au closing",
+     "b": [
+      "Le vendeur retient un acheteur et lui accorde parfois une courte **exclusivité** pour finaliser le contrat. Vient ensuite la **signature** (signing) du SPA, puis la **réalisation** (closing), une fois levées les conditions suspensives : autorisations de concurrence, contrôle des investissements étrangers, accords de tiers.",
+      {
+       "table": {
+        "cols": [
+         "Étape",
+         "Durée indicative"
+        ],
+        "rows": [
+         [
+          "Préparation (mandat, VDD, documents)",
+          "1 à 3 mois"
+         ],
+         [
+          "Premier tour (teaser, NDA, mémorandum, offres indicatives)",
+          "4 à 6 semaines"
+         ],
+         [
+          "Second tour (data room, management, offres fermes)",
+          "6 à 8 semaines"
+         ],
+         [
+          "Négociation et signature",
+          "2 à 4 semaines"
+         ],
+         [
+          "Signature à closing (conditions suspensives)",
+          "De quelques semaines à plus de 6 mois"
+         ]
+        ]
+       }
+      },
+      "Au closing, l'acheteur paie le prix, les titres sont transférés, la dette de la cible est souvent remboursée et remplacée par le nouveau financement. Selon le mécanisme de prix (locked box ou completion accounts, voir la leçon sur le SPA), un ajustement peut intervenir quelques semaines plus tard.",
+      {
+       "note": "Le délai entre signature et closing est une période à risque : l'acheteur s'est engagé mais ne contrôle pas encore la société. Le SPA encadre la gestion de la cible pendant cette période (pas de décision exceptionnelle sans accord de l'acheteur)."
+      }
+     ]
+    },
+    {
+     "h": "Qui fait quoi, et ce qui fait dérailler un process",
+     "b": [
+      "Un process mobilise de nombreux intervenants, que la banque coordonne :",
+      {
+       "table": {
+        "cols": [
+         "Intervenant",
+         "Rôle"
+        ],
+        "rows": [
+         [
+          "Banque d'affaires",
+          "Stratégie de vente, documents, contact des acheteurs, négociation, coordination du calendrier"
+         ],
+         [
+          "Avocats du vendeur",
+          "Data room juridique, VDD juridique, rédaction et négociation du SPA"
+         ],
+         [
+          "Auditeurs (transaction services)",
+          "VDD financière : EBITDA normatif, BFR, dette nette"
+         ],
+         [
+          "Management de la cible",
+          "Business plan, présentation aux acheteurs, réponses aux questions, tout en continuant à diriger la société"
+         ],
+         [
+          "Conseils des acheteurs",
+          "Due diligences complémentaires, financement, annotation du SPA"
+         ]
+        ]
+       }
+      },
+      "Les causes d'échec les plus fréquentes sont connues, et une bonne préparation permet de les éviter :",
+      {
+       "ul": [
+        "**Des résultats qui décrochent pendant le process** : si le trimestre en cours rate le budget, les acheteurs baissent leur prix ou se retirent. D'où l'importance d'un business plan prudent pour l'année en cours.",
+        "**Une mauvaise surprise en due diligence** : litige, client perdu, problème fiscal. Mieux vaut l'avoir identifié et expliqué dans la VDD.",
+        "**Un écart de prix trop grand** entre les attentes du vendeur et les offres : le vendeur peut préférer retirer la société du marché.",
+        "**Un financement qui se dérobe**, quand les marchés de la dette se ferment brutalement.",
+        "**Une fuite dans la presse** qui inquiète clients, salariés ou concurrents."
+       ]
+      },
+      {
+       "note": "Quand un process échoue, la société est dite « brûlée » pour un temps : les acheteurs se souviennent qu'elle n'a pas trouvé preneur, et il faut souvent attendre un ou deux ans, avec de meilleurs résultats, pour relancer une vente."
+      }
+     ]
+    },
+    {
+     "h": "Les spécificités françaises",
+     "b": [
+      "Le droit français ajoute deux étapes au calendrier, liées à l'information et à la consultation des salariés.",
+      {
+       "ul": [
+        "**La consultation du CSE** : dans les entreprises qui ont un comité social et économique, celui-ci doit être informé et consulté sur le projet de cession avant que la décision soit prise. Comme on ne peut pas signer avant cette consultation, l'acheteur signe d'abord une **promesse d'achat** (put option) : un engagement irrévocable d'acheter aux conditions convenues, que le vendeur pourra exercer après la consultation. Le SPA est signé ensuite.",
+        "**L'information préalable des salariés** dans les PME : depuis la loi Hamon de 2014, les entreprises de moins de 250 salariés doivent, sauf exceptions, informer leurs salariés d'un projet de cession pour leur permettre de présenter une offre."
+       ]
+      },
+      {
+       "warn": "Oublier ces étapes dans un calendrier français est une erreur classique en entretien. Cite la promesse d'achat et la consultation du CSE : c'est un marqueur de connaissance du marché français."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "À la question « décris-moi un process de cession », structure ta réponse en quatre temps : préparation (mandat, VDD, documents), premier tour (teaser, NDA, mémorandum, offres indicatives, short list), second tour (data room, management, SPA annoté, offres fermes), puis signature et closing, avec la promesse d'achat en France. Ajoute que le choix final ne dépend pas seulement du prix : certitude du financement, conditions, garanties et calendrier comptent autant.",
+      {
+       "note": "Si tu as fait un stage, prépare un exemple concret et anonymisé de tâche sur un process : construction de la long list, mise à jour de la data room, analyse comparative des offres. C'est ce que les recruteurs veulent entendre."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Un process d'enchères met plusieurs acheteurs en concurrence pour obtenir le meilleur prix et les meilleures conditions.",
+    "Préparation : mandat (commission de succès, ratchet), business plan, VDD, long list, documents marketing.",
+    "Premier tour : teaser, NDA, mémorandum, offres indicatives sur une base cash free / debt free, short list.",
+    "Second tour : data room, management, due diligences, SPA annoté, offres fermes financées.",
+    "On compare les offres sur le prix des titres comptant, la part conditionnelle, la certitude d'exécution et le SPA.",
+    "En France : consultation du CSE, d'où une promesse d'achat avant le SPA ; information préalable des salariés dans les PME."
+   ],
+   "entretien": [
+    {
+     "q": "Décris-moi les étapes d'un process de cession.",
+     "r": "La banque prépare d'abord le dossier avec le vendeur : business plan, vendor due diligence, liste d'acheteurs, teaser et mémorandum. Au premier tour, les acheteurs signent un NDA, reçoivent le mémorandum et remettent des offres indicatives ; on retient une short list. Au second tour, ils accèdent à la data room et au management, font leurs due diligences, annotent le SPA et remettent des offres fermes financées. Le vendeur choisit, on signe, en France souvent via une promesse d'achat pour consulter le CSE, puis on réalise le closing après les autorisations."
+    },
+    {
+     "q": "Deux offres : 420 M€ avec un earn-out et une condition de concurrence, 400 M€ tout comptant sans condition. Laquelle choisis-tu ?",
+     "r": "Je compare le prix des titres réellement certain. L'earn-out vaut moins que sa valeur faciale, car il est incertain et différé, et la condition de concurrence crée un risque que l'opération n'aboutisse pas. Si, après probabilité et actualisation, l'offre la plus haute ne vaut guère plus que l'offre comptant, je privilégie la certitude, ou j'utilise l'offre comptant pour faire améliorer l'autre."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Mandat : commission de 1,25 % de la valeur d'entreprise. La société est vendue 480 M€. Quelle est la commission (en M€) ?",
+     "r": 6,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "1,25 % × 480 = 6,0 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même mandat, plus un ratchet de 4 % au-delà de 450 M€. Quelle est la commission totale (en M€, une décimale) ?",
+     "r": 7.2,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "6,0 + 4 % × (480 − 450) = 6,0 + 1,2 = 7,2 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel document un acheteur doit-il signer avant de recevoir le mémorandum d'information ?",
+     "o": [
+      "Le SPA",
+      "Un accord de confidentialité (NDA)",
+      "La lettre de mandat",
+      "La promesse d'achat"
+     ],
+     "a": 1,
+     "e": "Le NDA protège les informations confidentielles transmises dans le mémorandum."
+    },
+    {
+     "t": "qcm",
+     "q": "Que signifie une offre exprimée « cash free / debt free » ?",
+     "o": [
+      "L'acheteur paie sans recourir à la dette",
+      "La valeur d'entreprise s'entend hors trésorerie et dette : on ajustera ensuite de la dette nette réelle",
+      "Le vendeur doit rembourser toutes ses dettes avant la signature",
+      "L'offre n'inclut aucun earn-out"
+     ],
+     "a": 1,
+     "e": "On raisonne sur la valeur d'entreprise ; le prix des titres s'obtient en déduisant la dette nette constatée et les ajustements prévus."
+    },
+    {
+     "t": "num",
+     "q": "Offre à 350 M€ de valeur d'entreprise ; dette nette 90 M€ ; éléments assimilés à de la dette retenus par l'acheteur 15 M€. Quel prix des titres (en M€) ?",
+     "r": 245,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "350 − 90 − 15 = 245 M€."
+    },
+    {
+     "t": "num",
+     "q": "Un earn-out de 40 M€ sera payé dans 2 ans avec 50 % de probabilité. Actualisé à 10 %, que vaut-il aujourd'hui (en M€, une décimale) ?",
+     "r": 16.5,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "40 × 50 % / 1,1² = 20 / 1,21 ≈ 16,5 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi signe-t-on souvent une promesse d'achat avant le SPA en France ?",
+     "o": [
+      "Pour éviter de payer des droits d'enregistrement",
+      "Pour permettre la consultation du CSE avant l'engagement définitif du vendeur",
+      "Parce que le SPA est interdit en droit français",
+      "Pour réduire le prix"
+     ],
+     "a": 1,
+     "e": "Le CSE doit être consulté avant la décision ; l'acheteur s'engage irrévocablement par la promesse, que le vendeur exerce après la consultation."
+    },
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces offres fermes est la plus fragile pour le vendeur ?",
+     "o": [
+      "Prix légèrement inférieur, financement engagé, sans condition",
+      "Prix plus élevé, mais « sous réserve de financement »",
+      "Prix identique, avec assurance W&I",
+      "Prix identique, avec un SPA peu annoté"
+     ],
+     "a": 1,
+     "e": "Une offre conditionnée au financement peut ne jamais se réaliser : elle vaut moins qu'une offre un peu plus basse mais certaine."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : offre A, 300 M€ comptant ; offre B, 280 M€ comptant plus un earn-out de 40 M€ dans 3 ans, probabilité 60 %, actualisé à 12 %. Que vaut l'offre B aujourd'hui (en M€, une décimale) ?",
+     "r": 297.1,
+     "tol": 0.2,
+     "u": "M€",
+     "e": "Earn-out : 40 × 60 % / 1,12³ = 24 / 1,405 ≈ 17,1 M€. B ≈ 280 + 17,1 = 297,1 M€, légèrement sous A, avec plus d'incertitude."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l'intérêt principal d'une vendor due diligence pour le vendeur ?",
+     "o": [
+      "Remplacer le SPA",
+      "Accélérer le process et maîtriser la présentation des sujets sensibles",
+      "Garantir le prix",
+      "Éviter la consultation du CSE"
+     ],
+     "a": 1,
+     "e": "Les rapports de VDD, partagés avec tous les acheteurs, réduisent le temps de due diligence et permettent au vendeur d'identifier et de présenter lui-même les points délicats."
+    }
+   ]
+  },
+  {
+   "id": "ma-2",
+   "module": "ma",
+   "n": 2,
+   "titre": "Les due diligences",
+   "sous": "Financière, juridique, fiscale, commerciale, ESG : ce que chaque audit doit révéler, et comment ses conclusions changent le prix et le contrat.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Connaître le contenu d'une due diligence financière : EBITDA, dette nette, BFR normatif",
+    "Savoir calculer un BFR normatif et lister les éléments assimilés à de la dette",
+    "Identifier les points clés des due diligences juridique, fiscale, commerciale et ESG",
+    "Traduire un constat de due diligence en prix, garantie ou condition"
+   ],
+   "sections": [
+    {
+     "h": "À quoi sert une due diligence",
+     "b": [
+      "La **due diligence** est l'examen approfondi d'une société avant de l'acheter. L'acheteur cherche à confirmer ce qu'on lui a présenté, à identifier les risques et à préparer l'après-acquisition. Dans un process d'enchères, le vendeur fournit souvent des rapports de **vendor due diligence** (VDD) ; l'acheteur les lit, les challenge, et mandate ses propres conseils sur les points critiques.",
+      "Chaque constat finit dans l'une de ces cases :",
+      {
+       "ul": [
+        "**Le prix** : un EBITDA normatif plus bas, des éléments de dette supplémentaires, un BFR normatif plus élevé.",
+        "**Le contrat** : une garantie spécifique, un séquestre, une condition suspensive, une déclaration du vendeur.",
+        "**Le plan post-acquisition** : un chantier du plan de 100 jours (conformité, systèmes, recrutements).",
+        "**La décision** : dans les cas graves, renoncer à l'opération."
+       ]
+      },
+      {
+       "note": "Une due diligence utile n'est pas un inventaire : elle répond aux questions posées par la thèse d'investissement et chiffre l'impact de chaque problème. C'est ce que tu fais en synthétisant les rapports pour ton équipe."
+      }
+     ]
+    },
+    {
+     "h": "La due diligence financière : l'EBITDA",
+     "b": [
+      "Réalisée par des cabinets d'audit (équipes de transaction services), la due diligence financière commence par la **qualité des résultats** (quality of earnings) : passer de l'EBITDA publié à un EBITDA **normatif**, récurrent, sur lequel on peut appliquer un multiple.",
+      {
+       "ul": [
+        "Éléments non récurrents : coûts de restructuration, litige terminé, frais de la vente.",
+        "Normalisation : rémunération du dirigeant, loyers payés à l'actionnaire hors marché, prestations intra-groupe.",
+        "Effet année pleine : acquisition, hausse de prix ou nouveau contrat en cours d'année.",
+        "Retraitements comptables : changements de méthode, coûts capitalisés, IFRS 16."
+       ]
+      },
+      "Elle analyse aussi la dynamique : décomposition de la croissance (prix, volumes, périmètre), marges par activité ou par client, saisonnalité, et **conversion de l'EBITDA en cash**.",
+      {
+       "warn": "Un EBITDA ajusté qui s'éloigne chaque année davantage de l'EBITDA publié est un signal d'alerte : soit les « exceptionnels » sont récurrents, soit la société présente ses chiffres de façon trop favorable."
+      }
+     ]
+    },
+    {
+     "h": "La dette nette et les éléments assimilés",
+     "b": [
+      "Comme le prix est fixé sur une base sans trésorerie ni dette, chaque élément classé en dette réduit le prix des titres d'euro pour euro. La due diligence financière dresse donc la liste complète de la **dette nette** et des **éléments assimilés à de la dette** (debt-like items).",
+      {
+       "table": {
+        "cols": [
+         "Catégorie",
+         "Exemples"
+        ],
+        "rows": [
+         [
+          "Dette financière",
+          "Emprunts bancaires, obligations, crédit-bail, découverts, intérêts courus"
+         ],
+         [
+          "Trésorerie (à déduire)",
+          "Disponibilités, en excluant la trésorerie bloquée ou nécessaire au fonctionnement"
+         ],
+         [
+          "Éléments assimilés",
+          "Dividendes votés non payés, impôts dus sur des exercices passés, engagements de retraite non financés, compléments de prix d'acquisitions passées, provisions pour litiges probables, dettes fournisseurs très anciennes"
+         ],
+         [
+          "Points de débat",
+          "Dette locative IFRS 16, subventions remboursables, participation des salariés, produits constatés d'avance importants"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la dette nette « ajustée »",
+        "l": [
+         "Dette bancaire 140 M€ ; trésorerie 30 M€, dont 5 M€ bloqués en garantie → trésorerie disponible 25 M€.",
+         "Dette nette comptable apparente : 140 − 30 = 110 M€.",
+         "Ajustements : trésorerie bloquée +5 M€ ; dividende voté non versé +6 M€ ; retraites non financées +9 M€ ; complément de prix dû sur une acquisition +4 M€.",
+         "Dette nette ajustée : 110 + 5 + 6 + 9 + 4 = 134 M€.",
+         "À valeur d'entreprise égale, le prix des titres baisse de 24 M€ par rapport à la vision comptable."
+        ]
+       }
+      },
+      {
+       "note": "La trésorerie aussi se discute : une société qui a besoin d'un minimum de cash pour fonctionner (caisses des magasins, cash dans des pays où il est difficile de le rapatrier) ne peut pas en déduire la totalité."
+      }
+     ]
+    },
+    {
+     "h": "Le BFR normatif",
+     "b": [
+      "Le BFR varie au fil de l'année (saisonnalité) et peut être manipulé avant la vente : le vendeur qui retarde ses paiements fournisseurs ou accélère ses encaissements clients fait apparaître plus de cash, donc moins de dette nette. Pour neutraliser cet effet, on définit un **BFR normatif** (peg), le niveau « normal » que la société doit livrer au closing.",
+      {
+       "formule": "BFR normatif ≈ moyenne des 12 derniers BFR mensuels, retraitée des éléments exceptionnels"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : calculer un peg",
+        "l": [
+         "BFR mensuel sur 12 mois (M€) : 52, 55, 61, 64, 58, 50, 47, 49, 53, 57, 60, 54.",
+         "Somme : 660 M€ ; moyenne : 660 / 12 = 55 M€. C'est le BFR normatif.",
+         "Si le BFR au closing n'est que de 47 M€ (au creux de la saisonnalité, ou parce que le vendeur a tiré sur les fournisseurs), le prix baisse de 55 − 47 = 8 M€.",
+         "À l'inverse, un BFR de 60 M€ au closing augmenterait le prix de 5 M€."
+        ]
+       }
+      },
+      {
+       "warn": "Une entreprise en forte croissance a un BFR qui augmente mécaniquement : une moyenne des 12 derniers mois sous-estime le niveau normal au closing. L'acheteur cherchera à ajuster le peg à la hausse, le vendeur à la baisse."
+      }
+     ]
+    },
+    {
+     "h": "Juridique, social et conformité",
+     "b": [
+      "La due diligence juridique, menée par des avocats, vérifie que la société est bien ce qu'elle prétend être et qu'aucun risque juridique majeur ne menace sa valeur.",
+      {
+       "ul": [
+        "**Corporate** : propriété des titres, pactes d'actionnaires, filiales, pouvoirs.",
+        "**Contrats clés** : clients, fournisseurs, partenaires ; durée, conditions de résiliation, exclusivités, et surtout les **clauses de changement de contrôle**, qui permettent à la contrepartie de sortir si l'actionnaire change.",
+        "**Propriété intellectuelle** : marques, brevets, logiciels ; appartiennent-ils bien à la société ?",
+        "**Litiges** en cours ou probables, et leur provisionnement.",
+        "**Social** : contrats de travail, accords collectifs, contentieux prud'homaux, rémunérations et indemnités des dirigeants.",
+        "**Conformité** : anticorruption (en France, la loi Sapin II impose un programme aux grandes entreprises), sanctions internationales, protection des données personnelles (RGPD), réglementation sectorielle."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : un contrat clé avec changement de contrôle",
+        "l": [
+         "Un client représente 25 % du chiffre d'affaires ; son contrat prévoit une faculté de résiliation en cas de changement d'actionnaire.",
+         "Risque : perdre un quart de l'activité au lendemain du closing.",
+         "Traitements possibles : obtenir un accord écrit du client avant la signature (waiver), en faire une condition suspensive, ou intégrer le risque dans le prix et l'earn-out."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Fiscal, commercial, ESG et technologies",
+     "b": [
+      "**Due diligence fiscale.** Elle identifie les risques sur les exercices non prescrits (impôt sur les sociétés, TVA, prix de transfert, charges sociales), vérifie l'utilisation des déficits reportables, et prépare la **structure d'acquisition** : holding de reprise, intégration fiscale, déductibilité des intérêts.",
+      "**Due diligence commerciale ou stratégique.** Un cabinet de conseil valide la taille et la croissance du marché, la position concurrentielle, la satisfaction et la fidélité des clients (souvent par des entretiens avec des clients et des concurrents), et la crédibilité du business plan. Pour les modèles récurrents, l'analyse par **cohortes** de clients est centrale.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une analyse de cohorte",
+        "l": [
+         "Les clients acquis en 2022 généraient 10 M€ de revenus récurrents fin 2022.",
+         "Fin 2023, ces mêmes clients génèrent 10,8 M€ ; fin 2024, 11,5 M€.",
+         "Rétention nette : 108 % la première année, 106 % la deuxième (11,5 / 10,8).",
+         "Lecture : les clients restent et achètent davantage ; la croissance future est moins dépendante des nouveaux clients."
+        ]
+       }
+      },
+      "**Due diligence ESG.** Risques environnementaux (pollution des sites, émissions, exposition au climat), sociaux (sécurité, conditions de travail chez les fournisseurs), et de gouvernance. Elle est devenue systématique chez les fonds, sous la pression des LP et de la réglementation européenne.",
+      "**Technologies et cybersécurité.** Fiabilité et évolutivité des systèmes, dette technique, sécurité. Une faille de cybersécurité découverte après l'acquisition peut coûter très cher.",
+      {
+       "note": "Pour les opérations soumises à autorisation, une analyse de **concurrence** et de **contrôle des investissements étrangers** évalue la probabilité et les délais d'obtention des autorisations, qui conditionnent le calendrier."
+      }
+     ]
+    },
+    {
+     "h": "Organiser une due diligence en quelques semaines",
+     "b": [
+      "Au second tour d'un process, l'acheteur dispose souvent de six à huit semaines pour tout vérifier. L'organisation est donc aussi importante que l'expertise.",
+      {
+       "ol": [
+        "**Cadrage** : à partir de la thèse d'investissement, l'équipe de deal liste les questions critiques et définit le périmètre de chaque conseil, avec un budget.",
+        "**Lecture de la data room et des VDD** : les conseils identifient les sujets déjà couverts et ceux à creuser.",
+        "**Questions-réponses** (Q&A) : les questions sont posées par écrit au vendeur via la data room, numérotées, priorisées ; les réponses sont suivies dans un tableau partagé.",
+        "**Rencontres** : présentation du management, sessions d'experts (finance, juridique, technique), visites de sites.",
+        "**Rapports** : d'abord un **red flag report**, court, qui liste les problèmes majeurs et leur impact, puis des rapports complets pour le financement et les assureurs.",
+        "**Synthèse** pour le comité d'investissement et pour la négociation du SPA."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : un red flag report en une page",
+        "l": [
+         "Risque 1 : contrat client à 25 % du chiffre d'affaires avec clause de changement de contrôle. Impact : critique. Proposition : accord préalable du client, condition suspensive.",
+         "Risque 2 : retraites non financées de 9 M€ non présentées par le vendeur. Impact : −9 M€ sur le prix. Proposition : éléments assimilés à de la dette.",
+         "Risque 3 : redressement fiscal probable de 4 M€ sur la TVA. Impact : −4 M€. Proposition : indemnité spécifique séquestrée.",
+         "Risque 4 : système de gestion obsolète. Impact : 3 M€ d'investissements sur deux ans. Proposition : budget dans le plan de 100 jours."
+        ]
+       }
+      },
+      "Le rôle de l'analyste est central dans cette phase : suivre les questions, lire les rapports, mettre à jour le modèle avec chaque constat, et préparer la synthèse. Un tableau de suivi des sujets ouverts, avec leur impact chiffré et leur traitement proposé, est souvent le document le plus utilisé de l'équipe.",
+      {
+       "warn": "Le coût des due diligences est élevé (souvent plusieurs centaines de milliers d'euros, voire davantage pour une grosse opération) et il est perdu si l'offre n'est pas retenue. C'est pourquoi les acheteurs concentrent leurs moyens sur les questions qui peuvent réellement changer leur décision ou leur prix."
+      }
+     ]
+    },
+    {
+     "h": "Du constat à la négociation",
+     "b": [
+      "La valeur d'une due diligence se mesure à sa traduction dans l'accord. Quelques exemples typiques :",
+      {
+       "table": {
+        "cols": [
+         "Constat",
+         "Traduction possible"
+        ],
+        "rows": [
+         [
+          "EBITDA normatif inférieur de 3 M€",
+          "Baisse de prix de 3 M€ × multiple"
+         ],
+         [
+          "Retraites non financées de 9 M€",
+          "Ajout aux éléments assimilés à de la dette"
+         ],
+         [
+          "Redressement fiscal probable de 4 M€",
+          "Indemnité spécifique du vendeur, éventuellement séquestrée"
+         ],
+         [
+          "Client clé avec changement de contrôle",
+          "Accord préalable du client ou condition suspensive"
+         ],
+         [
+          "Systèmes informatiques obsolètes",
+          "Budget dans le plan de 100 jours, éventuellement baisse de prix"
+         ],
+         [
+          "Litige majeur à l'issue incertaine",
+          "Garantie spécifique, séquestre, ou renonciation"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'impact cumulé sur le prix",
+        "l": [
+         "Offre initiale : 12x un EBITDA de 25 M€, soit 300 M€ de valeur d'entreprise ; dette nette présentée 60 M€ ; prix des titres 240 M€.",
+         "Due diligence : EBITDA normatif 24 M€ (−1 M€) ; éléments assimilés à de la dette +8 M€.",
+         "Nouvelle valeur d'entreprise : 12 × 24 = 288 M€ ; dette nette ajustée 68 M€.",
+         "Prix des titres : 288 − 68 = 220 M€, soit 20 M€ de moins que l'offre initiale.",
+         "Le vendeur contestera certains ajustements ; la négociation aboutit souvent entre les deux."
+        ]
+       }
+      },
+      "En entretien, on te demandera souvent : « quelles due diligences ferais-tu sur cette société ? ». Réponds en partant des risques propres au cas (concentration client, réglementation, cycle, technologie), pas par une liste générique, et dis comment chaque constat changerait ton offre."
+     ]
+    }
+   ],
+   "retenir": [
+    "Chaque constat de due diligence se traduit en prix, en clause du contrat, en chantier post-acquisition, ou en renonciation.",
+    "Due diligence financière : EBITDA normatif, dette nette et éléments assimilés, BFR normatif, conversion en cash.",
+    "Éléments assimilés à de la dette : dividendes votés, impôts passés, retraites non financées, compléments de prix, litiges probables.",
+    "BFR normatif : souvent la moyenne des 12 derniers mois ; un écart au closing ajuste le prix.",
+    "Juridique : contrats clés et changement de contrôle, propriété intellectuelle, litiges, social, conformité (Sapin II, RGPD).",
+    "Fiscal, commercial (cohortes, entretiens clients), ESG, technologie et cybersécurité complètent le tableau."
+   ],
+   "entretien": [
+    {
+     "q": "Que contient une due diligence financière ?",
+     "r": "Elle établit l'EBITDA normatif en retraitant les éléments non récurrents, les rémunérations hors marché et les effets de périmètre. Elle liste la dette nette et les éléments assimilés à de la dette, comme les dividendes votés, les impôts dus ou les retraites non financées. Elle fixe un BFR normatif, souvent la moyenne des douze derniers mois, et analyse la conversion de l'EBITDA en cash. Ces trois éléments déterminent le prix des titres."
+    },
+    {
+     "q": "Tu découvres qu'un client représentant 30 % du chiffre d'affaires peut résilier en cas de changement de contrôle. Que fais-tu ?",
+     "r": "C'est un risque majeur. Je chercherais d'abord à obtenir l'accord écrit du client avant la signature, ou à faire de cet accord une condition suspensive. À défaut, j'intégrerais le risque dans le prix, par exemple en réduisant le prix comptant et en ajoutant un earn-out lié au maintien du client. J'évaluerais aussi la relation : ancienneté, satisfaction, coût de changement pour le client."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "BFR mensuel sur 12 mois (M€) : 30, 32, 35, 38, 36, 33, 29, 27, 28, 31, 34, 31. Quel est le BFR normatif (moyenne, en M€) ?",
+     "r": 32,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Somme = 384 ; 384 / 12 = 32 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même société (peg de 32 M€), BFR au closing de 27 M€. De combien le prix des titres est-il ajusté (en M€, avec le signe) ?",
+     "r": -5,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "27 − 32 = −5 M€ : le BFR livré est inférieur à la normale, le prix baisse de 5 M€."
+    },
+    {
+     "t": "num",
+     "q": "Dette bancaire 90 M€, trésorerie 20 M€ (dont 4 M€ bloqués), dividende voté non payé 3 M€, retraites non financées 7 M€. Quelle est la dette nette ajustée (en M€) ?",
+     "r": 84,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Trésorerie disponible : 16 M€. Dette nette ajustée = 90 − 16 + 3 + 7 = 84 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Lequel de ces éléments est le plus souvent traité comme un élément assimilé à de la dette ?",
+     "o": [
+      "Les stocks",
+      "Un dividende voté mais non encore versé",
+      "Le chiffre d'affaires à venir",
+      "Les dettes fournisseurs courantes"
+     ],
+     "a": 1,
+     "e": "Le dividende voté est une sortie de cash certaine au profit de l'actionnaire vendeur : il réduit le prix comme une dette. Les dettes fournisseurs courantes font partie du BFR."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel risque une clause de changement de contrôle dans un contrat client fait-elle peser sur l'acheteur ?",
+     "o": [
+      "Une hausse d'impôt",
+      "La résiliation du contrat après le rachat",
+      "Une baisse du BFR",
+      "Une obligation d'introduction en bourse"
+     ],
+     "a": 1,
+     "e": "Le client peut résilier ou renégocier si l'actionnaire de contrôle change, ce qu'un LBO ou une acquisition provoque."
+    },
+    {
+     "t": "num",
+     "q": "Une cohorte de clients générait 8,0 M€ de revenus récurrents l'an dernier et 8,8 M€ cette année. Quelle est la rétention nette (en %) ?",
+     "r": 110,
+     "tol": 0.1,
+     "u": "%",
+     "e": "8,8 / 8,0 = 110 %."
+    },
+    {
+     "t": "num",
+     "q": "La due diligence ramène l'EBITDA normatif de 40 à 37 M€. Le multiple convenu est de 9x. De combien la valeur d'entreprise baisse-t-elle (en M€) ?",
+     "r": 27,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "3 × 9 = 27 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi la moyenne des 12 derniers mois peut-elle sous-estimer le BFR normal d'une société en forte croissance ?",
+     "o": [
+      "Parce que le BFR baisse toujours avec la croissance",
+      "Parce que le BFR augmente avec l'activité : le niveau au closing est structurellement plus haut que la moyenne passée",
+      "Parce que la saisonnalité disparaît",
+      "Parce que les stocks ne comptent pas"
+     ],
+     "a": 1,
+     "e": "Le BFR suit le chiffre d'affaires. Si l'activité croît vite, le BFR des derniers mois est plus élevé que celui du début de période : la moyenne est trop basse."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : offre à 11x un EBITDA de 30 M€ ; dette nette présentée 80 M€. Due diligence : EBITDA normatif 28 M€ et éléments assimilés à de la dette de 6 M€. Quel nouveau prix des titres (en M€) ?",
+     "r": 222,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "VE = 11 × 28 = 308 M€ ; dette nette ajustée = 86 M€ ; titres = 222 M€ (contre 250 M€ initialement)."
+    },
+    {
+     "t": "qcm",
+     "q": "Un redressement fiscal probable de 4 M€ est identifié. Quelle traduction contractuelle est la plus adaptée ?",
+     "o": [
+      "Une indemnité spécifique du vendeur, éventuellement séquestrée",
+      "Une clause de non-concurrence",
+      "Une hausse du BFR normatif",
+      "Une clause MAC"
+     ],
+     "a": 0,
+     "e": "Un risque identifié et chiffrable se traite par une indemnité spécifique (hors franchise et plafond généraux), souvent garantie par un séquestre, ou par une baisse de prix."
+    }
+   ]
+  },
+  {
+   "id": "ma-3",
+   "module": "ma",
+   "n": 3,
+   "titre": "Le SPA : prix, ajustements et garanties",
+   "sous": "Locked box ou completion accounts, earn-out, garantie d'actif et de passif, assurance W&I : ce qui se négocie après le prix affiché.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer un prix des titres avec la méthode des completion accounts",
+    "Comprendre la locked box, le leakage et le ticking fee",
+    "Structurer un earn-out et en mesurer les risques",
+    "Lire les seuils et plafonds d'une garantie d'actif et de passif, et le rôle de l'assurance W&I"
+   ],
+   "sections": [
+    {
+     "h": "Du prix affiché au prix payé",
+     "b": [
+      "Le **contrat de cession** (SPA, share purchase agreement) transforme une offre en engagement. Le prix affiché dans une offre est presque toujours une **valeur d'entreprise** sur une base « sans trésorerie ni dette » (cash free / debt free) et avec un **BFR normal**. Le SPA dit comment on passe de cette valeur au **prix des titres**, à quelle date, et qui supporte quels risques.",
+      {
+       "formule": "Prix des titres = valeur d'entreprise − dette nette − éléments assimilés à de la dette ± écart de BFR par rapport au niveau normatif"
+      },
+      "Retiens que chaque ligne de ce calcul est définie dans le contrat, avec des annexes souvent très détaillées : liste des comptes qui composent la dette nette, méthode de calcul du BFR, principes comptables à appliquer pour les comptes de clôture.",
+      "Deux grandes méthodes existent pour fixer ces éléments : les **completion accounts** (comptes de clôture), où l'on constate la dette nette et le BFR à la date du closing, et la **locked box**, où l'on fige le prix sur un bilan passé.",
+      {
+       "note": "Le choix de la méthode, les définitions de la dette nette et du BFR, et les garanties pèsent souvent plusieurs pourcents du prix. C'est là que les avocats et les équipes de deal passent l'essentiel de la négociation après l'offre ferme."
+      }
+     ]
+    },
+    {
+     "h": "Les completion accounts",
+     "b": [
+      "Avec les **completion accounts**, le SPA fixe la valeur d'entreprise, puis le prix des titres est ajusté après le closing en fonction de la dette nette et du BFR **réellement constatés au jour du closing**.",
+      {
+       "ol": [
+        "À la signature, on convient d'une valeur d'entreprise et d'un **BFR normatif** (peg), souvent la moyenne des 12 derniers mois pour lisser la saisonnalité.",
+        "Au closing, l'acheteur paie un prix provisoire, calculé avec une estimation de la dette nette et du BFR.",
+        "Dans les semaines suivantes, des comptes de clôture sont établis ; le prix définitif est calculé et l'écart est payé dans un sens ou dans l'autre.",
+        "Les désaccords sont tranchés par un expert indépendant, souvent un cabinet d'audit."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'ajustement de prix",
+        "l": [
+         "Valeur d'entreprise convenue : 500 M€. BFR normatif : 60 M€.",
+         "Estimation au closing : dette nette 120 M€, BFR 60 M€. Prix provisoire = 500 − 120 = 380 M€.",
+         "Comptes de clôture : dette nette réelle 128 M€, BFR réel 52 M€.",
+         "Prix définitif = 500 − 128 − (60 − 52) = 500 − 128 − 8 = 364 M€.",
+         "Le vendeur doit rembourser 380 − 364 = 16 M€ à l'acheteur."
+        ]
+       }
+      },
+      "La logique est intuitive : si le vendeur a laissé moins de BFR que la normale (en tardant à payer les fournisseurs, en encaissant vite les clients), il a « pris » du cash qui aurait dû rester dans l'entreprise ; le prix baisse d'autant.",
+      {
+       "warn": "La bataille porte souvent sur les définitions : une dette fiscale ancienne, un dividende voté non payé, une provision pour litige, une indemnité de départ sont-ils de la dette ou du BFR ? Chaque classement déplace le prix d'euro pour euro."
+      }
+     ]
+    },
+    {
+     "h": "La locked box",
+     "b": [
+      "Avec la **locked box**, le prix des titres est fixé à la signature sur la base d'un **bilan de référence** passé (locked box date), audité ou revu. Aucun ajustement n'est fait au closing. L'acheteur devient économiquement propriétaire depuis la date de référence : les profits générés depuis lui reviennent.",
+      "En contrepartie, le vendeur garantit qu'aucune valeur n'est sortie de la société vers lui depuis la date de référence : c'est l'interdiction du **leakage** (fuite de valeur). Les dividendes, frais refacturés par l'actionnaire, bonus exceptionnels liés à la vente, abandons de créances, sont interdits, sauf exceptions listées (permitted leakage, par exemple des salaires normaux du dirigeant actionnaire).",
+      {
+       "def": [
+        "Ticking fee",
+        "Somme que l'acheteur paie au vendeur pour la période entre la date de référence et le closing, puisque les profits de cette période lui reviennent. Souvent exprimée comme un taux annuel appliqué au prix des titres, ou comme un montant par jour."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : ticking fee et leakage",
+        "l": [
+         "Prix des titres fixé sur le bilan au 31 décembre : 400 M€. Closing le 30 avril, quatre mois plus tard.",
+         "Ticking fee de 6 % par an : 400 × 6 % × 4 / 12 = 8 M€, ajoutés au prix.",
+         "Après le closing, l'acheteur découvre que la société a payé en mars 3 M€ de frais de conseil au holding du vendeur, non prévus dans les exceptions.",
+         "C'est un leakage : le vendeur doit rembourser 3 M€ à l'acheteur, euro pour euro."
+        ]
+       }
+      },
+      {
+       "table": {
+        "cols": [
+         "",
+         "Completion accounts",
+         "Locked box"
+        ],
+        "rows": [
+         [
+          "Prix",
+          "Ajusté après le closing",
+          "Fixé à la signature"
+         ],
+         [
+          "Risque économique entre la date de référence et le closing",
+          "Vendeur",
+          "Acheteur (compensé par le ticking fee)"
+         ],
+         [
+          "Simplicité et certitude du prix",
+          "Faible : expertise possible",
+          "Forte"
+         ],
+         [
+          "Préférée par",
+          "Les acheteurs, surtout si l'activité est volatile",
+          "Les vendeurs, surtout les fonds qui veulent distribuer vite"
+         ],
+         [
+          "Protection clé",
+          "Définitions de dette nette et de BFR",
+          "Garantie de non-leakage et due diligence sur le bilan de référence"
+         ]
+        ]
+       }
+      },
+      {
+       "note": "En Europe, et en particulier dans les ventes par des fonds, la locked box est devenue très fréquente : le vendeur connaît son prix au centime et peut distribuer à ses LP sans attendre de comptes de clôture."
+      }
+     ]
+    },
+    {
+     "h": "L'earn-out et les autres paiements différés",
+     "b": [
+      "Quand acheteur et vendeur ne s'accordent pas sur le prix, souvent parce que le vendeur croit plus que l'acheteur au business plan, un **earn-out** (complément de prix) permet de combler l'écart : une partie du prix ne sera payée que si la société atteint des objectifs après le closing.",
+      {
+       "ul": [
+        "**Indicateur** : chiffre d'affaires (simple, difficile à manipuler), EBITDA (plus pertinent mais sensible aux décisions de l'acheteur), ou un jalon (autorisation réglementaire, signature d'un contrat).",
+        "**Durée** : souvent 1 à 3 ans.",
+        "**Formule** : tout ou rien, linéaire entre deux seuils, ou plafonnée.",
+        "**Protections du vendeur** : obligation pour l'acheteur de gérer la société normalement, accès aux comptes, interdiction de transférer l'activité."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un earn-out linéaire",
+        "l": [
+         "Earn-out : jusqu'à 30 M€ si l'EBITDA de l'année 2 atteint 50 M€ ; rien sous 40 M€ ; linéaire entre les deux.",
+         "L'EBITDA de l'année 2 atteint 46 M€.",
+         "Part atteinte : (46 − 40) / (50 − 40) = 60 %.",
+         "Earn-out payé : 60 % × 30 = 18 M€."
+        ]
+       }
+      },
+      {
+       "warn": "Les earn-outs sont une source fréquente de litiges : le vendeur reproche à l'acheteur des décisions qui ont réduit l'EBITDA (intégration, frais de groupe refacturés, investissements). Plus la définition est précise, moins le risque est grand."
+      },
+      "Autres paiements différés : le **crédit vendeur** (une partie du prix prêtée par le vendeur à l'acheteur, remboursée plus tard avec intérêts) et le **réinvestissement** du vendeur dans la nouvelle structure, fréquent dans les LBO avec des fondateurs."
+     ]
+    },
+    {
+     "h": "Garanties d'actif et de passif",
+     "b": [
+      "Le vendeur connaît la société mieux que l'acheteur. Par la **garantie d'actif et de passif** (GAP), ou par des **déclarations et garanties** (representations and warranties) assorties d'une indemnisation, il s'engage à indemniser l'acheteur si un passif antérieur au closing apparaît, ou si une déclaration s'avère fausse : redressement fiscal sur une année passée, litige non révélé, non-conformité.",
+      "La négociation porte sur des seuils et des plafonds :",
+      {
+       "ul": [
+        "**De minimis** : montant minimal d'une réclamation individuelle (en dessous, elle est ignorée).",
+        "**Franchise** ou **seuil de déclenchement** : montant cumulé à dépasser avant toute indemnisation ; avec une franchise, seul l'excédent est indemnisé ; avec un seuil, tout est indemnisé dès qu'il est franchi.",
+        "**Plafond** (cap) : montant maximal d'indemnisation, souvent un pourcentage du prix (par exemple 10 à 30 % en Europe, moins dans les ventes par des fonds).",
+        "**Durée** : souvent 18 à 36 mois, et jusqu'à la prescription pour les sujets fiscaux et sociaux.",
+        "**Garanties spécifiques** : indemnités dédiées à un risque identifié en due diligence (un litige connu, un risque fiscal précis), hors franchise et plafond général."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : appliquer franchise et plafond",
+        "l": [
+         "Prix : 200 M€. De minimis : 50 k€ par réclamation. Franchise (deductible) : 1 M€. Plafond : 10 % du prix, soit 20 M€.",
+         "L'acheteur réclame trois sinistres : 30 k€, 800 k€ et 1,5 M€.",
+         "Le sinistre de 30 k€ est sous le de minimis : écarté.",
+         "Total retenu : 0,8 + 1,5 = 2,3 M€, au-dessus de la franchise de 1 M€.",
+         "Indemnité : 2,3 − 1,0 = 1,3 M€ (avec un simple seuil de déclenchement, ce serait 2,3 M€). Le plafond de 20 M€ n'est pas atteint."
+        ]
+       }
+      },
+      {
+       "note": "Pour sécuriser son droit à indemnisation, l'acheteur peut demander un **séquestre** (une partie du prix bloquée) ou une garantie bancaire, surtout si le vendeur est une personne physique ou un fonds qui va distribuer le produit de la vente."
+      }
+     ]
+    },
+    {
+     "h": "L'assurance W&I",
+     "b": [
+      "Les fonds vendeurs veulent distribuer le produit de cession à leurs LP et ne pas garder de risque pendant des années. La solution s'est généralisée : l'**assurance de garantie de passif** (W&I insurance, warranty and indemnity). L'acheteur souscrit une police qui l'indemnise en cas de violation des déclarations du vendeur, à la place du vendeur.",
+      {
+       "ul": [
+        "Le vendeur ne donne qu'une garantie très limitée (parfois un euro symbolique, hors fraude) : sortie propre (clean exit).",
+        "La prime représente souvent environ 1 % du montant assuré, avec une franchise à la charge de l'acheteur.",
+        "L'assureur exclut les risques connus (identifiés en due diligence) et certains domaines (amendes, pollution, sous-provisionnement des retraites), qui doivent être traités par des indemnités spécifiques ou par le prix."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le coût d'une police W&I",
+        "l": [
+         "Prix de cession : 300 M€. Montant assuré : 10 % du prix, soit 30 M€.",
+         "Prime de 1,1 % du montant assuré : 0,33 M€, plus les taxes et frais de courtage.",
+         "Franchise (retention) : 0,5 % de la valeur d'entreprise, soit 1,5 M€, souvent à la charge de l'acheteur.",
+         "Pour le vendeur, c'est la possibilité de distribuer immédiatement 100 % du prix ; pour l'acheteur, un débiteur solvable en cas de problème."
+        ]
+       }
+      },
+      {
+       "warn": "Une police W&I ne couvre que ce que la due diligence n'a pas révélé. Un acheteur qui a découvert un risque pendant la due diligence doit le traiter dans le SPA (prix, indemnité spécifique), car l'assureur l'exclura."
+      }
+     ]
+    },
+    {
+     "h": "Les autres clauses essentielles",
+     "b": [
+      {
+       "ul": [
+        "**Conditions suspensives** : autorisations de concurrence, de contrôle des investissements étrangers, accords de tiers ; date butoir (long stop date) au-delà de laquelle chacun peut se retirer.",
+        "**Clause de changement défavorable significatif** (MAC) : permet à l'acheteur de ne pas réaliser l'opération en cas d'événement grave entre signature et closing ; rare et difficile à invoquer en pratique.",
+        "**Gestion intérimaire** : entre signature et closing, la société est gérée normalement, sans décision exceptionnelle sans accord de l'acheteur.",
+        "**Non-concurrence et non-sollicitation** du vendeur pendant quelques années.",
+        "**Indemnité de rupture** (break fee ou reverse break fee) si une partie fait échouer l'opération, par exemple faute d'autorisation de concurrence."
+       ]
+      },
+      "En entretien, retiens le message principal : le prix n'est qu'une partie de l'accord. La méthode de prix, les définitions, les garanties et les conditions déterminent combien le vendeur touche vraiment, quand, et quel risque il garde."
+     ]
+    }
+   ],
+   "retenir": [
+    "Prix des titres = VE − dette nette − éléments assimilés à de la dette ± écart de BFR au normatif.",
+    "Completion accounts : prix ajusté après le closing selon la dette nette et le BFR réels ; risque jusqu'au closing chez le vendeur.",
+    "Locked box : prix figé sur un bilan passé ; pas d'ajustement ; non-leakage garanti et ticking fee jusqu'au closing.",
+    "Earn-out : comble un désaccord de prix, mais source de litiges ; la définition de l'indicateur est clé.",
+    "GAP : de minimis, franchise ou seuil, plafond, durée, garanties spécifiques pour les risques connus.",
+    "W&I : l'assurance remplace la garantie du vendeur et permet une sortie propre, sauf risques connus et exclusions."
+   ],
+   "entretien": [
+    {
+     "q": "Locked box ou completion accounts : quelle différence, et qui préfère quoi ?",
+     "r": "En completion accounts, on fixe une valeur d'entreprise puis on ajuste le prix après le closing selon la dette nette et le BFR réellement constatés : l'acheteur est protégé, mais le prix final reste incertain. En locked box, le prix est figé sur un bilan de référence passé ; l'acheteur porte le risque économique depuis cette date, compensé par un ticking fee, et le vendeur garantit qu'aucune valeur n'est sortie. Les vendeurs, surtout les fonds, préfèrent la locked box pour la certitude du prix ; les acheteurs les completion accounts."
+    },
+    {
+     "q": "À quoi sert une assurance W&I ?",
+     "r": "Elle permet au vendeur de sortir sans garder de garantie : l'acheteur est indemnisé par l'assureur si une déclaration du vendeur se révèle fausse. Le vendeur, souvent un fonds, peut distribuer tout le prix à ses investisseurs. L'assureur exclut cependant les risques connus en due diligence et certains domaines, qui doivent être traités par le prix ou par une indemnité spécifique."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Valeur d'entreprise 250 M€, dette nette au closing 70 M€, BFR normatif 40 M€, BFR réel 44 M€. Quel est le prix des titres (en M€) ?",
+     "r": 184,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "250 − 70 + (44 − 40) = 184 M€ : un BFR supérieur à la normale augmente le prix."
+    },
+    {
+     "t": "num",
+     "q": "Prix provisoire payé au closing : 190 M€. Prix définitif après comptes de clôture : 184 M€. Combien le vendeur doit-il rembourser (en M€) ?",
+     "r": 6,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "190 − 184 = 6 M€."
+    },
+    {
+     "t": "num",
+     "q": "Locked box : prix des titres 300 M€, ticking fee de 5 % par an, closing 6 mois après la date de référence. Quel est le ticking fee (en M€, une décimale) ?",
+     "r": 7.5,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "300 × 5 % × 6 / 12 = 7,5 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Lequel de ces paiements est typiquement un leakage interdit en locked box ?",
+     "o": [
+      "Le salaire contractuel normal du directeur général",
+      "Un dividende versé au vendeur après la date de référence",
+      "Le paiement d'un fournisseur",
+      "Un investissement prévu au budget"
+     ],
+     "a": 1,
+     "e": "Un dividende fait sortir de la valeur vers le vendeur : c'est le cas typique de leakage, remboursable euro pour euro."
+    },
+    {
+     "t": "qcm",
+     "q": "Qui porte le risque économique entre la date de référence et le closing dans une locked box ?",
+     "o": [
+      "Le vendeur",
+      "L'acheteur",
+      "La banque conseil",
+      "L'assureur W&I"
+     ],
+     "a": 1,
+     "e": "L'acheteur est économiquement propriétaire depuis la date de référence : les profits comme les pertes lui reviennent, d'où le ticking fee."
+    },
+    {
+     "t": "num",
+     "q": "Earn-out : jusqu'à 20 M€ si le chiffre d'affaires de l'année 2 atteint 120 M€, rien sous 100 M€, linéaire entre les deux. Le chiffre d'affaires atteint 115 M€. Quel earn-out est payé (en M€) ?",
+     "r": 15,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "(115 − 100) / (120 − 100) = 75 % ; 75 % × 20 = 15 M€."
+    },
+    {
+     "t": "num",
+     "q": "GAP : de minimis 100 k€, franchise (deductible) 2 M€, plafond 15 M€. Réclamations : 80 k€, 1,2 M€ et 2,5 M€. Quelle indemnité (en M€, une décimale) ?",
+     "r": 1.7,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "80 k€ écarté (de minimis). Total retenu : 3,7 M€. Avec une franchise, seul l'excédent est indemnisé : 3,7 − 2,0 = 1,7 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mêmes réclamations, mais avec un seuil de déclenchement (tipping basket) de 2 M€ au lieu d'une franchise. Quelle indemnité (en M€, une décimale) ?",
+     "r": 3.7,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Le total retenu (3,7 M€) dépasse le seuil : tout est indemnisé dès le premier euro, soit 3,7 M€."
+    },
+    {
+     "t": "num",
+     "q": "Prix 400 M€, montant assuré W&I 10 % du prix, prime 1,2 % du montant assuré. Quelle prime (en M€, deux décimales) ?",
+     "r": 0.48,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Montant assuré : 40 M€ ; prime : 1,2 % × 40 = 0,48 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Un risque fiscal a été identifié en due diligence. Comment l'acheteur doit-il le traiter ?",
+     "o": [
+      "Compter sur l'assurance W&I",
+      "Le traiter dans le SPA par une indemnité spécifique ou par le prix",
+      "L'ignorer, il est sous le de minimis",
+      "Demander une clause MAC"
+     ],
+     "a": 1,
+     "e": "Les risques connus sont exclus des polices W&I et souvent de la garantie générale : il faut une indemnité spécifique, un séquestre ou une baisse de prix."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : VE 600 M€ ; dette nette réelle 150 M€ ; dividendes votés non versés 12 M€ et litige provisionné 8 M€ traités comme dette ; BFR normatif 90 M€, BFR réel 81 M€. Quel prix des titres (en M€) ?",
+     "r": 421,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "600 − 150 − 12 − 8 − (90 − 81) = 600 − 170 − 9 = 421 M€."
     }
    ]
   }

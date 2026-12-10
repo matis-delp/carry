@@ -114,9 +114,9 @@ Module fonds (#7c3aed) — Fonds & industrie
 - [ ] fonds-6 Le paysage du private equity en France (segments, acteurs, France Invest, fonds de place)
 
 Module ma (#be185d) — M&A
-- [ ] ma-1 Le process de cession (mandat, teaser, mémo d'information, offres indicatives et fermes, data room, VDD)
-- [ ] ma-2 Les due diligences (financière et quality of earnings, juridique, fiscale, stratégique, ESG)
-- [ ] ma-3 Le SPA : prix, locked box vs completion accounts, earn-out, garantie d'actif et de passif, W&I
+- [x] ma-1 Le process de cession (mandat, teaser, mémo d'information, offres indicatives et fermes, data room, VDD)
+- [x] ma-2 Les due diligences (financière et quality of earnings, juridique, fiscale, stratégique, ESG)
+- [x] ma-3 Le SPA : prix, locked box vs completion accounts, earn-out, garantie d'actif et de passif, W&I
 - [ ] ma-4 Synergies, relution/dilution et financement d'une acquisition
 - [ ] ma-5 Les offres publiques en France (OPA, OPE, AMF, seuils, retrait obligatoire, garantie de cours)
 - [ ] ma-6 Contrôle des concentrations et des investissements étrangers (Commission, Autorité de la concurrence, contrôle IEF)
