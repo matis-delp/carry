@@ -875,8 +875,9 @@ function renderCours(){const nx=nextLesson();let h=`<h1>Cours</h1><p class="sub"
  if(!LES.lessons.length)h+=`<div class="card"><h3>Chargement des leçons…</h3><p class="sub" style="margin:0">Une connexion est nécessaire au premier chargement.</p></div>`;
  else if(nx){const m=modOf(nx.module);h+=`<button class="cont" style="background:${m.col}" data-act="lopen" data-id="${nx.id}"><small>${st.les[nx.id]?"Reprendre":"Continuer"} · ${esc(m.n)}</small><b>Leçon ${nx.n} : ${esc(nx.titre)}</b><span>${nx.duree} min · ${nx.exos.length} exercices</span></button>`}
  else h+=`<div class="card"><h3>Tout est validé</h3><p class="sub" style="margin:0">De nouvelles leçons arrivent chaque semaine.</p></div>`;
+ if(LES.modules.length>2)h+=`<div class="chips" style="margin:-8px 0 20px">${LES.modules.filter(m=>modLessons(m.id).length).map(m=>{const ls=modLessons(m.id),d=ls.filter(isDone).length;return`<button class="chip" data-act="modgo" data-m="${m.id}" style="border-color:${m.col}">${esc(m.n)} · ${d}/${ls.length}</button>`}).join("")}</div>`;
  LES.modules.forEach(m=>{const ls=modLessons(m.id);if(!ls.length)return;const d=ls.filter(isDone).length;
-  h+=`<div class="mod"><div class="modh"><i style="background:${m.col}"></i><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div><em>${d}/${ls.length}</em></div><div class="pgb"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div>
+  h+=`<div class="mod" id="mod-${m.id}" style="scroll-margin-top:calc(var(--top) + 60px)"><div class="modh"><i style="background:${m.col}"></i><div><h3>${esc(m.n)}</h3><p>${esc(m.d)}</p></div><em>${d}/${ls.length}</em></div><div class="pgb"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div>
   <div class="exlist">${ls.map(l=>{const s=st.les[l.id],u=unlocked(l);return`<button class="exitem${u?"":" lock"}" data-act="${u?"lopen":"llock"}" data-id="${l.id}"><div><b>${l.n}. ${esc(l.titre)}</b><span>${u?esc(l.sous):"Valide la leçon "+(l.n-1)+" pour la débloquer"}</span></div><em>${s&&s.done?`<span class="okc">✓</span> ${Math.round(s.best*100)} %`:s?Math.round(s.best*100)+" %":u?l.duree+" min":"Verrouillée"}</em></button>`}).join("")}</div></div>`});
  h+=`<div class="sec">Fiches express par thème</div><p class="sub">Une notion par écran, suivie de sa question. Pour réviser entre deux cours.</p><div class="grid" id="tiles"></div>`;
  $("cours").innerHTML=h;renderThemes()}
@@ -1590,6 +1591,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="modgo"){const e=$("mod-"+b.dataset.m);if(e)e.scrollIntoView({behavior:"smooth"})}
 else if(a==="fitcopy")fitCopy(b);
 else if(a==="cases")renderCases();
 else if(a==="caseopen"){$("ptitle").textContent="Étude de cas";caseOpen(b.dataset.id)}
