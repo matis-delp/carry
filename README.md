@@ -129,8 +129,8 @@ Module dette (#b91c1c) — Dette & financement
 - [ ] dette-5 Les procédures collectives en France (mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement, classes de parties affectées)
 
 Module taux (#0e7490) — Taux & marchés
-- [ ] taux-1 La courbe des taux, la BCE et la transmission monétaire
-- [ ] taux-2 Obligations : prix, rendement, duration, convexité
+- [x] taux-1 La courbe des taux, la BCE et la transmission monétaire
+- [x] taux-2 Obligations : prix, rendement, duration, convexité
 - [ ] taux-3 Swaps, caps et couverture du risque de taux en LBO
 - [ ] taux-4 Marchés actions et indices : ce qu'un financier doit suivre
 

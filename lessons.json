@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10f",
+ "version": "2026-12-10g",
  "modules": [
   {
    "id": "compta",
@@ -36,6 +36,12 @@
    "n": "Dette & financement",
    "d": "Leveraged finance, covenants, high yield, restructuring et procédures françaises",
    "col": "#b91c1c"
+  },
+  {
+   "id": "taux",
+   "n": "Taux & marchés",
+   "d": "BCE et courbe des taux, obligations, couverture du risque de taux",
+   "col": "#0e7490"
   }
  ],
  "lessons": [
@@ -12788,6 +12794,763 @@
      ],
      "a": 1,
      "e": "Des ajustements généreux gonflent l'EBITDA au sens du contrat et masquent la dégradation du levier réel."
+    }
+   ]
+  },
+  {
+   "id": "taux-1",
+   "module": "taux",
+   "n": 1,
+   "titre": "La courbe des taux, la BCE et la transmission monétaire",
+   "sous": "Comment une décision de la banque centrale finit dans le coût de la dette d'un LBO et dans les multiples de valorisation.",
+   "duree": 17,
+   "niveau": 1,
+   "objectifs": [
+    "Connaître les taux directeurs de la BCE et son mandat",
+    "Lire une courbe des taux et interpréter sa forme",
+    "Calculer un taux à terme implicite et un taux réel",
+    "Comprendre comment les taux se transmettent à l'économie, au crédit et aux valorisations"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi les taux sont au cœur du métier",
+     "b": [
+      "Les taux d'intérêt sont le prix de l'argent dans le temps. Ils déterminent le coût de la dette d'un LBO, le taux d'actualisation d'un DCF, le rendement que les investisseurs exigent des actions, et donc les multiples auxquels les sociétés se vendent. Quand les taux ont fortement remonté en 2022-2023, le private equity a vu le coût de sa dette bondir, les multiples baisser et les sorties ralentir.",
+      "Un candidat en PE ou en M&A doit savoir expliquer simplement ce que fait la banque centrale, lire une courbe des taux, et relier ces éléments aux deals.",
+      {
+       "note": "Les chiffres du moment (taux de dépôt, OAT, Euribor) changent : retrouve-les chaque semaine dans l'onglet Marché. Cette leçon donne les mécanismes, qui ne changent pas."
+      }
+     ]
+    },
+    {
+     "h": "La BCE et ses taux directeurs",
+     "b": [
+      "La **Banque centrale européenne** (BCE) conduit la politique monétaire de la zone euro. Son mandat principal est la **stabilité des prix**, définie comme une inflation de 2 % à moyen terme. Son instrument principal : ses **taux directeurs**.",
+      {
+       "table": {
+        "cols": [
+         "Taux",
+         "Rôle"
+        ],
+        "rows": [
+         [
+          "Taux de la facilité de dépôt",
+          "Rémunération des liquidités que les banques déposent à la BCE ; c'est aujourd'hui le taux qui pilote le marché monétaire"
+         ],
+         [
+          "Taux des opérations principales de refinancement",
+          "Taux auquel les banques empruntent à la BCE contre des garanties, à une semaine"
+         ],
+         [
+          "Taux de la facilité de prêt marginal",
+          "Taux d'emprunt au jour le jour en urgence, le plus élevé des trois"
+         ]
+        ]
+       }
+      },
+      "Quand l'inflation est trop forte, la BCE **remonte** ses taux pour freiner le crédit et la demande ; quand l'économie ralentit et que l'inflation est faible, elle les **baisse**. Elle peut aussi agir sur son bilan : acheter massivement des obligations (assouplissement quantitatif, ou QE) pour faire baisser les taux longs, ou réduire ce portefeuille (resserrement quantitatif, ou QT).",
+      {
+       "def": [
+        "€STR et Euribor",
+        "L'€STR est le taux au jour le jour des emprunts entre banques dans la zone euro. L'Euribor (1, 3, 6 ou 12 mois) est le taux de référence des crédits à taux variable, dont la dette des LBO ; il suit de près les anticipations de taux directeurs."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "La courbe des taux",
+     "b": [
+      "La **courbe des taux** représente le rendement des emprunts d'un même émetteur (souvent l'État) selon leur maturité : 3 mois, 2 ans, 5 ans, 10 ans, 30 ans. En France, on regarde la courbe des **OAT** (obligations assimilables du Trésor) ; pour la zone euro, celle du **Bund** allemand sert de référence, ou la courbe des taux de swap contre Euribor.",
+      {
+       "table": {
+        "cols": [
+         "Forme",
+         "Situation typique",
+         "Lecture"
+        ],
+        "rows": [
+         [
+          "Pentue (normale)",
+          "Taux longs > taux courts",
+          "Les investisseurs exigent une prime pour prêter longtemps ; anticipation de croissance"
+         ],
+         [
+          "Plate",
+          "Taux longs ≈ taux courts",
+          "Phase de transition, souvent fin de hausse des taux"
+         ],
+         [
+          "Inversée",
+          "Taux courts > taux longs",
+          "Le marché anticipe des baisses de taux, souvent associées à un ralentissement ; signal historique de récession"
+         ]
+        ]
+       }
+      },
+      "Les **taux courts** suivent surtout la politique de la banque centrale ; les **taux longs** reflètent les anticipations d'inflation et de croissance, et une prime de terme.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le spread OAT-Bund",
+        "l": [
+         "OAT 10 ans : 3,3 %. Bund 10 ans : 2,6 %.",
+         "Spread OAT-Bund : 3,3 − 2,6 = 0,7 point, soit 70 points de base.",
+         "Ce spread mesure la prime que les investisseurs exigent pour prêter à la France plutôt qu'à l'Allemagne. Il s'écarte en cas d'inquiétude sur les finances publiques ou la stabilité politique."
+        ]
+       }
+      },
+      {
+       "note": "La pente de la courbe compte aussi pour les banques, qui empruntent court et prêtent long : une courbe pentue améliore leur marge d'intérêt, une courbe plate ou inversée la comprime. C'est l'une des raisons pour lesquelles le crédit se resserre quand la courbe s'inverse."
+      }
+     ]
+    },
+    {
+     "h": "Taux à terme : ce que la courbe anticipe",
+     "b": [
+      "Une courbe des taux contient des **anticipations**. Si le taux à 1 an est de 2,5 % et le taux à 2 ans de 3,0 %, placer son argent 2 ans doit rapporter autant que le placer 1 an puis le replacer un an au taux qui prévaudra alors. On en déduit le **taux à terme** implicite.",
+      {
+       "formule": "(1 + taux 2 ans)² = (1 + taux 1 an) × (1 + taux à terme 1 an dans 1 an)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un taux à terme",
+        "l": [
+         "Taux à 1 an : 2,5 %. Taux à 2 ans : 3,0 %.",
+         "1,03² = 1,0609 ; 1,0609 / 1,025 ≈ 1,0350.",
+         "Le taux à 1 an dans 1 an implicite est d'environ 3,5 % : la courbe anticipe une hausse des taux courts.",
+         "C'est ce raisonnement qui permet de dire que « le marché anticipe deux baisses de taux l'an prochain »."
+        ]
+       }
+      },
+      {
+       "note": "Ces anticipations servent directement dans un modèle LBO : pour projeter le coût d'une dette indexée sur l'Euribor, on utilise souvent la courbe des taux à terme (forward curve) plutôt qu'un taux fixe."
+      }
+     ]
+    },
+    {
+     "h": "Taux nominal, taux réel et inflation",
+     "b": [
+      "Le **taux nominal** est le taux affiché. Le **taux réel** retire l'inflation : c'est le vrai gain de pouvoir d'achat.",
+      {
+       "formule": "(1 + taux nominal) = (1 + taux réel) × (1 + inflation), soit taux réel ≈ taux nominal − inflation"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : taux réel",
+        "l": [
+         "Un placement rapporte 5 % ; l'inflation est de 2,5 %.",
+         "Taux réel exact : 1,05 / 1,025 − 1 ≈ 2,44 %. Approximation : 5 − 2,5 = 2,5 %.",
+         "Quand l'inflation dépasse les taux nominaux, les taux réels sont négatifs : emprunter devient très avantageux, ce qui a soutenu les valorisations et le levier dans les années 2010."
+        ]
+       }
+      },
+      "Pour une banque centrale, le niveau des taux réels indique si sa politique est restrictive (taux réels élevés) ou accommodante (taux réels faibles ou négatifs)."
+     ]
+    },
+    {
+     "h": "La transmission monétaire",
+     "b": [
+      "Une décision de la BCE se diffuse dans l'économie par plusieurs canaux :",
+      {
+       "ol": [
+        "**Le crédit** : les banques répercutent la hausse des taux sur leurs prêts ; le crédit ralentit, les entreprises investissent moins.",
+        "**Les marchés financiers** : les taux obligataires montent, les valorisations des actions et des actifs baissent, car les flux futurs sont actualisés à un taux plus élevé.",
+        "**Le change** : des taux plus élevés attirent les capitaux et tendent à apprécier l'euro, ce qui freine les prix des importations.",
+        "**Les anticipations** : une banque centrale crédible ancre les anticipations d'inflation, ce qui limite les hausses de salaires et de prix."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet sur un LBO à taux variable",
+        "l": [
+         "Dette de 300 M€ indexée sur l'Euribor 3 mois, marge 4,5 %.",
+         "L'Euribor passe de 0 % à 3,5 %.",
+         "Coût de la dette : de 4,5 % à 8,0 %. Intérêts annuels : de 13,5 M€ à 24,0 M€.",
+         "Avec un EBITDA de 60 M€, la couverture des intérêts tombe de 4,4x à 2,5x, et le cash disponible pour rembourser la dette diminue de 10,5 M€ par an."
+        ]
+       }
+      },
+      {
+       "warn": "Les effets de la politique monétaire sont décalés : il faut souvent 12 à 24 mois pour qu'une hausse de taux produise son plein effet sur l'activité. C'est pourquoi les banques centrales agissent sur des prévisions d'inflation, pas sur l'inflation du mois."
+      }
+     ]
+    },
+    {
+     "h": "Suivre une réunion de la BCE",
+     "b": [
+      "Le conseil des gouverneurs de la BCE se réunit pour sa politique monétaire environ toutes les six semaines. Ce qu'il faut regarder :",
+      {
+       "ul": [
+        "**La décision** : hausse, baisse ou maintien des taux directeurs, et éventuellement des mesures sur le bilan.",
+        "**Le communiqué et la conférence de presse** de la présidente : le ton compte autant que la décision. Le marché cherche des indices sur les prochaines réunions.",
+        "**Les projections économiques** (quatre fois par an) : inflation et croissance prévues pour les deux à trois années suivantes ; si l'inflation prévue revient vers 2 %, la porte s'ouvre à des baisses.",
+        "**La communication sur l'avenir** (forward guidance) : la BCE s'engage plus ou moins sur la trajectoire des taux. Depuis la forte inflation de 2022, elle insiste sur une approche « dépendante des données », réunion par réunion."
+       ]
+      },
+      "Le marché anticipe souvent la décision : si une baisse de 0,25 point est attendue et qu'elle a lieu, l'Euribor et les taux courts bougent peu ce jour-là. Ce sont les **surprises**, dans la décision ou dans le message, qui font bouger les courbes et les marchés actions.",
+      {
+       "ex": {
+        "t": "Exemple : lire une surprise",
+        "l": [
+         "Le marché anticipe trois baisses de taux sur l'année, intégrées dans la courbe à terme.",
+         "La BCE baisse comme prévu, mais la présidente laisse entendre que les suivantes ne sont pas acquises.",
+         "Les taux à 2 ans remontent (le marché retire une baisse), l'euro s'apprécie, et les actions de croissance, sensibles aux taux, reculent.",
+         "Pour un fonds qui finance un LBO à taux variable, la courbe à terme utilisée dans le modèle vient de se décaler vers le haut."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Le reste du monde : la Fed et le dollar",
+     "b": [
+      "La **Réserve fédérale américaine** (Fed) a un double mandat : stabilité des prix et plein emploi. Son taux directeur, le taux des fonds fédéraux (fed funds), et ses décisions influencent les marchés du monde entier, car le dollar est la principale monnaie de réserve et de financement international.",
+      {
+       "ul": [
+        "Quand la Fed monte ses taux plus vite que la BCE, le dollar tend à s'apprécier contre l'euro, et les capitaux se dirigent vers les actifs américains.",
+        "Les taux longs américains (Treasuries à 10 ans) influencent les taux longs européens : les marchés obligataires sont très liés.",
+        "Les grands fonds de private equity et les marchés de dette à effet de levier sont mondiaux : les conditions de financement américaines se transmettent en Europe, notamment via les CLO et le high yield."
+       ]
+      },
+      "La **Banque d'Angleterre** (BoE) pilote les taux au Royaume-Uni, important pour le private equity européen, puisque Londres reste l'une de ses principales places.",
+      {
+       "note": "Pour un entretien, il suffit de connaître le niveau approximatif du taux de dépôt de la BCE et des fed funds, la tendance (hausse, pause, baisse), et l'ordre de grandeur de l'OAT et du Bund à 10 ans. L'onglet Marché les met à jour chaque semaine."
+      }
+     ]
+    },
+    {
+     "h": "Taux et valorisations",
+     "b": [
+      "Pourquoi les multiples baissent-ils quand les taux montent ? Prenons la formule de Gordon : valeur = flux / (WACC − g). Le taux sans risque entre dans le coût des fonds propres et dans le coût de la dette, donc dans le WACC. Une hausse de 1 point du WACC, à croissance inchangée, peut réduire fortement la valeur.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : un point de WACC",
+        "l": [
+         "Flux de 100, croissance perpétuelle de 2 %.",
+         "WACC de 8 % : valeur = 100 / 6 % ≈ 1 667, soit un multiple de 16,7x le flux.",
+         "WACC de 9 % : valeur = 100 / 7 % ≈ 1 429, soit 14,3x.",
+         "Une hausse d'un point du WACC fait baisser la valeur d'environ 14 %."
+        ]
+       }
+      },
+      "En entretien, relie toujours taux et deals : coût de la dette plus élevé, levier disponible plus faible, multiples sous pression, écart de valorisation entre acheteurs et vendeurs, d'où moins de transactions. Et l'inverse quand les taux baissent."
+     ]
+    }
+   ],
+   "retenir": [
+    "La BCE vise 2 % d'inflation à moyen terme ; elle agit par ses taux directeurs (le taux de dépôt pilote le marché) et par son bilan (QE, QT).",
+    "Euribor : référence des crédits à taux variable, dont la dette des LBO ; €STR : taux au jour le jour.",
+    "Courbe des taux : pentue en temps normal, inversée quand le marché anticipe des baisses de taux et un ralentissement.",
+    "Taux à terme : (1 + r2)² = (1 + r1) × (1 + f) ; la courbe contient les anticipations de taux.",
+    "Taux réel ≈ taux nominal − inflation.",
+    "Hausse des taux : crédit plus cher, couverture des intérêts plus faible, WACC plus élevé, multiples en baisse."
+   ],
+   "entretien": [
+    {
+     "q": "Quel est l'impact d'une hausse des taux sur le private equity ?",
+     "r": "La dette des LBO, souvent à taux variable, coûte plus cher : la couverture des intérêts baisse et le cash disponible pour rembourser diminue. Les prêteurs accordent moins de levier, donc il faut plus d'equity, ce qui réduit le TRI. Côté valorisation, le WACC monte et les multiples baissent, ce qui pèse sur les sorties. Le résultat est souvent un écart de prix entre acheteurs et vendeurs, et un ralentissement des transactions."
+    },
+    {
+     "q": "Que signifie une courbe des taux inversée ?",
+     "r": "Les taux courts sont plus élevés que les taux longs. Cela traduit en général une politique monétaire restrictive et l'anticipation par le marché de baisses de taux futures, souvent parce qu'il s'attend à un ralentissement économique. Historiquement, l'inversion de la courbe a souvent précédé des récessions, même si le délai et la fiabilité du signal varient."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Taux à 1 an 3,0 %, taux à 2 ans 3,5 %. Quel taux à 1 an dans 1 an implicite (en %, une décimale) ?",
+     "r": 4,
+     "tol": 0.05,
+     "u": "%",
+     "e": "1,035² / 1,03 − 1 ≈ 4,0 %."
+    },
+    {
+     "t": "num",
+     "q": "OAT 10 ans à 3,45 %, Bund 10 ans à 2,70 %. Quel spread (en bp) ?",
+     "r": 75,
+     "tol": 0.5,
+     "u": "bp",
+     "e": "3,45 − 2,70 = 0,75 point = 75 bp."
+    },
+    {
+     "t": "num",
+     "q": "Taux nominal 4 %, inflation 3 %. Quel taux réel exact (en %, deux décimales) ?",
+     "r": 0.97,
+     "tol": 0.02,
+     "u": "%",
+     "e": "1,04 / 1,03 − 1 ≈ 0,97 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l'objectif principal de la BCE ?",
+     "o": [
+      "Le plein emploi",
+      "Une inflation de 2 % à moyen terme",
+      "Un euro fort",
+      "Un déficit public sous 3 %"
+     ],
+     "a": 1,
+     "e": "Le mandat principal de la BCE est la stabilité des prix, définie comme 2 % d'inflation à moyen terme."
+    },
+    {
+     "t": "qcm",
+     "q": "Une courbe des taux inversée signifie que…",
+     "o": [
+      "Les taux longs sont plus élevés que les taux courts",
+      "Les taux courts sont plus élevés que les taux longs",
+      "Tous les taux sont négatifs",
+      "La BCE baisse ses taux"
+     ],
+     "a": 1,
+     "e": "Taux courts > taux longs : le marché anticipe des baisses de taux, souvent liées à un ralentissement."
+    },
+    {
+     "t": "num",
+     "q": "Dette de 200 M€ à Euribor + 5 %. L'Euribor passe de 1 % à 3 %. De combien les intérêts annuels augmentent-ils (en M€) ?",
+     "r": 4,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "+2 points × 200 M€ = 4 M€ par an."
+    },
+    {
+     "t": "num",
+     "q": "Même dette (200 M€) avec un EBITDA de 50 M€. Quelle est la couverture des intérêts quand l'Euribor est à 3 % (deux décimales) ?",
+     "r": 3.13,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Intérêts = 200 × 8 % = 16 M€ ; 50 / 16 ≈ 3,13x."
+    },
+    {
+     "t": "num",
+     "q": "Flux de 50, croissance de 2 %, WACC qui passe de 7 % à 8 %. De combien la valeur baisse-t-elle (en %, une décimale) ?",
+     "r": 16.7,
+     "tol": 0.2,
+     "u": "%",
+     "e": "Avant : 50 / 5 % = 1 000. Après : 50 / 6 % ≈ 833. Baisse ≈ 16,7 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel taux sert de référence aux crédits à taux variable des LBO en euros ?",
+     "o": [
+      "Le taux du livret A",
+      "L'Euribor",
+      "L'OAT 30 ans",
+      "Le taux de change"
+     ],
+     "a": 1,
+     "e": "L'Euribor (souvent 3 mois) est la référence des prêts à taux variable en euros."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un investisseur hésite entre un placement à 2 ans à 3,2 % par an et deux placements successifs à 1 an, le premier à 2,8 %. Quel taux doit offrir le second pour être équivalent (en %, deux décimales) ?",
+     "r": 3.6,
+     "tol": 0.02,
+     "u": "%",
+     "e": "1,032² / 1,028 − 1 ≈ 3,60 %."
+    }
+   ]
+  },
+  {
+   "id": "taux-2",
+   "module": "taux",
+   "n": 2,
+   "titre": "Obligations : prix, rendement, duration, convexité",
+   "sous": "Pourquoi le prix d'une obligation baisse quand les taux montent, et de combien.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer le prix d'une obligation à partir de son rendement",
+    "Distinguer coupon, rendement courant et rendement à l'échéance",
+    "Calculer et interpréter la duration et la sensibilité",
+    "Comprendre la convexité et le spread de crédit"
+   ],
+   "sections": [
+    {
+     "h": "Une obligation, c'est une série de flux",
+     "b": [
+      "Une **obligation** est un prêt découpé en titres négociables. L'émetteur (un État, une entreprise) emprunte un montant, le **nominal** (souvent 100 ou 1 000 € par titre), verse chaque année un **coupon** (un pourcentage fixe du nominal), puis rembourse le nominal à l'**échéance**.",
+      {
+       "ex": {
+        "t": "Exemple : les flux d'une obligation",
+        "l": [
+         "Nominal 100 €, coupon 5 %, échéance 3 ans.",
+         "Flux reçus par le porteur : 5 € dans un an, 5 € dans deux ans, 105 € dans trois ans (dernier coupon et remboursement).",
+         "Ces flux sont fixés à l'émission : ce qui varie ensuite, c'est le prix auquel l'obligation s'échange sur le marché."
+        ]
+       }
+      },
+      "Pour un financier de PE ou de M&A, comprendre les obligations sert à trois choses : lire les conditions de marché (taux sans risque, spreads), comprendre la dette high yield utilisée dans les grands LBO, et maîtriser le lien entre taux et valorisation, qui touche tous les actifs.",
+      {
+       "note": "Le vocabulaire est essentiel : coupon, rendement, prix, pair, duration, spread. On te demandera souvent « que se passe-t-il pour le prix d'une obligation quand les taux montent ? »."
+      }
+     ]
+    },
+    {
+     "h": "Le prix : actualiser les flux au rendement",
+     "b": [
+      "Le prix d'une obligation est la valeur actuelle de ses flux, actualisés au **rendement exigé par le marché** pour ce type d'emprunteur et cette échéance, appelé **rendement à l'échéance** (yield to maturity, YTM).",
+      {
+       "formule": "Prix = Σ coupon / (1 + y)^t + nominal / (1 + y)^n"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : trois rendements, trois prix",
+        "l": [
+         "Obligation à 5 % de coupon, 3 ans, nominal 100.",
+         "Si le marché exige 5 % : prix = 100 (au pair). Le coupon rémunère exactement le rendement demandé.",
+         "Si le marché exige 4 % : prix = 5/1,04 + 5/1,04² + 105/1,04³ ≈ 102,78 (au-dessus du pair).",
+         "Si le marché exige 6 % : prix ≈ 97,33 (sous le pair).",
+         "Règle : coupon > rendement → prix > 100 ; coupon < rendement → prix < 100."
+        ]
+       }
+      },
+      "On peut aussi lire la formule dans l'autre sens : connaissant le prix de marché, on cherche le taux qui égalise prix et valeur actuelle des flux. C'est exactement le calcul d'un TRI. Le rendement à l'échéance d'une obligation est le TRI de l'investisseur qui l'achète à ce prix et la garde jusqu'au remboursement, sans défaut de l'émetteur.",
+      "C'est la relation fondamentale : **quand les taux montent, le prix des obligations existantes baisse**, et inversement. Une obligation à 5 % devient moins attractive si les nouvelles obligations rapportent 6 % : son prix doit baisser jusqu'à offrir le même rendement.",
+      {
+       "def": [
+        "Obligation zéro coupon",
+        "Obligation qui ne verse aucun coupon et rembourse le nominal à l'échéance ; elle s'achète avec une décote. Prix = nominal / (1 + y)^n."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Coupon, rendement courant, rendement à l'échéance",
+     "b": [
+      "Trois notions de « taux » coexistent pour une même obligation :",
+      {
+       "table": {
+        "cols": [
+         "Notion",
+         "Définition",
+         "Exemple (5 %, 3 ans, prix 102,78)"
+        ],
+        "rows": [
+         [
+          "Coupon",
+          "Intérêt annuel fixé en % du nominal",
+          "5 %"
+         ],
+         [
+          "Rendement courant",
+          "Coupon / prix",
+          "5 / 102,78 ≈ 4,86 %"
+         ],
+         [
+          "Rendement à l'échéance",
+          "Taux qui égalise le prix et la valeur actuelle des flux",
+          "4 %"
+         ]
+        ]
+       }
+      },
+      "Le rendement à l'échéance est le bon indicateur pour comparer des obligations : il intègre le coupon et le gain ou la perte entre le prix payé et le remboursement au pair. Il suppose que l'on garde l'obligation jusqu'à l'échéance et que l'émetteur ne fait pas défaut.",
+      {
+       "warn": "Une obligation qui affiche un coupon élevé n'est pas forcément intéressante : si elle cote bien au-dessus du pair, son rendement à l'échéance peut être faible, car on perdra la différence au remboursement."
+      }
+     ]
+    },
+    {
+     "h": "La duration : mesurer la sensibilité aux taux",
+     "b": [
+      "Toutes les obligations ne réagissent pas de la même façon à une hausse des taux. Une obligation longue, ou à faible coupon, est plus sensible, car une plus grande partie de sa valeur arrive tard. La **duration** mesure cette sensibilité.",
+      {
+       "def": [
+        "Duration de Macaulay",
+        "Durée de vie moyenne des flux, pondérée par leur valeur actuelle, exprimée en années. Pour un zéro coupon, elle est égale à sa maturité."
+       ]
+      },
+      {
+       "def": [
+        "Duration modifiée (sensibilité)",
+        "Duration de Macaulay / (1 + y). Elle donne la variation approximative du prix, en %, pour une variation de 1 point du rendement."
+       ]
+      },
+      {
+       "formule": "ΔP / P ≈ − duration modifiée × Δy"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : duration d'une obligation à 3 ans",
+        "l": [
+         "Obligation 5 %, 3 ans, rendement 4 %, prix 102,78.",
+         "Valeurs actuelles des flux : 4,81 (an 1), 4,62 (an 2), 93,35 (an 3).",
+         "Duration de Macaulay = (1 × 4,81 + 2 × 4,62 + 3 × 93,35) / 102,78 ≈ 2,86 ans.",
+         "Duration modifiée = 2,86 / 1,04 ≈ 2,75.",
+         "Si les taux montent de 0,5 point : le prix baisse d'environ 2,75 × 0,5 % ≈ 1,4 %."
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'une hausse de taux sur un portefeuille",
+        "l": [
+         "Portefeuille obligataire de 10 M€, duration modifiée moyenne de 6,2.",
+         "Les taux montent de 0,5 point.",
+         "Perte approximative : 6,2 × 0,5 % = 3,1 %, soit environ 310 000 €.",
+         "C'est ce mécanisme qui a fait subir de fortes pertes aux portefeuilles obligataires lors de la remontée rapide des taux en 2022."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La convexité",
+     "b": [
+      "La duration est une approximation linéaire. En réalité, la relation entre prix et rendement est **convexe** : le prix monte plus quand les taux baissent qu'il ne baisse quand les taux montent du même montant. Pour des variations importantes, on ajoute un terme de **convexité**.",
+      {
+       "formule": "ΔP / P ≈ − duration modifiée × Δy + ½ × convexité × (Δy)²"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : duration et convexité",
+        "l": [
+         "Duration modifiée 8, convexité 80. Hausse des taux de 1 point (Δy = 0,01).",
+         "Effet duration : −8 × 0,01 = −8,0 %.",
+         "Effet convexité : ½ × 80 × 0,01² = +0,4 %.",
+         "Variation estimée : −7,6 %. Pour une baisse de 1 point, on aurait +8,0 % + 0,4 % = +8,4 %."
+        ]
+       }
+      },
+      "La convexité est une propriété favorable pour le porteur : à duration égale, une obligation plus convexe perd moins quand les taux montent et gagne plus quand ils baissent.",
+      {
+       "note": "Certaines obligations ont une convexité négative : par exemple celles que l'émetteur peut rembourser par anticipation (callable). Si les taux baissent, l'émetteur rembourse et refinance moins cher, ce qui plafonne le gain du porteur. C'est le cas de nombreuses obligations high yield après leur période de non-remboursement."
+      }
+     ]
+    },
+    {
+     "h": "Le spread de crédit",
+     "b": [
+      "Le rendement d'une obligation d'entreprise se décompose en deux parts : le **taux sans risque** de même maturité (rendement des emprunts d'État de référence, ou taux de swap) et le **spread de crédit**, la prime exigée pour le risque de défaut et l'illiquidité.",
+      {
+       "formule": "Rendement de l'obligation = taux sans risque + spread de crédit"
+      },
+      {
+       "table": {
+        "cols": [
+         "Catégorie",
+         "Notation",
+         "Spread indicatif"
+        ],
+        "rows": [
+         [
+          "Investment grade solide",
+          "AA à A",
+          "Faible"
+         ],
+         [
+          "Investment grade bas",
+          "BBB",
+          "Modéré"
+         ],
+         [
+          "High yield",
+          "BB à B",
+          "Élevé"
+         ],
+         [
+          "Très risqué / en difficulté",
+          "CCC et moins",
+          "Très élevé, souvent plus de 10 points"
+         ]
+        ]
+       }
+      },
+      "Les spreads varient avec le cycle : ils s'écartent quand les investisseurs craignent une récession et se resserrent quand l'appétit pour le risque est fort. Ils influencent directement le coût de la dette des LBO.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : décomposer un rendement",
+        "l": [
+         "Une obligation high yield à 5 ans rapporte 7,5 %.",
+         "Le taux sans risque à 5 ans est de 2,8 %.",
+         "Spread de crédit : 7,5 − 2,8 = 4,7 points, soit 470 bp.",
+         "Si le taux sans risque monte de 0,5 point et que le spread s'écarte de 1 point, le rendement passe à 9,0 % et le prix baisse sensiblement."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Ce que le spread rémunère : défaut et recouvrement",
+     "b": [
+      "Pourquoi un investisseur exige-t-il plusieurs points de plus pour prêter à une entreprise endettée ? Parce qu'il risque de ne pas être remboursé intégralement. Deux paramètres déterminent la perte attendue :",
+      {
+       "ul": [
+        "La **probabilité de défaut** (PD) sur une année, qui augmente quand la notation baisse.",
+        "Le **taux de recouvrement** : la part du nominal récupérée après un défaut (souvent plus élevée pour la dette senior garantie que pour une obligation subordonnée). Son complément est la **perte en cas de défaut** (LGD, loss given default)."
+       ]
+      },
+      {
+       "formule": "Perte annuelle attendue ≈ probabilité de défaut × (1 − taux de recouvrement)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la perte attendue d'une obligation high yield",
+        "l": [
+         "Probabilité de défaut annuelle estimée : 3 %. Taux de recouvrement attendu : 40 %.",
+         "Perte attendue ≈ 3 % × (1 − 40 %) = 1,8 % par an.",
+         "Si le spread de marché est de 4,5 points, l'investisseur reçoit 4,5 − 1,8 = 2,7 points au-delà de la perte attendue, pour rémunérer l'incertitude et l'illiquidité.",
+         "Pour une dette senior garantie avec un recouvrement attendu de 70 %, la perte attendue tomberait à 0,9 % : c'est pourquoi elle est moins chère."
+        ]
+       }
+      },
+      "Cette logique explique aussi la hiérarchie des taux dans un LBO : la dette senior, garantie par les actifs et remboursée en premier, coûte moins cher que la mezzanine, qui récupère moins en cas de défaut.",
+      {
+       "warn": "Les probabilités de défaut ne sont pas stables : elles montent brutalement en récession. Un spread qui paraît confortable en période calme peut se révéler insuffisant si les défauts se multiplient."
+      }
+     ]
+    },
+    {
+     "h": "Prix coté, coupon couru et prix payé",
+     "b": [
+      "Sur le marché, les obligations se cotent en pourcentage du nominal, **pied de coupon** (clean price) : sans tenir compte des intérêts accumulés depuis le dernier coupon. L'acheteur paie en plus le **coupon couru** au vendeur, qui a détenu le titre pendant une partie de la période.",
+      {
+       "formule": "Prix payé (dirty price) = prix pied de coupon + coupon couru"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : acheter une obligation entre deux coupons",
+        "l": [
+         "Obligation à 6 % de coupon annuel, nominal 100, cotée 98,50.",
+         "Le dernier coupon a été versé il y a 4 mois.",
+         "Coupon couru : 6 × 4 / 12 = 2,00.",
+         "Prix payé : 98,50 + 2,00 = 100,50 pour 100 de nominal. Au prochain coupon, l'acheteur recevra 6, dont 2 compensent ce qu'il a payé au vendeur."
+        ]
+       }
+      },
+      {
+       "note": "La cotation pied de coupon évite que le prix affiché saute à chaque détachement de coupon : les variations de prix reflètent alors uniquement les mouvements de taux et de qualité de crédit."
+      }
+     ]
+    },
+    {
+     "h": "Ce que ça change pour le PE et le M&A",
+     "b": [
+      {
+       "ul": [
+        "**Coût de la dette** : un LBO financé par dette à taux variable voit ses intérêts monter avec les taux ; un financement high yield fixe le coût, mais à un niveau qui dépend du rendement du marché au moment de l'émission.",
+        "**Valorisation** : le taux sans risque entre dans le WACC ; quand il monte, les valeurs actualisées et les multiples baissent, toutes choses égales par ailleurs.",
+        "**Couverture** : les fonds couvrent souvent une partie de la dette variable par des swaps ou des caps (voir la leçon sur la couverture du risque de taux).",
+        "**Lecture du marché** : l'écart entre rendement high yield et taux sans risque indique l'appétit des investisseurs pour le risque, donc la facilité à financer des LBO."
+       ]
+      },
+      "En entretien, relie toujours ces notions à l'actualité : niveau des taux directeurs, forme de la courbe, niveau des spreads. L'onglet Marché de l'app te donne chaque semaine les chiffres à connaître."
+     ]
+    }
+   ],
+   "retenir": [
+    "Le prix d'une obligation est la valeur actuelle de ses flux, actualisés au rendement exigé par le marché.",
+    "Taux en hausse → prix en baisse ; coupon > rendement → prix au-dessus du pair.",
+    "Rendement à l'échéance : l'indicateur de comparaison, qui intègre coupon et gain ou perte au remboursement.",
+    "Duration modifiée : ΔP/P ≈ − duration × Δy ; plus l'obligation est longue ou à faible coupon, plus elle est sensible.",
+    "Convexité : le prix monte plus qu'il ne baisse pour une même variation de taux ; correction positive.",
+    "Rendement d'une obligation d'entreprise = taux sans risque + spread de crédit."
+   ],
+   "entretien": [
+    {
+     "q": "Que se passe-t-il pour le prix d'une obligation quand les taux montent ?",
+     "r": "Son prix baisse. Les flux de l'obligation sont fixes ; si le marché exige un rendement plus élevé, il faut les actualiser à un taux plus fort, donc leur valeur actuelle diminue, jusqu'à ce que l'obligation offre le même rendement que les nouvelles émissions. L'ampleur de la baisse dépend de la duration : environ duration modifiée fois la hausse des taux."
+    },
+    {
+     "q": "Qu'est-ce que la duration ?",
+     "r": "C'est la durée de vie moyenne des flux d'une obligation, pondérée par leur valeur actuelle. Sa version modifiée mesure la sensibilité du prix aux taux : une duration modifiée de 6 signifie que le prix baisse d'environ 6 % si les taux montent de 1 point. Plus une obligation est longue et plus son coupon est faible, plus sa duration est élevée."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Obligation zéro coupon, nominal 100, échéance 5 ans, rendement 3 %. Quel est son prix (deux décimales) ?",
+     "r": 86.26,
+     "tol": 0.02,
+     "u": "€",
+     "e": "100 / 1,03^5 ≈ 86,26 €."
+    },
+    {
+     "t": "num",
+     "q": "Obligation 4 %, nominal 100, 2 ans, rendement 5 %. Quel est son prix (deux décimales) ?",
+     "r": 98.14,
+     "tol": 0.02,
+     "u": "€",
+     "e": "4 / 1,05 + 104 / 1,05² = 3,81 + 94,33 ≈ 98,14 €."
+    },
+    {
+     "t": "qcm",
+     "q": "Une obligation a un coupon de 6 % et le marché exige 4 % pour ce risque. Elle cote…",
+     "o": [
+      "Au pair",
+      "Au-dessus du pair",
+      "Sous le pair",
+      "Impossible à dire"
+     ],
+     "a": 1,
+     "e": "Coupon supérieur au rendement exigé : les flux valent plus que le nominal, donc prix > 100."
+    },
+    {
+     "t": "num",
+     "q": "Obligation à 5 % de coupon qui cote 104. Quel est son rendement courant (en %, deux décimales) ?",
+     "r": 4.81,
+     "tol": 0.02,
+     "u": "%",
+     "e": "5 / 104 ≈ 4,81 %."
+    },
+    {
+     "t": "num",
+     "q": "Duration modifiée de 7. Les taux montent de 0,8 point. Variation approximative du prix (en %, avec le signe) ?",
+     "r": -5.6,
+     "tol": 0.05,
+     "u": "%",
+     "e": "−7 × 0,8 % = −5,6 %."
+    },
+    {
+     "t": "num",
+     "q": "Duration de Macaulay de 4,2 ans, rendement 5 %. Quelle est la duration modifiée (deux décimales) ?",
+     "r": 4,
+     "tol": 0.02,
+     "u": "",
+     "e": "4,2 / 1,05 = 4,00."
+    },
+    {
+     "t": "num",
+     "q": "Duration modifiée 9, convexité 100. Les taux baissent de 1 point. Variation estimée du prix (en %) ?",
+     "r": 9.5,
+     "tol": 0.05,
+     "u": "%",
+     "e": "+9 × 1 % + ½ × 100 × 0,01² = 9 % + 0,5 % = +9,5 %."
+    },
+    {
+     "t": "num",
+     "q": "Obligation d'entreprise à 6,2 % ; taux sans risque de même maturité 3,1 %. Quel spread (en bp) ?",
+     "r": 310,
+     "tol": 1,
+     "u": "bp",
+     "e": "6,2 − 3,1 = 3,1 points = 310 bp."
+    },
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces obligations est la plus sensible à une hausse des taux ?",
+     "o": [
+      "2 ans, coupon 6 %",
+      "10 ans, coupon 6 %",
+      "10 ans, zéro coupon",
+      "2 ans, zéro coupon"
+     ],
+     "a": 2,
+     "e": "Plus l'échéance est longue et le coupon faible, plus la duration est élevée : le zéro coupon à 10 ans a une duration de 10 ans."
+    },
+    {
+     "t": "num",
+     "q": "Probabilité de défaut annuelle 4 %, taux de recouvrement 35 %. Quelle perte attendue par an (en %, une décimale) ?",
+     "r": 2.6,
+     "tol": 0.05,
+     "u": "%",
+     "e": "4 % × (1 − 35 %) = 2,6 %."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : portefeuille de 50 M€, duration modifiée 5,5. Les taux montent de 1,2 point. Perte approximative (en M€, deux décimales) ?",
+     "r": 3.3,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "5,5 × 1,2 % = 6,6 % ; 6,6 % × 50 = 3,30 M€."
     }
    ]
   }
