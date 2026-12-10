@@ -259,6 +259,10 @@ input[type=date].field{font-size:17px;color-scheme:dark}
 .kbd{display:grid;gap:8px;margin-top:8px}.kbd div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
 kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);border-radius:6px;padding:4px 8px;min-width:64px;text-align:center;border-bottom:2px solid #000}
 .lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.recb .dot{width:10px;height:10px;border-radius:50%;background:#e11d48;margin-right:8px;display:inline-block}.recb.on{border-color:#e11d48;color:#fb7185}
+@media(prefers-reduced-motion:no-preference){.recb.on .dot{animation:pulse 1s infinite}}
+.recp{display:flex;flex-direction:column;gap:6px}.recp audio{width:100%;max-width:420px}.recp span{font-size:13px;opacity:.75}
+.qs .recb,.oral .recb{color:inherit}
 </style>
 </head>
 <body>
@@ -611,7 +615,7 @@ function sNum(id,label){const q=Q[id];return`<div class="slide qs"><div class="i
 function sOral(i,label){const o=ORAL[i],id=oid(i);const body=o[3].split("\n").map(l=>`<p>${esc(l)}</p>`).join("");
 return`<div class="slide oral" data-seen="${id}"><div class="in"><div class="lab"><span class="pill">${label||"Oral"} · ${esc(o[0])}</span><span>${LV[o[1]]}</span>${starBtn(id)}</div>
 <h2>${esc(o[2])}</h2><p class="say">Réponds à voix haute, puis compare.</p>
-<div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Voir la réponse modèle</button></div>
+<div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Voir la réponse modèle</button>${recBtn()}</div>
 <div class="ans">${TTS?`<div style="float:right;margin:-4px -4px 6px 8px">${spkBtn("o:"+i)}</div>`:""}${body}<p class="trap">Piège : ${esc(o[4])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
 function sMarket(){if(!MARKET)return"";return`<div class="slide mk"><div class="in"><div class="lab"><span class="pill">Marché cette semaine</span><span>${esc(WEEK.label||"")}</span></div>
 <h2 style="font-size:clamp(26px,7vw,34px)">${esc(WEEK.title||"Les chiffres à connaître")}</h2>
@@ -722,7 +726,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -1092,9 +1096,9 @@ function fitGo(only){fitSaveOpen();const ids=only?[only]:FIT.map(f=>f[0]).filter
 function fitQ(){clearInterval(FT&&FT.tm);const p=$("panel");if(FT.i>=FT.ids.length){p.innerHTML=`<div class="mm" style="text-align:center;justify-content:center"><div class="qq" style="font-size:64px;color:var(--acc)">${FT.ok}/${FT.ids.length}</div><p class="sub">Réponses jugées convaincantes. Retravaille les autres à l'écrit, puis refais un tour.</p><div class="row"><button class="btn" data-act="fitgo">Nouveau tour</button><button class="btn ghost" data-act="fitlist">Mes réponses</button></div></div>`;return}
  const f=FIT.find(x=>x[0]===FT.ids[FT.i]);FT.t0=Date.now();
  p.innerHTML=`<div class="mm"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>Question ${FT.i+1}/${FT.ids.length}</span><span id="ftc">0:00 / 2:00</span></div><div class="timer"><i id="ftb"></i></div><div class="qq" style="font-size:clamp(26px,7.5vw,38px)">${esc(f[1])}</div>
- <p class="sub">Réponds à voix haute, comme face au recruteur. Vise 1 min 30 à 2 min.</p><div class="row" id="ftr" style="justify-content:flex-start"><button class="btn" data-act="fitdone">J'ai répondu</button></div><div id="fta"></div></div>`;p.scrollTop=0;
+ <p class="sub">Réponds à voix haute, comme face au recruteur. Vise 1 min 30 à 2 min.</p><div class="row" id="ftr" style="justify-content:flex-start"><button class="btn" data-act="fitdone">J'ai répondu</button>${recBtn()}</div><div id="fta"></div></div>`;p.scrollTop=0;
  FT.tm=setInterval(()=>{const el=(Date.now()-FT.t0)/1000,b=$("ftb"),c=$("ftc");if(!b){clearInterval(FT.tm);return}b.style.width=Math.max(0,100-el/120*100)+"%";if(el>120)b.style.background="var(--ko)";c.textContent=mkClock(el)+" / 2:00"},250)}
-function fitDone(){if(!FT)return;clearInterval(FT.tm);const f=FIT.find(x=>x[0]===FT.ids[FT.i]),el=Math.round((Date.now()-FT.t0)/1000);$("ftr").style.display="none";
+function fitDone(){if(!FT)return;clearInterval(FT.tm);const f=FIT.find(x=>x[0]===FT.ids[FT.i]),el=Math.round((Date.now()-FT.t0)/1000);recStop();const fd=document.querySelector('[data-act="fitdone"]');if(fd)fd.remove();
  $("fta").innerHTML=`<p class="sub">Durée : <b style="color:${el>130?"var(--ko)":el<45?"#fbbf24":"var(--ok)"}">${mkClock(el)}</b>${el>130?" : trop long.":el<45?" : un peu court, développe un exemple.":" : bon rythme."}</p><div class="ans on" style="white-space:pre-wrap">${esc(fitA(f[0]))}<p class="trap">Piège : ${esc(f[3])}</p></div>
  <p class="sub" style="margin-top:12px">As-tu été convaincant et as-tu évité le piège ?</p><div class="row" style="justify-content:flex-start"><button class="btn" data-act="fitself" data-v="1">Oui</button><button class="btn ghost" data-act="fitself" data-v="0">À retravailler</button></div>`}
 /* ===== écouter (synthèse vocale) ===== */
@@ -1171,6 +1175,19 @@ function estOpen(id){const e=EST.find(x=>x.id===id);if(!e)return;
   <p class="fb ${ok?"ok":"ko"}">${ok?"Même ordre de grandeur : bonne estimation.":"Écart d'un facteur "+f1(x,1)+" : regarde quelle hypothèse s'éloigne le plus."}</p><p class="sub" style="margin:0">${esc(e.note)}</p></div>`;$("esr").scrollIntoView({behavior:"smooth"})}}
 function parseNum(t){t=String(t||"").trim().toLowerCase().replace(/\s/g,"").replace(",",".");const m=t.match(/^(-?[0-9]*\.?[0-9]+)(md|mds|mrd|milliards?|bn|b|m|millions?|k|milliers?|%)?/);if(!m)return NaN;let v=parseFloat(m[1]);const u=m[2]||"";
  if(/^(md|mds|mrd|milliard|bn|b)/.test(u))v*=1e9;else if(/^m/.test(u))v*=1e6;else if(/^k|^millier/.test(u))v*=1e3;else if(u==="%")v/=100;return v}
+/* ===== s'enregistrer ===== */
+const RECOK=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+let REC=null;
+const recBtn=()=>RECOK?`<button class="btn ghost recb" data-act="rec"><i class="dot"></i>M'enregistrer</button>`:"";
+async function toggleRec(b){if(REC&&REC.btn===b){try{REC.mr.stop()}catch(_){}return}if(REC){try{REC.mr.stop()}catch(_){}}
+ try{const stream=await navigator.mediaDevices.getUserMedia({audio:true}),chunks=[],mr=new MediaRecorder(stream);REC={mr,btn:b,stream,t0:Date.now()};
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  mr.onstop=()=>{stream.getTracks().forEach(t=>t.stop());const el=Math.round((Date.now()-REC.t0)/1000);const blob=new Blob(chunks,{type:mr.mimeType||"audio/mp4"}),url=URL.createObjectURL(blob);b.classList.remove("on");b.innerHTML='<i class="dot"></i>Réenregistrer';
+   let a=b.parentNode.parentNode.querySelector(".recp");if(!a){a=document.createElement("div");a.className="recp";b.parentNode.after(a)}a.innerHTML=`<audio controls src="${url}"></audio><span>${mkClock(el)} · réécoute-toi : structure, débit, tics de langage.</span>`;REC=null};
+  mr.start();b.classList.add("on");b.innerHTML='<i class="dot"></i>Arrêter';
+  const iv=setInterval(()=>{if(!REC||REC.btn!==b){clearInterval(iv);return}b.innerHTML='<i class="dot"></i>Arrêter · '+mkClock((Date.now()-REC.t0)/1000)},500);REC.tm=iv}
+ catch(e){b.textContent="Micro indisponible";b.disabled=true}}
+function recStop(){if(REC){try{REC.mr.stop()}catch(_){}try{REC.stream.getTracks().forEach(t=>t.stop())}catch(_){}clearInterval(REC.tm)}}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1255,7 +1272,7 @@ if(a==="ans"){const q=Q[b.dataset.q],box=b.closest(".in"),i=+b.dataset.i,ok=i===
 else if(a==="exans"){const x=EXM[b.dataset.k],box=b.closest(".in"),i=+b.dataset.i,ok=i===x.ans;box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.ans)o.classList.add("good")});if(!ok)b.classList.add("bad");box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;logAns(ok);save()}
 else if(a==="exnew"){const p=$("panel");p.innerHTML=sEx(b.dataset.id,(Math.random()*1e9)|0,true);p.scrollTop=0}
 else if(a==="exopen")openEx(b.dataset.id);
-else if(a==="reveal"){b.closest(".in").querySelector(".ans").classList.add("on");b.parentNode.style.display="none"}
+else if(a==="reveal"){b.closest(".in").querySelector(".ans").classList.add("on");if(b.parentNode.querySelector(".recb"))b.remove();else b.parentNode.style.display="none"}
 else if(a==="oralok"||a==="oralko"){grade(b.dataset.q,a==="oralok");const rw=b.parentNode;rw.innerHTML=`<span class="say" style="color:#12141b;opacity:.8">${a==="oralok"?"Noté. Elle reviendra plus tard.":"Noté. Elle reviendra demain."}</span>`}
 else if(a==="oral")openOral(b.dataset.c);
 else if(a==="mock")mkIntro();
@@ -1290,6 +1307,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="rec")toggleRec(b);
 else if(a==="est")renderEst();
 else if(a==="estopen")estOpen(b.dataset.id);
 else if(a==="speak")toggleSpeak(b);
