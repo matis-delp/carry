@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10r",
+ "version": "2026-12-10s",
  "modules": [
   {
    "id": "compta",
@@ -16468,6 +16468,325 @@
      "tol": 0.1,
      "u": "%",
      "e": "(6 − 4,9) / 30 ≈ 3,7 % : le levier amplifie aussi la baisse (contre 6 % sans dette)."
+    }
+   ]
+  },
+  {
+   "id": "corp-2",
+   "module": "corp",
+   "n": 2,
+   "titre": "Dividendes et rachats d'actions",
+   "sous": "Comment une entreprise rend du cash à ses actionnaires, et pourquoi le choix entre dividende et rachat compte (ou pas).",
+   "duree": 16,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer un taux de distribution et un rendement du dividende",
+    "Mesurer l'effet d'un rachat d'actions sur le BPA et la valeur",
+    "Comprendre la neutralité théorique et les raisons pratiques de préférer l'un ou l'autre",
+    "Relier la politique de distribution à la structure financière et au LBO"
+   ],
+   "sections": [
+    {
+     "h": "Rendre le cash aux actionnaires",
+     "b": [
+      "Une entreprise rentable génère du free cash flow. Elle peut le réinvestir (capex, acquisitions), rembourser sa dette, ou le **rendre à ses actionnaires**, sous forme de **dividendes** ou de **rachats d'actions**. Le choix dépend de ses opportunités d'investissement : une entreprise qui a des projets rentables au-delà de son coût du capital a intérêt à réinvestir ; une entreprise mature, aux opportunités limitées, distribue.",
+      "La décision de distribuer découle donc de la stratégie : ce n'est pas une question de générosité envers les actionnaires, mais d'allocation du capital. Un euro conservé dans l'entreprise doit rapporter au moins ce que l'actionnaire obtiendrait en l'investissant ailleurs, avec un risque comparable. Sinon, il vaut mieux le lui rendre.",
+      {
+       "def": [
+        "Taux de distribution (payout ratio)",
+        "Part du résultat net versée en dividendes. Un taux de 50 % signifie que la moitié du bénéfice est distribuée."
+       ]
+      },
+      {
+       "def": [
+        "Rendement du dividende (dividend yield)",
+        "Dividende par action divisé par le cours de bourse. Il se compare au rendement des obligations."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : dividende et rendement",
+        "l": [
+         "Bénéfice par action (BPA) : 4,00 €. Dividende par action : 2,20 €. Cours : 55 €.",
+         "Taux de distribution : 2,20 / 4,00 = 55 %.",
+         "Rendement du dividende : 2,20 / 55 = 4,0 %.",
+         "PER : 55 / 4,00 = 13,75."
+        ]
+       }
+      },
+      {
+       "note": "Les grandes sociétés françaises cotées distribuent souvent entre 40 et 60 % de leurs bénéfices, avec des différences fortes selon les secteurs : les secteurs matures (énergie, banques, télécoms) distribuent davantage que les secteurs de croissance."
+      }
+     ]
+    },
+    {
+     "h": "Les rachats d'actions",
+     "b": [
+      "Dans un **rachat d'actions** (buyback), l'entreprise achète ses propres actions sur le marché, puis les annule en général. Le nombre d'actions baisse, donc chaque action restante représente une part plus grande des bénéfices.",
+      "Les actions rachetées peuvent aussi être conservées en autodétention, sans droit de vote ni droit au dividende, pour servir des plans d'actionnariat salarié ou de futures acquisitions.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : effet d'un rachat sur le BPA",
+        "l": [
+         "Résultat net : 500 M€ ; 100 millions d'actions ; BPA de 5,00 € ; cours de 75 € (PER 15).",
+         "L'entreprise utilise 750 M€ de trésorerie pour racheter 10 millions d'actions à 75 €.",
+         "Elle perd les intérêts sur cette trésorerie : à 3 % avant impôt et 25 % d'impôt, environ 750 × 3 % × 0,75 ≈ 16,9 M€ de résultat en moins.",
+         "Nouveau BPA : (500 − 16,9) / 90 ≈ 5,37 €, soit +7,4 %.",
+         "Le rachat est relutif car le rendement des bénéfices de l'action (1 / 15 ≈ 6,7 %) dépasse le rendement perdu sur la trésorerie (2,25 % après impôt)."
+        ]
+       }
+      },
+      "C'est la même logique que la relution en M&A : racheter ses propres actions, c'est « acquérir » sa propre société à son PER actuel.",
+      {
+       "warn": "Un rachat qui augmente le BPA ne crée pas forcément de valeur. Si l'action est surévaluée, la société transfère de la valeur des actionnaires qui restent vers ceux qui vendent. Le rachat crée de la valeur s'il est fait sous la valeur intrinsèque."
+      }
+     ]
+    },
+    {
+     "h": "Dividende ou rachat : la neutralité théorique",
+     "b": [
+      "Dans un monde parfait (sans impôt, sans coût de transaction, avec une information partagée), Modigliani et Miller montrent que la politique de distribution ne change pas la valeur pour l'actionnaire : que l'entreprise verse 10 € de dividende ou rachète des actions pour 10 €, l'actionnaire peut recréer lui-même la situation qu'il préfère en vendant ou en achetant des actions.",
+      "L'intuition : un dividende réduit la valeur de chaque action du montant versé (le cours baisse le jour du détachement), alors qu'un rachat réduit le nombre d'actions sans changer la valeur de chacune. Dans les deux cas, la valeur totale détenue par l'actionnaire, titres plus cash, reste la même.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : dividende ou rachat, même richesse",
+        "l": [
+         "Société : 1 000 M€ de valeur, dont 100 M€ de trésorerie excédentaire ; 100 millions d'actions à 10 €.",
+         "Option dividende : 1 € par action. Après versement, l'action vaut 9 € (900 M€ / 100 M). Un actionnaire de 100 actions a 900 € en titres + 100 € de cash = 1 000 €.",
+         "Option rachat : la société rachète 10 millions d'actions à 10 €. Il reste 90 millions d'actions valant 900 M€, soit 10 € chacune. L'actionnaire qui ne vend pas garde 100 actions à 10 € = 1 000 €.",
+         "Avant impôt, sa richesse est identique dans les deux cas."
+        ]
+       }
+      },
+      "Dans la réalité, plusieurs éléments rompent cette neutralité : la fiscalité, le signal envoyé au marché, la flexibilité, et les préférences des actionnaires."
+     ]
+    },
+    {
+     "h": "Pourquoi préférer l'un ou l'autre",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Critère",
+         "Dividende",
+         "Rachat d'actions"
+        ],
+        "rows": [
+         [
+          "Engagement",
+          "Fort : le marché attend sa stabilité, une baisse est mal perçue",
+          "Faible : ponctuel, ajustable"
+         ],
+         [
+          "Signal",
+          "Confiance dans la récurrence des bénéfices",
+          "Action jugée sous-évaluée par la direction"
+         ],
+         [
+          "Fiscalité de l'actionnaire",
+          "Imposé l'année du versement",
+          "Seuls les vendeurs réalisent une plus-value ; les autres reportent"
+         ],
+         [
+          "Actionnaires visés",
+          "Investisseurs recherchant un revenu régulier",
+          "Investisseurs recherchant la croissance du BPA et de la valeur"
+         ],
+         [
+          "Effet sur le BPA",
+          "Aucun",
+          "Hausse mécanique (moins d'actions)"
+         ]
+        ]
+       }
+      },
+      "Beaucoup de sociétés combinent un **dividende stable**, qu'elles font progresser régulièrement, et des **rachats ponctuels** pour rendre le cash excédentaire. Certaines versent aussi des **dividendes exceptionnels** après une cession d'actif.",
+      {
+       "note": "En France, les rachats d'actions des sociétés cotées sont encadrés : autorisation de l'assemblée générale, plafond (en général 10 % du capital), règles de prix et de volume, information du marché. Les actions rachetées peuvent être annulées, conservées pour des plans d'actions des salariés, ou utilisées pour des acquisitions."
+      }
+     ]
+    },
+    {
+     "h": "Politique de distribution et structure financière",
+     "b": [
+      "Distribuer du cash revient à réduire les fonds propres. Une entreprise peut aussi **s'endetter pour distribuer** : c'est une **recapitalisation**, qui augmente le levier, diminue le coût du capital (grâce à l'économie d'impôt) tant que la dette reste raisonnable, et concentre la valeur sur moins de fonds propres.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une recapitalisation par la dette",
+        "l": [
+         "Société sans dette : EBITDA 200 M€, valeur d'entreprise 1 600 M€, 100 millions d'actions à 16 €.",
+         "Elle emprunte 600 M€ (3x l'EBITDA) et les utilise pour racheter des actions.",
+         "Selon MM avec impôt, la valeur augmente de l'économie d'impôt, environ 25 % × 600 = 150 M€ : VE ≈ 1 750 M€.",
+         "Fonds propres après opération : 1 750 − 600 = 1 150 M€. Au prix de rachat de 16 €, 37,5 millions d'actions sont rachetées ; il en reste 62,5 millions, valant environ 18,4 € chacune.",
+         "Les actionnaires qui restent s'enrichissent, mais portent plus de risque."
+        ]
+       }
+      },
+      "C'est exactement la logique du **dividend recap** dans un LBO : la société emprunte pour verser un dividende au fonds, qui récupère une partie de sa mise sans vendre, ce qui améliore son TRI et son DPI, au prix d'un levier plus élevé."
+     ]
+    },
+    {
+     "h": "Les autres formes de distribution",
+     "b": [
+      {
+       "ul": [
+        "**Acompte sur dividende** : versé en cours d'exercice, avant l'approbation des comptes, sur la base d'un bilan intermédiaire.",
+        "**Dividende en actions** (scrip) : l'actionnaire peut choisir de recevoir de nouvelles actions plutôt que du cash ; la société conserve sa trésorerie, mais le nombre d'actions augmente.",
+        "**Dividende majoré** : en France, les statuts peuvent prévoir une majoration (jusqu'à 10 %) pour les actionnaires inscrits au nominatif depuis au moins deux ans, afin de fidéliser l'actionnariat.",
+        "**Dividende exceptionnel** : versé une fois, par exemple après la cession d'une activité.",
+        "**Réduction de capital** avec remboursement aux actionnaires, autre façon de rendre des fonds propres excédentaires."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le rendement total pour l'actionnaire",
+        "l": [
+         "Capitalisation : 10 Md€. Dividendes de l'année : 400 M€. Rachats d'actions : 300 M€.",
+         "Rendement du dividende : 4,0 %. Rendement des rachats : 3,0 %.",
+         "Rendement total distribué (shareholder yield) : 7,0 %.",
+         "Rapporté au free cash flow de 800 M€, la société distribue 87,5 % de son free cash flow : elle garde peu de marge pour investir ou réduire sa dette."
+        ]
+       }
+      },
+      {
+       "note": "Les analystes regardent de plus en plus le taux de distribution rapporté au free cash flow plutôt qu'au résultat net : une société qui distribue plus de cash qu'elle n'en génère finance ses dividendes par la dette ou la trésorerie, ce qui n'est pas durable."
+      }
+     ]
+    },
+    {
+     "h": "Ce que la politique de distribution révèle",
+     "b": [
+      "La politique de distribution est un message de la direction aux marchés. Une hausse régulière du dividende signale la confiance dans la croissance des bénéfices ; un programme de rachat important signale que la direction juge l'action bon marché ou qu'elle manque de projets d'investissement ; une suppression du dividende signale souvent des difficultés ou un besoin de trésorerie pour un projet majeur.",
+      "Pour un investisseur en private equity qui étudie une cible cotée (take-private), la politique de distribution est un indice : une société qui distribue beaucoup et investit peu peut avoir des leviers de croissance inexploités, ou au contraire un modèle mature idéal pour supporter de la dette. Une société qui ne distribue rien et accumule de la trésorerie peut être une cible de recapitalisation ou d'activisme.",
+      {
+       "warn": "Une distribution financée par une dette excessive affaiblit l'entreprise : le cas extrême est celui de sociétés sous LBO qui ont multiplié les dividend recaps avant de faire défaut. Les prêteurs y sont désormais très attentifs."
+      }
+     ]
+    },
+    {
+     "h": "Dans un LBO : remonter le cash",
+     "b": [
+      "Dans une société sous LBO, la distribution prend d'autres formes : les dividendes de la cible remontent vers la holding (régime mère-fille, intégration fiscale) pour servir la dette d'acquisition ; les dividendes au fonds sont généralement **interdits ou limités** par le contrat de crédit tant que le levier n'a pas suffisamment baissé (baskets et conditions de levier).",
+      {
+       "ul": [
+        "**Remontées pour le service de la dette** : autorisées et nécessaires.",
+        "**Dividendes au fonds** : seulement si le levier est passé sous un seuil, ou via un refinancement (dividend recap).",
+        "**Cash sweep** : une partie du cash excédentaire doit d'abord rembourser la dette."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'un dividend recap sur le TRI",
+        "l": [
+         "Le fonds a investi 200 M€. Au bout de 3 ans, la société emprunte 100 M€ et les verse en dividende au fonds.",
+         "À la sortie, en année 5, le fonds récupère 360 M€ (au lieu de 460 M€ sans recap, la dette ayant augmenté de 100 M€).",
+         "Total reçu : 100 + 360 = 460 M€ dans les deux cas : MOIC de 2,3x.",
+         "Mais le TRI passe d'environ 18,1 % à environ 20,3 %, car 100 M€ arrivent deux ans plus tôt."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Une entreprise a trop de cash : dividende ou rachat ? », « Un rachat d'actions crée-t-il de la valeur ? », « Qu'est-ce qu'un dividend recap ? ». Montre que tu distingues l'effet comptable (BPA) et la création de valeur (rachat sous la valeur intrinsèque, économie d'impôt d'un levier raisonnable), et que tu connais les raisons pratiques (engagement du dividende, flexibilité du rachat, fiscalité, signal).",
+      {
+       "note": "Retiens la règle : un rachat est relutif si le rendement des bénéfices de l'action (1 / PER) dépasse le coût après impôt du cash utilisé. Mais relutif ne veut pas dire créateur de valeur."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Taux de distribution = dividendes / résultat net ; rendement du dividende = dividende / cours.",
+    "Rachat d'actions : moins d'actions, BPA en hausse ; relutif si 1 / PER > coût après impôt du cash.",
+    "Théorie (MM) : dividende et rachat sont neutres pour la richesse de l'actionnaire, avant impôt.",
+    "En pratique : dividende = engagement et signal de récurrence ; rachat = flexibilité, signal de sous-évaluation, fiscalité différée.",
+    "Distribuer en s'endettant (recapitalisation) augmente le levier ; dans un LBO, c'est le dividend recap.",
+    "En LBO, les distributions au fonds sont encadrées par le contrat de crédit."
+   ],
+   "entretien": [
+    {
+     "q": "Une entreprise a beaucoup de trésorerie excédentaire : dividende ou rachat d'actions ?",
+     "r": "Cela dépend. Si elle juge son action sous-évaluée et veut garder de la flexibilité, le rachat est intéressant : il augmente le BPA et crée de la valeur s'il est fait sous la valeur intrinsèque. Si le cash excédentaire est récurrent et que ses actionnaires recherchent un revenu, augmenter durablement le dividende a du sens, mais c'est un engagement difficile à remettre en cause. Pour un excédent ponctuel, un rachat ou un dividende exceptionnel est plus adapté."
+    },
+    {
+     "q": "Un rachat d'actions crée-t-il de la valeur ?",
+     "r": "Pas mécaniquement. Il augmente le BPA si le rendement des bénéfices de l'action dépasse le coût après impôt du cash utilisé, mais c'est un effet comptable. Il crée de la valeur pour les actionnaires qui restent si les actions sont rachetées sous leur valeur intrinsèque ; dans le cas contraire, il transfère de la valeur vers ceux qui vendent. Financé par dette, il peut aussi créer de la valeur via l'économie d'impôt, tant que le levier reste raisonnable."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "BPA 6,00 €, dividende 2,70 €. Quel taux de distribution (en %) ?",
+     "r": 45,
+     "tol": 0.1,
+     "u": "%",
+     "e": "2,70 / 6,00 = 45 %."
+    },
+    {
+     "t": "num",
+     "q": "Dividende 1,80 €, cours 45 €. Quel rendement du dividende (en %) ?",
+     "r": 4,
+     "tol": 0.01,
+     "u": "%",
+     "e": "1,80 / 45 = 4,0 %."
+    },
+    {
+     "t": "num",
+     "q": "Résultat net 300 M€, 60 millions d'actions. La société rachète et annule 6 millions d'actions, financées par une trésorerie qui ne rapportait rien. Quel nouveau BPA (en €, deux décimales) ?",
+     "r": 5.56,
+     "tol": 0.01,
+     "u": "€",
+     "e": "300 / 54 ≈ 5,56 € (contre 5,00 € avant)."
+    },
+    {
+     "t": "qcm",
+     "q": "Quand un rachat d'actions est-il relutif ?",
+     "o": [
+      "Quand le PER est supérieur à 30",
+      "Quand le rendement des bénéfices de l'action dépasse le coût après impôt du cash utilisé",
+      "Toujours",
+      "Jamais"
+     ],
+     "a": 1,
+     "e": "On compare 1 / PER au rendement perdu (ou au coût de la dette) après impôt."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi une baisse du dividende est-elle souvent mal perçue par le marché ?",
+     "o": [
+      "Parce qu'elle est illégale",
+      "Parce que le dividende est vu comme un engagement et que sa baisse signale des difficultés",
+      "Parce qu'elle augmente l'impôt",
+      "Parce qu'elle annule les actions"
+     ],
+     "a": 1,
+     "e": "Le marché interprète le dividende comme un signal de récurrence des bénéfices : le réduire envoie un signal négatif."
+    },
+    {
+     "t": "num",
+     "q": "Le fonds a investi 100 M€. Sans recap, il récupère 250 M€ en année 5. Avec un recap, il reçoit 50 M€ en année 2 et 200 M€ en année 5. Quel est le MOIC dans le second cas ?",
+     "r": 2.5,
+     "tol": 0.01,
+     "u": "x",
+     "e": "(50 + 200) / 100 = 2,5x, identique au premier cas ; seul le TRI change."
+    },
+    {
+     "t": "num",
+     "q": "Recapitalisation : société sans dette valant 1 000 M€, emprunt permanent de 400 M€ pour racheter des actions, impôt 25 %. Selon MM avec impôt, quelle valeur d'entreprise après opération (en M€) ?",
+     "r": 1100,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "1 000 + 25 % × 400 = 1 100 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : même opération (VE 1 100 M€, dette 400 M€), 100 millions d'actions à 10 € avant, 40 millions rachetées à 10 €. Quelle valeur par action restante (en €, deux décimales) ?",
+     "r": 11.67,
+     "tol": 0.02,
+     "u": "€",
+     "e": "Fonds propres = 700 M€ ; 60 millions d'actions ; 700 / 60 ≈ 11,67 €."
     }
    ]
   },
