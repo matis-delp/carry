@@ -10,4 +10,4 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Nouveaux générateurs d'exercices : PPA et goodwill, impôts différés, waterfall avec catch-up partiel, prix d'une obligation (10/12/2026)
 - [x] Glossaire FR/EN des termes de finance (avec recherche) (10/12/2026)
 - [x] Synchronisation automatique Mac / iPhone (compte Supabase, fusion sans perte) (activée le 04/12/2026)
-- [ ] Rappel visuel de la série (calendrier du mois, alerte si la dose du jour n'est pas faite le soir)
+- [x] Rappel visuel de la série (calendrier du mois, alerte si la dose du jour n'est pas faite le soir) (10/12/2026)
