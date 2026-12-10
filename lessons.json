@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10m",
+ "version": "2026-12-10n",
  "modules": [
   {
    "id": "compta",
@@ -15452,6 +15452,336 @@
      "tol": 0.1,
      "u": "M€",
      "e": "EBITDA : 24 → 32 M€, soit +8 M€ ; × 9 = 72 M€ de valeur d'entreprise créée par l'opérationnel, sans levier ni multiple."
+    }
+   ]
+  },
+  {
+   "id": "culture-2",
+   "module": "culture",
+   "n": 2,
+   "titre": "Les grands LBO et leurs leçons",
+   "sous": "Hilton, Dell, Toys \"R\" Us, TXU : ce que les plus grands succès et les plus grandes faillites du LBO apprennent à un investisseur.",
+   "duree": 16,
+   "niveau": 1,
+   "objectifs": [
+    "Connaître quelques grands LBO emblématiques et leur issue",
+    "Identifier les causes d'un succès ou d'un échec",
+    "Utiliser ces histoires comme exemples en entretien",
+    "Relier chaque cas aux trois moteurs de création de valeur"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi étudier les grands deals",
+     "b": [
+      "Les grandes opérations de LBO sont des cas d'école. Elles montrent, en grand, ce qui fait réussir ou échouer un rachat : le prix payé, le niveau de dette, la solidité du marché, la qualité de la gestion pendant la détention, et le timing de la sortie. Les recruteurs aiment qu'un candidat sache raconter un deal et en tirer une leçon personnelle.",
+      "Cette leçon présente quelques cas célèbres, en restant sur des faits largement documentés. Les montants sont des ordres de grandeur arrondis, suffisants pour raconter l'histoire.",
+      "Garde en tête que les grands deals célèbres ne sont pas représentatifs du métier au quotidien : la majorité des LBO concernent des entreprises moyennes, discrètes, et se terminent sans faillite ni succès spectaculaire.",
+      {
+       "note": "Pour chaque deal, retiens quatre éléments : qui a acheté quoi et quand, à quel prix et avec quel levier, ce qui s'est passé, et la leçon. C'est le même format que l'onglet Histoires de l'app."
+      }
+     ]
+    },
+    {
+     "h": "Hilton (2007) : acheter au sommet, et gagner quand même",
+     "b": [
+      "En 2007, au sommet du cycle, Blackstone rachète le groupe hôtelier **Hilton** pour environ 26 milliards de dollars, dette comprise, en grande partie financée par de la dette. Un an plus tard, la crise financière frappe de plein fouet l'hôtellerie : la valeur de l'investissement chute fortement sur le papier.",
+      "Blackstone ne vend pas. Il renégocie et réduit la dette avec les créanciers, injecte des fonds propres supplémentaires, change la direction, réorganise le groupe autour d'un modèle plus léger en capital (gestion et franchise plutôt que propriété des murs), et accélère la croissance à l'international. Le groupe est introduit en bourse en 2013, puis Blackstone cède progressivement sa participation jusqu'en 2018.",
+      "Le résultat est souvent cité comme l'un des LBO les plus rentables de l'histoire en montant absolu, avec un gain de l'ordre de 14 milliards de dollars.",
+      {
+       "ex": {
+        "t": "La leçon de Hilton",
+        "l": [
+         "Un prix élevé au sommet du cycle n'est pas fatal si l'actif est de qualité et si l'investisseur a les moyens de tenir.",
+         "La patience et la capacité à restructurer la dette ont été décisives : un vendeur forcé en 2009 aurait tout perdu.",
+         "La valeur est venue d'une transformation opérationnelle (modèle asset-light, croissance des marques) bien plus que du levier."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Dell (2013) : sortir de la bourse pour se transformer",
+     "b": [
+      "En 2013, le fondateur **Michael Dell** et le fonds **Silver Lake** retirent de la bourse le fabricant d'ordinateurs **Dell**, pour environ 25 milliards de dollars. L'entreprise subit le déclin du marché des PC et doit se réinventer, ce que les marchés, focalisés sur les résultats trimestriels, auraient mal accepté.",
+      "Hors de la bourse, Dell investit dans les services et les solutions pour entreprises, puis réalise en 2016 l'acquisition géante d'EMC (stockage informatique), qui lui apporte notamment une participation dans VMware. Le groupe revient en bourse en 2018 par une opération complexe, et la valeur créée pour Michael Dell et Silver Lake est considérable.",
+      {
+       "ex": {
+        "t": "La leçon de Dell",
+        "l": [
+         "Le take-private permet de mener une transformation longue sans la pression des marchés trimestriels.",
+         "L'alignement entre un fondateur actionnaire et un fonds spécialisé dans la technologie a été un atout.",
+         "Le levier a été utilisé pour une acquisition transformante, pas seulement pour amplifier le rendement d'une société stable."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Toys \"R\" Us (2005) : le poids de la dette face à un marché qui change",
+     "b": [
+      "En 2005, KKR, Bain Capital et la foncière Vornado rachètent le distributeur de jouets **Toys \"R\" Us** pour environ 6,6 milliards de dollars, avec une dette importante. Le pari : moderniser l'enseigne et valoriser son immobilier.",
+      "Mais le marché du jouet change rapidement : la concurrence des hypermarchés à prix bas, puis du commerce en ligne, érode les ventes et les marges. Le groupe consacre une grande partie de son cash-flow au service de la dette (plusieurs centaines de millions de dollars d'intérêts par an), et n'investit pas assez dans ses magasins et son site internet. Il dépose le bilan en 2017 et ferme ses magasins américains en 2018.",
+      {
+       "ex": {
+        "t": "La leçon de Toys \"R\" Us",
+        "l": [
+         "Un levier élevé est dangereux dans un secteur en mutation : la dette prive l'entreprise des moyens d'investir pour s'adapter.",
+         "Les cibles idéales de LBO ont des cash-flows stables ; la distribution physique face au commerce en ligne ne l'était plus.",
+         "Le débat public qui a suivi (emplois perdus, rôle de la dette) a durablement marqué l'image du private equity."
+        ]
+       }
+      },
+      {
+       "warn": "Attention à l'analyse rétrospective : d'autres distributeurs non endettés ont aussi souffert. Mais la dette a réduit la marge de manœuvre au moment où il fallait investir massivement : c'est la vraie leçon."
+      }
+     ]
+    },
+    {
+     "h": "TXU (2007) : une thèse qui reposait sur une seule variable",
+     "b": [
+      "En 2007, un consortium mené par KKR, TPG et Goldman Sachs rachète le producteur d'électricité texan **TXU** (rebaptisé Energy Future Holdings) pour environ 45 milliards de dollars, dette comprise : le plus grand LBO de l'histoire à l'époque.",
+      "La thèse reposait largement sur le prix du gaz naturel : au Texas, le prix de l'électricité suivait le prix du gaz, alors que TXU produisait beaucoup à partir de charbon et de nucléaire, moins chers. Un gaz cher signifiait des marges élevées. Mais l'essor du gaz de schiste fait chuter durablement les prix du gaz, donc ceux de l'électricité. Avec une dette énorme, le groupe ne peut plus faire face et dépose le bilan en 2014.",
+      {
+       "ex": {
+        "t": "La leçon de TXU",
+        "l": [
+         "Une thèse qui dépend d'une seule variable exogène (ici le prix du gaz) est fragile, surtout avec beaucoup de dette.",
+         "Les tests de résistance doivent envisager des scénarios extrêmes, y compris des ruptures technologiques.",
+         "La taille ne protège pas : même les meilleurs gérants peuvent perdre lourdement sur un deal."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "RJR Nabisco (1989) : le prix de la compétition",
+     "b": [
+      "Le rachat de **RJR Nabisco** (tabac et alimentation) par KKR, au terme d'une bataille d'enchères face à l'équipe de direction elle-même, a coûté environ 25 milliards de dollars. L'opération est devenue le symbole des excès des années 1980.",
+      "Le prix payé, gonflé par la compétition, et une structure très endettée ont laissé peu de marge. Le groupe a dû céder des activités et être refinancé ; les rendements pour KKR ont été bien inférieurs à ceux de ses meilleurs deals, malgré la célébrité de l'opération.",
+      {
+       "ex": {
+        "t": "La leçon de RJR Nabisco",
+        "l": [
+         "Gagner une enchère n'est pas gagner un deal : le prix payé détermine le rendement.",
+         "La « malédiction du vainqueur » guette l'acheteur qui surpaye pour l'emporter.",
+         "La discipline de prix est une qualité centrale d'un investisseur, plus que la taille des opérations."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Ce que ces cas ont en commun",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Facteur",
+         "Succès (Hilton, Dell)",
+         "Échecs (Toys \"R\" Us, TXU, RJR)"
+        ],
+        "rows": [
+         [
+          "Qualité de l'actif",
+          "Marques fortes, position solide",
+          "Marché en mutation ou dépendant d'une variable externe"
+         ],
+         [
+          "Dette",
+          "Lourde mais restructurée, ou utilisée pour se transformer",
+          "Trop lourde pour laisser investir ou absorber un choc"
+         ],
+         [
+          "Création de valeur",
+          "Transformation opérationnelle et stratégique",
+          "Peu de leviers en dehors du financement"
+         ],
+         [
+          "Prix et timing",
+          "Prix élevé compensé par la patience",
+          "Prix gonflé par la compétition ou par une hypothèse fragile"
+         ]
+        ]
+       }
+      },
+      "Ces cas rappellent les trois moteurs de création de valeur vus dans le module LBO : la croissance de l'EBITDA et l'amélioration opérationnelle sont les plus robustes ; le désendettement fonctionne si les cash-flows sont stables ; l'expansion du multiple est un bonus qu'on ne contrôle pas.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : pourquoi la dette peut tuer une bonne entreprise",
+        "l": [
+         "Société A : EBITDA 500, dette 3 000 (6x), intérêts 240 par an, capex nécessaires 200.",
+         "Cash disponible après intérêts et capex : 500 − 240 − 200 = 60, avant impôt et BFR : presque rien pour s'adapter.",
+         "Si l'EBITDA baisse de 20 % (à 400), le cash devient négatif (−40) : la société ne peut plus investir et doit renégocier.",
+         "La même société avec 3x de dette (intérêts 120) garderait 80 de cash dans ce scénario, et pourrait investir pour se défendre."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Ce que les fonds ont changé depuis ces échecs",
+     "b": [
+      "Les grandes faillites ont fait évoluer les pratiques. Un fonds sérieux aujourd'hui :",
+      {
+       "ul": [
+        "**Teste la résistance** de chaque deal : cas bas avec baisse de l'EBITDA de 20 à 30 %, hausse des taux, multiple de sortie plus faible. Il vérifie que la dette reste remboursable et que le capital est préservé.",
+        "**Évite les thèses à variable unique** : prix d'une matière première, décision réglementaire, succès d'un seul produit.",
+        "**Garde de la marge de manœuvre** : crédit renouvelable non tiré, covenants avec une marge confortable, couverture de taux.",
+        "**Mise sur l'opérationnel** : équipes d'operating partners, plans de 100 jours, suivi mensuel des indicateurs.",
+        "**Regarde la durabilité** : exposition aux ruptures technologiques, au climat, aux changements de consommation, désormais intégrée aux due diligences ESG."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un test de résistance simple",
+        "l": [
+         "Cas central : EBITDA 100, dette 500 (5,0x), intérêts 40, capex 20, impôt et BFR 15 : cash disponible pour rembourser 25.",
+         "Cas bas : EBITDA 75 (−25 %), intérêts 45 (taux en hausse), capex 18, impôt et BFR 8 : cash disponible 4.",
+         "Levier en cas bas : 500 / 75 ≈ 6,7x : le covenant à 6,0x serait franchi.",
+         "Conclusion : soit réduire la dette à l'entrée, soit négocier un covenant plus large, soit renoncer. C'est exactement le raisonnement qui a manqué dans plusieurs grands échecs."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Raconter un deal historique en deux minutes",
+     "b": [
+      "Pour transformer un cas en réponse d'entretien, applique la méthode des cinq temps (faits, thèse, structure, risques, ton avis) :",
+      {
+       "ol": [
+        "**Les faits** : « En 2007, Blackstone rachète Hilton pour environ 26 milliards de dollars, dette comprise. »",
+        "**La thèse** : « Des marques hôtelières mondiales, un potentiel de croissance à l'international et de passage à un modèle de franchise. »",
+        "**La structure** : « Un financement très majoritairement par dette, au sommet du marché du crédit. »",
+        "**Les risques** : « Un secteur cyclique, acheté juste avant la crise : la valeur s'effondre en 2008-2009. »",
+        "**Ton avis** : « Le deal réussit grâce à la qualité de l'actif, la restructuration de la dette et la transformation du modèle. J'en retiens que la capacité à tenir et l'opérationnel comptent plus que le timing parfait. »"
+       ]
+      },
+      {
+       "note": "Prépare de la même façon un deal récent, idéalement français, que tu as suivi dans la presse ou dans l'onglet Histoires : c'est la question « parle-moi d'un deal » que tu entendras presque à coup sûr."
+      }
+     ]
+    },
+    {
+     "h": "Utiliser ces cas en entretien",
+     "b": [
+      "Ces histoires sont utiles de trois façons : pour illustrer un risque (« un levier trop élevé dans un secteur en mutation, comme Toys \"R\" Us »), pour montrer ta culture quand on te demande un deal marquant, et pour répondre aux critiques du private equity de façon nuancée.",
+      {
+       "note": "Ne te limite pas aux cas américains : prépare aussi un ou deux deals français ou européens récents (onglet Histoires et deals de la semaine). Les recruteurs français apprécient qu'on connaisse leur marché."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Hilton (2007) : acheté au sommet, sauvé par la patience, la restructuration de la dette et une transformation opérationnelle.",
+    "Dell (2013) : take-private pour se transformer loin des marchés trimestriels, puis acquisition d'EMC.",
+    "Toys \"R\" Us (2005) : dette trop lourde dans un secteur bouleversé par le commerce en ligne ; faillite en 2017.",
+    "TXU (2007) : thèse dépendante du prix du gaz, ruinée par le gaz de schiste ; faillite en 2014.",
+    "RJR Nabisco (1989) : la malédiction du vainqueur d'une enchère ; le prix payé fait le rendement.",
+    "Les moteurs robustes sont la croissance et l'amélioration opérationnelle ; la dette ne pardonne pas les chocs."
+   ],
+   "entretien": [
+    {
+     "q": "Cite un LBO qui a échoué et explique pourquoi.",
+     "r": "Toys R Us, racheté en 2005 par KKR, Bain Capital et Vornado avec beaucoup de dette. Le marché du jouet a basculé vers les hypermarchés et le commerce en ligne, et l'entreprise consacrait une grande partie de son cash-flow aux intérêts au lieu d'investir dans ses magasins et son site. Elle a déposé le bilan en 2017. La leçon : un levier élevé est dangereux dans un secteur en mutation, car il prive l'entreprise des moyens de s'adapter."
+    },
+    {
+     "q": "Peut-on réussir un LBO acheté au sommet du cycle ?",
+     "r": "Oui, Hilton en est l'exemple : racheté par Blackstone en 2007 juste avant la crise, il a vu sa valeur chuter, mais Blackstone a restructuré la dette, réinjecté des fonds propres et transformé le modèle vers la franchise et la gestion. L'introduction en bourse de 2013 et les cessions suivantes en ont fait l'un des LBO les plus rentables. Il fallait un actif de qualité et la capacité de tenir."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quel fonds a racheté Hilton en 2007 ?",
+     "o": [
+      "KKR",
+      "Blackstone",
+      "Bain Capital",
+      "Silver Lake"
+     ],
+     "a": 1,
+     "e": "Blackstone a racheté Hilton en 2007, avant de l'introduire en bourse en 2013."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle variable a ruiné la thèse du rachat de TXU ?",
+     "o": [
+      "Le prix du pétrole",
+      "Le prix du gaz naturel, en chute avec le gaz de schiste",
+      "Les taux d'intérêt négatifs",
+      "Le cours du dollar"
+     ],
+     "a": 1,
+     "e": "Les marges de TXU dépendaient d'un gaz cher ; l'essor du gaz de schiste a fait chuter les prix de l'électricité."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi Dell est-il sorti de la bourse en 2013 ?",
+     "o": [
+      "Pour échapper à l'impôt",
+      "Pour mener une transformation longue sans la pression des résultats trimestriels",
+      "Parce qu'il était en faillite",
+      "Pour fusionner avec HP"
+     ],
+     "a": 1,
+     "e": "Le take-private a permis à Michael Dell et Silver Lake de transformer l'entreprise loin des attentes trimestrielles."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la principale leçon de Toys \"R\" Us ?",
+     "o": [
+      "Les jouets ne sont pas un bon secteur",
+      "Un levier élevé est dangereux dans un secteur en mutation, car il empêche d'investir pour s'adapter",
+      "Il faut toujours acheter l'immobilier",
+      "Les consortiums ne fonctionnent pas"
+     ],
+     "a": 1,
+     "e": "La dette a absorbé le cash qui aurait dû financer l'adaptation au commerce en ligne."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA 500, intérêts 240, capex 200. Si l'EBITDA baisse de 20 %, quel cash reste-t-il après intérêts et capex (avec le signe) ?",
+     "r": -40,
+     "tol": 0.01,
+     "u": "",
+     "e": "400 − 240 − 200 = −40 : la société ne peut plus investir sans nouveau financement."
+    },
+    {
+     "t": "num",
+     "q": "Même société avec une dette réduite de moitié (intérêts 120). Quel cash dans le même scénario ?",
+     "r": 80,
+     "tol": 0.01,
+     "u": "",
+     "e": "400 − 120 − 200 = 80 : la marge de manœuvre change tout."
+    },
+    {
+     "t": "qcm",
+     "q": "Que désigne la « malédiction du vainqueur » ?",
+     "o": [
+      "Le fait que le gagnant d'une enchère a souvent surpayé",
+      "Une clause du SPA",
+      "Le carried interest des gagnants",
+      "Une taxe sur les plus-values"
+     ],
+     "a": 0,
+     "e": "L'acheteur qui remporte une enchère est souvent celui qui a été le plus optimiste, donc qui a le plus de chances d'avoir surpayé, comme pour RJR Nabisco."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : achat 26 Md avec 20 Md de dette ; revente 40 Md avec 15 Md de dette restante. Quel MOIC sur les fonds propres initiaux (sans apport supplémentaire, deux décimales) ?",
+     "r": 4.17,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Equity initiale : 6 Md ; equity de sortie : 40 − 15 = 25 Md ; MOIC = 25 / 6 ≈ 4,17x."
+    },
+    {
+     "t": "num",
+     "q": "Dette de 500 et EBITDA qui tombe de 100 à 75 dans le cas bas. Quel levier en cas bas (deux décimales) ?",
+     "r": 6.67,
+     "tol": 0.02,
+     "u": "x",
+     "e": "500 / 75 ≈ 6,67x, au-delà d'un covenant à 6,0x."
     }
    ]
   }
