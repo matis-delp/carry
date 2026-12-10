@@ -566,10 +566,30 @@ const GLOSS=[["Rachat à effet de levier", "Leveraged buyout (LBO)", "Acquisitio
 const gid=i=>"G-"+GLOSS[i][1].toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function glossQ(){GLOSS.forEach((g,i)=>{const r=rng(hash(g[1])),oth=[];while(oth.length<3){const j=Math.floor(r()*GLOSS.length);if(j!==i&&!oth.includes(j))oth.push(j)}
  const o=[g[2],...oth.map(j=>GLOSS[j][2])];Q[gid(i)]={id:gid(i),q:"Que veut dire « "+g[1]+" » ?",o,a:0,e:g[1]+" = "+g[0]+".",ctx:"Glossaire",col:"gloss"}})}
+/* brainteasers : [id, question, réponse, tolérance, unité, explication] */
+const BRAIN=[
+["clock","Quel angle (en degrés) font les aiguilles d'une horloge à 3 h 15 ?",7.5,.01,"°","À 3 h 15, la grande aiguille est sur le 3 (90°). La petite a avancé d'un quart d'heure : 30° × 1/4 = 7,5° au-delà du 3. Angle = **7,5°**."],
+["dice7","Probabilité (en %) que la somme de deux dés fasse 7 ?",16.67,.6,"%","6 combinaisons sur 36 : (1,6), (2,5), (3,4) et leurs symétriques. 6/36 = **1/6 ≈ 16,7 %**."],
+["six4","Probabilité (en %) d'obtenir au moins un 6 en lançant un dé 4 fois ?",51.77,1,"%","Passer par le contraire : aucun 6 = (5/6)^4 ≈ 48,2 %. Donc au moins un 6 = **51,8 %**."],
+["heads","Nombre moyen de lancers d'une pièce pour obtenir le premier pile ?",2,0,"lancers","Loi géométrique de paramètre 1/2 : espérance = 1/p = **2**."],
+["bat","Une batte et une balle coûtent 1,10 € ; la batte coûte 1 € de plus que la balle. Prix de la balle (en €) ?",.05,.001,"€","balle + (balle + 1) = 1,10 → 2 × balle = 0,10 → **0,05 €**. Le piège est de répondre 0,10."],
+["lily","Un nénuphar double de surface chaque jour et couvre l'étang en 48 jours. En combien de jours en couvre-t-il la moitié ?",47,0,"jours","Il double chaque jour : la veille, il en couvrait la moitié. **47 jours**."],
+["overlap","Combien de fois les aiguilles d'une horloge se superposent-elles en 24 heures ?",22,0,"fois","11 fois toutes les 12 heures (pas à 11 h – 12 h, la superposition tombe à midi), soit **22 fois** par jour."],
+["monty","Monty Hall : tu choisis une porte sur 3, l'animateur ouvre une porte perdante. Probabilité (en %) de gagner si tu changes ?",66.67,1,"%","Ton premier choix gagne 1 fois sur 3. Changer gagne dans tous les autres cas : **2/3 ≈ 66,7 %**."],
+["sum100","Somme des entiers de 1 à 100 ?",5050,0,"","Gauss : n(n+1)/2 = 100 × 101 / 2 = **5 050**."],
+["zeros","Combien de zéros à la fin de 100! (factorielle) ?",24,0,"zéros","Chaque zéro vient d'un 5 × 2. On compte les 5 : 100/5 = 20, plus 100/25 = 4. **24 zéros**."],
+["balls","8 billes identiques, une est plus lourde. Nombre minimal de pesées avec une balance à plateaux pour la trouver ?",2,0,"pesées","Pesée 1 : 3 contre 3 (2 de côté). Si équilibre, la lourde est parmi les 2 restantes : une pesée. Sinon, parmi les 3 plus lourdes : 1 contre 1. **2 pesées**."],
+["birthday","Combien de personnes faut-il dans une pièce pour que la probabilité que deux partagent leur anniversaire dépasse 50 % ?",23,0,"personnes","Probabilité qu'aucune ne partage = 365/365 × 364/365 × … ; elle passe sous 50 % à **23 personnes** (≈ 50,7 % de partager)."],
+["coins3","On lance 3 pièces. Probabilité (en %) d'obtenir au moins 2 piles ?",50,.5,"%","4 cas favorables (PPF, PFP, FPP, PPP) sur 8 : **50 %**."],
+["cards","Probabilité (en %) de tirer deux as d'affilée dans un jeu de 52 cartes, sans remise ?",.45,.05,"%","4/52 × 3/51 = 12/2 652 ≈ **0,45 %**."],
+["speed","Aller à 60 km/h, retour à 40 km/h sur la même distance. Vitesse moyenne (km/h) ?",48,.1,"km/h","Moyenne harmonique : 2 × 60 × 40 / (60 + 40) = **48 km/h**, pas 50."],
+["compound","Un placement à 10 % par an. Combien vaut 100 € après 3 ans (en €) ?",133.1,.1,"€","100 × 1,1³ = 100 × 1,331 = **133,1 €**."],
+["handshake","20 personnes se serrent toutes la main une fois. Combien de poignées de main ?",190,0,"","Combinaisons de 2 parmi 20 : 20 × 19 / 2 = **190**."],
+["stairs","Un escargot monte de 3 m le jour et redescend de 2 m la nuit, dans un puits de 10 m. En combien de jours sort-il ?",8,0,"jours","Après 7 jours et 7 nuits il est à 7 m. Le 8e jour il monte de 3 m et atteint 10 m : **8 jours**."]];
 function buildQ(){for(const k in Q)delete Q[k];
  CARDS.forEach((c,i)=>Q[cid(i)]={id:cid(i),q:c[5],o:c[6],a:c[7],e:c[8],ctx:c[2],col:c[0]});
  DEALS.forEach((d,i)=>Q[did(i)]={id:did(i),q:d[4],o:d[5],a:d[6],e:d[7],ctx:d[1],col:"deals"});
- ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]});lessonQ();glossQ()}
+ ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]});lessonQ();glossQ();BRAIN.forEach(b=>Q["B-"+b[0]]={id:"B-"+b[0],num:1,q:b[1],r:b[2],tol:b[3],u:b[4],e:b[5],ctx:"Brainteaser",col:"brain"})}
 /* ===== cours : données ===== */
 let LES={version:"",modules:[],lessons:[]};
 function setLessons(d){if(!d||!Array.isArray(d.lessons)||!Array.isArray(d.modules))return false;const ord=Object.fromEntries(d.modules.map((m,i)=>[m.id,i]));
@@ -806,7 +826,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
 <button class="exitem" data-act="apps" style="width:100%;margin-top:10px;background:#d97706"><div><b>Mes candidatures</b><span style="color:rgba(255,255,255,.9)">${(()=>{const L=apps(),a=nextItw();return L.length?L.length+" suivie"+(L.length>1?"s":"")+(a?" · prochain entretien "+whenTxt(dayDiff(a.d)):""):"Fonds visés, statut, prochaine étape"})()}</span></div><em style="color:#fff">›</em></button>
 <button class="exitem" data-act="fit" style="width:100%;margin-top:10px;background:#7c3aed"><div><b>Questions de fit</b><span style="color:rgba(255,255,255,.9)">${FIT.filter(f=>fitA(f[0])).length}/${FIT.length} réponses rédigées · pourquoi le PE, pourquoi ce fonds…</span></div><em style="color:#fff">›</em></button>
-<div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button>${TTS?'<button class="chip" data-act="trajet">Mode trajet (audio)</button>':""}<button class="chip" data-act="est">Estimations</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
+<div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button>${TTS?'<button class="chip" data-act="trajet">Mode trajet (audio)</button>':""}<button class="chip" data-act="est">Estimations</button><button class="chip" data-act="brain">Brainteasers · ${BRAIN.length}</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
 <div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
 function openOral(c){const idx=ORAL.map((_,i)=>i).filter(i=>c==="all"||ORAL[i][0]===c).sort((a,b)=>ORAL[a][1]-ORAL[b][1]);
@@ -1191,6 +1211,8 @@ async function toggleRec(b){if(REC&&REC.btn===b){try{REC.mr.stop()}catch(_){}ret
   const iv=setInterval(()=>{if(!REC||REC.btn!==b){clearInterval(iv);return}b.innerHTML='<i class="dot"></i>Arrêter · '+mkClock((Date.now()-REC.t0)/1000)},500);REC.tm=iv}
  catch(e){b.textContent="Micro indisponible";b.disabled=true}}
 function recStop(){if(REC){try{REC.mr.stop()}catch(_){}try{REC.stream.getTracks().forEach(t=>t.stop())}catch(_){}clearInterval(REC.tm)}}
+function openBrain(){const ids=BRAIN.map(b=>"B-"+b[0]).sort((a,b)=>{const A=st.q[a],B=st.q[b];return(A?A.b+1:0)-(B?B.b+1:0)||Math.random()-.5}).slice(0,8);
+ openPanel("Brainteasers",ids.map(id=>sNum(id,"Brainteaser")).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fini.</div><p class="story">Ce qui compte en entretien : poser le raisonnement à voix haute, pas seulement le résultat. Les ratés reviennent dans Réviser.</p><div class="row"><button class="btn" data-act="brain">Une autre série</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1230,8 +1252,8 @@ function searchOpen(a,id,sec){const q=($("sq")||{}).value||"";
 /* ===== points faibles par notion ===== */
 const slideOf=(id,label)=>Q[id].oral!=null?sOral(Q[id].oral,label):Q[id].num?sNum(id,label):sQ(id,label);
 const notionKey=q=>q.oral!=null?"oral:"+q.ctx:(q.col||"autre");
-function notionName(k){if(k==="gloss")return"Glossaire FR / EN";if(k.startsWith("oral:"))return"Oral · "+k.slice(5);if(k==="deals")return"Histoires & deals";if(COL[k])return COL[k].n;const m=LES.modules.find(x=>x.id===k);return m?m.n:k}
-function notionCol(k){if(k==="gloss")return"#0ea5e9";if(k.startsWith("oral:"))return"#7c3aed";if(k==="deals")return"#ff5a4e";if(COL[k])return COL[k].col;const m=LES.modules.find(x=>x.id===k);return m?m.col:"#555"}
+function notionName(k){if(k==="brain")return"Brainteasers";if(k==="gloss")return"Glossaire FR / EN";if(k.startsWith("oral:"))return"Oral · "+k.slice(5);if(k==="deals")return"Histoires & deals";if(COL[k])return COL[k].n;const m=LES.modules.find(x=>x.id===k);return m?m.n:k}
+function notionCol(k){if(k==="brain")return"#14b8a6";if(k==="gloss")return"#0ea5e9";if(k.startsWith("oral:"))return"#7c3aed";if(k==="deals")return"#ff5a4e";if(COL[k])return COL[k].col;const m=LES.modules.find(x=>x.id===k);return m?m.col:"#555"}
 function notionStats(){const g={};for(const[id,c]of Object.entries(st.q)){const q=Q[id];if(!q)continue;const k=notionKey(q),o=g[k]||(g[k]={k,n:0,ok:0,q:0,mast:0});o.n+=c.n||0;o.ok+=c.ok||0;o.q++;if(c.b>=4)o.mast++}
  return Object.values(g).filter(o=>o.n>0).map(o=>Object.assign(o,{r:o.ok/o.n})).sort((a,b)=>a.r-b.r||b.n-a.n)}
 function weakest(){return notionStats().filter(o=>o.n>=3&&o.r<.75)[0]||null}
@@ -1310,6 +1332,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="brain")openBrain();
 else if(a==="rec")toggleRec(b);
 else if(a==="est")renderEst();
 else if(a==="estopen")estOpen(b.dataset.id);
