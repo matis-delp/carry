@@ -18,7 +18,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Questions de fit avec tes propres réponses (pourquoi le PE, pourquoi ce fonds, parle-moi de toi…), chronomètre 2 min (10/12/2026)
 - [x] Écouter : lecture à voix haute des réponses modèles et des fiches (mode trajet) (10/12/2026)
 - [x] Raccourcis clavier sur Mac (1-4 pour répondre, espace pour révéler, flèches pour avancer) (10/12/2026)
-- [ ] Historique de la justesse jour par jour (courbe des 30 derniers jours)
+- [x] Historique de la justesse jour par jour (courbe des 30 derniers jours) (10/12/2026)
 - [ ] Estimations et market sizing guidés (méthode en étapes)
 - [ ] S'enregistrer à l'oral et se réécouter
 - [ ] Révision espacée du glossaire

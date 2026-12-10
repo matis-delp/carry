@@ -258,6 +258,7 @@ input[type=date].field{font-size:17px;color-scheme:dark}
 .ans .spk,.lbody .spk{background:#eceef4}.lbody h2 .spk{vertical-align:middle;margin-left:8px}
 .kbd{display:grid;gap:8px;margin-top:8px}.kbd div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
 kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);border-radius:6px;padding:4px 8px;min-width:64px;text-align:center;border-bottom:2px solid #000}
+.lg{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
 </style>
 </head>
 <body>
@@ -585,7 +586,8 @@ function calHtml(){const W=15,today=new Date();today.setHours(12,0,0,0);const st
  return`<div class="card"><h3>Régularité</h3><p class="sub">${inMonth} jour${inMonth>1?"s":""} actif${inMonth>1?"s":""} ce mois-ci · ${cnt} sur les ${W} dernières semaines · record ${bestStreak()} jours d'affilée.</p><div class="calm">${months.join("")}</div><div class="cal">${cells}</div><div class="calk"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div></div>`}
 
 /* ===== notation (répétition espacée) ===== */
-function grade(id,ok){const c=st.q[id]||{b:0,n:0,ok:0};c.n++;if(ok)c.ok++;c.b=ok?Math.min(6,c.b+1):1;const d=new Date();d.setHours(4,0,0,0);d.setDate(d.getDate()+IV[c.b]);c.due=d.getTime();st.q[id]=c;save();renderBadge()}
+function logAns(ok){st.log=st.log||{};const k=dkey(),l=st.log[k]||(st.log[k]={n:0,ok:0});l.n++;if(ok)l.ok++}
+function grade(id,ok){logAns(ok);const c=st.q[id]||{b:0,n:0,ok:0};c.n++;if(ok)c.ok++;c.b=ok?Math.min(6,c.b+1):1;const d=new Date();d.setHours(4,0,0,0);d.setDate(d.getDate()+IV[c.b]);c.due=d.getTime();st.q[id]=c;save();renderBadge()}
 const due=()=>Object.keys(st.q).filter(id=>Q[id]&&st.q[id].due<=Date.now());
 function renderBadge(){const n=due().length;$("rbadge").innerHTML=n?`<span class="badge">${n>99?"99+":n}</span>`:""}
 
@@ -868,7 +870,7 @@ function mkAnswer(j){if(!MK||MK.done)return;const it=MK.list[MK.i],box=document.
  const good=it.k==="qcm"?Q[it.id].a:it.x.ans,ok=j===good;
  box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===good)o.classList.add("good");if(+o.dataset.i===j&&!ok)o.classList.add("bad")});
  if(it.k==="qcm"){const q=Q[it.id];grade(q.id,ok);box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":j<0?"Temps écoulé.":"Raté."}</strong> ${esc(q.e)}`;mkRec(ok,{q:q.q,a:q.o[q.a],e:q.e,to:j<0})}
- else{const x=it.x;box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;save();
+ else{const x=it.x;box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;logAns(ok);save();
   if(j<0)box.querySelector(".sol").insertAdjacentHTML("afterbegin","<p><b>Temps écoulé.</b></p>");mkRec(ok,{q:x.def.n+" : "+x.t,a:x.opts[x.ans],e:"",to:j<0})}}
 function mkReveal(){if(!MK||MK.done)return;const it=MK.list[MK.i],o=ORAL[it.i];clearInterval(MK.tm);MK.rt=Math.round((Date.now()-MK.q0)/1000);
  $("mkr").style.display="none";$("mka").innerHTML=`<div class="ans on">${o[3].split("\n").map(l=>`<p>${esc(l)}</p>`).join("")}<p class="trap">Piège : ${esc(o[4])}</p>
@@ -907,6 +909,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  if(o.fav){st.fav=st.fav||{};for(const[k,v]of Object.entries(ob(o.fav))){const c=st.fav[k];if(!c||(v&&v.t>c.t)){st.fav[k]=v;if(!c)add++}}}
  if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
  if(o.fit){st.fit=st.fit||{};for(const[k,v]of Object.entries(ob(o.fit))){const c=st.fit[k];if(!c||(v&&v.t>c.t)){st.fit[k]=v;if(!c)add++}}}
+ if(o.log){st.log=st.log||{};for(const[k,v]of Object.entries(ob(o.log))){const c=st.log[k];if(!c||(v&&v.n>c.n))st.log[k]=v}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}
 async function sbAuth(path,body){const r=await fetch(SB.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("Erreur "+r.status));return j}
@@ -1018,7 +1021,7 @@ function plShow(){const p=$("panel");if(PL.i>=PL.S.length)return plEnd();const s
  <div class="row" id="pln" style="justify-content:flex-start"><button class="btn ghost" data-act="plskip">Je ne sais pas</button></div></div>`;
  p.scrollTop=p.scrollHeight;$("plf").onsubmit=e=>{e.preventDefault();plCheck($("pli").value)};setTimeout(()=>{try{$("pli").focus({preventScroll:true})}catch(_){}},60)}
 function plCheck(raw){if(PL.res.length>PL.i)return;const S=PL.S[PL.i],v=numOf(raw),skip=raw===null;if(!skip&&!isFinite(v))return;
- const ok=!skip&&(S[3]==="%"?Math.abs(v-S[2])<=1.01:Math.abs(v-S[2])<=Math.max(Math.abs(S[2])*S[4],.051));PL.res.push(ok);if(ok)PL.ok++;
+ const ok=!skip&&(S[3]==="%"?Math.abs(v-S[2])<=1.01:Math.abs(v-S[2])<=Math.max(Math.abs(S[2])*S[4],.051));PL.res.push(ok);if(ok)PL.ok++;logAns(ok);save();
  const inp=$("pli");if(inp)inp.disabled=true;$("plx").innerHTML=`<strong>${ok?"Exact.":skip?"Correction.":"Pas tout à fait."}</strong> ${S[5]}`;$("plx").style.display="block";
  $("pln").innerHTML=`<button class="btn" data-act="plnext">${PL.i>=PL.S.length-1?"Voir le bilan":"Étape suivante"}</button>`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
 function plEnd(){const v=PL.v,t=Math.round((Date.now()-PL.t0)/1000),o=st.plbo||{n:0,best:0};st.plbo={n:(o.n||0)+1,best:Math.max(o.best||0,PL.ok)};save();markDay();
@@ -1133,6 +1136,15 @@ document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return
  if((k==="f"||k==="s")&&sl){const b=sl.querySelector(k==="f"?".star":".spk");if(b){b.click();e.preventDefault()}}});
 const KBD=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
 function kbdCard(){return KBD?`<div class="card"><h3>Raccourcis clavier</h3><div class="kbd">${[["1 à 4","choisir une réponse"],["Espace","révéler, valider, continuer"],["↓ ↑","fiche suivante ou précédente"],["F","favori"],["S","écouter"],["/","rechercher"],["Échap","fermer"]].map(x=>`<div><kbd>${x[0]}</kbd><span>${x[1]}</span></div>`).join("")}</div></div>`:""}
+/* ===== historique jour par jour ===== */
+function histHtml(){const L=st.log||{},D=30,days=[];for(let i=D-1;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const k=dkey(d);days.push([d,L[k]||{n:0,ok:0}])}
+ const tot=days.reduce((a,x)=>a+x[1].n,0);if(!tot)return`<div class="card"><h3>30 derniers jours</h3><p class="sub" style="margin:0">Ton historique de réponses apparaîtra ici, jour par jour.</p></div>`;
+ const mx=Math.max(...days.map(x=>x[1].n)),W=300,H=110,bw=W/D;const okT=days.reduce((a,x)=>a+x[1].ok,0);
+ const half=(a,b)=>{const s=days.slice(a,b),n=s.reduce((q,x)=>q+x[1].n,0);return n?s.reduce((q,x)=>q+x[1].ok,0)/n:null},p1=half(0,15),p2=half(15,30);
+ const bars=days.map(([d,l],i)=>{if(!l.n)return"";const h=Math.max(3,l.n/mx*(H-16)),r=l.ok/l.n,c=r>=.8?"#34d399":r>=.6?"#fbbf24":"#fb7185";return`<rect x="${(i*bw+1).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${c}"><title>${d.toLocaleDateString("fr-FR",{day:"numeric",month:"short"})} : ${l.n} réponses, ${Math.round(r*100)} % justes</title></rect>`}).join("");
+ return`<div class="card"><h3>30 derniers jours</h3><p class="sub">${tot} réponses · ${Math.round(okT/tot*100)} % justes${p1!=null&&p2!=null?` · ${p2>=p1?"en progrès":"en recul"} (${Math.round(p1*100)} % → ${Math.round(p2*100)} %)`:""}</p>
+ <svg viewBox="0 0 ${W} ${H+14}" style="width:100%;height:auto;display:block" role="img" aria-label="Réponses par jour sur 30 jours">${bars}<line x1="0" x2="${W}" y1="${H+.5}" y2="${H+.5}" stroke="#232734"/><text x="0" y="${H+12}" fill="#9aa1b4" font-size="9">${days[0][0].toLocaleDateString("fr-FR",{day:"numeric",month:"short"})}</text><text x="${W}" y="${H+12}" fill="#9aa1b4" font-size="9" text-anchor="end">aujourd'hui</text></svg>
+ <div class="chips" style="margin-top:10px;gap:14px;font-size:12px;color:var(--mute)"><span><i class="lg" style="background:#34d399"></i>≥ 80 %</span><span><i class="lg" style="background:#fbbf24"></i>60-80 %</span><span><i class="lg" style="background:#fb7185"></i>< 60 %</span><span>hauteur = nombre de réponses</span></div></div>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1192,6 +1204,7 @@ $("mepage").innerHTML=`<h1>Progrès</h1><p class="sub">${n?`Série de ${n} jour$
 <div class="stats"><div class="stat"><b>${n}</b><span>jours de série</span></div><div class="stat"><b>${seenC}</b><span>fiches lues / ${CARDS.length}</span></div><div class="stat"><b>${tt?Math.round(ok/tt*100)+"%":"—"}</b><span>bonnes réponses</span></div></div>
 ${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons validées.</p><div class="bars">${LES.modules.map(m=>{const ls=modLessons(m.id);if(!ls.length)return"";const d=ls.filter(isDone).length;return`<div><span>${esc(m.n)}</span><div class="t"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div><em>${d}/${ls.length}</em></div>`}).join("")}</div></div>`:""}
 ${calHtml()}
+${histHtml()}
 ${weakCardHtml()}
 <div class="card"><h3>Par thème</h3><p class="sub" style="margin-top:-2px">Fiches express.</p><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
 ${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
@@ -1213,7 +1226,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data
 if(b.dataset.tab){if($("panel").classList.contains("on"))closePanel();go(b.dataset.tab);return}
 const a=b.dataset.act;
 if(a==="ans"){const q=Q[b.dataset.q],box=b.closest(".in"),i=+b.dataset.i,ok=i===q.a;box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("good")});if(!ok)b.classList.add("bad");grade(q.id,ok);box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> ${esc(q.e)}`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
-else if(a==="exans"){const x=EXM[b.dataset.k],box=b.closest(".in"),i=+b.dataset.i,ok=i===x.ans;box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.ans)o.classList.add("good")});if(!ok)b.classList.add("bad");box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;save()}
+else if(a==="exans"){const x=EXM[b.dataset.k],box=b.closest(".in"),i=+b.dataset.i,ok=i===x.ans;box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.ans)o.classList.add("good")});if(!ok)b.classList.add("bad");box.querySelector(".sol").classList.add("on");const s=st.ex[x.def.id]||{ok:0,n:0};s.n++;if(ok)s.ok++;st.ex[x.def.id]=s;logAns(ok);save()}
 else if(a==="exnew"){const p=$("panel");p.innerHTML=sEx(b.dataset.id,(Math.random()*1e9)|0,true);p.scrollTop=0}
 else if(a==="exopen")openEx(b.dataset.id);
 else if(a==="reveal"){b.closest(".in").querySelector(".ans").classList.add("on");b.parentNode.style.display="none"}
