@@ -16,7 +16,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 
 - [x] Suivi des candidatures : fonds et banques, statut, prochaine étape datée, notes, compte à rebours avant l'entretien (10/12/2026)
 - [x] Questions de fit avec tes propres réponses (pourquoi le PE, pourquoi ce fonds, parle-moi de toi…), chronomètre 2 min (10/12/2026)
-- [ ] Écouter : lecture à voix haute des réponses modèles et des fiches (mode trajet)
+- [x] Écouter : lecture à voix haute des réponses modèles et des fiches (mode trajet) (10/12/2026)
 - [ ] Raccourcis clavier sur Mac (1-4 pour répondre, espace pour révéler, flèches pour avancer)
 - [ ] Historique de la justesse jour par jour (courbe des 30 derniers jours)
 - [ ] Estimations et market sizing guidés (méthode en étapes)

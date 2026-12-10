@@ -253,6 +253,9 @@ input.field{font-size:18px}
 .itwb small{font-size:12px;font-weight:700;opacity:.9}.itwb b{font-size:17px}.itwb span{font-size:13px;opacity:.9}
 .appi div>span{display:block}.appi div>span>span{display:inline}
 input[type=date].field{font-size:17px;color-scheme:dark}
+.spk{border:0;background:rgba(255,255,255,.16);color:inherit;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.spk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spk.on{background:var(--acc);color:#fff}
+.ans .spk,.lbody .spk{background:#eceef4}.lbody h2 .spk{vertical-align:middle;margin-left:8px}
 </style>
 </head>
 <body>
@@ -587,10 +590,10 @@ function renderBadge(){const n=due().length;$("rbadge").innerHTML=n?`<span class
 /* ===== slides ===== */
 const lvlOk=l=>st.lvl==="all"||(st.lvl==="12"&&l<3)||(st.lvl==="23"&&l>1);
 function sFiche(i,last){const c=CARDS[i],k=COL[c[0]];return`<div class="slide fiche" style="background:${k.col}" data-seen="${cid(i)}"><div class="in">
-<div class="lab"><span class="pill">${esc(k.n)}</span><span>${LV[c[1]]}</span>${starBtn(cid(i))}</div>
+<div class="lab"><span class="pill">${esc(k.n)}</span><span>${LV[c[1]]}</span>${starBtn(cid(i))}${spkBtn("f:"+i)}</div>
 <h2>${esc(c[2])}</h2><p class="story">${esc(c[3])}</p><div class="key"><b>À retenir</b>${esc(c[4])}</div></div>${last?"":'<div class="hint">Glisse pour la question</div>'}</div>`}
 function sDeal(i){const d=DEALS[i];return`<div class="slide deal" data-seen="${did(i)}"><div class="yr">${d[0]}</div><div class="in">
-<div class="lab"><span class="pill">Histoire · ${esc(d[8])}</span><span>${d[0]}</span>${starBtn(did(i))}</div>
+<div class="lab"><span class="pill">Histoire · ${esc(d[8])}</span><span>${d[0]}</span>${starBtn(did(i))}${spkBtn("d:"+i)}</div>
 <h2>${esc(d[1])}</h2><p class="story">${esc(d[2])}</p><div class="key"><b>La leçon</b>${esc(d[3])}</div></div><div class="hint">Glisse pour la question</div></div>`}
 function sQ(id,label){const q=Q[id],seed=hash(id+dkey()),r=rng(seed);const ord=q.o.map((_,i)=>i).sort(()=>r()-.5);
 return`<div class="slide qs"><div class="in"><div class="lab"><span class="pill">${label||"Question"}</span><span>${esc(q.ctx)}</span></div>
@@ -605,7 +608,7 @@ function sOral(i,label){const o=ORAL[i],id=oid(i);const body=o[3].split("\n").ma
 return`<div class="slide oral" data-seen="${id}"><div class="in"><div class="lab"><span class="pill">${label||"Oral"} · ${esc(o[0])}</span><span>${LV[o[1]]}</span>${starBtn(id)}</div>
 <h2>${esc(o[2])}</h2><p class="say">Réponds à voix haute, puis compare.</p>
 <div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Voir la réponse modèle</button></div>
-<div class="ans">${body}<p class="trap">Piège : ${esc(o[4])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
+<div class="ans">${TTS?`<div style="float:right;margin:-4px -4px 6px 8px">${spkBtn("o:"+i)}</div>`:""}${body}<p class="trap">Piège : ${esc(o[4])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
 function sMarket(){if(!MARKET)return"";return`<div class="slide mk"><div class="in"><div class="lab"><span class="pill">Marché cette semaine</span><span>${esc(WEEK.label||"")}</span></div>
 <h2 style="font-size:clamp(26px,7vw,34px)">${esc(WEEK.title||"Les chiffres à connaître")}</h2>
 <div>${MARKET.map(m=>`<div class="mkrow"><span>${esc(m[0])}</span><b>${esc(m[1])}</b><small>${esc(m[2])}</small></div>`).join("")}</div>
@@ -715,7 +718,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -750,7 +753,7 @@ function openLesson(id){const l=LES.lessons.find(x=>x.id===id);if(!l)return;cons
 <header class="lhead" style="background:${m.col}"><div class="lab"><span class="pill">${esc(m.n)}</span><span>Leçon ${l.n}/${n} · ${l.duree} min · ${LV[l.niveau]}</span></div><h1>${esc(l.titre)}</h1><p class="story">${esc(l.sous)}</p>
 <div class="key"><b>À la fin, tu sauras</b><ul>${l.objectifs.map(o=>`<li>${fmt(o)}</li>`).join("")}</ul></div>
 <nav class="toc" aria-label="Sommaire">${l.sections.map((s,i)=>`<button data-act="ltoc" data-i="${i}">${i+1}. ${esc(s.h)}</button>`).join("")}<button data-act="ltoc" data-i="x">Exercices (${l.exos.length})</button></nav></header>
-<article class="lbody">${l.sections.map((s,i)=>`<section id="ls${i}"><h2><span>${i+1}</span>${esc(s.h)}</h2>${s.b.map(blk).join("")}</section>`).join("")}
+<article class="lbody">${l.sections.map((s,i)=>`<section id="ls${i}"><h2><span>${i+1}</span>${esc(s.h)}${spkBtn("l:"+l.id+"|"+i)}</h2>${s.b.map(blk).join("")}</section>`).join("")}
 <section class="lret"><h2>À retenir</h2><ul>${l.retenir.map(r=>`<li>${fmt(r)}</li>`).join("")}</ul></section>
 ${(l.entretien||[]).length?`<section><h2>En entretien</h2><p class="sub" style="color:#5a6175;font:500 14px 'Instrument Sans'">Réponds dans ta tête, puis ouvre la réponse modèle.</p>${l.entretien.map(e=>`<details class="lq"><summary>${esc(e.q)}</summary><p>${fmt(e.r)}</p></details>`).join("")}</section>`:""}
 <div class="lgo"><button class="btn ink" data-act="lexos">Passer aux exercices (${l.exos.length})</button></div></article>
@@ -790,7 +793,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
 <button class="exitem" data-act="apps" style="width:100%;margin-top:10px;background:#d97706"><div><b>Mes candidatures</b><span style="color:rgba(255,255,255,.9)">${(()=>{const L=apps(),a=nextItw();return L.length?L.length+" suivie"+(L.length>1?"s":"")+(a?" · prochain entretien "+whenTxt(dayDiff(a.d)):""):"Fonds visés, statut, prochaine étape"})()}</span></div><em style="color:#fff">›</em></button>
 <button class="exitem" data-act="fit" style="width:100%;margin-top:10px;background:#7c3aed"><div><b>Questions de fit</b><span style="color:rgba(255,255,255,.9)">${FIT.filter(f=>fitA(f[0])).length}/${FIT.length} réponses rédigées · pourquoi le PE, pourquoi ce fonds…</span></div><em style="color:#fff">›</em></button>
-<div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
+<div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button>${TTS?'<button class="chip" data-act="trajet">Mode trajet (audio)</button>':""}<button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
 <div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
 function openOral(c){const idx=ORAL.map((_,i)=>i).filter(i=>c==="all"||ORAL[i][0]===c).sort((a,b)=>ORAL[a][1]-ORAL[b][1]);
@@ -1089,6 +1092,30 @@ function fitQ(){clearInterval(FT&&FT.tm);const p=$("panel");if(FT.i>=FT.ids.leng
 function fitDone(){if(!FT)return;clearInterval(FT.tm);const f=FIT.find(x=>x[0]===FT.ids[FT.i]),el=Math.round((Date.now()-FT.t0)/1000);$("ftr").style.display="none";
  $("fta").innerHTML=`<p class="sub">Durée : <b style="color:${el>130?"var(--ko)":el<45?"#fbbf24":"var(--ok)"}">${mkClock(el)}</b>${el>130?" : trop long.":el<45?" : un peu court, développe un exemple.":" : bon rythme."}</p><div class="ans on" style="white-space:pre-wrap">${esc(fitA(f[0]))}<p class="trap">Piège : ${esc(f[3])}</p></div>
  <p class="sub" style="margin-top:12px">As-tu été convaincant et as-tu évité le piège ?</p><div class="row" style="justify-content:flex-start"><button class="btn" data-act="fitself" data-v="1">Oui</button><button class="btn ghost" data-act="fitself" data-v="0">À retravailler</button></div>`}
+/* ===== écouter (synthèse vocale) ===== */
+const TTS="speechSynthesis" in window&&typeof SpeechSynthesisUtterance!=="undefined";
+let TV=null;function ttsVoice(){if(!TTS)return null;if(TV)return TV;const v=speechSynthesis.getVoices().filter(v=>/^fr/i.test(v.lang));TV=v.find(x=>/Thomas|Amélie|Audrey|Google/i.test(x.name))||v[0]||null;return TV}
+if(TTS)try{speechSynthesis.onvoiceschanged=()=>{TV=null}}catch(_){}
+let SPK=null;
+function speak(text,onend,btn){if(!TTS)return false;try{speechSynthesis.cancel()}catch(_){}const u=new SpeechSynthesisUtterance(String(text).replace(/\*\*/g,"").replace(/•/g,""));u.lang="fr-FR";const v=ttsVoice();if(v)u.voice=v;u.rate=1.04;
+ if(SPK&&SPK.btn)SPK.btn.classList.remove("on");SPK={u,btn};if(btn)btn.classList.add("on");u.onend=()=>{if(btn)btn.classList.remove("on");if(SPK&&SPK.u===u){SPK=null;if(onend)onend()}};u.onerror=()=>{if(btn)btn.classList.remove("on")};
+ speechSynthesis.speak(u);return true}
+function stopSpeak(){if(!TTS)return;SPK=null;try{speechSynthesis.cancel()}catch(_){}document.querySelectorAll(".spk.on").forEach(b=>b.classList.remove("on"))}
+const spkBtn=k=>TTS?`<button class="spk" data-act="speak" data-k="${k}" aria-label="Écouter">${'<svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>'}</button>`:"";
+function spkText(k){const[t,i]=k.split(":"),n=+i;if(t==="f"){const c=CARDS[n];return c[2]+". "+c[3]+" À retenir : "+c[4]}if(t==="d"){const d=DEALS[n];return d[1]+", "+d[0]+". "+d[2]+" La leçon : "+d[3]}
+ if(t==="o"){const o=ORAL[n];return"Réponse modèle. "+o[3].replace(/\n/g,". ")+". Piège à éviter : "+o[4]}if(t==="l"){const[lid,sec]=i.split("|");const l=LES.lessons.find(x=>x.id===lid);if(!l)return"";const sc=l.sections[+sec];return sc.h+". "+sc.b.map(b=>typeof b==="string"?b:(b.ul||b.ol)?(b.ul||b.ol).join(". "):b.note||b.warn||b.def||b.formule||"").join(" ")}return""}
+function toggleSpeak(b){if(b.classList.contains("on")){stopSpeak();return}speak(spkText(b.dataset.k),null,b)}
+/* mode trajet : questions d'oral lues à la suite */
+let TJ=null;
+function trajet(cat){stopSpeak();const idx=ORAL.map((_,i)=>i).filter(i=>!cat||ORAL[i][0]===cat).sort(()=>Math.random()-.5);TJ={idx,i:0,cat,pause:false};trajetShow();trajetPlay()}
+function trajetShow(){const p=$("panel");if(!TJ)return;const o=ORAL[TJ.idx[TJ.i]];
+ p.innerHTML=`<div class="mm"><div class="lab" style="color:var(--mute)">Mode trajet · ${TJ.i+1}/${TJ.idx.length}${TJ.cat?" · "+esc(TJ.cat):""}</div><div class="qq" style="font-size:clamp(24px,7vw,34px)">${esc(o[2])}</div><p class="sub" id="tjs">Écoute la question, réponds dans ta tête pendant le silence, puis écoute la réponse modèle.</p>
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="tjpause">${TJ.pause?"Reprendre":"Pause"}</button><button class="btn ghost" data-act="tjnext">Suivante</button></div>
+ <div class="chips">${[""].concat(OCATS).map(c=>`<button class="chip ${(TJ.cat||"")===c?"on":""}" data-act="tjcat" data-c="${esc(c)}">${c?esc(c):"Tout"}</button>`).join("")}</div><p class="note">Garde l'écran allumé : certains téléphones coupent la voix quand il se verrouille.</p></div>`}
+function trajetPlay(){if(!TJ||TJ.pause)return;const n=TJ.idx[TJ.i],o=ORAL[n],me=TJ;const st_=t=>{const e=$("tjs");if(e)e.textContent=t};
+ st_("Question…");speak("Question. "+o[2],()=>{if(TJ!==me||TJ.pause)return;st_("À toi : 15 secondes pour structurer ta réponse.");TJ.tm=setTimeout(()=>{if(TJ!==me||TJ.pause)return;st_("Réponse modèle…");
+  speak(spkText("o:"+n),()=>{if(TJ!==me||TJ.pause)return;TJ.tm=setTimeout(()=>{if(TJ!==me||TJ.pause)return;TJ.i=(TJ.i+1)%TJ.idx.length;trajetShow();trajetPlay()},1500)})},15000)})}
+function trajetStop(){if(TJ){clearTimeout(TJ.tm);TJ=null}stopSpeak()}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1160,7 +1187,7 @@ function bestStreak(){const s=[...st.days].sort();let b=0,c=0,p=null;for(const k
 
 /* ===== navigation ===== */
 let tab="today";
-function go(t){tab=t;document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));refresh()}
+function go(t){tab=t;if(typeof stopSpeak==="function")stopSpeak();document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="v-"+t));document.querySelectorAll("nav.tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===t));refresh()}
 function refresh(){if(tab==="cours")renderCours();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
 
 /* ===== interactions ===== */
@@ -1206,6 +1233,11 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="speak")toggleSpeak(b);
+else if(a==="trajet"){openPanel("Mode trajet","",false);trajet("")}
+else if(a==="tjnext"){if(TJ){clearTimeout(TJ.tm);stopSpeak();TJ.i=(TJ.i+1)%TJ.idx.length;TJ.pause=false;trajetShow();trajetPlay()}}
+else if(a==="tjpause"){if(TJ){TJ.pause=!TJ.pause;clearTimeout(TJ.tm);if(TJ.pause)stopSpeak();trajetShow();if(!TJ.pause)trajetPlay()}}
+else if(a==="tjcat")trajet(b.dataset.c);
 else if(a==="fit")renderFit();
 else if(a==="fitedit")fitEdit(b.dataset.id);
 else if(a==="fitlist"){fitSaveOpen();clearInterval(FT&&FT.tm);renderFit()}
