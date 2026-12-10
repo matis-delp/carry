@@ -715,7 +715,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -789,6 +789,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:#0f766e" data-act="mydeal"><b>Mon deal</b><span>${st.my.length?st.my.length+" deal"+(st.my.length>1?"s":"")+" préparé"+(st.my.length>1?"s":""):"Prépare « parle-moi d'un deal »"}</span></button>
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
 <button class="exitem" data-act="apps" style="width:100%;margin-top:10px;background:#d97706"><div><b>Mes candidatures</b><span style="color:rgba(255,255,255,.9)">${(()=>{const L=apps(),a=nextItw();return L.length?L.length+" suivie"+(L.length>1?"s":"")+(a?" · prochain entretien "+whenTxt(dayDiff(a.d)):""):"Fonds visés, statut, prochaine étape"})()}</span></div><em style="color:#fff">›</em></button>
+<button class="exitem" data-act="fit" style="width:100%;margin-top:10px;background:#7c3aed"><div><b>Questions de fit</b><span style="color:rgba(255,255,255,.9)">${FIT.filter(f=>fitA(f[0])).length}/${FIT.length} réponses rédigées · pourquoi le PE, pourquoi ce fonds…</span></div><em style="color:#fff">›</em></button>
 <div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
 <div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
@@ -900,6 +901,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  for(const[k,v]of Object.entries(ob(o.les))){const c=st.les[k];if(!c){st.les[k]=v;add++}else st.les[k]={done:!!(c.done||v.done),best:Math.max(c.best||0,v.best||0),at:Math.max(c.at||0,v.at||0)}}
  if(o.fav){st.fav=st.fav||{};for(const[k,v]of Object.entries(ob(o.fav))){const c=st.fav[k];if(!c||(v&&v.t>c.t)){st.fav[k]=v;if(!c)add++}}}
  if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
+ if(o.fit){st.fit=st.fit||{};for(const[k,v]of Object.entries(ob(o.fit))){const c=st.fit[k];if(!c||(v&&v.t>c.t)){st.fit[k]=v;if(!c)add++}}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}
 async function sbAuth(path,body){const r=await fetch(SB.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("Erreur "+r.status));return j}
@@ -1045,6 +1047,48 @@ function renderApps(edit){let h=`<div class="page" style="padding-top:calc(var(-
  h+=L.sort((a,b)=>(ord[a.s]-ord[b.s])||((a.d||"9")>(b.d||"9")?1:-1)).map(a=>{const x=apS(a.s),dd=dayDiff(a.d);return`<button class="exitem appi" data-act="apedit" data-id="${a.id}" style="border-left:4px solid ${x[2]};width:100%;margin-bottom:10px"><div><b>${esc(a.f)}</b><span>${esc(a.r||"")}${a.r?" · ":""}<span style="color:${x[2]};font-weight:700">${x[1]}</span></span>${a.nx||a.d?`<span>${esc(a.nx||"Prochaine étape")}${a.d?" · "+new Date(a.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" ("+whenTxt(dd)+")":""}</span>`:""}</div><em style="${dd!=null&&dd>=0&&dd<=3?"color:var(--acc);font-weight:700":""}">${dd!=null&&dd>=0?(dd===0?"J":"J-"+dd):""}</em></button>`}).join("");
  h+=`<button class="btn" data-act="apedit" data-id="">Ajouter une candidature</button></div>`;openPanel("Candidatures",h,false)}
 function itwBanner(){const a=nextItw();if(!a)return"";const n=dayDiff(a.d);return`<button class="itwb" data-act="apps"><small>${n===0?"Entretien aujourd'hui":n===1?"Entretien demain":"Entretien dans "+n+" jours"}</small><b>${esc(a.f)}${a.nx?" · "+esc(a.nx):""}</b><span>${n<=2?"Dernière ligne droite : un entretien blanc et tes notes sur le fonds.":"Garde le rythme : dose du jour + un entretien blanc tous les deux jours."}</span></button>`}
+/* ===== questions de fit ===== */
+const FIT=[
+["pres","Présente-toi en 2 minutes.","Fil chronologique court : formation, 2-3 expériences, ce qui t'a mené vers le PE / M&A, pourquoi ce poste maintenant.","Ne récite pas ton CV ligne à ligne ; finis par le lien avec le poste. 90 secondes à 2 minutes, pas plus."],
+["whype","Pourquoi le private equity ?","Trois raisons concrètes : le rôle d'actionnaire (on vit avec la décision), la diversité des sujets (stratégie, finance, opérations), l'horizon long et l'alignement (carry). Illustre par une expérience.","Éviter « pour l'argent » ou « parce que c'est prestigieux ». Montre que tu sais ce que fait un analyste au quotidien."],
+["whyfund","Pourquoi notre fonds ?","Cite la stratégie (taille de tickets, secteurs, majoritaire / minoritaire), 1 ou 2 deals récents que tu as étudiés, et ce qui te plaît dans leur approche. Ajoute une rencontre ou un échange si tu en as eu.","Une réponse qui marcherait pour n'importe quel fonds est une mauvaise réponse. Prépare-la pour chaque fonds (voir Candidatures)."],
+["whyma","Pourquoi le M&A / la banque d'affaires ?","Exposition à des opérations structurantes, rythme d'apprentissage, technicité (modèles, valorisation, process), vision de nombreux secteurs. Relie à une expérience.","Ne pas dire que la banque n'est qu'un tremplin vers le PE, même si c'est ton plan."],
+["pevsma","Quelle différence entre PE et M&A, et pourquoi ce choix ?","Le banquier conseille et exécute (succès au closing), l'investisseur décide, finance et accompagne la société pendant des années. Choisis et justifie.","Ne pas dénigrer l'autre métier : beaucoup de recruteurs ont fait les deux."],
+["proud","Parle-moi d'une réalisation dont tu es fier.","Méthode STAR : Situation, Tâche, Action (ce que TOI tu as fait), Résultat chiffré. Termine par ce que tu en as appris.","Trop de « nous », pas assez de « je » ; un résultat vague."],
+["fail","Raconte un échec et ce que tu en as retenu.","Un vrai échec, assumé, avec ta part de responsabilité, ce que tu as changé ensuite et une preuve que ça a marché.","Le faux échec (« j'ai trop travaillé ») ou rejeter la faute sur les autres."],
+["qual","Tes trois qualités et un défaut ?","Trois qualités utiles au poste, chacune prouvée par un exemple bref. Un défaut réel mais non rédhibitoire, avec ce que tu fais pour le corriger.","Des qualités sans preuve ; un défaut qui est une qualité déguisée."],
+["team","Comment travailles-tu en équipe sous pression ?","Un exemple de rush (examen, projet, stage) : organisation, priorisation, communication avec l'équipe, résultat.","Rester théorique ; ne montrer que la résistance au stress sans le travail d'équipe."],
+["conflict","Un désaccord avec un collègue : comment l'as-tu géré ?","Situation factuelle, écoute de l'autre point de vue, arguments, solution trouvée, relation préservée.","Raconter un conflit où tu as simplement eu raison contre l'autre."],
+["five","Où te vois-tu dans 5 ans ?","Ambition crédible : avoir progressé dans le métier, pris des responsabilités sur des deals, approfondi un secteur. Cohérent avec le poste.","Annoncer que tu veux partir vite, ou une réponse floue."],
+["pitch","Si tu étais un fonds, quelle société achèterais-tu ?","Société non cotée ou cotée de taille raisonnable : activité, marché, positionnement, pourquoi un LBO (cash-flows, leviers de création de valeur), risques, sortie possible.","Choisir un géant comme LVMH ; oublier les risques et le prix."],
+["sector","Un secteur qui t'intéresse, et pourquoi ?","Tendances, acteurs, ce qui en fait un bon terrain pour le PE (fragmentation, récurrence, croissance), une opération récente.","Rester sur des généralités ; ne citer aucun chiffre ni aucun deal."],
+["market","Qu'as-tu lu récemment sur les marchés ou un deal ?","Un deal ou une actualité récente (voir l'onglet Marché et les deals de la semaine) : faits, thèse, ton avis argumenté.","Une actualité vieille de six mois, ou ne pas avoir d'avis."],
+["hire","Pourquoi devrions-nous te prendre ?","Synthèse : compétences techniques, expérience pertinente, motivation pour ce fonds précis, une qualité qui te distingue.","Répéter ton CV ; être arrogant ou trop modeste."],
+["askus","As-tu des questions pour nous ?","2-3 questions préparées : le rôle de l'analyste sur un deal, la façon dont l'équipe a travaillé sur une opération récente, la création de valeur après l'achat.","« Non, rien » ou des questions dont la réponse est sur le site du fonds."]];
+const fitA=id=>(st.fit&&st.fit[id]&&st.fit[id].a)||"";
+const words=t=>(t.trim().match(/\S+/g)||[]).length;
+function renderFit(){const done=FIT.filter(f=>fitA(f[0])).length;let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Questions de fit</h1><p class="sub">Les questions « personnelles » décident souvent d'un entretien. Rédige tes réponses, puis entraîne-toi à les dire en temps limité.</p>
+ <div class="card"><h3>${done}/${FIT.length} réponses rédigées</h3><div class="pgb" style="margin:10px 0 14px"><i style="width:${done/FIT.length*100}%;background:var(--acc)"></i></div>${done?'<button class="btn" data-act="fitgo">M\'entraîner à l\'oral</button>':'<p class="sub" style="margin:0">Commence par « Présente-toi » et « Pourquoi le PE ».</p>'}</div><div class="exlist">`;
+ h+=FIT.map(f=>{const a=fitA(f[0]),w=words(a);return`<button class="exitem" data-act="fitedit" data-id="${f[0]}"><div><b>${esc(f[1])}</b><span>${a?w+" mots · environ "+mkClock(Math.round(w/150*60))+" à l'oral":"À rédiger"}</span></div><em class="${a?"okc":""}">${a?"✓":"›"}</em></button>`}).join("");
+ openPanel("Questions de fit",h+"</div></div>",false)}
+function fitEdit(id){const f=FIT.find(x=>x[0]===id);if(!f)return;
+ openPanel("Questions de fit",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1 style="font-size:clamp(24px,7vw,32px)">${esc(f[1])}</h1>
+ <div class="card"><p style="margin:0 0 8px"><b>Ce qu'on attend</b></p><p class="sub" style="margin:0 0 10px">${esc(f[2])}</p><p style="margin:0 0 8px;color:var(--ko)"><b>Piège</b></p><p class="sub" style="margin:0">${esc(f[3])}</p></div>
+ <textarea class="field" id="fita" style="min-height:240px" placeholder="Ta réponse, comme tu la dirais à l'oral…">${esc(fitA(id))}</textarea><p class="sub" id="fitw" style="margin:8px 0 0"></p>
+ <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn" data-act="fitlist">Enregistrer</button><button class="btn ghost" data-act="fitone" data-id="${id}">M'entraîner sur celle-ci</button></div></div>`,false);
+ const ta=$("fita"),upd=()=>{const w=words(ta.value);$("fitw").textContent=w?w+" mots · environ "+mkClock(Math.round(w/150*60))+" à l'oral"+(w>330?" : trop long, vise moins de 2 minutes.":""):"Enregistré automatiquement."};let tm;
+ ta.oninput=()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{st.fit=st.fit||{};st.fit[id]={a:ta.value,t:Date.now()};save()},600)};upd()}
+function fitSaveOpen(){const ta=$("fita");if(ta){const id=document.querySelector('[data-act="fitone"]');if(id){st.fit=st.fit||{};const k=id.dataset.id;if(ta.value!==fitA(k)){st.fit[k]={a:ta.value,t:Date.now()};save()}}}}
+let FT=null;
+function fitGo(only){fitSaveOpen();const ids=only?[only]:FIT.map(f=>f[0]).filter(fitA).sort(()=>Math.random()-.5).slice(0,5);if(!ids.length)return renderFit();FT={ids,i:0,ok:0};fitQ()}
+function fitQ(){clearInterval(FT&&FT.tm);const p=$("panel");if(FT.i>=FT.ids.length){p.innerHTML=`<div class="mm" style="text-align:center;justify-content:center"><div class="qq" style="font-size:64px;color:var(--acc)">${FT.ok}/${FT.ids.length}</div><p class="sub">Réponses jugées convaincantes. Retravaille les autres à l'écrit, puis refais un tour.</p><div class="row"><button class="btn" data-act="fitgo">Nouveau tour</button><button class="btn ghost" data-act="fitlist">Mes réponses</button></div></div>`;return}
+ const f=FIT.find(x=>x[0]===FT.ids[FT.i]);FT.t0=Date.now();
+ p.innerHTML=`<div class="mm"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>Question ${FT.i+1}/${FT.ids.length}</span><span id="ftc">0:00 / 2:00</span></div><div class="timer"><i id="ftb"></i></div><div class="qq" style="font-size:clamp(26px,7.5vw,38px)">${esc(f[1])}</div>
+ <p class="sub">Réponds à voix haute, comme face au recruteur. Vise 1 min 30 à 2 min.</p><div class="row" id="ftr" style="justify-content:flex-start"><button class="btn" data-act="fitdone">J'ai répondu</button></div><div id="fta"></div></div>`;p.scrollTop=0;
+ FT.tm=setInterval(()=>{const el=(Date.now()-FT.t0)/1000,b=$("ftb"),c=$("ftc");if(!b){clearInterval(FT.tm);return}b.style.width=Math.max(0,100-el/120*100)+"%";if(el>120)b.style.background="var(--ko)";c.textContent=mkClock(el)+" / 2:00"},250)}
+function fitDone(){if(!FT)return;clearInterval(FT.tm);const f=FIT.find(x=>x[0]===FT.ids[FT.i]),el=Math.round((Date.now()-FT.t0)/1000);$("ftr").style.display="none";
+ $("fta").innerHTML=`<p class="sub">Durée : <b style="color:${el>130?"var(--ko)":el<45?"#fbbf24":"var(--ok)"}">${mkClock(el)}</b>${el>130?" : trop long.":el<45?" : un peu court, développe un exemple.":" : bon rythme."}</p><div class="ans on" style="white-space:pre-wrap">${esc(fitA(f[0]))}<p class="trap">Piège : ${esc(f[3])}</p></div>
+ <p class="sub" style="margin-top:12px">As-tu été convaincant et as-tu évité le piège ?</p><div class="row" style="justify-content:flex-start"><button class="btn" data-act="fitself" data-v="1">Oui</button><button class="btn ghost" data-act="fitself" data-v="0">À retravailler</button></div>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1162,6 +1206,13 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="fit")renderFit();
+else if(a==="fitedit")fitEdit(b.dataset.id);
+else if(a==="fitlist"){fitSaveOpen();clearInterval(FT&&FT.tm);renderFit()}
+else if(a==="fitgo"){$("ptitle").textContent="Fit à l'oral";fitGo()}
+else if(a==="fitone"){$("ptitle").textContent="Fit à l'oral";fitGo(b.dataset.id)}
+else if(a==="fitdone")fitDone();
+else if(a==="fitself"){if(FT){if(b.dataset.v==="1")FT.ok++;FT.i++;fitQ()}}
 else if(a==="apps")renderApps();
 else if(a==="apedit")renderApps(b.dataset.id||"");
 else if(a==="apdel"){const A=(st.apps||[]).find(x=>x.id===b.dataset.id);if(A&&confirm("Supprimer cette candidature ?")){A.del=true;A.t=Date.now();save();renderApps()}}
