@@ -755,7 +755,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){clearInterval(dealPitch.tm);if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -993,7 +993,7 @@ function renderMyDeals(edit){let h=`<div class="page" style="padding-top:calc(va
  <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-act="mydeal">Annuler</button>${st.my[edit]?`<button class="btn ghost" type="button" style="color:var(--ko)" data-act="dealdel" data-i="${edit}">Supprimer</button>`:""}</div></form></div>`;
   openPanel("Mon deal",h,false);$("dealf").onsubmit=e=>{e.preventDefault();const nd={n:$("dn").value.trim()||"Deal sans nom",f:PITCH_STEPS.map((_,i)=>$("df"+i).value.trim())};if(st.my[edit])st.my[edit]=nd;else st.my.push(nd);save();renderMyDeals()};return}
  h+=`<div class="card"><h3>La méthode en 5 temps</h3>${PITCH_STEPS.map((p,i)=>`<p class="sub" style="margin:6px 0"><b style="color:var(--txt)">${i+1}. ${esc(p[0])}</b> — ${esc(p[1])}</p>`).join("")}</div>`;
- h+=st.my.map((d,i)=>`<div class="mydeal"><h3>${esc(d.n)}</h3>${PITCH_STEPS.map((p,j)=>d.f[j]?`<p><b>${esc(p[0])} :</b> ${esc(d.f[j])}</p>`:"").join("")}<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="chip" data-act="dealedit" data-i="${i}">Modifier</button><button class="chip" data-act="dealcopy" data-i="${i}">Copier</button></div></div>`).join("");
+ h+=st.my.map((d,i)=>`<div class="mydeal"><h3>${esc(d.n)}</h3>${PITCH_STEPS.map((p,j)=>d.f[j]?`<p><b>${esc(p[0])} :</b> ${esc(d.f[j])}</p>`:"").join("")}<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="chip" data-act="dealedit" data-i="${i}">Modifier</button><button class="chip" data-act="dealcopy" data-i="${i}">Copier</button><button class="chip" data-act="dealpitch" data-i="${i}">Pitcher en 2 min</button></div></div>`).join("");
  h+=`<button class="btn" data-act="dealedit" data-i="${st.my.length}">Ajouter un deal</button><p class="note">Enregistré sur cet appareil uniquement.</p></div>`;openPanel("Mon deal",h,false)}
 function openMarket(){if(!MARKET){openPanel("Marché",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Marché</h1><p class="sub">Les chiffres arriveront avec la prochaine mise à jour.</p></div>`,false);return}openPanel("Marché",sMarket(),true)}
 function openEx(id){openPanel(EXS.find(e=>e.id===id).n,sEx(id,(Math.random()*1e9)|0,true))}
@@ -1249,6 +1249,12 @@ function simRender(){const v=st.sim||SIMD,r=simCalc(v),o=$("simo");if(!o)return;
 function openSim(){const v=st.sim||Object.assign({},SIMD);openPanel("Simulateur LBO",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Simulateur LBO</h1><p class="sub">Société à 100 M€ d'EBITDA. Bouge les curseurs et regarde ce qui fait vraiment le TRI : le levier, la croissance ou le multiple.</p>
  <div class="card">${SIMP.map(([k,l,a,b,stp,u])=>`<label class="sim"><span>${l}</span><b id="sv-${k}">${fnum(v[k])} ${u}</b><input type="range" min="${a}" max="${b}" step="${stp}" value="${v[k]}" data-k="${k}" aria-label="${l}"></label>`).join("")}<button class="chip" data-act="simreset" style="margin-top:6px">Valeurs par défaut</button></div><div id="simo"></div></div>`,false);
  $("panel").querySelectorAll('input[type=range]').forEach(inp=>inp.oninput=()=>{const k=inp.dataset.k,p_=SIMP.find(x=>x[0]===k);st.sim=Object.assign({},st.sim||SIMD,{[k]:+inp.value});$("sv-"+k).textContent=fnum(+inp.value)+" "+p_[5];simRender();clearTimeout(openSim.t);openSim.t=setTimeout(save,500)});simRender()}
+function dealPitch(i){const d=st.my[i];if(!d)return;clearInterval(dealPitch.tm);const t0=Date.now();
+ openPanel("Pitch",`<div class="mm"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>Parle-moi d'un deal</span><span id="dpc">0:00 / 2:00</span></div><div class="timer"><i id="dpb"></i></div><div class="qq" style="font-size:clamp(26px,7.5vw,38px)">${esc(d.n)}</div>
+ <p class="sub">Raconte-le à voix haute en 5 temps : ${PITCH_STEPS.map(p=>esc(p[0].toLowerCase())).join(", ")}.</p><div class="row" style="justify-content:flex-start"><button class="btn" data-act="dpdone">J'ai fini</button>${recBtn()}</div><div id="dpa"></div></div>`,false);
+ dealPitch.tm=setInterval(()=>{const el=(Date.now()-t0)/1000,b=$("dpb"),c=$("dpc");if(!b){clearInterval(dealPitch.tm);return}b.style.width=Math.max(0,100-el/120*100)+"%";if(el>120)b.style.background="var(--ko)";c.textContent=mkClock(el)+" / 2:00"},250);dealPitch.i=i;dealPitch.t0=t0}
+function dealPitchDone(){clearInterval(dealPitch.tm);recStop();const d=st.my[dealPitch.i],el=Math.round((Date.now()-dealPitch.t0)/1000);const b=document.querySelector('[data-act="dpdone"]');if(b)b.remove();
+ $("dpa").innerHTML=`<p class="sub">Durée : <b style="color:${el>130?"var(--ko)":el<60?"#fbbf24":"var(--ok)"}">${mkClock(el)}</b>${el>130?" : trop long, coupe dans les faits.":el<60?" : un peu court, développe la thèse et les risques.":" : bon rythme."}</p><div class="ans on">${PITCH_STEPS.map((p,j)=>`<p><b style="font-family:'Instrument Sans'">${esc(p[0])} :</b> ${esc(d.f[j]||"—")}</p>`).join("")}</div><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn" data-act="dealpitch" data-i="${dealPitch.i}">Recommencer</button><button class="btn ghost" data-act="mydeal">Mes deals</button></div>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1369,6 +1375,8 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="dealpitch")dealPitch(+b.dataset.i);
+else if(a==="dpdone")dealPitchDone();
 else if(a==="sim")openSim();
 else if(a==="simreset"){st.sim=null;save();openSim()}
 else if(a==="news")openNews();
