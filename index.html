@@ -268,6 +268,7 @@ kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);bord
 .sim{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;align-items:center;margin-bottom:12px;font-size:14px}.sim b{font-variant-numeric:tabular-nums}
 .sim input{grid-column:1/-1;width:100%;accent-color:var(--acc);height:28px}
 .dcft th,.dcft td{padding:7px 6px;font-size:13px;white-space:nowrap;text-align:right}
+.goal{display:flex;gap:14px;align-items:center}.goal b{display:block;font-size:16px}.goal span{font-size:13px;color:var(--mute)}
 </style>
 </head>
 <body>
@@ -677,7 +678,7 @@ function calHtml(){const W=15,today=new Date();today.setHours(12,0,0,0);const st
  return`<div class="card"><h3>Régularité</h3><p class="sub">${inMonth} jour${inMonth>1?"s":""} actif${inMonth>1?"s":""} ce mois-ci · ${cnt} sur les ${W} dernières semaines · record ${bestStreak()} jours d'affilée.</p><div class="calm">${months.join("")}</div><div class="cal">${cells}</div><div class="calk"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div></div>`}
 
 /* ===== notation (répétition espacée) ===== */
-function logAns(ok){st.log=st.log||{};const k=dkey(),l=st.log[k]||(st.log[k]={n:0,ok:0});l.n++;if(ok)l.ok++}
+function logAns(ok){st.log=st.log||{};const k=dkey(),l=st.log[k]||(st.log[k]={n:0,ok:0});l.n++;if(ok)l.ok++;try{document.querySelectorAll(".goal").forEach(e=>e.outerHTML=goalHtml())}catch(_){}}
 function grade(id,ok){logAns(ok);const c=st.q[id]||{b:0,n:0,ok:0};c.n++;if(ok)c.ok++;c.b=ok?Math.min(6,c.b+1):1;const d=new Date();d.setHours(4,0,0,0);d.setDate(d.getDate()+IV[c.b]);c.due=d.getTime();st.q[id]=c;save();renderBadge()}
 const due=()=>Object.keys(st.q).filter(id=>Q[id]&&st.q[id].due<=Date.now());
 function renderBadge(){const n=due().length;$("rbadge").innerHTML=n?`<span class="badge">${n>99?"99+":n}</span>`:""}
@@ -792,6 +793,7 @@ let h=`<div class="slide cover"><div class="in"><div class="lab"><span class="pi
 <div class="day">${now.getDate()}</div><div class="mon">${now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>
 <p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, un exercice.</p>
 <div class="dots" aria-label="Les 7 derniers jours">${week.map(w=>`<i class="${w?"on":""}"></i>`).join("")}</div>
+${goalHtml()}
 <div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div>${itwBanner()}${atRisk()?`<div class="risk">Ta série de ${n} jour${n>1?"s":""} s'arrête à minuit : encore ${hoursLeft()} pour faire ta dose.</div>`:""}</div><div class="hint">Glisse vers le haut</div></div>`;
 h+=sLessonCard();h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
 D.cards.forEach(i=>{h+=sFiche(i)+sQ(cid(i),"Question")});
@@ -1000,6 +1002,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  if(o.fav){st.fav=st.fav||{};for(const[k,v]of Object.entries(ob(o.fav))){const c=st.fav[k];if(!c||(v&&v.t>c.t)){st.fav[k]=v;if(!c)add++}}}
  if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
  if(o.fit){st.fit=st.fit||{};for(const[k,v]of Object.entries(ob(o.fit))){const c=st.fit[k];if(!c||(v&&v.t>c.t)){st.fit[k]=v;if(!c)add++}}}
+ if(o.goal&&!st.goal)st.goal=o.goal;
  if(o.log){st.log=st.log||{};for(const[k,v]of Object.entries(ob(o.log))){const c=st.log[k];if(!c||(v&&v.n>c.n))st.log[k]=v}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}
@@ -1290,7 +1293,7 @@ function openPlan(id){const A=apps().find(a=>a.id===id);if(!A||!A.d)return rende
  openPanel("Plan d'entretien",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>${esc(A.f)}</h1><p class="sub">${esc(A.nx||"Entretien")} · ${new Date(A.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} (${whenTxt(dd)}). Un plan sur 7 jours, deux tâches par jour.</p>${A.n?`<div class="card"><h3>Tes notes</h3><p class="sub" style="margin:0;white-space:pre-wrap">${esc(A.n)}</p></div>`:""}${rows}<button class="btn ghost" data-act="apedit" data-id="${id}">Modifier la candidature</button></div>`,false)}
 function planGo(v){const m={apps:()=>renderApps(),mock:()=>mkIntro(),plbo:()=>{openPanel("Paper LBO","",false);plStart()},fit:()=>renderFit(),fitgo:()=>{renderFit();fitGo()},weakgo:()=>{const w=weakest();w?openWeak(w.k):startReview()},mm:()=>{openPanel("Calcul mental","",false);mmStart()},oral:()=>openOral("LBO"),mydeal:()=>renderMyDeals(),market:()=>openMarket(),favs:()=>openFavs()};(m[v]||(()=>{}))()}
 /* ===== nouveautés ===== */
-const NEWS=[["2026-12-10",[["Paper LBO guidé","10 étapes en saisie libre, puis le pont de création de valeur (Entretien › Exercices chiffrés).","plbo"],["Questions de fit","Rédige tes réponses (pourquoi le PE, pourquoi ce fonds…) et entraîne-toi en 2 minutes, en t'enregistrant.","fit"],["Candidatures et plan J-7","Suis tes fonds cibles ; avant un entretien, un plan de 7 jours apparaît sur l'écran du jour.","apps"],["Recherche et favoris","La loupe en haut cherche dans tout le contenu ; l'étoile garde une fiche de côté.","search"],["Glossaire FR / EN","181 termes, un quiz, et les termes ratés reviennent dans Réviser.","gloss"],["Écouter et mode trajet","Le bouton haut-parleur lit fiches, réponses et leçons ; le mode trajet enchaîne les questions d'oral.","trajet"],["Questions en anglais","25 questions techniques classiques des entretiens à Londres, avec réponse modèle (Entretien › Oral par thème › English).","en"],["Formulaire","Les 30 formules à savoir par cœur, en cartes à retourner qui rejoignent la révision espacée (onglet Cours).","form"],["Estimations et brainteasers","8 cas de market sizing guidés et 18 énigmes classiques d'entretien.","est"],["Progrès","Points faibles par notion, calendrier de régularité, historique sur 30 jours.","me"],["Simulateurs LBO et DCF","Des curseurs pour voir en direct ce qui fait le TRI ou la valeur : levier, croissance, WACC, valeur terminale.","sim"],["6 nouveaux exercices chiffrés","Goodwill et PPA, impôts différés, waterfall avec catch-up, obligation, BFR, effet de levier.","exos"],["Sur Mac","Raccourcis clavier : 1-4 pour répondre, espace pour continuer, / pour chercher.","none"]]]];
+const NEWS=[["2026-12-10",[["Paper LBO guidé","10 étapes en saisie libre, puis le pont de création de valeur (Entretien › Exercices chiffrés).","plbo"],["Questions de fit","Rédige tes réponses (pourquoi le PE, pourquoi ce fonds…) et entraîne-toi en 2 minutes, en t'enregistrant.","fit"],["Candidatures et plan J-7","Suis tes fonds cibles ; avant un entretien, un plan de 7 jours apparaît sur l'écran du jour.","apps"],["Recherche et favoris","La loupe en haut cherche dans tout le contenu ; l'étoile garde une fiche de côté.","search"],["Glossaire FR / EN","181 termes, un quiz, et les termes ratés reviennent dans Réviser.","gloss"],["Écouter et mode trajet","Le bouton haut-parleur lit fiches, réponses et leçons ; le mode trajet enchaîne les questions d'oral.","trajet"],["Questions en anglais","25 questions techniques classiques des entretiens à Londres, avec réponse modèle (Entretien › Oral par thème › English).","en"],["Formulaire","Les 30 formules à savoir par cœur, en cartes à retourner qui rejoignent la révision espacée (onglet Cours).","form"],["Estimations et brainteasers","8 cas de market sizing guidés et 18 énigmes classiques d'entretien.","est"],["Progrès","Objectif quotidien, points faibles par notion, calendrier de régularité, historique sur 30 jours.","me"],["Simulateurs LBO et DCF","Des curseurs pour voir en direct ce qui fait le TRI ou la valeur : levier, croissance, WACC, valeur terminale.","sim"],["6 nouveaux exercices chiffrés","Goodwill et PPA, impôts différés, waterfall avec catch-up, obligation, BFR, effet de levier.","exos"],["Sur Mac","Raccourcis clavier : 1-4 pour répondre, espace pour continuer, / pour chercher.","none"]]]];
 function newsHtml(items){return items.map(([t,d,a])=>`<div class="mydeal"><h3>${esc(t)}</h3><p class="sub" style="margin:0 0 8px">${esc(d)}</p>${a!=="none"?`<button class="chip" data-act="newsgo" data-v="${a}">Essayer</button>`:""}</div>`).join("")}
 function openNews(){const n=NEWS[0];st.news=n[0];save();openPanel("Nouveautés",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Nouveautés</h1><p class="sub">Mise à jour du ${new Date(n[0]+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}.</p>${newsHtml(n[1])}<button class="btn" data-act="close">C'est parti</button></div>`,false)}
 function newsGo(v){if(v==="me"||v==="exos"){closePanel();go(v);return}if(v==="search")return openSearch();if(v==="gloss")return openGloss();if(v==="trajet"){openPanel("Mode trajet","",false);return trajet("")}if(v==="est")return renderEst();if(v==="sim")return openSim();if(v==="form")return openForm();if(v==="en")return openOral("English");if(v==="fit")return renderFit();if(v==="apps")return renderApps();if(v==="plbo"){openPanel("Paper LBO","",false);return plStart()}}
@@ -1334,6 +1337,11 @@ function openForm(){openPanel("Formulaire",`<div class="page" style="padding-top
  ${FORM.map(f=>{const c=st.q["F-"+f[0]];return`<div class="gl"><b>${esc(f[1])}${c?` <span style="font-size:12px;color:${c.b>=3?"var(--ok)":"var(--ko)"}">${c.b>=3?"✓ sue":"à revoir"}</span>`:""}</b><i style="color:#fcd34d;font-size:15px">${esc(f[2])}</i><p>${esc(f[3])}</p></div>`}).join("")}</div>`,false)}
 function formQuiz(){const ids=FORM.map((f,i)=>i).sort((a,b)=>{const A=st.q["F-"+FORM[a][0]],B=st.q["F-"+FORM[b][0]];return(A?A.b:-1)-(B?B.b:-1)||Math.random()-.5}).slice(0,10);
  openPanel("Formulaire",ids.map(i=>sFlip(i)).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fait.</div><p class="story">Les formules « à revoir » reviennent demain dans Réviser.</p><div class="row"><button class="btn" data-act="formquiz">Encore 10</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
+/* ===== objectif quotidien ===== */
+const goalN=()=>st.goal||20, todayN=()=>((st.log||{})[dkey()]||{n:0}).n;
+function ringSvg(v,mx,sz){const r=(sz-8)/2,c=2*Math.PI*r,p=Math.min(1,v/mx);return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#232734" stroke-width="7"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${p>=1?"#34d399":"#ff5a4e"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
+function goalHtml(){const n=todayN(),g=goalN();return`<div class="goal">${ringSvg(n,g,64)}<div><b>${n}/${g} réponses aujourd'hui</b><span>${n>=g?"Objectif atteint. Bravo.":"Encore "+(g-n)+" pour ton objectif du jour."}</span></div></div>`}
+function goalCard(){return`<div class="card"><h3>Objectif quotidien</h3>${goalHtml()}<p class="sub" style="margin:12px 0 8px">Nombre de réponses par jour (questions, calculs, oral) :</p><div class="chips">${[10,20,30,50].map(v=>`<button class="chip ${goalN()===v?"on":""}" data-act="goal" data-v="${v}">${v}</button>`).join("")}</div></div>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1394,6 +1402,7 @@ const exr=EXS.filter(e=>st.ex[e.id]).map(e=>{const s=st.ex[e.id];return`<div><sp
 $("mepage").innerHTML=`<h1>Progrès</h1><p class="sub">${n?`Série de ${n} jour${n>1?"s":""}. Record : ${best}.`:"Termine ta dose du jour pour démarrer une série."}</p>
 <div class="stats"><div class="stat"><b>${n}</b><span>jours de série</span></div><div class="stat"><b>${seenC}</b><span>fiches lues / ${CARDS.length}</span></div><div class="stat"><b>${tt?Math.round(ok/tt*100)+"%":"—"}</b><span>bonnes réponses</span></div></div>
 ${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons validées.</p><div class="bars">${LES.modules.map(m=>{const ls=modLessons(m.id);if(!ls.length)return"";const d=ls.filter(isDone).length;return`<div><span>${esc(m.n)}</span><div class="t"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div><em>${d}/${ls.length}</em></div>`}).join("")}</div></div>`:""}
+${goalCard()}
 ${calHtml()}
 ${histHtml()}
 ${weakCardHtml()}
@@ -1456,6 +1465,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="goal"){st.goal=+b.dataset.v;save();renderMe();renderToday()}
 else if(a==="form")openForm();
 else if(a==="formquiz")formQuiz();
 else if(a==="dcf")openDcf();
