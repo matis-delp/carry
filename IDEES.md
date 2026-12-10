@@ -4,7 +4,7 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 
 - [x] Entretien blanc chronométré : 8 questions (oral, QCM, calcul) avec bilan par type et points faibles (01/12/2026)
 - [x] Statistiques par notion avec points faibles (taux de réussite par collection et par module, liste des notions à revoir) (10/12/2026)
-- [ ] Paper LBO complet en saisie libre (entrée, dette, croissance, sortie, TRI et MOIC à calculer étape par étape)
+- [x] Paper LBO complet en saisie libre (entrée, dette, croissance, sortie, TRI et MOIC à calculer étape par étape) (10/12/2026)
 - [x] Recherche plein texte dans les fiches, deals, oral et leçons (10/12/2026)
 - [x] Favoris : marquer une fiche, un deal ou une question d'oral et les retrouver dans une liste (10/12/2026)
 - [x] Nouveaux générateurs d'exercices : PPA et goodwill, impôts différés, waterfall avec catch-up partiel, prix d'une obligation (10/12/2026)

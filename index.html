@@ -240,6 +240,8 @@ input.field{font-size:18px}
 .gl{background:var(--ink2);border-radius:14px;padding:12px 14px;margin-bottom:8px;scroll-margin-top:200px}
 .gl b{display:block;font-size:16px}.gl i{display:block;color:#7dd3fc;font-style:normal;font-weight:600;font-size:14px;margin:2px 0 6px}
 .gl p{margin:0;font:400 16px/1.45 Newsreader,Georgia,serif;color:#d6d9e3}.gl.hit{outline:2px solid var(--acc)}
+.plist{background:#fff;border-radius:12px;padding:4px 12px}.plrow{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #eceef4;font-size:14px}.plrow:last-child{border-bottom:0}.plrow b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.mkq .exp{display:block}
 </style>
 </head>
 <body>
@@ -694,7 +696,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -769,7 +771,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
 <div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
-<div class="sec">Exercices chiffrés</div><div class="exlist">${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
+<div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
 function openOral(c){const idx=ORAL.map((_,i)=>i).filter(i=>c==="all"||ORAL[i][0]===c).sort((a,b)=>ORAL[a][1]-ORAL[b][1]);
 let h=idx.map(i=>sOral(i)).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Les questions marquées « À revoir » reviennent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(c==="all"?"Oral":"Oral · "+c,h)}
@@ -962,6 +964,43 @@ function glAns(j){if(!GQ||GQ.done)return;GQ.done=true;const i=GQ.cur,ok=j===i,g=
  document.querySelectorAll('#panel .opt').forEach(o=>{o.disabled=true;if(+o.dataset.i===i)o.classList.add("good");else if(+o.dataset.i===j)o.classList.add("bad")});
  document.querySelector('#panel .exp').innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> ${esc(g[0])} = <i>${esc(g[1])}</i>.`;GQ.i++;
  $("gqn").innerHTML=`<button class="btn" data-act="glnext">${GQ.i>=10?"Voir le score":"Suivante"}</button>`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
+/* ===== paper LBO guidé, en saisie libre ===== */
+let PL=null;
+function plStart(){const r=rng((Math.random()*1e9)|0),pk=a=>a[Math.floor(r()*a.length)],ri=(a,b)=>a+Math.floor(r()*(b-a+1));
+ const E0=ri(4,15)*10,m0=pk([7,8,9,10,11]),lev=pk([4,4.5,5,5.5]),g=pk([.04,.05,.06,.08,.1]),c=pk([.3,.4,.5]),m5=m0+pk([-1,0,0,1,1.5]);
+ const ev0=E0*m0,d0=E0*lev,q0=ev0-d0,e5=E0*(1+g)**5;let fcf=0;for(let t=1;t<=5;t++)fcf+=c*E0*(1+g)**t;const ev5=e5*m5,d5=d0-fcf,q5=ev5-d5,moic=q5/q0,irr=moic**.2-1;
+ const S=[["VE d'entrée","EBITDA × multiple d'entrée",ev0,"M€",.01,`${M(E0)} × ${f1(m0,m0%1?1:0)} = <b>${M1(ev0)}</b>`],
+ ["Dette d'acquisition","Levier × EBITDA",d0,"M€",.01,`${f1(lev)} × ${M(E0)} = <b>${M1(d0)}</b>`],
+ ["Equity investi par le fonds","VE − dette",q0,"M€",.01,`${M1(ev0)} − ${M1(d0)} = <b>${M1(q0)}</b>`],
+ ["EBITDA de l'année 5","Croissance composée sur 5 ans",e5,"M€",.02,`${M(E0)} × ${f1(1+g,2)}^5 = ${M(E0)} × ${f1((1+g)**5,3)} = <b>${M1(e5)}</b>`],
+ ["VE de sortie","EBITDA an 5 × multiple de sortie",ev5,"M€",.02,`${M1(e5)} × ${f1(m5,m5%1?1:0)} = <b>${M1(ev5)}</b>`],
+ ["FCF cumulé sur 5 ans","Somme des FCF (années 1 à 5)",fcf,"M€",.03,`${P(c)} × (somme des EBITDA des années 1 à 5) = <b>${M1(fcf)}</b>. Astuce : environ ${P(c)} × 5 × EBITDA moyen.`],
+ ["Dette restante à la sortie","Dette d'entrée − FCF cumulé",d5,"M€",.03,`${M1(d0)} − ${M1(fcf)} = <b>${M1(d5)}</b>`],
+ ["Equity de sortie","VE de sortie − dette restante",q5,"M€",.03,`${M1(ev5)} − ${M1(d5)} = <b>${M1(q5)}</b>`],
+ ["MOIC","Equity de sortie / equity investi",moic,"x",.04,`${M1(q5)} / ${M1(q0)} = <b>${X(moic)}</b>`],
+ ["TRI","MOIC^(1/5) − 1 (repères : 2x ≈ 15 %, 2,5x ≈ 20 %, 3x ≈ 25 %)",irr*100,"%",0,`${f1(moic,2)}^(1/5) − 1 = <b>${P(irr)}</b>`]];
+ PL={i:0,ok:0,S,t0:Date.now(),res:[],v:{E0,m0,lev,g,c,m5,ev0,e5,ev5,fcf,q0,q5,moic,irr}};plShow()}
+function plData(){const v=PL.v;return`<div class="data">${[["EBITDA d'entrée",M(v.E0)],["Multiple d'entrée",X(v.m0)],["Dette",X(v.lev)+" EBITDA"],["Croissance EBITDA",P(v.g)+" / an"],["FCF (après intérêts et impôts)",P(v.c)+" de l'EBITDA"],["Multiple de sortie",X(v.m5)],["Durée","5 ans, tout le FCF rembourse la dette"]].map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("")}</div>`}
+function plShow(){const p=$("panel");if(PL.i>=PL.S.length)return plEnd();const st_=PL.S[PL.i];
+ const done=PL.res.map((x,j)=>`<div class="plrow"><span>${j+1}. ${esc(PL.S[j][0])}</span><b class="${x?"okc":""}" style="${x?"":"color:var(--ko)"}">${PL.S[j][3]==="%"?f1(PL.S[j][2])+" %":PL.S[j][3]==="x"?X(PL.S[j][2]):M1(PL.S[j][2])}</b></div>`).join("");
+ p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>Paper LBO · étape ${PL.i+1}/${PL.S.length}</span><span>${PL.ok} juste${PL.ok>1?"s":""}</span></div>
+ <div class="mkq"><div class="in">${PL.i===0?'<p class="say" style="margin:0;opacity:.8">Sans calculatrice, comme en entretien. Arrondis à une décimale ; une petite marge d\'erreur est acceptée.</p>':""}${plData()}${done?`<div class="plist">${done}</div>`:""}
+ <h2 style="font-size:clamp(22px,6vw,28px)">${esc(st_[0])}</h2><p class="say" style="margin:0;opacity:.75">${esc(st_[1])}</p>
+ <form class="nf" id="plf" autocomplete="off"><input class="field" id="pli" inputmode="decimal" placeholder="En ${esc(st_[3])}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form><div class="exp" id="plx"></div></div></div>
+ <div class="row" id="pln" style="justify-content:flex-start"><button class="btn ghost" data-act="plskip">Je ne sais pas</button></div></div>`;
+ p.scrollTop=p.scrollHeight;$("plf").onsubmit=e=>{e.preventDefault();plCheck($("pli").value)};setTimeout(()=>{try{$("pli").focus({preventScroll:true})}catch(_){}},60)}
+function plCheck(raw){if(PL.res.length>PL.i)return;const S=PL.S[PL.i],v=numOf(raw),skip=raw===null;if(!skip&&!isFinite(v))return;
+ const ok=!skip&&(S[3]==="%"?Math.abs(v-S[2])<=1.01:Math.abs(v-S[2])<=Math.max(Math.abs(S[2])*S[4],.051));PL.res.push(ok);if(ok)PL.ok++;
+ const inp=$("pli");if(inp)inp.disabled=true;$("plx").innerHTML=`<strong>${ok?"Exact.":skip?"Correction.":"Pas tout à fait."}</strong> ${S[5]}`;$("plx").style.display="block";
+ $("pln").innerHTML=`<button class="btn" data-act="plnext">${PL.i>=PL.S.length-1?"Voir le bilan":"Étape suivante"}</button>`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
+function plEnd(){const v=PL.v,t=Math.round((Date.now()-PL.t0)/1000),o=st.plbo||{n:0,best:0};st.plbo={n:(o.n||0)+1,best:Math.max(o.best||0,PL.ok)};save();markDay();
+ const gE=(v.e5-v.E0)*v.m0,gM=(v.m5-v.m0)*v.e5,gD=v.fcf,tot=v.q5-v.q0,bar=(l,x,c)=>`<div><span>${l}</span><div class="t"><i style="width:${Math.max(0,x/Math.max(gE,gM,gD,1)*100)}%;background:${c}"></i></div><em>${M(x)}</em></div>`;
+ $("panel").innerHTML=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Bilan du paper LBO</div><div style="font:700 clamp(64px,20vw,96px)/1 'Instrument Sans';letter-spacing:-.04em;color:var(--acc);margin:8px 0">${PL.ok}/10</div>
+ <p class="sub">${PL.ok>=9?"Prêt pour le paper LBO en entretien.":PL.ok>=6?"Bonne base. Travaille les étapes ratées, surtout le FCF cumulé et le TRI.":"Refais-en un ou deux : la méthode compte plus que la vitesse."} Temps : ${mkClock(t)}. Record : ${st.plbo.best}/10.</p>
+ <div class="stats"><div class="stat"><b>${X(v.moic)}</b><span>MOIC</span></div><div class="stat"><b>${P(v.irr)}</b><span>TRI</span></div><div class="stat"><b>${M(tot)}</b><span>gain en equity</span></div></div>
+ <div class="card"><h3>D'où vient la valeur créée ?</h3><p class="sub">À dire en entretien : croissance de l'EBITDA, variation du multiple, désendettement.</p><div class="bars">${bar("Croissance EBITDA",gE,"var(--ok)")}${gM?bar(gM>0?"Expansion du multiple":"Contraction du multiple",Math.abs(gM),gM>0?"#60a5fa":"var(--ko)"):""}${bar("Désendettement",gD,"#fbbf24")}</div>
+ <p class="sub" style="margin:12px 0 0">${M(gE)} + ${gM<0?"(−"+M(-gM)+")":M(gM)} + ${M(gD)} = ${M(tot)}</p></div>
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="plbo">Nouveau paper LBO</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;$("panel").scrollTop=0;PL=null}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1078,6 +1117,9 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="plbo"){if(!$("panel").classList.contains("on"))openPanel("Paper LBO","",false);$("ptitle").textContent="Paper LBO";plStart()}
+else if(a==="plnext"){if(PL){PL.i++;plShow()}}
+else if(a==="plskip")plCheck(null);
 else if(a==="gloss")openGloss();
 else if(a==="gldir"){GL.dir=b.dataset.v;document.querySelectorAll('[data-act="gldir"]').forEach(x=>x.classList.toggle("on",x===b));glList()}
 else if(a==="glquiz"){$("ptitle").textContent="Quiz vocabulaire";glQuiz()}
