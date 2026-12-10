@@ -613,6 +613,7 @@ const WEEKLY_DEFAULT={"date": "2026-11-22", "label": "22 novembre 2026", "title"
 const KEY="carry-v1";
 let st={seen:{},q:{},days:[],daily:{},ex:{},lvl:"all",mm:{best:0,n:0},my:[],les:{}};
 try{const r=JSON.parse(localStorage.getItem(KEY)||"null");if(r)st=Object.assign(st,r)}catch(e){}
+try{const lim=new Date();lim.setDate(lim.getDate()-45);const lk=lim.getFullYear()+"-"+String(lim.getMonth()+1).padStart(2,"0")+"-"+String(lim.getDate()).padStart(2,"0");for(const k in st.daily)if(k<lk)delete st.daily[k]}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}if(typeof cloudLater==="function")cloudLater()};
 const $=id=>document.getElementById(id);
 const esc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
