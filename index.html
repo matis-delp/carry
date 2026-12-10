@@ -1216,6 +1216,7 @@ const fitA=id=>(st.fit&&st.fit[id]&&st.fit[id].a)||"";
 const words=t=>(t.trim().match(/\S+/g)||[]).length;
 function renderFit(){const done=FIT.filter(f=>fitA(f[0])).length;let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Questions de fit</h1><p class="sub">Les questions « personnelles » décident souvent d'un entretien. Rédige tes réponses, puis entraîne-toi à les dire en temps limité.</p>
  <div class="card"><h3>${done}/${FIT.length} réponses rédigées</h3><div class="pgb" style="margin:10px 0 14px"><i style="width:${done/FIT.length*100}%;background:var(--acc)"></i></div>${done?'<button class="btn" data-act="fitgo">M\'entraîner à l\'oral</button>':'<p class="sub" style="margin:0">Commence par « Présente-toi » et « Pourquoi le PE ».</p>'}</div><div class="exlist">`;
+ h+=done?'<div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="chip" data-act="fitcopy">Copier toutes mes réponses</button></div>':"";
  h+=FIT.map(f=>{const a=fitA(f[0]),w=words(a);return`<button class="exitem" data-act="fitedit" data-id="${f[0]}"><div><b>${esc(f[1])}</b><span>${a?w+" mots · environ "+mkClock(Math.round(w/150*60))+" à l'oral":"À rédiger"}</span></div><em class="${a?"okc":""}">${a?"✓":"›"}</em></button>`}).join("");
  openPanel("Questions de fit",h+"</div></div>",false)}
 function fitEdit(id){const f=FIT.find(x=>x[0]===id);if(!f)return;
@@ -1226,6 +1227,7 @@ function fitEdit(id){const f=FIT.find(x=>x[0]===id);if(!f)return;
  const ta=$("fita"),upd=()=>{const w=words(ta.value);$("fitw").textContent=w?w+" mots · environ "+mkClock(Math.round(w/150*60))+" à l'oral"+(w>330?" : trop long, vise moins de 2 minutes.":""):"Enregistré automatiquement."};let tm;
  ta.oninput=()=>{upd();clearTimeout(tm);tm=setTimeout(()=>{st.fit=st.fit||{};st.fit[id]={a:ta.value,t:Date.now()};save()},600)};upd()}
 function fitSaveOpen(){const ta=$("fita");if(ta){const id=document.querySelector('[data-act="fitone"]');if(id){st.fit=st.fit||{};const k=id.dataset.id;if(ta.value!==fitA(k)){st.fit[k]={a:ta.value,t:Date.now()};save()}}}}
+function fitCopy(b){const t=FIT.filter(f=>fitA(f[0])).map(f=>f[1]+"\n"+fitA(f[0])).join("\n\n");const ok=()=>{b.textContent="Copié ✓"},ko=()=>{b.textContent="Copie impossible"};try{navigator.clipboard.writeText(t).then(ok,ko)}catch(_){ko()}}
 let FT=null;
 function fitGo(only){fitSaveOpen();const ids=only?[only]:FIT.map(f=>f[0]).filter(fitA).sort(()=>Math.random()-.5).slice(0,5);if(!ids.length)return renderFit();FT={ids,i:0,ok:0};fitQ()}
 function fitQ(){clearInterval(FT&&FT.tm);const p=$("panel");if(FT.i>=FT.ids.length){p.innerHTML=`<div class="mm" style="text-align:center;justify-content:center"><div class="qq" style="font-size:64px;color:var(--acc)">${FT.ok}/${FT.ids.length}</div><p class="sub">Réponses jugées convaincantes. Retravaille les autres à l'écrit, puis refais un tour.</p><div class="row"><button class="btn" data-act="fitgo">Nouveau tour</button><button class="btn ghost" data-act="fitlist">Mes réponses</button></div></div>`;return}
@@ -1573,6 +1575,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="fitcopy")fitCopy(b);
 else if(a==="cases")renderCases();
 else if(a==="caseopen"){$("ptitle").textContent="Étude de cas";caseOpen(b.dataset.id)}
 else if(a==="casenext"){if(CS){CS.i++;caseShow()}}
