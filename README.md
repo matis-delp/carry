@@ -122,8 +122,8 @@ Module ma (#be185d) — M&A
 - [ ] ma-6 Contrôle des concentrations et des investissements étrangers (Commission, Autorité de la concurrence, contrôle IEF)
 
 Module dette (#b91c1c) — Dette & financement
-- [ ] dette-1 Le marché du leveraged finance : banques, dette privée, syndication
-- [ ] dette-2 Covenants et documentation de crédit (LMA, baskets, EBITDA add-backs, cov-lite)
+- [x] dette-1 Le marché du leveraged finance : banques, dette privée, syndication
+- [x] dette-2 Covenants et documentation de crédit (LMA, baskets, EBITDA add-backs, cov-lite)
 - [ ] dette-3 High yield, notation et spreads de crédit
 - [ ] dette-4 Restructuring : signaux de détresse, liability management, debt-for-equity
 - [ ] dette-5 Les procédures collectives en France (mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement, classes de parties affectées)

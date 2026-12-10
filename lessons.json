@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10e",
+ "version": "2026-12-10f",
  "modules": [
   {
    "id": "compta",
@@ -30,6 +30,12 @@
    "n": "M&A",
    "d": "Process de cession, due diligences, SPA, synergies et offres publiques",
    "col": "#be185d"
+  },
+  {
+   "id": "dette",
+   "n": "Dette & financement",
+   "d": "Leveraged finance, covenants, high yield, restructuring et procédures françaises",
+   "col": "#b91c1c"
   }
  ],
  "lessons": [
@@ -12040,6 +12046,748 @@
      "tol": 0.02,
      "u": "pt",
      "e": "Rendement des bénéfices = 1 / 10 = 10 % ; coût après impôt = 7 % × 0,75 = 5,25 % ; écart = 4,75 points : nettement relutif."
+    }
+   ]
+  },
+  {
+   "id": "dette-1",
+   "module": "dette",
+   "n": 1,
+   "titre": "Le marché du leveraged finance",
+   "sous": "Banques, investisseurs institutionnels et fonds de dette privée : qui prête aux LBO, à quelles conditions, et comment se fixe le prix de la dette.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Connaître les acteurs qui financent les LBO et leurs rôles",
+    "Comprendre la syndication, l'underwriting et la flex",
+    "Calculer le rendement total d'un prêt (marge, taux de référence, OID, commissions)",
+    "Comparer financement bancaire syndiqué et unitranche de dette privée"
+   ],
+   "sections": [
+    {
+     "h": "Qu'appelle-t-on leveraged finance ?",
+     "b": [
+      "Le **leveraged finance** (financement à effet de levier) regroupe les financements accordés à des entreprises déjà très endettées ou qui vont l'être, typiquement pour un LBO : leur levier dépasse souvent 4x l'EBITDA et leur notation, quand elles en ont une, est sous la catégorie investissement.",
+      "Pour un fonds de private equity, l'accès à ce marché est vital : sans dette, pas d'effet de levier, et des rendements bien plus faibles. Pour un analyste, comprendre qui prête, à quel prix et à quelles conditions permet de modéliser correctement la structure de financement d'un deal.",
+      "Ce marché est cyclique : quand les investisseurs ont de l'appétit, les marges baissent, le levier disponible augmente et les conditions s'assouplissent ; quand le risque revient, tout se resserre, parfois en quelques semaines.",
+      {
+       "note": "Les équipes de leveraged finance des banques, les fonds de dette privée et les équipes de « debt advisory » sont aussi des débouchés de stage, à mi-chemin entre M&A et private equity."
+      }
+     ]
+    },
+    {
+     "h": "Les acteurs",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Acteur",
+         "Rôle",
+         "Instruments typiques"
+        ],
+        "rows": [
+         [
+          "Banques (arrangeurs)",
+          "Structurent, s'engagent sur le financement, puis le revendent en partie",
+          "Term loan A, crédit renouvelable, prêts relais"
+         ],
+         [
+          "Investisseurs institutionnels",
+          "Achètent les prêts et obligations syndiqués",
+          "Term loan B, obligations high yield"
+         ],
+         [
+          "CLO (collateralized loan obligations)",
+          "Véhicules qui achètent des portefeuilles de prêts à effet de levier et les financent par des tranches notées",
+          "Term loan B"
+         ],
+         [
+          "Fonds de dette privée",
+          "Prêtent directement, sans syndication, et gardent le prêt",
+          "Unitranche, dette senior directe, dette subordonnée, PIK"
+         ],
+         [
+          "Fonds mezzanine",
+          "Apportent une dette subordonnée plus risquée et mieux rémunérée",
+          "Mezzanine, PIK, parfois avec bons de souscription"
+         ]
+        ]
+       }
+      },
+      "Historiquement, les banques finançaient l'essentiel des LBO européens. Depuis la crise de 2008 et le durcissement de la réglementation bancaire sur les fonds propres, les **fonds de dette privée** ont pris une part très importante, surtout dans le mid-market, où ils financent aujourd'hui une large majorité des LBO.",
+      {
+       "def": [
+        "Direct lending",
+        "Prêt accordé directement par un fonds de dette à une entreprise, négocié de gré à gré et conservé jusqu'à l'échéance, sans passer par un marché syndiqué."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Syndication, underwriting et flex",
+     "b": [
+      "Pour un grand LBO, une ou plusieurs banques (les **arrangeurs**, ou mandated lead arrangers) s'engagent à fournir l'intégralité du financement : c'est l'**underwriting**. Elles ne comptent pas garder tout le prêt : elles le **syndiquent**, c'est-à-dire le revendent à d'autres banques et investisseurs, et gardent une petite part.",
+      {
+       "ol": [
+        "Le fonds choisit ses banques et négocie un engagement ferme (commitment letter), avec les principaux termes (term sheet).",
+        "Le fonds remet son offre ferme avec la certitude du financement (certain funds).",
+        "Après la signature, les banques syndiquent le prêt auprès des investisseurs.",
+        "Si la demande est faible, la **flex** leur permet d'augmenter la marge ou de modifier certains termes, dans des limites convenues, pour placer le prêt."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : la flex en action",
+        "l": [
+         "Term loan B de 500 M€ prévu à Euribor + 4,25 %, avec une flex de +0,50 %.",
+         "Les investisseurs demandent plus de rendement : les banques montent la marge à 4,75 %.",
+         "Coût supplémentaire pour l'entreprise : 0,50 % × 500 M€ = 2,5 M€ d'intérêts par an.",
+         "À l'inverse, si la demande est forte, la marge peut baisser (reverse flex)."
+        ]
+       }
+      },
+      {
+       "warn": "Quand les marchés se retournent brutalement, des banques peuvent rester bloquées avec des prêts qu'elles n'arrivent pas à syndiquer (hung deals) et doivent les vendre à perte. C'est l'un des risques majeurs de l'underwriting."
+      }
+     ]
+    },
+    {
+     "h": "Le prix d'un prêt",
+     "b": [
+      "Le coût d'un prêt à effet de levier se compose de plusieurs éléments :",
+      {
+       "ul": [
+        "**Taux de référence** variable : Euribor (en euros) ou SOFR (en dollars), souvent avec un plancher (floor) à 0 %.",
+        "**Marge** (spread) : la rémunération du risque de crédit, exprimée en points de base au-dessus du taux de référence.",
+        "**OID** (original issue discount) ou commission initiale : le prêt est émis sous le pair, par exemple à 98 % ; l'emprunteur reçoit 98 mais doit rembourser 100.",
+        "**Commissions** : d'arrangement, d'engagement sur la partie non tirée d'un crédit renouvelable, de remboursement anticipé dans certains cas."
+       ]
+      },
+      {
+       "formule": "Rendement approximatif ≈ taux de référence + marge + OID / durée de vie attendue"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le rendement total d'un term loan B",
+        "l": [
+         "Euribor 3 mois : 2,5 %. Marge : 4,50 %. Émission à 98 % (OID de 2 points).",
+         "Durée de vie attendue : environ 4 ans (les LBO sont souvent refinancés avant l'échéance).",
+         "Rendement ≈ 2,5 % + 4,50 % + 2 / 4 = 7,5 % par an.",
+         "Pour l'entreprise, c'est son coût de financement avant impôt ; pour l'investisseur, son rendement attendu."
+        ]
+       }
+      },
+      {
+       "note": "Les points de base (bp) sont l'unité de base du crédit : 100 bp = 1 %. Une marge de « E + 450 » signifie Euribor + 4,50 %."
+      }
+     ]
+    },
+    {
+     "h": "Combien peut-on emprunter ?",
+     "b": [
+      "Le montant de dette d'un LBO est limité par plusieurs contraintes, que les prêteurs testent toutes :",
+      {
+       "ul": [
+        "**Le levier** : un multiple maximal de l'EBITDA, selon le secteur, la taille et l'état du marché (souvent 4x à 6x).",
+        "**La couverture des intérêts** : l'EBITDA doit couvrir confortablement les intérêts (par exemple au moins 2x à 2,5x).",
+        "**La capacité de remboursement** : le free cash flow doit permettre de rembourser une part significative de la dette sur la durée du prêt.",
+        "**La part d'equity** : les prêteurs veulent un apport en fonds propres suffisant, souvent au moins 35 à 50 % du prix."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la contrainte qui mord",
+        "l": [
+         "EBITDA : 60 M€. Le marché accepterait 5,5x de levier, soit 330 M€ de dette.",
+         "Coût de la dette : 8 %. Intérêts sur 330 M€ : 26,4 M€ ; couverture = 60 / 26,4 ≈ 2,3x.",
+         "Si les prêteurs exigent une couverture minimale de 2,5x, les intérêts ne doivent pas dépasser 24 M€, soit une dette maximale de 24 / 8 % = 300 M€ (5,0x).",
+         "Quand les taux montent, c'est souvent la couverture des intérêts, et non le levier, qui limite la dette."
+        ]
+       }
+      },
+      {
+       "warn": "Un levier calculé sur un EBITDA « ajusté » très généreux (synergies futures, économies non réalisées) fait paraître la dette plus raisonnable qu'elle n'est. Les prêteurs regardent de près ces ajustements."
+      }
+     ]
+    },
+    {
+     "h": "Banque ou dette privée : comment choisir",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Critère",
+         "Financement bancaire syndiqué",
+         "Unitranche de dette privée"
+        ],
+        "rows": [
+         [
+          "Coût",
+          "Plus bas",
+          "Plus élevé (souvent 1 à 3 points de plus)"
+         ],
+         [
+          "Certitude et rapidité",
+          "Dépend de la syndication",
+          "Élevée : peu de prêteurs, pas de syndication"
+         ],
+         [
+          "Flexibilité",
+          "Documentation standardisée",
+          "Sur mesure : PIK partiel, ligne pour build-ups"
+         ],
+         [
+          "Relation en cas de difficulté",
+          "Nombreux prêteurs dispersés",
+          "Un ou deux interlocuteurs, renégociation plus simple"
+         ],
+         [
+          "Taille",
+          "Grands deals",
+          "Du petit au grand mid-market, et de plus en plus de grands deals"
+         ],
+         [
+          "Confidentialité",
+          "Moindre (marché)",
+          "Forte"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : unitranche ou senior + mezzanine",
+        "l": [
+         "Besoin de dette : 300 M€.",
+         "Option A : 220 M€ de senior à 6,5 % et 80 M€ de mezzanine à 11 %. Coût moyen = (220 × 6,5 % + 80 × 11 %) / 300 = (14,3 + 8,8) / 300 = 7,7 %.",
+         "Option B : unitranche de 300 M€ à 7,5 %.",
+         "L'unitranche est ici moins chère que l'empilement senior + mezzanine, et plus simple : une seule documentation, un seul interlocuteur."
+        ]
+       }
+      },
+      "Le choix se fait au cas par cas : la banque est souvent moins chère quand les marchés sont ouverts, la dette privée l'emporte quand le fonds valorise la certitude, la rapidité et la flexibilité, ou quand les marchés syndiqués sont fermés."
+     ]
+    },
+    {
+     "h": "Les lignes annexes et les sûretés",
+     "b": [
+      "Un financement de LBO ne se limite pas au prêt d'acquisition. Il comprend presque toujours des lignes complémentaires, et un ensemble de garanties qui protègent les prêteurs.",
+      {
+       "ul": [
+        "**Crédit renouvelable** (RCF, revolving credit facility) : une réserve de liquidité pour les besoins de trésorerie et de BFR, qu'on tire et rembourse librement. On paie des intérêts sur la partie tirée et une **commission d'engagement** sur la partie non tirée, souvent environ 35 % de la marge.",
+        "**Ligne d'acquisition ou de capex** (acquisition facility, capex facility) : une enveloppe réservée pour financer des build-ups ou des investissements, tirable pendant quelques années, à des conditions fixées d'avance.",
+        "**Lignes de garantie** : cautions bancaires, garanties de marché, utiles dans certains secteurs (construction, services publics)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le coût d'un crédit renouvelable",
+        "l": [
+         "RCF de 50 M€, dont 10 M€ tirés en moyenne sur l'année. Euribor 2,5 %, marge 3,50 %.",
+         "Intérêts sur la partie tirée : 10 × (2,5 % + 3,50 %) = 0,60 M€.",
+         "Commission d'engagement sur la partie non tirée : 40 × (35 % × 3,50 %) = 40 × 1,225 % = 0,49 M€.",
+         "Coût total : environ 1,09 M€ par an pour disposer d'une réserve de 50 M€."
+        ]
+       }
+      },
+      "Pour sécuriser leurs prêts, les prêteurs prennent des **sûretés** (security package) : nantissement des titres de la cible et de ses principales filiales, des comptes bancaires, des créances commerciales, parfois des marques et des fonds de commerce, ainsi que des garanties des filiales. Ces sûretés leur donnent un droit de priorité sur la valeur de l'entreprise en cas de difficulté.",
+      "Lorsque plusieurs catégories de prêteurs coexistent (senior, second lien, mezzanine, RCF), une **convention entre créanciers** (intercreditor agreement) organise leur rang, leurs droits de vote et l'ordre de répartition en cas de mise en jeu des sûretés. Dans un unitranche, une convention entre les prêteurs (agreement among lenders) peut même créer deux rangs à l'intérieur du même prêt, invisibles pour l'emprunteur.",
+      {
+       "note": "En France, le nantissement des titres de la société cible détenus par la holding de reprise est la sûreté centrale d'un LBO : en cas de défaut, les prêteurs peuvent devenir propriétaires de la société, ce qui leur donne un poids considérable dans une renégociation."
+      }
+     ]
+    },
+    {
+     "h": "Obligations high yield",
+     "b": [
+      "Pour les plus grands LBO, une partie de la dette peut prendre la forme d'**obligations à haut rendement** (high yield bonds), placées auprès d'investisseurs institutionnels.",
+      {
+       "ul": [
+        "**Taux fixe** en général, contrairement aux prêts à taux variable.",
+        "**Pas de covenant de maintien** : seulement des covenants d'incurrence (on ne teste un ratio que si l'émetteur veut s'endetter davantage, payer un dividende…).",
+        "**Protection contre le remboursement anticipé** (non-call) : souvent 2 à 3 ans, puis remboursement possible avec une prime décroissante.",
+        "**Notation** par les agences, et documentation de type américain."
+       ]
+      },
+      "Les obligations high yield offrent une maturité longue et peu de contraintes, mais elles sont plus chères à rembourser par anticipation : une contrainte importante pour un fonds qui veut pouvoir revendre la société dans trois ou quatre ans."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Comment un fonds finance-t-il un LBO ? », « Quelle différence entre un term loan B et un unitranche ? », « Qu'est-ce qui limite le montant de dette ? ». Structure tes réponses autour des acteurs (banques, institutionnels, dette privée), du prix (taux de référence, marge, OID) et des contraintes (levier, couverture des intérêts, part d'equity).",
+      {
+       "note": "Montre que tu suis le marché : les conditions de financement (marges, levier disponible, ouverture des marchés syndiqués) changent d'une année à l'autre et influencent directement le prix que les fonds peuvent payer. L'onglet Marché de l'app t'aide à suivre les taux."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Le leveraged finance finance des entreprises très endettées, typiquement des LBO.",
+    "Acteurs : banques arrangeuses, investisseurs institutionnels et CLO, fonds de dette privée, fonds mezzanine.",
+    "Underwriting : la banque s'engage puis syndique ; la flex ajuste la marge selon la demande.",
+    "Prix : taux de référence (Euribor, SOFR) + marge + OID étalé + commissions.",
+    "Le montant de dette est limité par le levier, la couverture des intérêts, la capacité de remboursement et la part d'equity.",
+    "Unitranche : plus cher qu'un financement bancaire, mais plus rapide, certain et flexible.",
+    "High yield : taux fixe, covenants d'incurrence seulement, protection contre le remboursement anticipé."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle différence entre un term loan B et un unitranche ?",
+     "r": "Le term loan B est un prêt senior in fine, arrangé par des banques puis syndiqué auprès d'investisseurs institutionnels, souvent des CLO ; il est relativement bon marché mais dépend de la syndication. L'unitranche est un prêt unique, apporté et conservé par un ou quelques fonds de dette privée, qui remplace senior et subordonné. Il coûte plus cher, mais il offre certitude, rapidité, flexibilité et un interlocuteur unique en cas de difficulté."
+    },
+    {
+     "q": "Qu'est-ce qui limite le montant de dette dans un LBO ?",
+     "r": "Plusieurs contraintes que les prêteurs testent toutes : un multiple maximal d'EBITDA selon le secteur et le marché, une couverture minimale des intérêts par l'EBITDA, la capacité du free cash flow à rembourser, et une part minimale d'equity apportée par le fonds. Quand les taux sont élevés, c'est souvent la couverture des intérêts qui devient la contrainte principale."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Euribor 3 %, marge de 425 bp, OID de 2 points, durée de vie attendue 4 ans. Quel rendement approximatif (en %, deux décimales) ?",
+     "r": 7.75,
+     "tol": 0.02,
+     "u": "%",
+     "e": "3 % + 4,25 % + 2 / 4 = 7,75 %."
+    },
+    {
+     "t": "num",
+     "q": "Un term loan B de 600 M€ voit sa marge augmenter de 50 bp grâce à la flex. Quel surcoût annuel d'intérêts (en M€) ?",
+     "r": 3,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "0,50 % × 600 = 3 M€ par an."
+    },
+    {
+     "t": "qcm",
+     "q": "Que signifie « E + 500 » ?",
+     "o": [
+      "Un prêt à 5 % fixe",
+      "Euribor + 5,00 %",
+      "Euribor × 5",
+      "Une émission à 95 %"
+     ],
+     "a": 1,
+     "e": "La marge s'exprime en points de base au-dessus de l'Euribor : 500 bp = 5,00 %."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA 80 M€, levier de marché 5x, coût de la dette 9 %, couverture minimale des intérêts 2,5x. Quelle dette maximale (en M€, une décimale) ?",
+     "r": 355.6,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "Levier : 400 M€. Couverture : intérêts ≤ 80 / 2,5 = 32 M€, donc dette ≤ 32 / 9 % ≈ 355,6 M€. C'est la contrainte de couverture qui s'applique."
+    },
+    {
+     "t": "num",
+     "q": "Senior de 200 M€ à 6 % et mezzanine de 50 M€ à 12 %. Quel est le coût moyen (en %, une décimale) ?",
+     "r": 7.2,
+     "tol": 0.05,
+     "u": "%",
+     "e": "(200 × 6 % + 50 × 12 %) / 250 = (12 + 6) / 250 = 7,2 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les fonds de dette privée ont-ils gagné des parts de marché dans le mid-market ?",
+     "o": [
+      "Ils prêtent toujours moins cher que les banques",
+      "Certitude, rapidité, flexibilité et recul des banques contraintes par la réglementation",
+      "Ils n'exigent jamais de covenants",
+      "Ils sont obligés de prêter par la loi"
+     ],
+     "a": 1,
+     "e": "La réglementation a réduit l'appétit des banques ; les fonds de dette offrent une exécution sûre et rapide et des structures sur mesure, au prix d'un coût plus élevé."
+    },
+    {
+     "t": "num",
+     "q": "Un prêt est émis à 97 %. L'emprunteur reçoit combien pour 100 M€ de nominal (en M€) ?",
+     "r": 97,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "97 % × 100 = 97 M€ reçus ; il devra rembourser 100 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel type de covenant trouve-t-on dans une obligation high yield ?",
+     "o": [
+      "Covenant de maintien trimestriel",
+      "Covenant d'incurrence uniquement",
+      "Aucun engagement",
+      "Covenant de capex obligatoire"
+     ],
+     "a": 1,
+     "e": "Les obligations high yield ne prévoient que des covenants d'incurrence, testés lorsque l'émetteur veut agir (s'endetter, distribuer)."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : EBITDA 50 M€. Le fonds veut 5,5x de dette à 8 %. Quelle est la couverture des intérêts (deux décimales) ?",
+     "r": 2.27,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Dette = 275 M€ ; intérêts = 22 M€ ; couverture = 50 / 22 ≈ 2,27x."
+    },
+    {
+     "t": "num",
+     "q": "Même cas : si les prêteurs exigent 2,5x de couverture, quel levier maximal (en x EBITDA) ?",
+     "r": 5,
+     "tol": 0.01,
+     "u": "x",
+     "e": "Intérêts ≤ 20 M€ → dette ≤ 250 M€ → levier ≤ 5,0x."
+    },
+    {
+     "t": "num",
+     "q": "RCF de 40 M€, 15 M€ tirés en moyenne. Euribor 3 %, marge 3 %, commission d'engagement de 35 % de la marge sur le non tiré. Quel coût annuel total (en M€, deux décimales) ?",
+     "r": 1.16,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "Intérêts : 15 × 6 % = 0,90 M€. Commission : 25 × (35 % × 3 %) = 25 × 1,05 % = 0,2625 M€. Total ≈ 1,16 M€."
+    }
+   ]
+  },
+  {
+   "id": "dette-2",
+   "module": "dette",
+   "n": 2,
+   "titre": "Covenants et documentation de crédit",
+   "sous": "Ce que l'emprunteur promet, ce qui se passe s'il ne tient pas ses promesses, et pourquoi chaque définition compte.",
+   "duree": 18,
+   "niveau": 3,
+   "objectifs": [
+    "Distinguer covenants financiers de maintien et d'incurrence, et covenants non financiers",
+    "Calculer la marge de manœuvre (headroom) avant un bris de covenant",
+    "Comprendre les baskets, les ajustements d'EBITDA et le cov-lite",
+    "Savoir ce qui se passe en cas de défaut : waiver, equity cure, renégociation"
+   ],
+   "sections": [
+    {
+     "h": "La documentation de crédit en bref",
+     "b": [
+      "Un financement de LBO repose sur un **contrat de crédit** (facilities agreement) de plusieurs centaines de pages. En Europe, il suit généralement les modèles de la **LMA** (Loan Market Association), adaptés à chaque opération ; les obligations high yield suivent un format d'inspiration américaine (indenture).",
+      "Au-delà du montant, du taux et du calendrier de remboursement, le contrat fixe ce que l'emprunteur s'engage à faire ou à ne pas faire : ce sont les **covenants** (engagements). Ils protègent les prêteurs contre une dégradation de leur risque, et donnent à l'emprunteur une liberté d'action encadrée.",
+      {
+       "ul": [
+        "**Déclarations** (representations) : affirmations sur la situation de l'emprunteur au jour de la signature et à certaines dates.",
+        "**Engagements d'information** : comptes annuels et trimestriels, certificat de conformité aux covenants, budget.",
+        "**Engagements généraux** : ne pas céder d'actifs importants, ne pas donner de sûretés à d'autres, ne pas changer d'activité, respecter la réglementation.",
+        "**Covenants financiers** : ratios à respecter.",
+        "**Cas de défaut** : les situations qui permettent aux prêteurs d'exiger le remboursement anticipé."
+       ]
+      },
+      {
+       "note": "En tant qu'analyste en fonds, tu suivras chaque trimestre les ratios des sociétés du portefeuille et la marge disponible avant un bris. C'est l'un des premiers indicateurs d'alerte d'une société en difficulté."
+      }
+     ]
+    },
+    {
+     "h": "Les covenants financiers",
+     "b": [
+      "Les covenants financiers les plus courants dans un LBO :",
+      {
+       "table": {
+        "cols": [
+         "Covenant",
+         "Formule",
+         "Exemple de seuil"
+        ],
+        "rows": [
+         [
+          "Levier",
+          "Dette nette / EBITDA",
+          "≤ 5,50x, en baisse chaque année"
+         ],
+         [
+          "Couverture des intérêts",
+          "EBITDA / intérêts",
+          "≥ 2,50x"
+         ],
+         [
+          "Couverture du service de la dette",
+          "Cash-flow disponible / (intérêts + remboursements)",
+          "≥ 1,10x"
+         ],
+         [
+          "Capex",
+          "Investissements de l'année",
+          "≤ un plafond annuel"
+         ]
+        ]
+       }
+      },
+      "Un **covenant de maintien** est testé régulièrement, en général chaque trimestre sur les douze derniers mois (LTM). Un **covenant d'incurrence** n'est testé que si l'emprunteur veut faire quelque chose : s'endetter davantage, verser un dividende, faire une acquisition.",
+      "Le test se fait en général sur les comptes trimestriels, avec un certificat de conformité signé par le directeur financier et parfois revu par les auditeurs. Un retard dans la remise de ce certificat peut lui-même constituer un cas de défaut : la discipline de reporting est donc essentielle dans une société sous LBO.",
+      "Les seuils sont fixés avec une **marge de manœuvre** (headroom) par rapport au business plan, souvent 25 à 35 % d'EBITDA, et se resserrent au fil du temps à mesure que la dette doit baisser (step-downs).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la marge de manœuvre d'un covenant de levier",
+        "l": [
+         "Dette nette : 300 M€. EBITDA LTM : 70 M€. Levier : 300 / 70 ≈ 4,29x.",
+         "Covenant de levier : ≤ 5,50x.",
+         "EBITDA minimal pour respecter le covenant : 300 / 5,5 ≈ 54,5 M€.",
+         "Marge de manœuvre : l'EBITDA peut baisser de 70 − 54,5 = 15,5 M€, soit environ 22 %, avant un bris.",
+         "Si l'année suivante le seuil passe à 5,00x sans baisse de la dette, l'EBITDA minimal monte à 60 M€ et la marge tombe à 14 %."
+        ]
+       }
+      },
+      {
+       "warn": "La marge de manœuvre se lit sur l'EBITDA mais aussi sur la dette : une société qui tire sur son crédit renouvelable pour financer une hausse de BFR augmente sa dette nette et réduit sa marge, même si son EBITDA est stable."
+      }
+     ]
+    },
+    {
+     "h": "Les définitions : là où tout se joue",
+     "b": [
+      "Un covenant ne vaut que par ses définitions. Qu'est-ce que l'EBITDA « au sens du contrat » ? Qu'inclut la dette nette ? Les fonds négocient âprement ces définitions, qui peuvent changer radicalement le ratio.",
+      {
+       "ul": [
+        "**Ajustements d'EBITDA** (add-backs) : coûts exceptionnels, frais de restructuration, synergies attendues d'une acquisition ou d'un plan d'économies « dans les 12 à 24 mois », parfois plafonnés (par exemple à 20 ou 25 % de l'EBITDA).",
+        "**EBITDA pro forma** des acquisitions : la société ajoute l'EBITDA annuel complet des sociétés rachetées, même récemment.",
+        "**Dette nette** : quelles dettes comptent ? La dette locative IFRS 16 ? Les compléments de prix ? La trésorerie est-elle déduite entièrement ?"
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet des add-backs",
+        "l": [
+         "EBITDA publié : 50 M€. Dette nette : 290 M€. Levier publié : 5,8x, au-dessus d'un covenant à 5,5x.",
+         "Ajustements autorisés : 4 M€ de coûts de restructuration, 6 M€ de synergies attendues d'un plan d'économies.",
+         "EBITDA au sens du contrat : 50 + 4 + 6 = 60 M€. Levier covenant : 290 / 60 ≈ 4,8x.",
+         "Le covenant est respecté sur le papier, alors que la situation économique réelle est plus tendue.",
+         "Avec un plafond d'add-backs de 10 % de l'EBITDA (5 M€), l'EBITDA retenu serait de 55 M€ et le levier de 5,3x."
+        ]
+       }
+      },
+      {
+       "warn": "La multiplication des ajustements d'EBITDA, surtout quand les marchés sont favorables aux emprunteurs, est l'une des principales critiques adressées au marché du leveraged finance : les ratios affichés sous-estiment le levier réel."
+      }
+     ]
+    },
+    {
+     "h": "Les baskets et les permissions",
+     "b": [
+      "Les engagements généraux interdisent par principe certaines opérations (nouvelles dettes, sûretés, cessions, dividendes, investissements), puis prévoient des **exceptions** chiffrées : les **baskets** (paniers). Elles donnent à l'emprunteur une liberté d'agir sans demander l'accord des prêteurs.",
+      {
+       "ul": [
+        "**Basket de dette** : possibilité de s'endetter de x M€ supplémentaires, ou d'un montant indexé sur l'EBITDA.",
+        "**Basket de dividendes** : distribution autorisée sous conditions (levier inférieur à un seuil, par exemple).",
+        "**Basket d'acquisitions** : rachats autorisés jusqu'à un montant, ou sans limite si le levier pro forma reste sous un seuil.",
+        "**Grower baskets** : le plus élevé d'un montant fixe et d'un pourcentage de l'EBITDA, qui grandit avec la société."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un grower basket",
+        "l": [
+         "Basket de dette additionnelle : le plus élevé de 25 M€ et de 40 % de l'EBITDA consolidé.",
+         "EBITDA de 50 M€ : 40 % × 50 = 20 M€ ; le basket vaut 25 M€.",
+         "EBITDA de 80 M€ trois ans plus tard : 40 % × 80 = 32 M€ ; le basket vaut 32 M€.",
+         "La liberté de l'emprunteur grandit avec sa taille, sans renégocier le contrat."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Le cov-lite",
+     "b": [
+      "Un financement **cov-lite** ne contient **aucun covenant de maintien** : l'emprunteur n'est en défaut que s'il ne paie pas ses intérêts ou son capital, ou s'il viole un engagement général ou un covenant d'incurrence. Né sur le marché américain, il s'est généralisé dans les grands LBO européens financés par term loan B et high yield.",
+      {
+       "ul": [
+        "**Pour l'emprunteur et le fonds** : pas de risque de bris de covenant lors d'une mauvaise année, donc plus de temps pour redresser la société.",
+        "**Pour les prêteurs** : moins d'alerte précoce et moins de levier de négociation ; quand ils peuvent enfin agir, la situation est souvent très dégradée, d'où des taux de recouvrement plus faibles."
+       ]
+      },
+      "Le crédit renouvelable garde souvent un covenant **à ressort** (springing covenant) : un ratio de levier testé seulement si le RCF est tiré au-delà d'un certain pourcentage, par exemple 35 à 40 %.",
+      {
+       "note": "Dans le mid-market financé par la dette privée, les covenants de maintien restent la norme, souvent un seul covenant de levier : c'est l'une des contreparties de la flexibilité offerte par l'unitranche."
+      }
+     ]
+    },
+    {
+     "h": "Que se passe-t-il en cas de bris",
+     "b": [
+      "Un bris de covenant est un **cas de défaut** : en théorie, les prêteurs peuvent exiger le remboursement immédiat. En pratique, personne n'a intérêt à précipiter une faillite. Plusieurs solutions existent :",
+      {
+       "ol": [
+        "**Equity cure** : le fonds injecte des fonds propres, qui sont ajoutés fictivement à l'EBITDA ou déduits de la dette pour le calcul du ratio. Le nombre de cures est limité (par exemple deux sur la durée du prêt, pas deux trimestres consécutifs).",
+        "**Waiver** (renonciation) ou **amendement** : les prêteurs acceptent d'ignorer le bris ou de relâcher le seuil, contre une commission, une hausse de marge, un remboursement partiel ou des engagements supplémentaires.",
+        "**Reset** des covenants : nouveaux seuils adaptés au nouveau business plan.",
+        "Dans les cas graves : **restructuration** de la dette (voir la leçon sur le restructuring)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une equity cure",
+        "l": [
+         "Dette nette : 330 M€. EBITDA LTM : 58 M€. Levier : 5,69x. Covenant : ≤ 5,50x. Bris.",
+         "Option 1 : le fonds apporte de l'equity qui vient réduire la dette nette. Dette nette maximale pour 5,50x : 5,5 × 58 = 319 M€ ; il faut 11 M€.",
+         "Option 2 (si le contrat permet d'ajouter la cure à l'EBITDA) : EBITDA requis = 330 / 5,5 = 60 M€ ; il faut 2 M€.",
+         "La seconde méthode est bien plus favorable au fonds ; les prêteurs cherchent donc à limiter les cures « EBITDA »."
+        ]
+       }
+      },
+      {
+       "warn": "Un waiver n'est jamais gratuit : commissions, marge plus élevée, et parfois des restrictions qui limitent la stratégie du fonds (pas de dividende, pas d'acquisition). D'où l'importance d'avoir négocié une marge de manœuvre suffisante dès le départ."
+      }
+     ]
+    },
+    {
+     "h": "Remboursements obligatoires et autres clauses sensibles",
+     "b": [
+      "Au-delà des covenants, plusieurs clauses du contrat ont un impact direct sur la stratégie du fonds.",
+      {
+       "ul": [
+        "**Excess cash flow sweep** : une part du cash-flow excédentaire de l'année (souvent 50 %, réduite à 25 % ou 0 % quand le levier baisse) doit servir à rembourser la dette par anticipation.",
+        "**Produits de cession d'actifs** : s'ils ne sont pas réinvestis dans un délai fixé, ils remboursent la dette.",
+        "**Changement de contrôle** : la vente de la société oblige en principe à rembourser la dette ; certains grands financements prévoient une **portabilité**, qui permet de transférer la dette à un nouvel acheteur sous conditions de levier.",
+        "**Défaut croisé** (cross-default) : un défaut sur une autre dette significative entraîne un défaut sur ce contrat.",
+        "**Remboursement anticipé volontaire** : souvent libre pour les prêts bancaires, mais avec des primes pour les obligations high yield et parfois pour l'unitranche les premières années."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'excess cash flow sweep",
+        "l": [
+         "Cash-flow excédentaire de l'année (après service de la dette et capex) : 24 M€.",
+         "Grille : 50 % si levier > 4,5x ; 25 % entre 3,5x et 4,5x ; 0 % sous 3,5x.",
+         "Levier de fin d'année : 4,2x → taux applicable 25 %.",
+         "Remboursement obligatoire : 25 % × 24 = 6 M€ ; les 18 M€ restants peuvent financer des acquisitions, être conservés ou, si les baskets le permettent, distribués."
+        ]
+       }
+      },
+      {
+       "note": "Ces clauses ont toutes la même fonction : faire en sorte que la valeur créée par l'entreprise serve d'abord à réduire le risque des prêteurs, tout en laissant au fonds une liberté suffisante pour exécuter son plan. Le contrat est le résultat d'un compromis entre ces deux objectifs, qui dépend du rapport de force sur le marché au moment de la négociation."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions classiques : « Qu'est-ce qu'un covenant ? », « Différence entre maintien et incurrence ? », « Qu'est-ce qu'un financement cov-lite et quels sont ses risques ? », « Une société est proche de son covenant de levier : que fais-tu ? ». Pour la dernière, raisonne en étapes : mesurer la marge de manœuvre, identifier la cause (EBITDA ou dette), regarder les leviers (BFR, capex, cession d'actifs), puis les options contractuelles (equity cure, waiver) et leur coût.",
+      {
+       "note": "Retiens que la valeur d'un covenant dépend de ses définitions : un covenant de levier à 5,5x avec des ajustements d'EBITDA illimités protège beaucoup moins qu'un covenant à 6,0x calculé sur un EBITDA strict."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Les covenants sont les engagements de l'emprunteur : information, engagements généraux, ratios financiers.",
+    "Maintien : testé chaque trimestre sur les 12 derniers mois ; incurrence : testé seulement lors d'une action de l'emprunteur.",
+    "Marge de manœuvre = baisse d'EBITDA possible avant le bris ; elle se resserre avec les step-downs.",
+    "Les définitions (ajustements d'EBITDA, dette nette) changent radicalement les ratios.",
+    "Baskets : exceptions chiffrées qui donnent de la liberté ; les grower baskets grandissent avec l'EBITDA.",
+    "Cov-lite : pas de covenant de maintien ; souvent un springing covenant sur le RCF.",
+    "En cas de bris : equity cure, waiver ou amendement, reset, ou restructuration."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle différence entre un covenant de maintien et un covenant d'incurrence ?",
+     "r": "Un covenant de maintien est testé à intervalles réguliers, souvent chaque trimestre : si le levier dépasse le seuil, l'emprunteur est en défaut même s'il paie ses intérêts. Un covenant d'incurrence n'est testé que lorsque l'emprunteur veut faire quelque chose, comme s'endetter davantage ou verser un dividende : il ne peut agir que si le ratio reste sous le seuil après l'opération. Les financements cov-lite n'ont que des covenants d'incurrence."
+    },
+    {
+     "q": "Une société de ton portefeuille risque de dépasser son covenant de levier. Que fais-tu ?",
+     "r": "Je mesure d'abord la marge de manœuvre et sa cause : baisse d'EBITDA ou hausse de dette, par exemple à cause du BFR. J'actionne les leviers opérationnels : BFR, capex, coûts, éventuellement une cession d'actif. Puis je regarde les options contractuelles : une equity cure du fonds, si le contrat le permet et si le redressement est crédible, ou une négociation avec les prêteurs pour un waiver ou un reset, en anticipant leur coût. Mieux vaut aller voir les prêteurs tôt, avec un plan, qu'au dernier moment."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Dette nette 400 M€, EBITDA LTM 90 M€, covenant de levier ≤ 5,25x. Quel EBITDA minimal faut-il pour respecter le covenant (en M€, une décimale) ?",
+     "r": 76.2,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "400 / 5,25 ≈ 76,2 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même société : de combien l'EBITDA peut-il baisser avant le bris (en %, une décimale) ?",
+     "r": 15.3,
+     "tol": 0.2,
+     "u": "%",
+     "e": "(90 − 76,2) / 90 ≈ 15,3 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'un covenant d'incurrence ?",
+     "o": [
+      "Un ratio testé chaque trimestre",
+      "Un ratio testé seulement lorsque l'emprunteur veut réaliser une opération (dette, dividende…)",
+      "Une sûreté sur les comptes bancaires",
+      "Une commission de remboursement anticipé"
+     ],
+     "a": 1,
+     "e": "Il ne s'applique qu'au moment d'une action de l'emprunteur, qui doit respecter le ratio après l'opération."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA publié 40 M€, ajustements autorisés plafonnés à 15 % de l'EBITDA publié ; l'emprunteur présente 9 M€ d'ajustements. Quel EBITDA au sens du contrat (en M€) ?",
+     "r": 46,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Plafond = 15 % × 40 = 6 M€. EBITDA retenu = 40 + 6 = 46 M€."
+    },
+    {
+     "t": "num",
+     "q": "Basket de dette : le plus élevé de 30 M€ et de 35 % de l'EBITDA. EBITDA de 100 M€. Quelle dette additionnelle est permise (en M€) ?",
+     "r": 35,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "max(30 ; 35 % × 100 = 35) = 35 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Que caractérise un financement cov-lite ?",
+     "o": [
+      "L'absence de sûretés",
+      "L'absence de covenant de maintien",
+      "L'absence d'intérêts",
+      "Une durée inférieure à un an"
+     ],
+     "a": 1,
+     "e": "Le cov-lite supprime les covenants de maintien ; il reste les engagements généraux et les covenants d'incurrence."
+    },
+    {
+     "t": "num",
+     "q": "Covenant à ressort sur un RCF de 60 M€, testé si le tirage dépasse 40 %. À partir de quel montant tiré le covenant s'applique-t-il (en M€) ?",
+     "r": 24,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "40 % × 60 = 24 M€."
+    },
+    {
+     "t": "num",
+     "q": "Dette nette 260 M€, EBITDA 45 M€, covenant ≤ 5,50x. L'equity cure réduit la dette nette. Quel apport minimal faut-il (en M€, une décimale) ?",
+     "r": 12.5,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Dette nette maximale = 5,5 × 45 = 247,5 M€ ; apport = 260 − 247,5 = 12,5 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même cas, si la cure peut s'ajouter à l'EBITDA. Quel apport minimal faut-il (en M€, deux décimales) ?",
+     "r": 2.27,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "EBITDA requis = 260 / 5,5 ≈ 47,27 M€ ; apport = 47,27 − 45 ≈ 2,27 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : covenant de 5,00x l'an prochain (step-down depuis 5,50x). Dette nette prévue 280 M€. Quel EBITDA minimal (en M€) ?",
+     "r": 56,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "280 / 5,00 = 56 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les prêteurs limitent-ils les ajustements d'EBITDA ?",
+     "o": [
+      "Pour réduire les impôts de l'emprunteur",
+      "Parce qu'ils font paraître le levier plus faible qu'il n'est réellement",
+      "Parce que la loi l'impose",
+      "Pour augmenter les dividendes"
+     ],
+     "a": 1,
+     "e": "Des ajustements généreux gonflent l'EBITDA au sens du contrat et masquent la dégradation du levier réel."
     }
    ]
   }
