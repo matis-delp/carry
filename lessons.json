@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10n",
+ "version": "2026-12-10o",
  "modules": [
   {
    "id": "compta",
@@ -12076,6 +12076,335 @@
      "tol": 0.02,
      "u": "pt",
      "e": "Rendement des bénéfices = 1 / 10 = 10 % ; coût après impôt = 7 % × 0,75 = 5,25 % ; écart = 4,75 points : nettement relutif."
+    }
+   ]
+  },
+  {
+   "id": "ma-5",
+   "module": "ma",
+   "n": 5,
+   "titre": "Les offres publiques en France",
+   "sous": "OPA, OPE, seuils, rôle de l'AMF, prime, retrait obligatoire : comment on rachète une société cotée en France.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Distinguer OPA, OPE, offre mixte et offre simplifiée",
+    "Connaître les seuils clés : déclarations, 30 %, 50 %, 90 %",
+    "Calculer une prime d'offre par rapport aux cours moyens",
+    "Comprendre le retrait obligatoire et le take-private par un fonds"
+   ],
+   "sections": [
+    {
+     "h": "Racheter une société cotée : une procédure encadrée",
+     "b": [
+      "Racheter une société non cotée relève d'une négociation privée entre acheteur et vendeurs. Pour une société **cotée**, c'est différent : ses actionnaires sont nombreux, souvent anonymes, et doivent tous être traités de la même façon. Le droit boursier organise donc la prise de contrôle autour d'une **offre publique**, proposée à tous les actionnaires, sous le contrôle de l'**Autorité des marchés financiers** (AMF).",
+      "Pour un fonds de private equity, l'offre publique est la voie d'un **take-private** : racheter une société cotée pour la retirer de la bourse. Pour un banquier M&A, c'est un type de mission très technique, avec un calendrier et des documents réglementés.",
+      "En France, plusieurs dizaines d'offres publiques sont déposées chaque année, la plupart sur des petites et moyennes capitalisations.",
+      {
+       "note": "Les principes à retenir : égalité de traitement des actionnaires, transparence de l'information, loyauté dans la compétition entre offres, et libre jeu des offres et des surenchères."
+      }
+     ]
+    },
+    {
+     "h": "Les types d'offres",
+     "b": [
+      {
+       "table": {
+        "cols": [
+         "Offre",
+         "Contrepartie",
+         "Usage"
+        ],
+        "rows": [
+         [
+          "OPA (offre publique d'achat)",
+          "Numéraire (cash)",
+          "La plus courante, notamment pour les fonds"
+         ],
+         [
+          "OPE (offre publique d'échange)",
+          "Titres de l'initiateur",
+          "Fréquente entre industriels cotés"
+         ],
+         [
+          "Offre mixte ou alternative",
+          "Cash et titres, ou choix entre les deux",
+          "Partage du risque, financement partiel en titres"
+         ],
+         [
+          "Offre simplifiée",
+          "Cash ou titres, durée raccourcie",
+          "Quand l'initiateur détient déjà la majorité"
+         ],
+         [
+          "OPR (offre publique de retrait)",
+          "Numéraire",
+          "Permet aux minoritaires de sortir, par exemple quand un actionnaire détient déjà au moins 90 %"
+         ]
+        ]
+       }
+      },
+      "Une offre peut être **amicale** (recommandée par le conseil d'administration de la cible après négociation) ou **hostile** (lancée sans l'accord du conseil). En France, la grande majorité des offres sont amicales, souvent précédées de l'achat d'un bloc auprès d'un actionnaire de référence."
+     ]
+    },
+    {
+     "h": "Les seuils à connaître",
+     "b": [
+      "Le droit boursier fixe des seuils de détention qui déclenchent des obligations :",
+      {
+       "ul": [
+        "**Déclarations de franchissement de seuils** : quiconque franchit, à la hausse ou à la baisse, 5 %, 10 %, 15 %, 20 %, 25 %, 30 %, 33 ⅓ %, 50 %, 66 ⅔ %, 90 % ou 95 % du capital ou des droits de vote doit le déclarer à la société et à l'AMF (les statuts peuvent prévoir des seuils plus bas).",
+        "**30 % : offre obligatoire.** Franchir 30 % du capital ou des droits de vote oblige à déposer une offre sur l'ensemble des titres. Un actionnaire qui détient entre 30 % et 50 % et qui augmente sa participation d'au moins 1 % en moins de douze mois y est également tenu.",
+        "**Seuil de caducité** : une offre devient caduque si l'initiateur n'obtient pas plus de 50 % du capital ou des droits de vote à l'issue de l'offre ; il ne peut pas prendre le contrôle « à moitié ».",
+        "**90 % : retrait obligatoire.** Si, à l'issue de l'offre, les minoritaires ne représentent pas plus de 10 % du capital et des droits de vote, l'initiateur peut les obliger à lui céder leurs titres au prix de l'offre, et la société est radiée de la cote."
+       ]
+      },
+      {
+       "warn": "Attention aux droits de vote doubles : depuis la loi Florange de 2014, les actions détenues au nominatif depuis au moins deux ans bénéficient en principe d'un droit de vote double dans les sociétés cotées françaises, sauf si les statuts l'écartent. Les seuils se calculent en capital ET en droits de vote, ce qui peut changer le résultat."
+      }
+     ]
+    },
+    {
+     "h": "Le prix et la prime",
+     "b": [
+      "Le prix proposé doit être attractif pour convaincre les actionnaires d'apporter leurs titres. Il s'apprécie au regard des cours de bourse, en particulier des **moyennes pondérées par les volumes** (VWAP) sur 1, 3, 6 et 12 mois avant l'annonce, pour neutraliser les variations de dernière minute et les rumeurs.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : calculer les primes",
+        "l": [
+         "Prix d'offre : 30,00 € par action.",
+         "Dernier cours avant annonce : 24,00 € → prime de 30 / 24 − 1 = 25,0 %.",
+         "VWAP 3 mois : 22,50 € → prime de 33,3 %.",
+         "VWAP 12 mois : 25,00 € → prime de 20,0 %.",
+         "La note d'information présente ces primes, ainsi qu'une valorisation multicritère (DCF, multiples, transactions comparables, objectifs de cours des analystes)."
+        ]
+       }
+      },
+      "Dans certains cas (conflit d'intérêts, retrait obligatoire, offre simplifiée par un actionnaire déjà majoritaire), la société cible doit nommer un **expert indépendant** chargé d'attester que le prix est équitable pour les minoritaires. Son rapport figure dans la documentation de l'offre.",
+      {
+       "note": "Une règle de prix minimal s'applique en cas d'offre obligatoire : le prix ne peut pas être inférieur au prix le plus élevé payé par l'initiateur sur les titres de la cible au cours des douze derniers mois, sauf dérogation de l'AMF."
+      }
+     ]
+    },
+    {
+     "h": "Le déroulement d'une offre",
+     "b": [
+      {
+       "ol": [
+        "**Négociation et accord** avec le conseil de la cible et souvent avec un actionnaire de référence (achat de bloc ou engagement d'apport).",
+        "**Annonce** au marché, puis consultation du comité social et économique de la cible.",
+        "**Dépôt** de l'offre auprès de l'AMF par une banque présentatrice, qui garantit la teneur et le caractère irrévocable des engagements de l'initiateur.",
+        "**Avis motivé** du conseil d'administration de la cible sur l'intérêt de l'offre, avec le rapport de l'expert indépendant le cas échéant.",
+        "**Décision de conformité** de l'AMF, qui vise la note d'information.",
+        "**Période d'offre** : en procédure normale, au moins 25 jours de bourse ; en procédure simplifiée, au moins 10 jours de bourse.",
+        "**Résultat**, éventuelle **réouverture** de l'offre, puis **retrait obligatoire** si le seuil de 90 % est atteint."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : atteindre le retrait obligatoire",
+        "l": [
+         "Un fonds achète un bloc de 40 % auprès du fondateur, puis lance une OPA sur le reste.",
+         "À l'issue de l'offre, il détient 87 % du capital et des droits de vote : il contrôle la société mais ne peut pas encore la retirer de la cote.",
+         "Lors de la réouverture de l'offre, il atteint 91,5 % : les minoritaires détiennent 8,5 %, moins de 10 %.",
+         "Il peut mettre en œuvre le retrait obligatoire au prix de l'offre : 100 % du capital, et la société quitte la bourse."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Le take-private par un fonds",
+     "b": [
+      "Pourquoi un fonds rachète-t-il une société cotée ? Parce qu'il pense qu'elle est **sous-évaluée** par la bourse, ou qu'elle se transformera mieux hors de la pression des résultats trimestriels (comme Dell aux États-Unis). Les petites et moyennes valeurs, peu suivies par les analystes et peu liquides, sont des cibles fréquentes en Europe.",
+      {
+       "ul": [
+        "**Financement** : le fonds doit justifier d'un financement certain dès le dépôt, puisque la banque présentatrice garantit l'offre.",
+        "**Atteindre 90 %** : sans retrait obligatoire, il reste des minoritaires, ce qui complique la mise en place de la dette d'acquisition (la société cible ne peut pas facilement garantir la dette de la holding) et le régime d'intégration fiscale (seuil de 95 %).",
+        "**Accord des actionnaires de référence** : souvent indispensable, via des engagements d'apport, voire un réinvestissement de leur part.",
+        "**Prime** : souvent de 20 à 50 % selon les cas, à arbitrer avec le rendement attendu par le fonds."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la prime et le rendement du fonds",
+        "l": [
+         "Société cotée : capitalisation 400 M€, dette nette 200 M€, EBITDA 60 M€ (VE / EBITDA de 10x).",
+         "Offre avec 30 % de prime : prix des titres 520 M€, VE 720 M€, soit 12x l'EBITDA.",
+         "Le fonds doit justifier ce multiple par son plan : croissance, marges, build-ups, et une sortie à un multiple au moins comparable.",
+         "Une prime trop élevée détruit le rendement : chaque point de multiple payé en plus coûte 60 M€."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Offres concurrentes et défenses",
+     "b": [
+      "Une fois une offre déposée, un autre acquéreur peut déposer une **offre concurrente**, et l'initiateur peut **surenchérir**. Pour être recevable, une offre concurrente ou une surenchère doit améliorer significativement les conditions de la précédente, en général d'au moins 2 % sur le prix. L'AMF organise le calendrier pour que les actionnaires puissent comparer.",
+      "Face à une offre hostile, la société cible peut se défendre. Depuis la loi Florange de 2014, le conseil d'administration peut, dans l'intérêt social, prendre des mesures pour faire échouer l'offre sans autorisation préalable des actionnaires, sous réserve des pouvoirs de l'assemblée.",
+      {
+       "ul": [
+        "**Chevalier blanc** : rechercher un autre acquéreur, jugé plus favorable, qui dépose une offre concurrente.",
+        "**Bons de souscription d'offre** (bons « Breton ») : émis gratuitement aux actionnaires, ils permettent de souscrire à des actions à prix réduit en cas d'offre, ce qui renchérit le coût de l'acquisition.",
+        "**Structure de l'actionnariat** : droits de vote doubles, pacte entre actionnaires de référence, autocontrôle.",
+        "**Argumentation** : démontrer au marché que le prix proposé sous-évalue la société, avec un plan stratégique et des engagements de retour aux actionnaires."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une surenchère",
+        "l": [
+         "Première offre : 50,00 € par action.",
+         "Une offre concurrente doit proposer au moins 2 % de plus : 51,00 €.",
+         "Le premier initiateur surenchérit à 53,00 €, soit environ 3,9 % au-dessus de l'offre concurrente.",
+         "Chaque euro de plus sur 40 millions d'actions représente 40 M€ : la discipline de prix est essentielle, surtout pour un fonds dont le rendement dépend du prix d'entrée."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Avant l'annonce : confidentialité et abus de marché",
+     "b": [
+      "La préparation d'une offre publique implique de nombreuses personnes (fonds, banques, avocats, dirigeants de la cible) qui détiennent une **information privilégiée** : une information précise, non publique, qui aurait un effet significatif sur le cours si elle était connue. Le règlement européen sur les abus de marché (MAR) encadre strictement cette phase.",
+      {
+       "ul": [
+        "**Listes d'initiés** : chaque partie tient la liste des personnes informées, avec la date et l'heure de l'accès à l'information.",
+        "**Interdiction des opérations d'initiés** : personne ne peut acheter ou vendre des titres de la cible, ni recommander de le faire, sur la base de cette information.",
+        "**Fuites** : en cas de rumeur et de mouvement anormal du cours, la société peut être obligée de communiquer plus tôt que prévu ; l'AMF surveille les transactions suspectes.",
+        "**Noms de code** : les projets sont désignés par des noms de code dans tous les documents et échanges."
+       ]
+      },
+      {
+       "warn": "Pour un stagiaire, la règle est simple et absolue : ne jamais parler d'un projet en dehors de l'équipe, ne jamais acheter ou vendre de titres liés à un dossier, et respecter scrupuleusement les procédures de conformité de la banque ou du fonds. Une erreur peut mettre fin à une carrière et constituer un délit."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Quel seuil oblige à déposer une offre en France ? » (30 %), « À partir de quand peut-on faire un retrait obligatoire ? » (quand les minoritaires ne représentent pas plus de 10 %), « Comment évaluer la prime d'une OPA ? » (par rapport aux moyennes de cours pondérées par les volumes sur plusieurs périodes, et à une valorisation multicritère).",
+      {
+       "note": "Suis l'actualité des offres publiques françaises sur les petites et moyennes capitalisations : c'est un excellent sujet de « parle-moi d'un deal », car les documents publics (note d'information, rapport de l'expert) donnent tous les chiffres."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Une offre publique s'adresse à tous les actionnaires, sous le contrôle de l'AMF : égalité, transparence, loyauté.",
+    "OPA en cash, OPE en titres, offres mixtes, simplifiées, OPR.",
+    "Seuils déclaratifs de 5 % à 95 % ; 30 % déclenche l'offre obligatoire ; caducité si l'initiateur n'obtient pas plus de 50 %.",
+    "Retrait obligatoire si les minoritaires ne représentent pas plus de 10 % du capital et des droits de vote.",
+    "La prime se mesure contre le dernier cours et les VWAP 1, 3, 6 et 12 mois ; expert indépendant dans certains cas.",
+    "Le take-private par un fonds suppose un financement certain, des engagements d'apport et, idéalement, le retrait obligatoire."
+   ],
+   "entretien": [
+    {
+     "q": "Comment un fonds retire-t-il une société de la bourse en France ?",
+     "r": "Il négocie en général avec le conseil et avec les actionnaires de référence, dont il obtient un bloc ou des engagements d'apport, puis dépose une OPA auprès de l'AMF via une banque présentatrice, avec un financement certain. Le conseil de la cible rend un avis motivé, souvent appuyé sur un expert indépendant. À l'issue de l'offre, si les minoritaires ne représentent pas plus de 10 % du capital et des droits de vote, il peut mettre en œuvre le retrait obligatoire et radier la société de la cote."
+    },
+    {
+     "q": "Quel est le seuil de l'offre obligatoire en France ?",
+     "r": "Franchir 30 % du capital ou des droits de vote d'une société cotée oblige à déposer une offre sur la totalité des titres. C'est aussi le cas si un actionnaire qui détient entre 30 et 50 % augmente sa participation d'au moins 1 % en moins de douze mois. Le prix doit respecter certaines règles, notamment ne pas être inférieur au prix le plus élevé payé sur les douze derniers mois."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quel franchissement de seuil oblige à déposer une offre publique en France ?",
+     "o": [
+      "20 %",
+      "30 %",
+      "50 %",
+      "66 ⅔ %"
+     ],
+     "a": 1,
+     "e": "Le franchissement de 30 % du capital ou des droits de vote déclenche l'offre obligatoire."
+    },
+    {
+     "t": "num",
+     "q": "Prix d'offre 42 € ; dernier cours avant annonce 35 €. Quelle prime (en %) ?",
+     "r": 20,
+     "tol": 0.1,
+     "u": "%",
+     "e": "42 / 35 − 1 = 20 %."
+    },
+    {
+     "t": "num",
+     "q": "Même prix de 42 € ; VWAP 6 mois de 31,50 €. Quelle prime (en %, une décimale) ?",
+     "r": 33.3,
+     "tol": 0.1,
+     "u": "%",
+     "e": "42 / 31,5 − 1 ≈ 33,3 %."
+    },
+    {
+     "t": "num",
+     "q": "À l'issue d'une offre, l'initiateur détient 92 % du capital et des droits de vote. Quel pourcentage détiennent les minoritaires (le retrait obligatoire est-il possible) ?",
+     "r": 8,
+     "tol": 0.01,
+     "u": "%",
+     "e": "100 − 92 = 8 % ≤ 10 % : le retrait obligatoire est possible."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'arrive-t-il si l'initiateur n'obtient pas plus de 50 % du capital ou des droits de vote ?",
+     "o": [
+      "Il contrôle quand même la société",
+      "L'offre est caduque",
+      "Il doit relever son prix de 10 %",
+      "L'AMF impose un retrait obligatoire"
+     ],
+     "a": 1,
+     "e": "Le seuil de caducité évite les prises de contrôle « à moitié » : l'offre est sans suite."
+    },
+    {
+     "t": "num",
+     "q": "Société : capitalisation 300 M€, dette nette 100 M€, EBITDA 40 M€. Offre avec 35 % de prime. Quel multiple VE / EBITDA paie le fonds (deux décimales) ?",
+     "r": 12.63,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Titres : 300 × 1,35 = 405 M€ ; VE = 505 M€ ; 505 / 40 ≈ 12,63x (contre 10x avant l'offre)."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la durée minimale d'une offre en procédure normale ?",
+     "o": [
+      "5 jours de bourse",
+      "10 jours de bourse",
+      "25 jours de bourse",
+      "6 mois"
+     ],
+     "a": 2,
+     "e": "En procédure normale, l'offre reste ouverte au moins 25 jours de bourse ; en procédure simplifiée, au moins 10."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi un fonds cherche-t-il à atteindre le retrait obligatoire dans un take-private ?",
+     "o": [
+      "Pour payer moins d'impôt de bourse",
+      "Pour détenir 100 %, simplifier le financement par dette et pouvoir utiliser l'intégration fiscale",
+      "Parce que l'AMF l'impose",
+      "Pour éviter de payer une prime"
+     ],
+     "a": 1,
+     "e": "Des minoritaires restants compliquent les garanties de la dette d'acquisition et empêchent l'intégration fiscale (seuil de 95 %)."
+    },
+    {
+     "t": "num",
+     "q": "Première offre à 60 €. Quel prix minimal doit proposer une offre concurrente si l'amélioration requise est d'au moins 2 % (en €, deux décimales) ?",
+     "r": 61.2,
+     "tol": 0.01,
+     "u": "€",
+     "e": "60 × 1,02 = 61,20 €."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un fonds paie 1 point de multiple de plus que prévu sur une société de 55 M€ d'EBITDA. Combien cela lui coûte-t-il en valeur d'entreprise (en M€) ?",
+     "r": 55,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "1 × 55 = 55 M€ de prix en plus, à financer en dette et en fonds propres."
     }
    ]
   },
