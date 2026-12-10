@@ -849,13 +849,13 @@ function openLesson(id){const l=LES.lessons.find(x=>x.id===id);if(!l)return;cons
  const h=`<div class="lprog"><i id="lbar"></i></div><div class="lesson" style="--lc:${m.col}">
 <header class="lhead" style="background:${m.col}"><div class="lab"><span class="pill">${esc(m.n)}</span><span>Leçon ${l.n}/${n} · ${l.duree} min · ${LV[l.niveau]}</span></div><h1>${esc(l.titre)}</h1><p class="story">${esc(l.sous)}</p>
 <div class="key"><b>À la fin, tu sauras</b><ul>${l.objectifs.map(o=>`<li>${fmt(o)}</li>`).join("")}</ul></div>
-<nav class="toc" aria-label="Sommaire">${l.sections.map((s,i)=>`<button data-act="ltoc" data-i="${i}">${i+1}. ${esc(s.h)}</button>`).join("")}<button data-act="ltoc" data-i="x">Exercices (${l.exos.length})</button></nav></header>
+${(()=>{const ps=(st.lpos||{})[l.id];return ps&&ps.s>0&&!isDone(l)?`<button class="btn" style="margin-top:14px;background:#fff;color:#12141b" data-act="ltoc" data-i="${ps.s}">Reprendre à la section ${ps.s+1} : ${esc((l.sections[ps.s]||{}).h||"")}</button>`:""})()}<nav class="toc" aria-label="Sommaire">${l.sections.map((s,i)=>`<button data-act="ltoc" data-i="${i}">${i+1}. ${esc(s.h)}</button>`).join("")}<button data-act="ltoc" data-i="x">Exercices (${l.exos.length})</button></nav></header>
 <article class="lbody">${l.sections.map((s,i)=>`<section id="ls${i}"><h2><span>${i+1}</span>${esc(s.h)}${spkBtn("l:"+l.id+"|"+i)}</h2>${s.b.map(blk).join("")}</section>`).join("")}
 <section class="lret"><h2>À retenir</h2><ul>${l.retenir.map(r=>`<li>${fmt(r)}</li>`).join("")}</ul></section>
 ${(l.entretien||[]).length?`<section><h2>En entretien</h2><p class="sub" style="color:#5a6175;font:500 14px 'Instrument Sans'">Réponds dans ta tête, puis ouvre la réponse modèle.</p>${l.entretien.map(e=>`<details class="lq"><summary>${esc(e.q)}</summary><p>${fmt(e.r)}</p></details>`).join("")}</section>`:""}
 <div class="lgo"><button class="btn ink" data-act="lexos">Passer aux exercices (${l.exos.length})</button></div></article>
 <div id="lexos"></div></div>`;
- openPanel(m.n,h,false);$("ptitle").classList.remove("on");const p=$("panel");p.onscroll=()=>{const b=$("lbar");if(b)b.style.width=Math.min(100,p.scrollTop/Math.max(1,p.scrollHeight-p.clientHeight)*100)+"%"}}
+ openPanel(m.n,h,false);$("ptitle").classList.remove("on");const p=$("panel");let lpt;p.onscroll=()=>{const b=$("lbar");if(b)b.style.width=Math.min(100,p.scrollTop/Math.max(1,p.scrollHeight-p.clientHeight)*100)+"%";clearTimeout(lpt);lpt=setTimeout(()=>{let cur=-1;l.sections.forEach((_,i)=>{const e=$("ls"+i);if(e&&e.getBoundingClientRect().top<p.clientHeight*.4)cur=i});if(cur>=0){st.lpos=st.lpos||{};const o=st.lpos[l.id];if(!o||o.s!==cur){st.lpos[l.id]={s:cur,t:Date.now()};save()}}},400)}}
 function lExos(){const l=LS.l;LS.res=[];const r=rng((Math.random()*1e9)|0);
  $("lexos").innerHTML=`<div class="lexw" id="lsx"><h2>Exercices</h2><p class="sub" style="color:#5a6175">Réponds à tout. 70 % de bonnes réponses valident la leçon. Chaque question rejoint ensuite ta pile de révision.</p>
 ${l.exos.map((x,i)=>{const hd=`<div class="lab"><span class="pill">${i+1}/${l.exos.length}</span><span>${x.t==="num"?"Calcul":"QCM"}</span></div><h3>${fmt(x.q)}</h3>`;
@@ -1003,6 +1003,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
  if(o.fit){st.fit=st.fit||{};for(const[k,v]of Object.entries(ob(o.fit))){const c=st.fit[k];if(!c||(v&&v.t>c.t)){st.fit[k]=v;if(!c)add++}}}
  if(o.goal&&!st.goal)st.goal=o.goal;
+ if(o.lpos){st.lpos=st.lpos||{};for(const[k,v]of Object.entries(ob(o.lpos))){const c=st.lpos[k];if(!c||(v&&v.t>c.t))st.lpos[k]=v}}
  if(o.log){st.log=st.log||{};for(const[k,v]of Object.entries(ob(o.log))){const c=st.log[k];if(!c||(v&&v.n>c.n))st.log[k]=v}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}

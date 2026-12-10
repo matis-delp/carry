@@ -31,5 +31,5 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Questions techniques en anglais (entretiens à Londres) (10/12/2026)
 - [x] Objectif quotidien réglable avec anneau de progression (10/12/2026)
 - [x] Sauvegarde de la progression dans un fichier (export / import) (10/12/2026)
-- [ ] Reprendre une leçon là où on l'a laissée
+- [x] Reprendre une leçon là où on l'a laissée (10/12/2026)
 - [ ] Notes personnelles sur une fiche ou une question
