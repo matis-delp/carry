@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10i",
+ "version": "2026-12-10j",
  "modules": [
   {
    "id": "compta",
@@ -13854,6 +13854,272 @@
      "tol": 0.01,
      "u": "M€",
      "e": "Déductible : max(3 ; 12) = 12 M€. Résultat imposable : 50 − 12 = 38 M€. Impôt : 38 × 25 % = 9,5 M€ (contre 8,5 M€ si tout était déductible)."
+    }
+   ]
+  },
+  {
+   "id": "fr-2",
+   "module": "fr",
+   "n": 2,
+   "titre": "Fiscalité du dirigeant cédant et du management",
+   "sous": "Ce que garde vraiment un fondateur qui vend, comment l'apport-cession reporte l'impôt, et comment sont taxés les gains des managers en LBO.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer l'impôt sur une plus-value de cession de titres avec le PFU",
+    "Comprendre l'apport-cession et le report d'imposition",
+    "Savoir pourquoi le traitement fiscal du management package est sensible",
+    "Intégrer la fiscalité du vendeur dans la négociation d'un deal"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi la fiscalité du vendeur compte pour l'acheteur",
+     "b": [
+      "Quand un fondateur vend sa société, il ne raisonne pas sur le prix affiché mais sur ce qu'il touche **après impôt**. Deux offres au même prix peuvent avoir des conséquences fiscales très différentes selon leur structure : paiement comptant, réinvestissement, earn-out, crédit vendeur, échange de titres.",
+      "Pour un fonds ou un banquier, comprendre cette fiscalité permet de construire une offre plus attractive sans payer plus, et d'anticiper les demandes du vendeur (réinvestir via une holding, étaler le paiement, céder en plusieurs temps).",
+      {
+       "warn": "La fiscalité des particuliers change souvent, d'une loi de finances à l'autre. Les mécanismes de cette leçon sont stables, mais les taux et plafonds doivent toujours être vérifiés à la date de l'opération, avec un avocat fiscaliste."
+      }
+     ]
+    },
+    {
+     "h": "La plus-value et le PFU",
+     "b": [
+      "Pour une personne physique, la plus-value de cession de titres est égale au **prix de cession moins le prix d'acquisition** (ou de souscription), frais déduits. Elle est en principe soumise au **prélèvement forfaitaire unique** (PFU, ou flat tax), qui combine un impôt sur le revenu de 12,8 % et les prélèvements sociaux. Avec la hausse de la CSG sur les revenus du capital votée pour 2026, le taux global du PFU est passé à **31,4 %** (12,8 % + 18,6 %), contre 30 % auparavant.",
+      "Le contribuable peut opter pour le **barème progressif** de l'impôt sur le revenu, intéressant surtout pour les petits revenus ou pour des titres acquis avant 2018, qui peuvent bénéficier d'abattements pour durée de détention.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : un fondateur vend ses titres",
+        "l": [
+         "Un fondateur a souscrit ses actions pour 100 000 € il y a quinze ans. Il les vend 20 M€.",
+         "Plus-value : 20 M€ − 0,1 M€ = 19,9 M€.",
+         "PFU à 31,4 % : 19,9 × 31,4 % ≈ 6,25 M€.",
+         "Contribution exceptionnelle sur les hauts revenus : environ 4 % sur la fraction du revenu fiscal de référence au-delà de 500 000 € pour un célibataire, soit près de 0,8 M€ ici.",
+         "Net après impôt : environ 13,0 M€, soit à peine 65 % du prix affiché."
+        ]
+       }
+      },
+      {
+       "def": [
+        "Contribution exceptionnelle sur les hauts revenus (CEHR)",
+        "Contribution de 3 % puis 4 % sur le revenu fiscal de référence au-delà de certains seuils (250 000 € et 500 000 € pour un célibataire, le double pour un couple), qui s'ajoute au PFU sur les grosses plus-values."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "L'apport-cession : reporter l'impôt",
+     "b": [
+      "Un dirigeant qui envisage de vendre peut d'abord **apporter ses titres à une holding** qu'il contrôle, puis faire vendre les titres par cette holding. La plus-value d'apport est placée en **report d'imposition** (article 150-0 B ter du Code général des impôts) : il ne paie pas l'impôt tant qu'il ne cède pas les titres de sa holding.",
+      "La holding, elle, vend les titres juste après l'apport, à une valeur proche de leur valeur d'apport : elle ne réalise donc quasiment pas de plus-value. Elle dispose du produit de la vente **avant impôt**, qu'elle peut réinvestir.",
+      {
+       "ul": [
+        "Si la holding cède les titres **moins de trois ans** après l'apport, le report est maintenu à condition qu'elle **réinvestisse au moins 60 %** du produit dans une activité économique dans un délai de deux ans : création ou reprise d'entreprises, souscription au capital de PME, ou fonds de capital-investissement éligibles.",
+        "Si elle les cède après trois ans, aucune obligation de réinvestissement.",
+        "Le report prend fin, et l'impôt devient dû, si le dirigeant cède les titres de sa holding ou si les conditions ne sont pas respectées."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : apport-cession",
+        "l": [
+         "Même fondateur : titres valant 20 M€, plus-value latente de 19,9 M€.",
+         "Il apporte ses titres à sa holding, qui les revend 20 M€ deux mois plus tard. Plus-value d'apport de 19,9 M€ en report ; aucun impôt immédiat.",
+         "La holding doit réinvestir au moins 60 % × 20 = 12 M€ dans des activités éligibles dans les deux ans ; elle peut garder 8 M€ librement (placements, réserve).",
+         "Comparé à une vente directe, le fondateur investit 20 M€ au lieu d'environ 13 M€ nets : il fait travailler l'impôt différé."
+        ]
+       }
+      },
+      {
+       "note": "C'est l'une des raisons pour lesquelles les fondateurs réinvestissent souvent une partie de leur prix dans le LBO de leur propre société, ou deviennent business angels et souscripteurs de fonds après une cession."
+      }
+     ]
+    },
+    {
+     "h": "Réinvestir dans le LBO",
+     "b": [
+      "Dans un LBO avec un fondateur, le fonds demande souvent au vendeur de **réinvestir** une partie du prix (10 à 30 %) dans la nouvelle structure, pour l'aligner sur la suite. Fiscalement, ce réinvestissement peut se faire par **apport** des titres à la holding de reprise : la plus-value correspondante bénéficie d'un **sursis** ou d'un **report** d'imposition, selon les cas, et n'est taxée qu'au moment de la sortie finale.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : cash et réinvestissement",
+        "l": [
+         "Prix de la cible : 50 M€ pour 100 % des titres d'un fondateur (prix de revient négligeable).",
+         "Structure : 40 M€ payés en cash, 10 M€ réinvestis par apport de titres à la holding.",
+         "Impôt immédiat (PFU 31,4 %, hors CEHR) : sur 40 M€ seulement, soit environ 12,6 M€.",
+         "Les 10 M€ réinvestis ne sont taxés qu'à la sortie ; s'ils deviennent 25 M€, la plus-value totale sera imposée à ce moment-là."
+        ]
+       }
+      },
+      {
+       "warn": "Un fondateur qui réinvestit devient actionnaire minoritaire aux côtés du fonds : il doit négocier son pacte (gouvernance, tag-along, liquidité) comme n'importe quel minoritaire. Son ticket réinvesti est souvent en actions ordinaires, aux côtés du management, et non en préférence."
+      }
+     ]
+    },
+    {
+     "h": "La fiscalité du management package",
+     "b": [
+      "Les managers qui investissent dans un LBO peuvent réaliser à la sortie des gains très supérieurs à leur mise grâce à la sweet equity et aux ratchets. Tout l'enjeu fiscal : ces gains sont-ils une **plus-value** (imposée au PFU) ou un **complément de rémunération** (imposé comme un salaire, au barème progressif avec des cotisations sociales) ?",
+      "En 2021, le **Conseil d'État** a jugé que les gains de management packages pouvaient être requalifiés en salaires lorsqu'ils trouvent essentiellement leur source dans les fonctions du manager plutôt que dans un risque d'investisseur. Pour sécuriser la pratique, la **loi de finances pour 2025** a créé un régime spécifique (article 163 bis H du CGI), ajusté par la loi de finances pour 2026 : le gain est imposé comme une plus-value jusqu'à un plafond lié à la performance financière de la société sur la période, et la fraction excédentaire comme un salaire, avec une contribution sociale spécifique.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : pourquoi la qualification compte",
+        "l": [
+         "Un manager investit 200 000 € et revend ses titres 2,2 M€ : gain de 2 M€.",
+         "Imposé comme une plus-value au PFU à 31,4 % : environ 0,63 M€ d'impôt, net d'environ 1,37 M€.",
+         "Imposé comme un salaire au taux marginal de 45 %, plus des cotisations et contributions sociales, la charge peut dépasser largement 50 % : net inférieur à 1 M€.",
+         "L'écart justifie le soin apporté à la structuration : investissement réel avec risque de perte, prix de souscription à la valeur de marché, instruments documentés."
+        ]
+       }
+      },
+      {
+       "note": "Ce sujet évolue vite et fait l'objet de nombreux débats techniques. En entretien, retiens l'idée : le gain du management doit refléter un vrai risque d'investisseur pour être taxé comme une plus-value ; au-delà d'une performance « normale », la loi le rapproche d'un salaire."
+      }
+     ]
+    },
+    {
+     "h": "Earn-out, crédit vendeur et transmission",
+     "b": [
+      "La structure du prix change aussi le moment et parfois le montant de l'impôt du vendeur.",
+      {
+       "ul": [
+        "**Earn-out** : le complément de prix est en principe imposé l'année où il est perçu, comme une plus-value. Le vendeur ne paie donc pas d'impôt sur un montant qu'il ne touchera peut-être jamais.",
+        "**Crédit vendeur** : une partie du prix est payée plus tard ; selon les cas, l'impôt sur la plus-value peut être dû dès la cession, alors que le cash n'arrive qu'ensuite. Le vendeur doit anticiper ce décalage de trésorerie, et les intérêts du crédit vendeur sont imposés comme des revenus de placement.",
+        "**Transmission avant cession** : un dirigeant qui donne une partie de ses titres à ses enfants avant la vente transmet des titres dont la plus-value latente est « purgée » ; ce sont les donataires qui vendent, sur la base de la valeur au jour de la donation. Les droits de donation s'appliquent, avec des abattements, et l'administration contrôle que la donation est réelle et antérieure à la vente."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : comparer deux structures de prix",
+        "l": [
+         "Offre A : 30 M€ comptant. Offre B : 26 M€ comptant + 6 M€ d'earn-out dans deux ans si les objectifs sont atteints. Plus-value quasi égale au prix.",
+         "Offre A : impôt immédiat (PFU 31,4 %, hors CEHR) ≈ 9,4 M€ ; net ≈ 20,6 M€.",
+         "Offre B, si l'earn-out est payé : impôt ≈ 8,2 M€ la première année et 1,9 M€ deux ans plus tard ; net ≈ 21,9 M€, mais dont 4,1 M€ incertains et décalés.",
+         "Le vendeur compare 20,6 M€ certains à environ 17,8 M€ certains plus 4,1 M€ conditionnels : c'est un pari sur l'avenir de sa société, pas un gain fiscal."
+        ]
+       }
+      },
+      {
+       "note": "Ces éléments montrent pourquoi les banquiers M&A travaillent avec les conseils patrimoniaux des fondateurs : la meilleure offre pour un vendeur se juge en net, en certitude et en calendrier."
+      }
+     ]
+    },
+    {
+     "h": "Les cessions par des sociétés",
+     "b": [
+      "Quand le vendeur est une **société** (un groupe qui cède une filiale, ou la holding d'un dirigeant), le régime est très différent : les plus-values sur **titres de participation** détenus depuis au moins deux ans sont exonérées d'impôt sur les sociétés, à l'exception d'une **quote-part de frais et charges de 12 %** imposée au taux normal.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : un groupe vend une filiale",
+        "l": [
+         "Un groupe vend pour 300 M€ une filiale acquise 100 M€ il y a cinq ans : plus-value de 200 M€.",
+         "Quote-part imposable : 12 % × 200 = 24 M€ ; impôt à 25 % : 6 M€.",
+         "Taux effectif : 3 % de la plus-value. C'est l'une des raisons pour lesquelles les groupes et les holdings patrimoniales détiennent leurs participations via des sociétés."
+        ]
+       }
+      },
+      "Ce régime explique aussi l'intérêt de l'apport-cession pour un dirigeant : une fois dans la holding, les plus-values futures réalisées par celle-ci sur des participations bénéficient de cette quasi-exonération."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Ces sujets sont rarement au cœur d'un entretien de stage, mais ils montrent que tu comprends la logique d'un vendeur. Retiens trois idées : un vendeur personne physique raisonne en net d'impôt (PFU et contribution sur les hauts revenus) ; l'apport-cession permet de reporter l'impôt et de réinvestir un capital plus important ; le réinvestissement dans le LBO par apport de titres décale l'imposition à la sortie finale. Côté management, le gain doit refléter un vrai risque d'investisseur pour être taxé comme une plus-value.",
+      {
+       "note": "Dans une négociation, proposer une structure fiscalement efficace (réinvestissement par apport, étalement, crédit vendeur) peut valoir autant qu'une hausse de prix pour un fondateur."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Un vendeur personne physique raisonne en net d'impôt : PFU (31,4 % depuis 2026) et contribution sur les hauts revenus.",
+    "Plus-value = prix de cession − prix d'acquisition ; option possible pour le barème.",
+    "Apport-cession : plus-value en report ; si la holding vend dans les 3 ans, elle réinvestit au moins 60 % dans les 2 ans.",
+    "Le réinvestissement du vendeur dans le LBO par apport de titres décale l'impôt à la sortie.",
+    "Management package : plus-value si le gain reflète un risque d'investisseur ; depuis 2025, régime légal avec un plafond au-delà duquel le gain est taxé comme un salaire.",
+    "Société cédante : plus-values sur titres de participation quasi exonérées (quote-part de 12 %)."
+   ],
+   "entretien": [
+    {
+     "q": "Qu'est-ce que l'apport-cession et pourquoi les fondateurs l'utilisent-ils ?",
+     "r": "Le dirigeant apporte ses titres à une holding qu'il contrôle avant la vente ; la plus-value d'apport est mise en report d'imposition. La holding vend ensuite les titres sans plus-value significative et dispose du produit avant impôt. Si elle vend moins de trois ans après l'apport, elle doit réinvestir au moins 60 % dans des activités économiques. Le fondateur investit ainsi un capital plus important qu'après une vente directe imposée."
+    },
+    {
+     "q": "Pourquoi la fiscalité du management package est-elle si discutée ?",
+     "r": "Parce que l'écart entre une imposition en plus-value et une imposition en salaire est considérable. Le Conseil d'État a admis en 2021 la requalification en salaire quand le gain vient surtout des fonctions du manager. La loi de finances pour 2025 a créé un régime spécifique : imposition en plus-value jusqu'à un plafond lié à la performance de la société, et en salaire au-delà. La structuration doit donc reposer sur un vrai investissement à risque."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Titres achetés 50 000 €, revendus 3 M€. Quelle est la plus-value (en €) ?",
+     "r": 2950000,
+     "tol": 1,
+     "u": "€",
+     "e": "3 000 000 − 50 000 = 2 950 000 €."
+    },
+    {
+     "t": "num",
+     "q": "Même plus-value de 2,95 M€, au PFU de 31,4 % (hors contribution sur les hauts revenus). Quel impôt (en M€, deux décimales) ?",
+     "r": 0.93,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "2,95 × 31,4 % ≈ 0,926 ≈ 0,93 M€."
+    },
+    {
+     "t": "num",
+     "q": "Apport-cession : la holding vend les titres 15 M€ deux ans après l'apport. Quel montant minimal doit-elle réinvestir dans une activité éligible (en M€) ?",
+     "r": 9,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "60 % × 15 = 9 M€, dans un délai de deux ans."
+    },
+    {
+     "t": "qcm",
+     "q": "Que se passe-t-il si la holding cède les titres apportés plus de trois ans après l'apport ?",
+     "o": [
+      "L'impôt est immédiatement dû",
+      "Aucune obligation de réinvestissement ne s'applique",
+      "Elle doit réinvestir 100 %",
+      "Le report est perdu automatiquement"
+     ],
+     "a": 1,
+     "e": "Au-delà de trois ans, la cession par la holding ne remet pas en cause le report, sans obligation de réinvestissement."
+    },
+    {
+     "t": "num",
+     "q": "Un groupe vend une filiale (titres de participation détenus 4 ans) avec 80 M€ de plus-value. Quote-part de 12 % imposée à 25 %. Quel impôt (en M€) ?",
+     "r": 2.4,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "12 % × 80 = 9,6 M€ imposables ; × 25 % = 2,4 M€."
+    },
+    {
+     "t": "num",
+     "q": "Prix 60 M€ ; le fondateur réinvestit 15 M€ par apport à la holding et touche le reste en cash. Sur quel montant paie-t-il l'impôt immédiatement (en M€, prix de revient négligeable) ?",
+     "r": 45,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Seule la partie payée en cash est imposée tout de suite : 60 − 15 = 45 M€ ; la part réinvestie est en report."
+    },
+    {
+     "t": "qcm",
+     "q": "Selon la jurisprudence de 2021, quand le gain d'un management package risque-t-il d'être requalifié en salaire ?",
+     "o": [
+      "Quand le manager a pris un vrai risque en capital",
+      "Quand le gain trouve essentiellement sa source dans les fonctions du manager",
+      "Quand la société est une SAS",
+      "Quand le fonds est étranger"
+     ],
+     "a": 1,
+     "e": "Le Conseil d'État a retenu la qualification de salaire lorsque le gain est lié aux fonctions plutôt qu'au risque d'investisseur."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : gain de 1,5 M€ pour un manager. Différence d'impôt entre le PFU (31,4 %) et une imposition globale de 55 % comme salaire (en M€, deux décimales) ?",
+     "r": 0.35,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "PFU : 0,471 M€ ; salaire : 0,825 M€ ; écart ≈ 0,35 M€."
     }
    ]
   },
