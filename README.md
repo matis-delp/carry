@@ -135,7 +135,7 @@ Module taux (#0e7490) — Taux & marchés
 - [ ] taux-4 Marchés actions et indices : ce qu'un financier doit suivre
 
 Module corp (#4338ca) — Corporate finance
-- [ ] corp-1 Structure du capital : Modigliani-Miller et théorie du compromis
+- [x] corp-1 Structure du capital : Modigliani-Miller et théorie du compromis
 - [ ] corp-2 Dividendes et rachats d'actions
 - [ ] corp-3 IPO et augmentations de capital
 - [ ] corp-4 Instruments hybrides : convertibles, OCEANE, actions de préférence

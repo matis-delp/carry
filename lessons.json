@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10j",
+ "version": "2026-12-10k",
  "modules": [
   {
    "id": "compta",
@@ -48,6 +48,12 @@
    "n": "Spécificités France",
    "d": "Fiscalité des LBO, fiscalité du dirigeant, pacte d'actionnaires et droit des sociétés",
    "col": "#1e3a8a"
+  },
+  {
+   "id": "corp",
+   "n": "Corporate finance",
+   "d": "Structure du capital, dividendes et rachats, IPO, instruments hybrides",
+   "col": "#4338ca"
   }
  ],
  "lessons": [
@@ -14474,6 +14480,320 @@
      "tol": 0.01,
      "u": "€",
      "e": "VE = 240 M€ ; equity = 120 M€ ; ordinaires = 120 − 80 = 40 M€ ; 40 / 20 = 2,00 €."
+    }
+   ]
+  },
+  {
+   "id": "corp-1",
+   "module": "corp",
+   "n": 1,
+   "titre": "Structure du capital : Modigliani-Miller et théorie du compromis",
+   "sous": "La dette crée-t-elle de la valeur ? Les deux théorèmes fondateurs, l'économie d'impôt, et pourquoi on ne s'endette pas à l'infini.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Énoncer les propositions de Modigliani-Miller, sans et avec impôt",
+    "Calculer la valeur de l'économie d'impôt de la dette",
+    "Relier le coût des fonds propres au levier",
+    "Expliquer la théorie du compromis et la hiérarchie des financements"
+   ],
+   "sections": [
+    {
+     "h": "La question de départ",
+     "b": [
+      "Une entreprise peut financer ses actifs par des fonds propres ou par de la dette. La dette coûte moins cher que les fonds propres : faut-il donc s'endetter le plus possible pour baisser son coût du capital et augmenter sa valeur ? C'est la question que se sont posée Franco Modigliani et Merton Miller en 1958, dans un article qui a fondé la finance d'entreprise moderne (et contribué à leurs prix Nobel d'économie respectifs).",
+      "La réponse est surprenante : dans un monde parfait, **non**, la structure du capital ne change rien à la valeur. Toute l'analyse consiste ensuite à identifier les imperfections du monde réel (l'impôt, le risque de faillite, l'information) qui rendent la dette utile jusqu'à un certain point. Comprendre ce raisonnement aide à expliquer pourquoi un LBO utilise beaucoup de dette, et pourquoi il ne peut pas en utiliser trop.",
+      {
+       "note": "En entretien, on te demandera rarement les formules, mais souvent l'intuition : « La dette crée-t-elle de la valeur ? Pourquoi le coût des fonds propres augmente-t-il avec le levier ? »."
+      }
+     ]
+    },
+    {
+     "h": "Modigliani-Miller sans impôt : la taille du gâteau",
+     "b": [
+      "Hypothèses : pas d'impôt, pas de coût de faillite, information parfaite, et des investisseurs qui peuvent emprunter aux mêmes conditions que l'entreprise.",
+      {
+       "def": [
+        "Proposition I (sans impôt)",
+        "La valeur de l'entreprise ne dépend pas de sa structure de financement : V(endettée) = V(non endettée)."
+       ]
+      },
+      "L'intuition : la valeur vient des actifs et des flux qu'ils génèrent, pas de la façon dont on découpe ces flux entre actionnaires et créanciers. Changer la proportion de dette, c'est découper le gâteau autrement, pas l'agrandir. Si une entreprise endettée valait plus, un investisseur pourrait recréer lui-même ce levier en empruntant pour acheter des actions d'une entreprise non endettée : l'arbitrage ferait disparaître l'écart.",
+      {
+       "def": [
+        "Proposition II (sans impôt)",
+        "Le coût des fonds propres augmente avec le levier : ke = ku + (ku − kd) × D/E, où ku est le coût du capital d'une entreprise non endettée."
+       ]
+      },
+      "Plus il y a de dette, plus les actionnaires sont exposés au risque, et plus ils exigent de rendement. La baisse du coût moyen attendue grâce à une dette « bon marché » est exactement compensée par la hausse du coût des fonds propres : le WACC reste constant.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le WACC ne bouge pas (sans impôt)",
+        "l": [
+         "ku = 10 %, coût de la dette kd = 5 %.",
+         "Sans dette : ke = 10 %, WACC = 10 %.",
+         "Avec D/E = 1 (50 % de dette) : ke = 10 % + (10 % − 5 %) × 1 = 15 %.",
+         "WACC = 50 % × 15 % + 50 % × 5 % = 10 %. Inchangé : la valeur aussi."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Modigliani-Miller avec impôt : l'économie d'impôt",
+     "b": [
+      "En 1963, les auteurs ajoutent l'impôt sur les sociétés. Les intérêts sont déductibles, les dividendes non : la dette fait payer moins d'impôt à l'entreprise, et cette économie revient aux apporteurs de capitaux.",
+      {
+       "formule": "V(endettée) = V(non endettée) + valeur actuelle des économies d'impôt ; avec une dette permanente D : V = Vu + t × D"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la valeur de l'économie d'impôt",
+        "l": [
+         "Entreprise non endettée valant 1 000 M€. Elle emprunte 400 M€, de façon permanente, pour racheter des actions. Taux d'impôt : 25 %.",
+         "Économie d'impôt annuelle : 25 % × intérêts. Actualisée au coût de la dette, sa valeur est t × D = 25 % × 400 = 100 M€.",
+         "Valeur de l'entreprise endettée : 1 000 + 100 = 1 100 M€.",
+         "Les actionnaires profitent de ce gain : la valeur de leurs fonds propres passe à 1 100 − 400 = 700 M€, plus les 400 M€ qu'ils ont reçus lors du rachat d'actions, soit 1 100 M€ au total."
+        ]
+       }
+      },
+      "Avec l'impôt, la proposition II devient : ke = ku + (ku − kd) × (1 − t) × D/E. Le WACC baisse quand le levier augmente, grâce au facteur (1 − t) appliqué au coût de la dette.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le WACC baisse avec l'impôt",
+        "l": [
+         "ku = 10 %, kd = 5 %, t = 25 %.",
+         "D/E = 0,5 : ke = 10 % + 5 % × 0,75 × 0,5 ≈ 11,9 % ; WACC = 2/3 × 11,9 % + 1/3 × 3,75 % ≈ 9,2 %.",
+         "D/E = 1 : ke = 10 % + 5 % × 0,75 × 1 = 13,75 % ; WACC = 50 % × 13,75 % + 50 % × 3,75 % = 8,75 %.",
+         "Conclusion extrême du modèle : il faudrait se financer presque entièrement par dette. Ce que personne ne fait, pour de bonnes raisons."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La théorie du compromis",
+     "b": [
+      "Si la dette apporte une économie d'impôt, elle a aussi des coûts qui augmentent avec le levier : ce sont les **coûts de détresse financière**.",
+      {
+       "ul": [
+        "**Coûts directs de faillite** : avocats, administrateurs, procédures, perte de valeur des actifs vendus dans l'urgence.",
+        "**Coûts indirects**, souvent bien plus importants : clients qui partent par crainte de ne plus être servis, fournisseurs qui exigent d'être payés comptant, salariés clés qui démissionnent, investissements rentables abandonnés faute de financement.",
+        "**Coûts d'agence** : conflits entre actionnaires et créanciers quand l'entreprise est en difficulté (prise de risque excessive par les actionnaires, refus d'investir si le gain irait surtout aux créanciers)."
+       ]
+      },
+      "La **théorie du compromis** (trade-off) en déduit qu'il existe un **levier optimal** : on s'endette tant que le gain fiscal marginal d'un euro de dette dépasse la hausse marginale des coûts de détresse attendus.",
+      {
+       "formule": "V = Vu + valeur des économies d'impôt − valeur actuelle des coûts de détresse financière"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : trouver le levier optimal",
+        "l": [
+         "Valeur sans dette : 1 000 M€ ; taux d'impôt 25 %.",
+         "Dette de 200 M€ : économie d'impôt 50 M€, coûts de détresse attendus 5 M€ → V = 1 045 M€.",
+         "Dette de 400 M€ : économie 100 M€, coûts attendus 30 M€ → V = 1 070 M€.",
+         "Dette de 600 M€ : économie 150 M€, coûts attendus 110 M€ → V = 1 040 M€.",
+         "L'optimum se situe autour de 400 M€ : au-delà, chaque euro de dette coûte plus en risque qu'il ne rapporte en impôt."
+        ]
+       }
+      },
+      {
+       "note": "Ce raisonnement explique pourquoi les entreprises aux cash-flows stables et aux actifs tangibles (infrastructures, immobilier, services récurrents) s'endettent plus que celles aux cash-flows volatils ou aux actifs immatériels (technologie, biotech) : leurs coûts de détresse sont plus faibles."
+      }
+     ]
+    },
+    {
+     "h": "La hiérarchie des financements et le signal",
+     "b": [
+      "Une autre théorie, celle de la **hiérarchie des financements** (pecking order), part d'un constat : les dirigeants en savent plus que les investisseurs sur la valeur de leur entreprise. Émettre des actions peut signaler que la direction les juge surévaluées ; le marché réagit donc souvent mal aux augmentations de capital.",
+      {
+       "ol": [
+        "Les entreprises financent d'abord leurs investissements par leurs **ressources internes** (cash-flows, trésorerie).",
+        "Puis par la **dette**, moins sensible au problème d'information.",
+        "Et en dernier recours par des **augmentations de capital**."
+       ]
+      },
+      "Cette théorie explique pourquoi des entreprises très rentables ont peu de dette (elles n'en ont pas besoin) et pourquoi les annonces d'augmentation de capital font souvent baisser le cours. Elle complète la théorie du compromis sans la contredire.",
+      {
+       "warn": "Aucune théorie n'explique seule les structures observées. Dans la pratique, les entreprises regardent aussi leur notation de crédit, la flexibilité financière dont elles veulent disposer, les pratiques de leur secteur et les attentes de leurs actionnaires."
+      }
+     ]
+    },
+    {
+     "h": "Le lien avec le LBO",
+     "b": [
+      "Le LBO pousse la logique de la dette très loin, pour plusieurs raisons :",
+      {
+       "ul": [
+        "**L'économie d'impôt** : les intérêts réduisent l'impôt payé par le groupe (en France, via l'intégration fiscale et dans la limite du plafond de déductibilité).",
+        "**L'effet de levier sur le rendement des fonds propres** : avec moins d'equity pour le même actif, chaque euro de valeur créée rapporte plus au fonds.",
+        "**La discipline de la dette** : selon la théorie de Michael Jensen, la dette oblige les dirigeants à générer du cash et réduit le risque qu'ils gaspillent les excédents dans des projets peu rentables ; c'est l'un des arguments historiques en faveur des LBO.",
+        "**Le choix de cibles adaptées** : des entreprises aux cash-flows stables, aux coûts de détresse faibles, qui supportent donc plus de dette que la moyenne."
+       ]
+      },
+      "Mais les coûts de détresse sont bien réels : trop de dette, une mauvaise année ou une hausse des taux, et la société perd ses marges de manœuvre, voire passe aux mains de ses créanciers. Le bon levier d'un LBO est celui qui reste soutenable dans le cas bas.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : levier et rendement des fonds propres",
+        "l": [
+         "Actif rapportant 10 % avant impôt et frais financiers, valeur 100. Dette à 6 %.",
+         "Sans dette : rendement des fonds propres de 10 % (avant impôt).",
+         "Avec 60 de dette : résultat = 10 − 60 × 6 % = 6,4 sur 40 de fonds propres, soit 16 %.",
+         "Si l'actif ne rapporte plus que 4 % : sans dette, 4 % ; avec dette, (4 − 3,6) / 40 = 1 %. Le levier amplifie dans les deux sens."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Application pratique : désendetter et réendetter le bêta",
+     "b": [
+      "La proposition II a une traduction directe dans le calcul du coût des fonds propres par le MEDAF. Le bêta observé d'une société cotée reflète à la fois le risque de son activité et celui de sa structure financière. Pour l'utiliser sur une autre société, ou pour une autre structure (celle d'un LBO, par exemple), on le **désendette** puis on le **réendette** avec la formule de Hamada.",
+      {
+       "formule": "βu = βl / (1 + (1 − t) × D/E) ; puis βl cible = βu × (1 + (1 − t) × D/E cible)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le bêta d'une cible de LBO",
+        "l": [
+         "Comparable coté : bêta de 1,30, D/E de 0,6, impôt de 25 %.",
+         "Bêta désendetté : 1,30 / (1 + 0,75 × 0,6) = 1,30 / 1,45 ≈ 0,90. C'est le risque de l'activité seule.",
+         "Structure du LBO : D/E de 1,5 (60 % de dette). Bêta réendetté : 0,90 × (1 + 0,75 × 1,5) ≈ 0,90 × 2,125 ≈ 1,91.",
+         "Avec un taux sans risque de 3 % et une prime de marché de 6 %, le coût des fonds propres passe de 3 + 1,30 × 6 = 10,8 % pour le comparable à environ 3 + 1,91 × 6 ≈ 14,5 % dans la structure du LBO."
+        ]
+       }
+      },
+      "On retrouve exactement l'intuition de Modigliani et Miller : la même activité, plus endettée, expose davantage ses actionnaires, qui exigent un rendement supérieur. C'est aussi pourquoi les fonds de LBO visent des TRI de 20 % ou plus : ils portent un risque de fonds propres très levier.",
+      {
+       "warn": "La formule de Hamada suppose une dette sans risque et permanente. Pour des niveaux de levier très élevés, elle sous-estime souvent le risque réel des actionnaires ; on l'utilise comme ordre de grandeur, pas comme une vérité précise."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "À la question « la dette crée-t-elle de la valeur ? », structure ta réponse : dans un monde sans impôt ni coût de faillite, non (Modigliani-Miller) : la dette redistribue les flux sans changer leur total. Avec l'impôt, oui, grâce à la déductibilité des intérêts, qui vaut environ t × D pour une dette permanente. Mais au-delà d'un certain niveau, les coûts de détresse l'emportent : d'où un levier optimal, plus élevé pour les entreprises aux cash-flows stables.",
+      {
+       "note": "Une phrase utile : « Le coût des fonds propres augmente avec le levier parce que les actionnaires portent plus de risque ; sans impôt, cette hausse compense exactement l'avantage de la dette moins chère, et le WACC ne bouge pas. »"
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "MM I sans impôt : la valeur ne dépend pas de la structure du capital.",
+    "MM II sans impôt : ke = ku + (ku − kd) × D/E ; le WACC reste constant.",
+    "Avec impôt : V = Vu + t × D pour une dette permanente ; le WACC baisse avec le levier.",
+    "Théorie du compromis : économie d'impôt contre coûts de détresse financière ; il existe un levier optimal.",
+    "Hiérarchie des financements : ressources internes, puis dette, puis actions ; une émission d'actions peut être mal perçue.",
+    "Les LBO utilisent beaucoup de dette sur des cibles aux cash-flows stables, mais le levier doit rester soutenable dans le cas bas."
+   ],
+   "entretien": [
+    {
+     "q": "La dette crée-t-elle de la valeur ?",
+     "r": "Dans un monde parfait sans impôt ni coût de faillite, non : selon Modigliani et Miller, la valeur vient des actifs, et la dette ne fait que répartir les flux entre créanciers et actionnaires. Avec l'impôt, oui, car les intérêts sont déductibles : l'économie d'impôt vaut environ le taux d'impôt multiplié par la dette pour une dette permanente. Mais plus on s'endette, plus les coûts de détresse financière augmentent ; il existe donc un niveau optimal de dette, plus élevé pour les entreprises aux cash-flows stables."
+    },
+    {
+     "q": "Pourquoi le coût des fonds propres augmente-t-il avec la dette ?",
+     "r": "Parce que les actionnaires sont payés après les créanciers. Plus il y a de dette, plus le résultat restant aux actionnaires est volatil et exposé au risque de faillite, donc plus ils exigent de rendement. Sans impôt, cette hausse compense exactement l'avantage de la dette moins chère ; avec l'impôt, le WACC baisse un peu, jusqu'à ce que les coûts de détresse le fassent remonter."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Entreprise non endettée valant 800 M€. Elle s'endette de 300 M€ de façon permanente, impôt 25 %. Selon MM avec impôt, quelle est sa nouvelle valeur (en M€) ?",
+     "r": 875,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "V = 800 + 25 % × 300 = 875 M€."
+    },
+    {
+     "t": "num",
+     "q": "Sans impôt : ku = 12 %, kd = 6 %, D/E = 0,5. Quel est le coût des fonds propres (en %) ?",
+     "r": 15,
+     "tol": 0.01,
+     "u": "%",
+     "e": "ke = 12 % + (12 % − 6 %) × 0,5 = 15 %."
+    },
+    {
+     "t": "num",
+     "q": "Même cas (ke = 15 %, kd = 6 %, D/E = 0,5, sans impôt). Quel est le WACC (en %) ?",
+     "r": 12,
+     "tol": 0.01,
+     "u": "%",
+     "e": "D/E = 0,5 → 1/3 de dette, 2/3 de fonds propres. WACC = 2/3 × 15 % + 1/3 × 6 % = 12 % : égal à ku, comme prévu."
+    },
+    {
+     "t": "num",
+     "q": "Avec impôt : ku = 10 %, kd = 6 %, t = 25 %, D/E = 1. Quel est le coût des fonds propres (en %) ?",
+     "r": 13,
+     "tol": 0.01,
+     "u": "%",
+     "e": "ke = 10 % + (10 % − 6 %) × 0,75 × 1 = 13 %."
+    },
+    {
+     "t": "num",
+     "q": "Même cas (ke = 13 %, kd = 6 %, t = 25 %, 50 % de dette). Quel est le WACC (en %, deux décimales) ?",
+     "r": 8.75,
+     "tol": 0.02,
+     "u": "%",
+     "e": "WACC = 50 % × 13 % + 50 % × 6 % × 0,75 = 6,5 % + 2,25 % = 8,75 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Selon la théorie du compromis, pourquoi une entreprise ne s'endette-t-elle pas à 100 % ?",
+     "o": [
+      "Parce que la dette n'est pas déductible",
+      "Parce que les coûts de détresse financière augmentent avec le levier",
+      "Parce que la loi interdit plus de 50 % de dette",
+      "Parce que les fonds propres sont moins chers"
+     ],
+     "a": 1,
+     "e": "Au-delà d'un certain levier, les coûts attendus de détresse (directs, indirects, d'agence) dépassent l'économie d'impôt marginale."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel type d'entreprise supporte en général le plus de dette ?",
+     "o": [
+      "Une biotech sans chiffre d'affaires",
+      "Un concessionnaire d'infrastructures aux revenus contractuels",
+      "Une start-up logicielle en forte croissance",
+      "Un fabricant de semi-conducteurs très cyclique"
+     ],
+     "a": 1,
+     "e": "Des cash-flows stables et des actifs tangibles réduisent les coûts de détresse et augmentent la capacité d'endettement."
+    },
+    {
+     "t": "num",
+     "q": "Valeur sans dette 1 200 M€, impôt 25 %. Dette de 500 M€ avec 60 M€ de coûts de détresse attendus (en valeur actuelle). Quelle valeur selon la théorie du compromis (en M€) ?",
+     "r": 1265,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "1 200 + 25 % × 500 − 60 = 1 200 + 125 − 60 = 1 265 M€."
+    },
+    {
+     "t": "num",
+     "q": "Actif de 100 rapportant 12 % ; dette de 70 à 7 % ; fonds propres de 30. Quel rendement des fonds propres avant impôt (en %, une décimale) ?",
+     "r": 23.7,
+     "tol": 0.1,
+     "u": "%",
+     "e": "(12 − 70 × 7 %) / 30 = (12 − 4,9) / 30 ≈ 23,7 %."
+    },
+    {
+     "t": "num",
+     "q": "Bêta observé 1,20, D/E 0,5, impôt 25 %. Quel est le bêta désendetté (deux décimales) ?",
+     "r": 0.87,
+     "tol": 0.01,
+     "u": "",
+     "e": "1,20 / (1 + 0,75 × 0,5) = 1,20 / 1,375 ≈ 0,87."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : même structure, mais l'actif ne rapporte plus que 6 %. Quel rendement des fonds propres (en %, une décimale) ?",
+     "r": 3.7,
+     "tol": 0.1,
+     "u": "%",
+     "e": "(6 − 4,9) / 30 ≈ 3,7 % : le levier amplifie aussi la baisse (contre 6 % sans dette)."
     }
    ]
   }
