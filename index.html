@@ -256,6 +256,8 @@ input[type=date].field{font-size:17px;color-scheme:dark}
 .spk{border:0;background:rgba(255,255,255,.16);color:inherit;width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .spk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.spk.on{background:var(--acc);color:#fff}
 .ans .spk,.lbody .spk{background:#eceef4}.lbody h2 .spk{vertical-align:middle;margin-left:8px}
+.kbd{display:grid;gap:8px;margin-top:8px}.kbd div{display:flex;gap:12px;align-items:center;font-size:14px;color:var(--mute)}
+kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);border-radius:6px;padding:4px 8px;min-width:64px;text-align:center;border-bottom:2px solid #000}
 </style>
 </head>
 <body>
@@ -1116,6 +1118,21 @@ function trajetPlay(){if(!TJ||TJ.pause)return;const n=TJ.idx[TJ.i],o=ORAL[n],me=
  st_("Question…");speak("Question. "+o[2],()=>{if(TJ!==me||TJ.pause)return;st_("À toi : 15 secondes pour structurer ta réponse.");TJ.tm=setTimeout(()=>{if(TJ!==me||TJ.pause)return;st_("Réponse modèle…");
   speak(spkText("o:"+n),()=>{if(TJ!==me||TJ.pause)return;TJ.tm=setTimeout(()=>{if(TJ!==me||TJ.pause)return;TJ.i=(TJ.i+1)%TJ.idx.length;trajetShow();trajetPlay()},1500)})},15000)})}
 function trajetStop(){if(TJ){clearTimeout(TJ.tm);TJ=null}stopSpeak()}
+/* ===== raccourcis clavier (Mac / ordinateur) ===== */
+function curScroller(){const p=$("panel");return p.classList.contains("on")?p:document.querySelector(".view.on")}
+function curSlide(sc){const sl=[...sc.querySelectorAll(".slide")];if(!sl.length)return null;const top=sc.getBoundingClientRect().top;let best=null,bd=1e9;for(const x of sl){const d=Math.abs(x.getBoundingClientRect().top-top);if(d<bd){bd=d;best=x}}return best}
+document.addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||t.isContentEditable);
+ if(e.key==="Escape"){if($("modal").classList.contains("on")){$("modal").classList.remove("on");return}if($("panel").classList.contains("on")){if(typing)t.blur();if(MM)clearInterval(MM.tm);closePanel();e.preventDefault()}return}
+ if(typing)return;const sc=curScroller();if(!sc)return;const k=e.key;
+ if(k==="/"){e.preventDefault();openSearch();return}
+ const sl=curSlide(sc),root=sl||sc;
+ if(/^[1-4]$/.test(k)||/^[abcd]$/i.test(k)&&!e.shiftKey){const i=/^[1-4]$/.test(k)?+k-1:"abcd".indexOf(k.toLowerCase());const o=[...root.querySelectorAll(".opt")].filter(x=>!x.disabled&&x.offsetParent);if(o[i]){o[i].click();e.preventDefault()}return}
+ if(k===" "||k==="Enter"){const nb=root.querySelector('[data-act="reveal"],[data-act="mkreveal"],[data-act="fitdone"],[data-act="mknext"],[data-act="plnext"],[data-act="glnext"],[data-act="tjpause"]');if(nb&&nb.offsetParent){nb.click();e.preventDefault();return}
+  if(sl&&k===" "){e.preventDefault();sc.scrollBy({top:sc.clientHeight*(e.shiftKey?-1:1),behavior:"smooth"})}return}
+ if(k==="ArrowDown"||k==="j"||k==="ArrowUp"||k==="k"){if(!sl)return;e.preventDefault();const all=[...sc.querySelectorAll(".slide")],i=all.indexOf(sl),n=all[i+(k==="ArrowDown"||k==="j"?1:-1)];if(n)n.scrollIntoView({behavior:"smooth"});return}
+ if((k==="f"||k==="s")&&sl){const b=sl.querySelector(k==="f"?".star":".spk");if(b){b.click();e.preventDefault()}}});
+const KBD=window.matchMedia&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+function kbdCard(){return KBD?`<div class="card"><h3>Raccourcis clavier</h3><div class="kbd">${[["1 à 4","choisir une réponse"],["Espace","révéler, valider, continuer"],["↓ ↑","fiche suivante ou précédente"],["F","favori"],["S","écouter"],["/","rechercher"],["Échap","fermer"]].map(x=>`<div><kbd>${x[0]}</kbd><span>${x[1]}</span></div>`).join("")}</div></div>`:""}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1179,6 +1196,7 @@ ${weakCardHtml()}
 <div class="card"><h3>Par thème</h3><p class="sub" style="margin-top:-2px">Fiches express.</p><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
 ${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
+${kbdCard()}
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
 ${syncCardHtml()}
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
