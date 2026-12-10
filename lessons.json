@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10",
+ "version": "2026-12-10b",
  "modules": [
   {
    "id": "compta",
@@ -18,6 +18,12 @@
    "n": "LBO & Private Equity",
    "d": "Mécanique du LBO, dette, création de valeur, TRI, paper LBO, sortie",
    "col": "#1d4ed8"
+  },
+  {
+   "id": "fonds",
+   "n": "Fonds & industrie",
+   "d": "GP et LP, frais et carried interest, waterfall, performance des fonds",
+   "col": "#7c3aed"
   }
  ],
  "lessons": [
@@ -8505,6 +8511,1095 @@
      ],
      "a": 1,
      "e": "Le plan de 100 jours sécurise le pilotage (reporting, trésorerie, covenants) et lance les chantiers de création de valeur."
+    }
+   ]
+  },
+  {
+   "id": "lbo-8",
+   "module": "lbo",
+   "n": 8,
+   "titre": "Le modèle LBO sur Excel",
+   "sous": "Architecture, sources et emplois, échéancier de dette, cash sweep, circularité des intérêts et sensibilités : le test de modélisation sans surprise.",
+   "duree": 20,
+   "niveau": 3,
+   "objectifs": [
+    "Organiser un modèle LBO en onglets et en blocs lisibles",
+    "Construire le tableau des sources et emplois",
+    "Modéliser l'échéancier de dette avec amortissement et cash sweep",
+    "Gérer la circularité des intérêts et présenter des sensibilités"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi le test de modélisation compte",
+     "b": [
+      "Dans beaucoup de processus de recrutement en private equity, et parfois dès le stage, on te demande de construire un modèle LBO en temps limité : une à trois heures, à partir d'un énoncé de quelques pages. Le paper LBO teste ton intuition ; le modèle Excel teste ta rigueur, ta rapidité et ta capacité à présenter un résultat clair.",
+      "La bonne nouvelle : tous les modèles LBO suivent la même architecture. Si tu la connais par cœur, tu passes ton temps sur les hypothèses et les conclusions, pas sur la structure.",
+      {
+       "note": "Les recruteurs regardent autant la lisibilité que le résultat : hypothèses séparées des calculs, couleurs cohérentes, aucune valeur tapée en dur dans une formule, et une conclusion écrite en une phrase."
+      }
+     ]
+    },
+    {
+     "h": "L'architecture d'un modèle",
+     "b": [
+      "Un modèle LBO se lit de haut en bas, dans l'ordre logique de l'opération.",
+      {
+       "ol": [
+        "**Hypothèses** : prix d'entrée, structure de financement, frais, hypothèses opérationnelles (croissance, marges, capex, BFR), taux d'intérêt, hypothèses de sortie.",
+        "**Sources et emplois** : d'où vient l'argent et à quoi il sert le jour du closing.",
+        "**Plan d'affaires** : compte de résultat simplifié jusqu'au résultat net, puis free cash flow.",
+        "**Échéancier de dette** : chaque tranche, ses intérêts, ses remboursements obligatoires et le cash sweep.",
+        "**Bilan simplifié** (facultatif dans un test court) : vérifie que tout est cohérent.",
+        "**Sortie et rendements** : valeur d'entreprise de sortie, dette nette, equity, MOIC et TRI.",
+        "**Sensibilités** : TRI selon le multiple de sortie, le levier ou la croissance."
+       ]
+      },
+      {
+       "table": {
+        "cols": [
+         "Convention",
+         "Signification"
+        ],
+        "rows": [
+         [
+          "Police bleue",
+          "Hypothèse saisie à la main"
+         ],
+         [
+          "Police noire",
+          "Formule"
+         ],
+         [
+          "Police verte",
+          "Lien vers un autre onglet"
+         ],
+         [
+          "Années en colonnes",
+          "Une colonne par année, avec l'année 0 = closing"
+         ],
+         [
+          "Signes",
+          "Choisir une convention (dépenses négatives ou positives) et s'y tenir"
+         ]
+        ]
+       }
+      },
+      {
+       "warn": "La faute qui coûte le plus en test : une hypothèse tapée en dur à l'intérieur d'une formule (par exemple « =B12*1,05 »). Quand le recruteur change la croissance, ton modèle ne suit pas. Toute hypothèse doit être dans une cellule dédiée."
+      }
+     ]
+    },
+    {
+     "h": "Sources et emplois",
+     "b": [
+      "Le tableau des **sources et emplois** (sources & uses) résume le financement de l'opération au closing. Le total des sources est toujours égal au total des emplois.",
+      {
+       "ul": [
+        "**Emplois** : prix des titres (equity value) payé au vendeur, refinancement de la dette existante de la cible, frais de transaction (conseils, due diligences), frais de financement (commissions des prêteurs), éventuellement trésorerie laissée au bilan.",
+        "**Sources** : dette senior, éventuellement dette subordonnée ou unitranche, réinvestissement du management ou du vendeur, et l'**equity du fonds**, qui équilibre le tableau."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : sources et emplois",
+        "l": [
+         "EBITDA de la cible : 50 M€. Prix : 10x, soit une valeur d'entreprise de 500 M€. La cible a 80 M€ de dette nette existante, donc la valeur des titres est de 420 M€.",
+         "Emplois : 420 (titres) + 80 (refinancement de la dette) + 12 (frais de transaction) + 8 (frais de financement) = 520 M€.",
+         "Sources : dette senior 4,0x = 200 M€ ; dette subordonnée 1,0x = 50 M€ ; management 10 M€ ; equity du fonds = 520 − 200 − 50 − 10 = 260 M€.",
+         "Contrôle : 200 + 50 + 10 + 260 = 520 M€. Le fonds apporte 50 % du financement total."
+        ]
+       }
+      },
+      {
+       "warn": "Les frais augmentent l'equity à apporter sans augmenter la valeur de l'entreprise : ils pèsent directement sur le MOIC. Dans un test, ne les oublie jamais dans les emplois."
+      }
+     ]
+    },
+    {
+     "h": "Le plan d'affaires et le free cash flow",
+     "b": [
+      "Le plan d'affaires part du chiffre d'affaires, applique les marges pour obtenir l'EBITDA, puis descend jusqu'au **free cash flow disponible pour la dette** (souvent appelé cash flow available for debt service).",
+      {
+       "formule": "FCF pour la dette = EBITDA − impôt − capex − variation du BFR − intérêts payés"
+      },
+      "L'impôt se calcule sur le résultat avant impôt, donc **après** les intérêts : c'est là qu'apparaît l'économie d'impôt de la dette. Le BFR se modélise souvent en jours de chiffre d'affaires ou en pourcentage du chiffre d'affaires ; c'est sa **variation** qui consomme ou libère du cash.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une année de plan",
+        "l": [
+         "EBITDA 55 M€, amortissements 10 M€ → EBIT 45 M€.",
+         "Intérêts 18 M€ → résultat avant impôt 27 M€ ; impôt à 25 % = 6,75 M€.",
+         "Capex 9 M€ ; le BFR augmente de 2 M€.",
+         "FCF pour la dette = 55 − 6,75 − 9 − 2 − 18 = 19,25 M€.",
+         "Ce montant sert d'abord aux remboursements obligatoires, puis au cash sweep."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "L'échéancier de dette",
+     "b": [
+      "Chaque tranche de dette a sa ligne : solde d'ouverture, remboursements obligatoires, remboursements anticipés (cash sweep), solde de clôture, et intérêts.",
+      {
+       "table": {
+        "cols": [
+         "Tranche",
+         "Remboursement",
+         "Intérêts typiques"
+        ],
+        "rows": [
+         [
+          "Term loan A",
+          "Amortissement selon un échéancier (par exemple 10 % par an)",
+          "Euribor + marge, la plus basse"
+         ],
+         [
+          "Term loan B",
+          "In fine, souvent 1 % par an seulement",
+          "Euribor + marge plus élevée"
+         ],
+         [
+          "Dette subordonnée / mezzanine",
+          "In fine",
+          "Taux élevé, souvent en partie PIK"
+         ],
+         [
+          "Crédit renouvelable",
+          "Tiré et remboursé selon les besoins",
+          "Marge sur le tiré + commission de non-utilisation"
+         ]
+        ]
+       }
+      },
+      "Le **cash sweep** affecte le cash excédentaire, après les remboursements obligatoires et un éventuel minimum de trésorerie, au remboursement anticipé de la dette, en général la dette senior d'abord (dans l'ordre de priorité prévu par le contrat).",
+      {
+       "formule": "Cash sweep = min(cash disponible après remboursements obligatoires − trésorerie minimale ; dette restante)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : remboursement obligatoire puis cash sweep",
+        "l": [
+         "FCF pour la dette de l'année : 19,25 M€. Trésorerie minimale à conserver : 0 (déjà en place).",
+         "Remboursement obligatoire du term loan A : 10 % de 100 M€ = 10 M€.",
+         "Cash restant : 19,25 − 10 = 9,25 M€, affecté au cash sweep sur le term loan A.",
+         "Le term loan A passe de 100 à 100 − 10 − 9,25 = 80,75 M€ à la fin de l'année."
+        ]
+       }
+      },
+      {
+       "note": "Les intérêts PIK ne sortent pas en cash : ils s'ajoutent au solde de la dette. Dans le calcul du FCF pour la dette, ne retire que les intérêts payés en cash."
+      }
+     ]
+    },
+    {
+     "h": "La circularité des intérêts",
+     "b": [
+      "Problème classique : les intérêts dépendent du solde de dette ; le solde de dette dépend du cash sweep ; le cash sweep dépend du FCF ; le FCF dépend des intérêts. Si les intérêts sont calculés sur le **solde moyen** de l'année, on obtient une référence circulaire.",
+      "Trois solutions, de la plus simple à la plus propre :",
+      {
+       "ul": [
+        "**Intérêts sur le solde d'ouverture** : pas de circularité, légère surestimation des intérêts quand la dette baisse. C'est le choix le plus sûr dans un test court.",
+        "**Itérations activées dans Excel** avec un interrupteur (une cellule 0/1) pour couper la circularité si le modèle « explose ».",
+        "**Macro de copier-coller** des intérêts en valeurs, utilisée dans certaines banques, plus lourde à mettre en place."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : ouverture ou solde moyen",
+        "l": [
+         "Dette au 1er janvier : 200 M€ ; remboursements de l'année : 20 M€ ; taux 8 %.",
+         "Intérêts sur le solde d'ouverture : 200 × 8 % = 16,0 M€.",
+         "Intérêts sur le solde moyen : (200 + 180) / 2 × 8 % = 15,2 M€.",
+         "L'écart (0,8 M€) est faible : dans un test d'une heure, le solde d'ouverture est un choix défendable, à mentionner dans tes hypothèses."
+        ]
+       }
+      },
+      {
+       "warn": "Si tu actives les itérations, prévois toujours un interrupteur. Une erreur dans une cellule peut propager des valeurs aberrantes (#REF!, #VALEUR!) qui ne disparaissent plus, et faire perdre de précieuses minutes."
+      }
+     ]
+    },
+    {
+     "h": "Sortie, rendements et sensibilités",
+     "b": [
+      "À la sortie, on applique un multiple à l'EBITDA de l'année de sortie, on retire la dette nette restante (dettes moins trésorerie), et on obtient l'equity de sortie. On calcule ensuite le MOIC et le TRI du fonds, en tenant compte des flux intermédiaires éventuels (dividendes).",
+      {
+       "formule": "TRI : fonction TRI() sur la série de flux (−equity à l'année 0, +equity de sortie à l'année n), ou TRI.PAIEMENTS() avec des dates exactes"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : equity de sortie et rendements",
+        "l": [
+         "EBITDA de l'année 5 : 70 M€, sortie à 10x → valeur d'entreprise 700 M€.",
+         "Dette restante : 150 M€ ; trésorerie : 10 M€ → dette nette 140 M€.",
+         "Equity de sortie = 700 − 140 = 560 M€. Le fonds détient 96 % (le management 4 %) : 537,6 M€ pour le fonds.",
+         "Equity investi par le fonds : 260 M€ → MOIC ≈ 2,07x, TRI ≈ 15,6 % sur 5 ans."
+        ]
+       }
+      },
+      "Les **sensibilités** montrent la robustesse du deal : un tableau à double entrée du TRI selon le multiple de sortie et le multiple d'entrée, ou selon la croissance et le levier. Dans Excel, on utilise la fonction table de données (données → analyse de scénarios), qui ne fonctionne que si les hypothèses testées sont sur le même onglet que le tableau.",
+      {
+       "note": "Termine toujours par une conclusion écrite : « À 10x, le deal rapporte un TRI de 16 % dans le cas central ; il faut sortir au moins à 9x pour dépasser 12 %. Principal risque : le multiple de sortie. » C'est ce que le comité, et le recruteur, retiendront."
+      }
+     ]
+    },
+    {
+     "h": "Les contrôles et les erreurs fréquentes",
+     "b": [
+      "Un modèle fiable se vérifie tout seul. Ajoute en bas de chaque bloc une ligne de **contrôle** qui doit valoir zéro, et mets-la en évidence si elle ne vaut pas zéro (mise en forme conditionnelle).",
+      {
+       "ul": [
+        "**Sources − emplois = 0** au closing.",
+        "**Actif − passif = 0** chaque année si tu construis un bilan.",
+        "**Dette ≥ 0** : le cash sweep ne doit jamais rembourser plus que le solde restant, d'où la fonction MIN dans la formule.",
+        "**Trésorerie ≥ minimum** : si le FCF devient négatif, le crédit renouvelable doit être tiré, sinon la trésorerie passe sous zéro.",
+        "**Cohérence des signes** : un remboursement de dette diminue le solde, un tirage l'augmente."
+       ]
+      },
+      "Les erreurs que les recruteurs voient le plus souvent :",
+      {
+       "ol": [
+        "Oublier les frais dans les emplois, ou les compter deux fois (une fois dans les emplois, une fois dans le prix).",
+        "Calculer l'impôt sur l'EBIT au lieu du résultat avant impôt : on perd alors l'économie d'impôt sur les intérêts.",
+        "Retirer les intérêts PIK du cash, alors qu'ils ne sont pas payés.",
+        "Prendre la variation du BFR avec le mauvais signe : une hausse du BFR consomme du cash.",
+        "Oublier la dette nette à la sortie, ou la trésorerie accumulée qui vient en diminution de la dette.",
+        "Calculer le TRI sans tenir compte d'un dividende intermédiaire reçu par le fonds."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'un dividende intermédiaire sur le TRI",
+        "l": [
+         "Le fonds investit 100 M€ à l'année 0 et récupère 200 M€ à l'année 5 : MOIC 2,0x, TRI ≈ 14,9 %.",
+         "Variante : un dividend recap lui verse 40 M€ à l'année 3, et il ne récupère plus que 160 M€ à l'année 5 (la dette a augmenté d'autant).",
+         "Le MOIC reste de 2,0x (40 + 160 = 200), mais le TRI monte à environ 16,5 %, car une partie du cash arrive plus tôt.",
+         "C'est pourquoi il faut toujours calculer le TRI sur la série complète des flux, avec la fonction TRI d'Excel."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Méthode pour un test en temps limité",
+     "b": [
+      {
+       "ol": [
+        "Lis tout l'énoncé une fois, sans toucher à Excel, et note les hypothèses clés.",
+        "Pose la structure : années en colonnes, blocs dans l'ordre (hypothèses, sources et emplois, plan, dette, sortie).",
+        "Construis d'abord une version simple qui donne un TRI, même approximatif : intérêts sur le solde d'ouverture, une seule tranche de dette si besoin.",
+        "Vérifie les contrôles : sources = emplois, dette jamais négative, cash jamais négatif, bilan équilibré si tu en fais un.",
+        "Ajoute ensuite les raffinements demandés : plusieurs tranches, cash sweep, PIK, sensibilités.",
+        "Garde 10 minutes pour la mise en forme et la conclusion."
+       ]
+      },
+      {
+       "warn": "Un modèle complet mais faux vaut moins qu'un modèle simple, juste et bien présenté. Sécurise d'abord un résultat cohérent, puis enrichis."
+      },
+      "En entretien, on peut aussi te demander de décrire un modèle sans ordinateur : « Comment construirais-tu un modèle LBO ? ». Reprends l'architecture dans l'ordre, cite la circularité et sa solution, et termine par les sensibilités."
+     ]
+    }
+   ],
+   "retenir": [
+    "Architecture fixe : hypothèses, sources et emplois, plan d'affaires, échéancier de dette, sortie et rendements, sensibilités.",
+    "Sources = emplois ; l'equity du fonds équilibre le tableau ; les frais augmentent l'equity sans créer de valeur.",
+    "FCF pour la dette = EBITDA − impôt − capex − variation du BFR − intérêts payés en cash.",
+    "Cash sweep : le cash excédentaire après remboursements obligatoires rembourse la dette par ordre de priorité.",
+    "La circularité vient des intérêts sur solde moyen : intérêts sur solde d'ouverture ou itérations avec interrupteur.",
+    "Toujours conclure par le TRI central, les sensibilités clés et le principal risque."
+   ],
+   "entretien": [
+    {
+     "q": "Comment construirais-tu un modèle LBO ?",
+     "r": "Je commence par les hypothèses : prix, structure de financement, frais et plan opérationnel. Je construis les sources et emplois pour obtenir l'equity à apporter. Puis le plan d'affaires jusqu'au free cash flow disponible pour la dette, et l'échéancier de chaque tranche avec les remboursements obligatoires et le cash sweep. À la sortie, j'applique un multiple à l'EBITDA final, je retire la dette nette et je calcule MOIC et TRI. Je termine par des sensibilités au multiple de sortie et au levier, et une conclusion sur les risques."
+    },
+    {
+     "q": "D'où vient la circularité dans un modèle LBO et comment la gères-tu ?",
+     "r": "Les intérêts dépendent du solde de dette, qui dépend du cash sweep, qui dépend du free cash flow, lui-même calculé après intérêts. Si on calcule les intérêts sur le solde moyen, on crée une boucle. Soit je calcule les intérêts sur le solde d'ouverture, plus simple et sans circularité, soit j'active les itérations d'Excel avec un interrupteur pour pouvoir couper la boucle en cas d'erreur."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Valeur d'entreprise 300 M€, dette nette existante de la cible 50 M€, frais totaux 15 M€. Quel est le total des emplois ?",
+     "r": 315,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Titres = 300 − 50 = 250 M€ ; emplois = 250 + 50 (refinancement) + 15 = 315 M€. C'est la VE plus les frais."
+    },
+    {
+     "t": "num",
+     "q": "Même opération (emplois 315 M€) financée par 150 M€ de dette senior, 40 M€ de mezzanine et 5 M€ de réinvestissement du management. Quel equity apporte le fonds ?",
+     "r": 120,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "315 − 150 − 40 − 5 = 120 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les frais de transaction pèsent-ils sur le rendement ?",
+     "o": [
+      "Ils augmentent la dette disponible",
+      "Ils augmentent l'equity à apporter sans augmenter la valeur de l'entreprise",
+      "Ils sont déduits du prix payé au vendeur",
+      "Ils baissent le multiple de sortie"
+     ],
+     "a": 1,
+     "e": "Les frais sont un emploi financé en partie par l'equity : on investit plus pour la même entreprise, donc le MOIC baisse."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA 40 M€, impôt payé 5 M€, capex 7 M€, hausse du BFR 3 M€, intérêts payés 11 M€. Quel est le FCF disponible pour la dette ?",
+     "r": 14,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "40 − 5 − 7 − 3 − 11 = 14 M€."
+    },
+    {
+     "t": "num",
+     "q": "FCF pour la dette : 14 M€. Term loan A de 80 M€ avec 10 % d'amortissement obligatoire par an, tout le reste en cash sweep. Quel est le solde du term loan A en fin d'année ?",
+     "r": 66,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "Obligatoire : 8 M€ ; cash sweep : 14 − 8 = 6 M€. Solde = 80 − 8 − 6 = 66 M€."
+    },
+    {
+     "t": "num",
+     "q": "Dette de 150 M€ au 1er janvier, 25 M€ remboursés dans l'année, taux 7 %. Quels intérêts sur le solde moyen ?",
+     "r": 9.625,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "Solde moyen = (150 + 125) / 2 = 137,5 M€ ; intérêts = 137,5 × 7 % = 9,625 M€ (contre 10,5 M€ sur le solde d'ouverture)."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle est la façon la plus sûre d'éviter la circularité dans un test court ?",
+     "o": [
+      "Supprimer les intérêts",
+      "Calculer les intérêts sur le solde d'ouverture",
+      "Calculer les intérêts sur le solde de clôture",
+      "Taper les intérêts en dur"
+     ],
+     "a": 1,
+     "e": "Le solde d'ouverture ne dépend pas des remboursements de l'année : pas de boucle, et une erreur faible et défendable."
+    },
+    {
+     "t": "num",
+     "q": "Une mezzanine de 50 M€ porte 10 % d'intérêts PIK. Quel est son solde après 2 ans ?",
+     "r": 60.5,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "50 × 1,10² = 60,5 M€ : les intérêts s'ajoutent au capital."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA de sortie 45 M€, multiple 9x, dette restante 120 M€, trésorerie 15 M€. Quel est l'equity de sortie ?",
+     "r": 300,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "VE = 405 M€ ; dette nette = 105 M€ ; equity = 300 M€."
+    },
+    {
+     "t": "num",
+     "q": "Le fonds a investi 120 M€ et détient 95 % de l'equity de sortie de 300 M€ après 5 ans. Quel est son MOIC (deux décimales) ?",
+     "r": 2.38,
+     "tol": 0.02,
+     "u": "x",
+     "e": "95 % × 300 = 285 M€ ; MOIC = 285 / 120 ≈ 2,38x."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : même dossier (285 M€ récupérés pour 120 M€ investis en 5 ans). Quel TRI (en %, une décimale) ?",
+     "r": 18.9,
+     "tol": 0.3,
+     "u": "%",
+     "e": "2,375^(1/5) − 1 ≈ 18,9 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Pour qu'une table de données Excel fonctionne, les hypothèses testées doivent…",
+     "o": [
+      "Être sur le même onglet que la table",
+      "Être en police bleue",
+      "Être des formules",
+      "Être sur un onglet caché"
+     ],
+     "a": 0,
+     "e": "La fonction table de données n'accepte que des cellules d'entrée situées sur la même feuille que la table."
+    }
+   ]
+  },
+  {
+   "id": "fonds-1",
+   "module": "fonds",
+   "n": 1,
+   "titre": "GP, LP et structure d'un fonds",
+   "sous": "Qui apporte l'argent, qui le gère, comment il circule : la mécanique d'un fonds de private equity, en France et ailleurs.",
+   "duree": 17,
+   "niveau": 1,
+   "objectifs": [
+    "Distinguer le rôle du GP, des LP et de la société de gestion",
+    "Connaître les véhicules utilisés en France (FPCI, SLP) et leurs équivalents anglo-saxons",
+    "Comprendre l'engagement, les appels de fonds et les distributions",
+    "Décrire la vie d'un fonds, de la levée à la liquidation"
+   ],
+   "sections": [
+    {
+     "h": "Un fonds, c'est un contrat entre deux types d'acteurs",
+     "b": [
+      "Un fonds de private equity rassemble l'argent d'investisseurs pour acheter des participations dans des sociétés non cotées, les accompagner pendant quelques années, puis les revendre. Deux catégories d'acteurs se partagent les rôles.",
+      {
+       "def": [
+        "LP (limited partner)",
+        "Investisseur du fonds : il apporte l'essentiel du capital mais ne participe pas à la gestion. Sa responsabilité est limitée à son engagement."
+       ]
+      },
+      {
+       "def": [
+        "GP (general partner)",
+        "Gérant du fonds : il sélectionne les investissements, les pilote et organise les sorties. Il est rémunéré par des frais de gestion et par le carried interest."
+       ]
+      },
+      "Le vocabulaire vient du droit anglo-saxon, où les fonds prennent souvent la forme de **limited partnerships**. En France, on parle plutôt de **société de gestion** pour l'équipe qui gère, et de **souscripteurs** ou de **porteurs de parts** pour les investisseurs. Dans les entretiens, les deux vocabulaires sont utilisés indifféremment.",
+      {
+       "note": "Quand tu postules dans un fonds, tu rejoins la société de gestion. Elle peut gérer plusieurs fonds successifs (fonds I, II, III…), souvent de plus en plus gros si les performances sont bonnes."
+      }
+     ]
+    },
+    {
+     "h": "Qui sont les LP ?",
+     "b": [
+      "Les LP sont surtout des investisseurs institutionnels qui ont un horizon long et peuvent immobiliser leur argent pendant dix ans ou plus.",
+      {
+       "ul": [
+        "**Compagnies d'assurance**, très présentes en France, qui investissent une partie de leurs placements en actifs non cotés.",
+        "**Fonds de pension et caisses de retraite**, très importants aux États-Unis, au Canada, aux Pays-Bas ou dans les pays nordiques.",
+        "**Fonds souverains** (Moyen-Orient, Asie, Norvège).",
+        "**Fonds de fonds**, qui sélectionnent des fonds pour le compte d'autres investisseurs.",
+        "**Family offices** et grandes fortunes, en direct ou via des banques privées.",
+        "**Investisseurs publics**, comme Bpifrance en France, qui investit dans de nombreux fonds pour soutenir le financement des entreprises.",
+        "**Particuliers**, de plus en plus, via des fonds ouverts au grand public ou des contrats d'assurance vie."
+       ]
+      },
+      "Pourquoi investissent-ils ? Pour chercher un rendement supérieur à celui des actions cotées, en contrepartie de l'illiquidité et du risque. Ils comparent donc les fonds entre eux (par millésime) et avec la bourse.",
+      {
+       "warn": "Ne confonds pas l'investisseur du fonds (le LP) et l'actionnaire de la société rachetée (le fonds lui-même). Le LP n'a pas de lien direct avec les sociétés du portefeuille, sauf s'il co-investit."
+      }
+     ]
+    },
+    {
+     "h": "Les véhicules en France et ailleurs",
+     "b": [
+      "Juridiquement, le fonds est un **véhicule** distinct de la société de gestion. En France, la société de gestion doit être **agréée par l'AMF** (Autorité des marchés financiers) et respecter la directive européenne sur les gestionnaires de fonds alternatifs (AIFM). Un **dépositaire** (souvent une banque) conserve les actifs et contrôle la régularité des opérations.",
+      {
+       "table": {
+        "cols": [
+         "Véhicule",
+         "Pour qui",
+         "Caractéristiques"
+        ],
+        "rows": [
+         [
+          "FPCI (fonds professionnel de capital investissement)",
+          "Investisseurs professionnels et assimilés",
+          "Copropriété sans personnalité morale, grande souplesse ; le véhicule le plus courant pour les fonds institutionnels français"
+         ],
+         [
+          "SLP (société de libre partenariat)",
+          "Investisseurs professionnels",
+          "Créée en 2015, inspirée du limited partnership anglo-saxon ; dotée de la personnalité morale"
+         ],
+         [
+          "FCPR, FCPI, FIP",
+          "Grand public",
+          "Fonds ouverts aux particuliers, plus encadrés ; certains donnent droit à des avantages fiscaux"
+         ],
+         [
+          "Limited partnership (Royaume-Uni, Delaware, Jersey, Guernesey)",
+          "Investisseurs internationaux",
+          "Forme de référence des grands fonds anglo-saxons"
+         ],
+         [
+          "SCSp luxembourgeoise",
+          "Investisseurs internationaux",
+          "Société en commandite spéciale, très utilisée par les fonds européens"
+         ]
+        ]
+       }
+      },
+      "Le fonctionnement du fonds est décrit dans son **règlement** (en France) ou dans le **limited partnership agreement** (LPA) : stratégie, durée, frais, carried interest, gouvernance, règles de conflits d'intérêts. Ce document est longuement négocié entre le GP et les principaux LP pendant la levée.",
+      {
+       "note": "Retiens surtout FPCI et SLP pour la France, limited partnership pour les grands fonds internationaux. En entretien, on te demandera rarement plus de détails juridiques."
+      }
+     ]
+    },
+    {
+     "h": "L'engagement, les appels de fonds et les distributions",
+     "b": [
+      "Un LP ne verse pas tout son argent le premier jour. Il prend un **engagement** (commitment) : la promesse de verser jusqu'à un certain montant, à la demande du GP. Le GP **appelle** les fonds (capital call ou drawdown) au fur et à mesure des investissements et des frais, généralement avec un préavis de quelques jours à quelques semaines.",
+      "Quand une société est revendue, le fonds **distribue** le produit aux LP, après les éventuels frais, selon les règles de la cascade (waterfall). L'argent distribué n'est en général pas réinvesti.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la vie d'un engagement",
+        "l": [
+         "Un assureur s'engage pour 50 M€ dans un fonds de 500 M€ : il détient 10 % du fonds.",
+         "Année 1 : le fonds appelle 15 % des engagements pour deux acquisitions et les frais : l'assureur verse 7,5 M€.",
+         "Années 2 à 5 : nouveaux appels ; au total, environ 90 % de l'engagement est appelé, soit 45 M€.",
+         "Années 4 à 10 : les cessions génèrent des distributions ; l'assureur reçoit au total 90 M€.",
+         "Bilan pour l'assureur : 90 / 45 = 2,0x son capital versé. Mais pendant les premières années, ses flux ont été négatifs : c'est la courbe en J."
+        ]
+       }
+      },
+      {
+       "def": [
+        "Capital non appelé (dry powder)",
+        "Part des engagements qui n'a pas encore été appelée. À l'échelle du marché, ce montant indique la capacité d'investissement disponible des fonds."
+       ]
+      },
+      {
+       "warn": "Un LP qui ne répond pas à un appel de fonds est un « LP défaillant » : le règlement prévoit des sanctions sévères (perte d'une partie de ses parts, intérêts de retard). Les LP doivent donc gérer leur trésorerie pour pouvoir répondre à tout moment."
+      }
+     ]
+    },
+    {
+     "h": "La vie d'un fonds",
+     "b": [
+      "Un fonds de LBO dure en général une **dizaine d'années**, souvent avec une ou deux prolongations d'un an possibles.",
+      {
+       "ol": [
+        "**Levée** (fundraising), souvent 12 à 18 mois : le GP présente sa stratégie et ses performances passées aux LP. Il y a un ou plusieurs **closings** successifs, jusqu'au closing final.",
+        "**Période d'investissement**, environ 4 à 5 ans : le fonds réalise ses acquisitions.",
+        "**Période de gestion et de cession** : le fonds accompagne les sociétés et les revend, en général 3 à 7 ans après l'achat.",
+        "**Liquidation** : une fois tous les actifs cédés, le fonds est clôturé."
+       ]
+      },
+      "Le GP lève un nouveau fonds avant la fin du précédent, souvent dès que l'ancien est investi à 70 ou 75 %. Il doit alors convaincre les LP avec des performances encore partiellement non réalisées, d'où l'importance croissante des distributions effectives (DPI) dans la décision des LP.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le rythme d'investissement",
+        "l": [
+         "Un fonds de 800 M€ vise 10 à 12 participations sur 5 ans.",
+         "Ticket moyen d'equity : environ 800 × 85 % / 11 ≈ 62 M€ (on garde environ 15 % pour les frais, les réinvestissements et les build-ups).",
+         "Avec un levier qui finance environ la moitié des acquisitions, cela correspond à des sociétés d'environ 120 M€ de valeur d'entreprise en moyenne.",
+         "C'est ce calcul qui définit le segment du fonds : ici, le mid-market."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La courbe en J",
+     "b": [
+      "Pour un LP, les premières années d'un fonds sont presque toujours négatives : il verse de l'argent (investissements et frais de gestion) alors que les sociétés achetées n'ont pas encore été revendues, et que leur valeur comptable reste souvent proche du prix payé, frais déduits. La performance cumulée plonge, puis remonte quand arrivent les premières cessions : la courbe a la forme d'un **J**.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : les flux annuels d'un LP (engagement de 100)",
+        "l": [
+         "Année 1 : −25 (appels pour investissements et frais). Cumul : −25.",
+         "Année 2 : −25. Cumul : −50.",
+         "Année 3 : −20. Cumul : −70.",
+         "Année 4 : −15 d'appels, +10 de distribution. Cumul : −75 (le point bas).",
+         "Années 5 à 8 : +35, +40, +35, +30 de distributions nettes. Cumul : +65.",
+         "Au total, le LP a versé 85 et reçu 150 : 1,76x son capital versé. Mais il n'a retrouvé sa mise qu'en année 6."
+        ]
+       }
+      },
+      "Plus le GP investit vite et revend tôt, plus le creux est court. À l'inverse, des frais élevés et des sorties tardives creusent le J. C'est l'une des raisons du succès des **fonds secondaires**, qui achètent des parts de fonds déjà investis et réduisent ce creux pour leurs propres investisseurs.",
+      {
+       "note": "Le TRI d'un fonds est très instable les premières années (souvent négatif, ou au contraire flatteur si une sortie rapide a eu lieu). Les LP jugent un fonds sur la durée, en le comparant aux fonds du même millésime."
+      }
+     ]
+    },
+    {
+     "h": "L'économie d'une société de gestion",
+     "b": [
+      "La société de gestion vit de deux revenus, détaillés dans la leçon suivante. Les **frais de gestion** (souvent 1,5 à 2 % par an des engagements pendant la période d'investissement, puis une base plus faible) paient les salaires, les bureaux, les frais de recherche de deals non aboutis. Le **carried interest** (souvent 20 % des plus-values au-delà d'un rendement minimal) rémunère la performance et revient surtout aux associés et aux membres de l'équipe d'investissement.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : ordre de grandeur des frais",
+        "l": [
+         "Fonds de 500 M€, frais de 2 % par an pendant 5 ans, puis 1,5 % sur les montants restant investis (environ 300 M€ en moyenne) pendant 5 ans.",
+         "Frais pendant l'investissement : 2 % × 500 × 5 = 50 M€.",
+         "Frais ensuite : 1,5 % × 300 × 5 = 22,5 M€.",
+         "Total sur la vie du fonds : environ 72,5 M€, soit près de 15 % des engagements. Le carried interest, lui, dépend entièrement de la performance."
+        ]
+       }
+      },
+      "Pour les LP, l'enjeu est que le carried interest pèse plus que les frais dans la rémunération de l'équipe : c'est ce qui garantit que le GP cherche la performance plutôt que la taille."
+     ]
+    },
+    {
+     "h": "Aligner les intérêts : gouvernance du fonds",
+     "b": [
+      "Les LP confient leur argent pour dix ans à une équipe qu'ils ne contrôlent pas au quotidien. Le règlement prévoit donc des mécanismes d'alignement et de protection.",
+      {
+       "ul": [
+        "**Engagement du GP** (GP commitment) : l'équipe investit elle-même dans le fonds, souvent 1 à 3 % des engagements, parfois davantage.",
+        "**Carried interest** : l'équipe ne gagne vraiment que si les LP ont récupéré leur capital et un rendement minimal.",
+        "**Clause d'hommes clés** (key person) : si certains associés quittent l'équipe, la période d'investissement est suspendue.",
+        "**Comité consultatif** (LPAC) : des représentants des principaux LP se prononcent sur les conflits d'intérêts et certaines décisions exceptionnelles.",
+        "**Révocation du gérant** : les LP peuvent remplacer le GP à une large majorité, avec ou sans faute selon les clauses.",
+        "**Reporting** : rapports trimestriels sur la valeur et l'évolution des participations, selon des standards de place."
+       ]
+      },
+      {
+       "note": "Ces clauses expliquent pourquoi la stabilité d'une équipe compte autant dans la levée d'un fonds : un départ d'associé clé peut bloquer l'investissement."
+      }
+     ]
+    },
+    {
+     "h": "Ce qu'il faut savoir dire en entretien",
+     "b": [
+      "À la question « comment fonctionne un fonds de private equity ? », une bonne réponse tient en une minute : des LP, surtout institutionnels, s'engagent pour une durée d'environ dix ans ; le GP appelle l'argent au fil des acquisitions, réalisées pendant environ cinq ans ; il revend les sociétés et distribue le produit selon une cascade qui rend d'abord le capital et un rendement minimal aux LP, avant que l'équipe touche son carried interest ; entre-temps, il perçoit des frais de gestion pour faire fonctionner la société de gestion.",
+      "Montre aussi que tu connais la stratégie du fonds visé : taille du dernier fonds, segment (small, mid ou large cap), secteurs, majoritaire ou minoritaire, et ses principaux LP quand ils sont publics."
+     ]
+    }
+   ],
+   "retenir": [
+    "Les LP apportent le capital et ont une responsabilité limitée ; le GP gère le fonds et touche frais de gestion et carried interest.",
+    "En France : société de gestion agréée par l'AMF, dépositaire, et véhicules FPCI ou SLP pour les professionnels.",
+    "Les LP s'engagent ; le GP appelle les fonds au fil des investissements puis distribue le produit des cessions.",
+    "Durée typique d'un fonds : environ 10 ans, dont 4 à 5 ans de période d'investissement.",
+    "Les premières années, les flux du LP sont négatifs : c'est la courbe en J.",
+    "Alignement : engagement du GP, carried interest, clause d'hommes clés, comité consultatif, reporting."
+   ],
+   "entretien": [
+    {
+     "q": "Comment fonctionne un fonds de private equity ?",
+     "r": "Des investisseurs institutionnels, les LP, s'engagent à verser un montant sur une dizaine d'années. Le GP appelle ces fonds au fil des acquisitions, réalisées pendant environ cinq ans, accompagne les sociétés, puis les revend. Le produit est distribué selon une cascade : capital et rendement minimal d'abord aux LP, puis le carried interest pour l'équipe. Entre-temps, le GP touche des frais de gestion pour faire fonctionner la société de gestion."
+    },
+    {
+     "q": "Pourquoi un LP n'investit-il pas tout son engagement dès le départ ?",
+     "r": "Parce que le fonds n'a pas besoin de tout l'argent tout de suite : il investit progressivement sur plusieurs années. Appeler les fonds au fil de l'eau évite de laisser du cash inutilisé, qui ferait baisser le TRI, et permet au LP de garder ce cash placé ailleurs en attendant. En contrepartie, le LP doit pouvoir répondre à chaque appel."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quel acteur sélectionne et pilote les investissements d'un fonds ?",
+     "o": [
+      "Le LP",
+      "Le GP",
+      "Le dépositaire",
+      "L'AMF"
+     ],
+     "a": 1,
+     "e": "Le GP (la société de gestion) gère le fonds ; les LP apportent le capital ; le dépositaire contrôle et conserve ; l'AMF agrée et supervise."
+    },
+    {
+     "t": "num",
+     "q": "Un LP s'engage pour 30 M€ dans un fonds de 600 M€. Quel pourcentage du fonds détient-il ?",
+     "r": 5,
+     "tol": 0.01,
+     "u": "%",
+     "e": "30 / 600 = 5 %."
+    },
+    {
+     "t": "num",
+     "q": "Le fonds de 600 M€ appelle 12 % des engagements. Combien ce LP (engagement de 30 M€) doit-il verser ?",
+     "r": 3.6,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "12 % × 30 = 3,6 M€."
+    },
+    {
+     "t": "num",
+     "q": "Après 4 ans, 70 % des engagements de ce LP ont été appelés. Quel est son capital non appelé (en M€) ?",
+     "r": 9,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "30 × (1 − 70 %) = 9 M€ restent à appeler."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel véhicule français a été créé en 2015 sur le modèle du limited partnership anglo-saxon ?",
+     "o": [
+      "Le FCPI",
+      "La SLP",
+      "Le FIP",
+      "La SICAV"
+     ],
+     "a": 1,
+     "e": "La société de libre partenariat (SLP), dotée de la personnalité morale, s'inspire du limited partnership."
+    },
+    {
+     "t": "num",
+     "q": "Un LP a versé 40 M€ au total et reçu 76 M€ de distributions à la liquidation du fonds. Quel multiple de son capital versé a-t-il obtenu (une décimale) ?",
+     "r": 1.9,
+     "tol": 0.01,
+     "u": "x",
+     "e": "76 / 40 = 1,9x."
+    },
+    {
+     "t": "qcm",
+     "q": "Que se passe-t-il typiquement si plusieurs associés désignés comme « hommes clés » quittent la société de gestion ?",
+     "o": [
+      "Le fonds est immédiatement liquidé",
+      "La période d'investissement est suspendue",
+      "Les LP récupèrent tout leur engagement",
+      "Le carried interest double"
+     ],
+     "a": 1,
+     "e": "La clause key person suspend en général les nouveaux investissements jusqu'à une décision des LP."
+    },
+    {
+     "t": "num",
+     "q": "L'équipe d'un fonds de 750 M€ s'engage à hauteur de 2 % des engagements. Combien investit-elle (en M€) ?",
+     "r": 15,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "2 % × 750 = 15 M€ : c'est le GP commitment, un outil d'alignement."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un fonds de 900 M€ garde 15 % pour les frais et les réinvestissements et vise 12 participations. Quel est le ticket moyen d'equity par participation (en M€, une décimale) ?",
+     "r": 63.8,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "900 × 85 % / 12 = 765 / 12 = 63,75 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les LP regardent-ils de plus en plus les distributions effectives (DPI) avant de réinvestir avec un GP ?",
+     "o": [
+      "Parce que le DPI inclut les valorisations non réalisées",
+      "Parce que le cash réellement rendu ne dépend pas des hypothèses de valorisation du GP",
+      "Parce que le DPI est imposé par l'AMF",
+      "Parce qu'il remplace le TRI dans le règlement"
+     ],
+     "a": 1,
+     "e": "Le DPI mesure le cash rendu : contrairement à la valeur résiduelle estimée, il est certain. Il compte d'autant plus quand les sorties ralentissent."
+    }
+   ]
+  },
+  {
+   "id": "fonds-2",
+   "module": "fonds",
+   "n": 2,
+   "titre": "Frais, carried interest, hurdle et catch-up",
+   "sous": "Comment l'équipe d'un fonds est payée, et pourquoi le détail des clauses change beaucoup ce que touchent les LP.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer les frais de gestion sur la vie d'un fonds",
+    "Comprendre le hurdle et le calculer de façon composée",
+    "Expliquer le catch-up, total ou partiel",
+    "Calculer le carried interest et passer d'un rendement brut à un rendement net"
+   ],
+   "sections": [
+    {
+     "h": "Le « 2 and 20 » et ses variantes",
+     "b": [
+      "Le modèle historique de rémunération des fonds de private equity se résume par « **2 and 20** » : 2 % de frais de gestion par an et 20 % de carried interest. En pratique, chaque terme se négocie, et les détails comptent autant que les pourcentages.",
+      {
+       "ul": [
+        "**Frais de gestion** : souvent 1,5 à 2 % par an, plus bas pour les très gros fonds ou les gros LP, plus élevés pour les petits fonds spécialisés.",
+        "**Carried interest** : 20 % le plus souvent, parfois 25 à 30 % pour des équipes aux performances exceptionnelles, ou progressif selon le multiple atteint.",
+        "**Hurdle** (rendement prioritaire) : souvent 8 % par an, composé.",
+        "**Catch-up** : la clause qui permet au GP de « rattraper » sa part une fois le hurdle atteint."
+       ]
+      },
+      "Les frais rémunèrent le fonctionnement ; le carry rémunère la performance. Un bon équilibre pour les LP : des frais qui couvrent les coûts de l'équipe sans l'enrichir, et un carry qui ne paie que si la performance est réelle.",
+      {
+       "note": "En entretien, savoir expliquer le hurdle et le catch-up avec un exemple chiffré distingue nettement un candidat. C'est une question fréquente pour les postes en fonds."
+      }
+     ]
+    },
+    {
+     "h": "Les frais de gestion",
+     "b": [
+      "Les frais de gestion sont calculés sur une **base** qui change pendant la vie du fonds.",
+      {
+       "ul": [
+        "Pendant la **période d'investissement** (environ 5 ans) : sur les **engagements** totaux, qu'ils soient appelés ou non.",
+        "Ensuite : sur les **montants investis** restant en portefeuille (coût d'acquisition des participations non encore cédées), avec souvent un taux réduit.",
+        "Les frais perçus par la société de gestion sur les sociétés du portefeuille (honoraires de transaction, de conseil, jetons de présence) viennent souvent **en déduction** des frais de gestion, à 80 ou 100 %."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : les frais sur la vie d'un fonds",
+        "l": [
+         "Fonds de 400 M€. Frais de 2 % sur les engagements pendant 5 ans : 2 % × 400 × 5 = 40 M€.",
+         "Ensuite, 1,5 % sur le coût des participations restantes : 300 M€ en année 6, puis 240, 160, 100 et 40.",
+         "Frais des années 6 à 10 : 1,5 % × (300 + 240 + 160 + 100 + 40) = 1,5 % × 840 = 12,6 M€.",
+         "Total : 52,6 M€, soit 13,2 % des engagements. Ce montant est appelé auprès des LP et réduit le capital réellement investi dans les sociétés."
+        ]
+       }
+      },
+      {
+       "warn": "Les frais sont prélevés quoi qu'il arrive. Un fonds de 1 Md€ à 2 % perçoit 20 M€ par an pendant 5 ans, même sans faire un seul bon investissement. C'est pourquoi les LP surveillent de près le rapport entre frais et carry dans la rémunération de l'équipe."
+      }
+     ]
+    },
+    {
+     "h": "Le hurdle : un rendement minimal pour les LP",
+     "b": [
+      "Le **hurdle** (preferred return) garantit aux LP un rendement minimal avant que le GP touche le moindre carry. À 8 % par an, composé, il se calcule sur le capital appelé et sur la durée pendant laquelle ce capital est resté investi.",
+      {
+       "formule": "Hurdle = capital appelé × ((1 + 8 %)^n − 1)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le hurdle sur 5 ans",
+        "l": [
+         "Capital appelé : 100 M€, immobilisé 5 ans en moyenne.",
+         "1,08^5 = 1,469.",
+         "Hurdle = 100 × (1,469 − 1) = 46,9 M€.",
+         "Les LP doivent donc recevoir 146,9 M€ (capital + hurdle) avant que le GP touche du carry. Cela correspond à un TRI de 8 % pour les LP."
+        ]
+       }
+      },
+      "Dans la réalité, les appels et les distributions s'étalent dans le temps : le hurdle se calcule flux par flux, comme un TRI de 8 %. Pour un calcul d'entretien, on utilise un capital unique et une durée moyenne.",
+      {
+       "warn": "Le hurdle n'est pas une franchise : une fois qu'il est franchi et que le catch-up est complet, le GP touche 20 % de **la totalité** du gain, pas seulement du gain au-delà du hurdle. C'est tout l'objet du catch-up."
+      }
+     ]
+    },
+    {
+     "h": "Le catch-up : rattraper sa part",
+     "b": [
+      "Sans catch-up, le GP toucherait 20 % du seul gain au-delà du hurdle. Avec un **catch-up**, une fois le hurdle payé aux LP, le GP reçoit une part très majoritaire des distributions suivantes jusqu'à ce qu'il ait touché 20 % de l'ensemble des gains distribués (hurdle compris). Ensuite, on partage 80 / 20.",
+      {
+       "def": [
+        "Catch-up total (100 %)",
+        "Toutes les distributions de la zone de rattrapage vont au GP, jusqu'à ce qu'il atteigne 20 % du gain total."
+       ]
+      },
+      {
+       "def": [
+        "Catch-up partiel (par exemple 80 %)",
+        "Le GP reçoit 80 % des distributions de la zone de rattrapage, les LP 20 % : le rattrapage est plus lent."
+       ]
+      },
+      {
+       "formule": "Taille de la zone de catch-up x : k × x = 20 % × (hurdle + x), donc x = 20 % × hurdle / (k − 20 %)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : catch-up total",
+        "l": [
+         "Capital 100 M€, hurdle 46,9 M€ (8 % sur 5 ans), distributions totales 250 M€, carry 20 %, catch-up 100 %.",
+         "1. Retour du capital aux LP : 100 M€. Reste 150 M€.",
+         "2. Hurdle aux LP : 46,9 M€. Reste 103,1 M€.",
+         "3. Catch-up : x tel que 100 % × x = 20 % × (46,9 + x) → x = 0,2 × 46,9 / 0,8 = 11,7 M€, tous au GP. Reste 91,4 M€.",
+         "4. Partage 80 / 20 : 18,3 M€ au GP, 73,1 M€ aux LP.",
+         "Carry total = 11,7 + 18,3 = 30,0 M€ = 20 % × 150 M€ de gain total. Les LP reçoivent 220 M€."
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : catch-up partiel à 50 %",
+        "l": [
+         "Mêmes données, mais le GP ne reçoit que 50 % des distributions de la zone de rattrapage.",
+         "x = 0,2 × 46,9 / (0,5 − 0,2) = 31,3 M€ : la zone est plus longue. Le GP en reçoit la moitié, 15,6 M€ ; les LP 15,6 M€.",
+         "Reste après la zone : 103,1 − 31,3 = 71,8 M€, partagé 80 / 20 : 14,4 M€ au GP.",
+         "Carry total = 15,6 + 14,4 = 30,0 M€ : quand la performance est suffisante, le résultat final est le même. Le catch-up partiel ne change le résultat que si les distributions s'arrêtent dans la zone de rattrapage."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Quand le catch-up fait vraiment la différence",
+     "b": [
+      "Le choix du catch-up compte surtout pour des performances **moyennes**, quand les distributions s'arrêtent dans la zone de rattrapage ou juste après.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une performance moyenne",
+        "l": [
+         "Capital 100 M€, hurdle 46,9 M€, distributions totales 160 M€. Reste après capital et hurdle : 13,1 M€.",
+         "Sans catch-up : le GP touche 20 % × 13,1 = 2,6 M€.",
+         "Catch-up total : la zone fait 11,7 M€, entièrement au GP ; le reste (1,4 M€) est partagé 80 / 20, soit 0,3 M€ au GP. Carry = 12,0 M€ (20 % des 60 M€ de gain total).",
+         "Catch-up à 50 % : la zone ferait 31,3 M€ ; les 13,1 M€ restent dedans, donc le GP touche 50 % × 13,1 ≈ 6,5 M€.",
+         "Pour un même fonds, le carry varie ainsi de 2,6 à 12,0 M€ selon la clause."
+        ]
+       }
+      },
+      {
+       "note": "C'est pour cela que les LP négocient âprement le catch-up et le hurdle, surtout pour les équipes dont les performances passées sont moyennes. Pour une équipe très performante, ces clauses comptent beaucoup moins."
+      }
+     ]
+    },
+    {
+     "h": "Du rendement brut au rendement net",
+     "b": [
+      "Les performances d'un fonds se présentent en **brut** (gross : avant frais et carry, au niveau des participations) et en **net** (net : ce que reçoivent réellement les LP). L'écart entre les deux, souvent appelé « fee drag », dépasse fréquemment 4 à 6 points de TRI et 0,4 à 0,6x de multiple.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : MOIC brut et MOIC net",
+        "l": [
+         "Engagements 100 M€. Frais sur la vie du fonds : 13 M€. Capital investi dans les sociétés : 87 M€.",
+         "Les participations sont revendues 2,5x : 217,5 M€ de produits (MOIC brut 2,5x).",
+         "Les LP ont versé 100 M€ (investissements + frais). Gain total = 117,5 M€.",
+         "Avec un catch-up total et une performance suffisante, carry = 20 % × 117,5 = 23,5 M€.",
+         "Les LP reçoivent 217,5 − 23,5 = 194 M€ pour 100 M€ versés : MOIC net 1,94x, contre 2,5x en brut."
+        ]
+       }
+      },
+      {
+       "warn": "Quand un fonds annonce « 25 % de TRI », vérifie toujours s'il s'agit du TRI brut des opérations ou du TRI net pour les LP. Les comparaisons entre fonds se font en net."
+      }
+     ]
+    },
+    {
+     "h": "Ce qui se négocie aussi dans le règlement",
+     "b": [
+      "Au-delà des grands pourcentages, de nombreuses clauses modifient l'économie réelle d'un fonds. Les LP les plus importants les négocient pendant la levée, parfois par des **side letters** (accords individuels) avec une clause de la nation la plus favorisée (MFN) qui étend certains avantages aux autres LP.",
+      {
+       "ul": [
+        "**Réduction des frais (fee offset)** : les honoraires que la société de gestion facture aux participations (transaction, monitoring, jetons de présence) viennent en déduction des frais de gestion, souvent à 100 % aujourd'hui.",
+        "**Frais d'organisation** : les coûts de création du fonds (avocats, levée) refacturés au fonds sont plafonnés.",
+        "**Baisse des frais** après la période d'investissement ou lors de la levée du fonds suivant (step-down).",
+        "**Carry progressif** (ratchet) : 20 % jusqu'à un multiple de 2,5x, puis 25 % ou 30 % au-delà, pour récompenser une performance exceptionnelle.",
+        "**Remises pour les premiers investisseurs** (first close discount) ou pour les gros tickets.",
+        "**Co-investissement sans frais** : le droit d'investir directement aux côtés du fonds dans certaines opérations, sans frais ni carry, ce qui baisse le coût moyen pour le LP."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'un fee offset",
+        "l": [
+         "Frais de gestion annuels : 10 M€.",
+         "La société de gestion a facturé 3 M€ d'honoraires de transaction aux sociétés du portefeuille.",
+         "Avec un offset de 100 %, les frais payés par les LP tombent à 10 − 3 = 7 M€.",
+         "Sans offset, la société de gestion toucherait 13 M€ au total, dont 3 M€ prélevés indirectement sur des sociétés détenues par les LP : c'est pourquoi les LP exigent l'offset."
+        ]
+       }
+      },
+      {
+       "note": "Ces sujets montrent que le private equity est aussi une industrie de la relation avec les investisseurs. Les fonds ont des équipes dédiées (investor relations) qui gèrent la levée, le reporting et ces négociations."
+      }
+     ]
+    },
+    {
+     "h": "Qui touche le carry, et quand ?",
+     "b": [
+      "Le carried interest est réparti entre les membres de l'équipe selon une grille fixée par la société de gestion, souvent avec une **période d'acquisition des droits** (vesting) sur plusieurs années pour fidéliser. Les associés en reçoivent la plus grande part, mais les chargés d'affaires, et parfois les analystes, peuvent y être associés.",
+      "Le moment du paiement dépend du type de cascade : en cascade **européenne** (sur l'ensemble du fonds), le carry n'est versé qu'une fois que les LP ont récupéré tout le capital appelé et le hurdle, donc souvent tard ; en cascade **américaine** (deal par deal), il peut être versé dès les premières cessions réussies, avec un mécanisme de **clawback** si le fonds sous-performe ensuite. La leçon suivante détaille les deux.",
+      {
+       "note": "En France, le carried interest peut bénéficier d'une fiscalité de plus-value s'il respecte des conditions strictes (investissement minimal des bénéficiaires, durée de détention, nature du fonds). Le détail change régulièrement : retiens seulement que le régime fiscal du carry est un sujet sensible et encadré."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "« 2 and 20 » : frais de gestion autour de 2 % et carry de 20 %, avec un hurdle souvent de 8 %.",
+    "Frais : sur les engagements pendant la période d'investissement, puis sur les montants investis restants, à un taux souvent réduit.",
+    "Hurdle composé = capital × ((1,08)^n − 1) : les LP le reçoivent avant tout carry.",
+    "Catch-up : zone x = 20 % × hurdle / (k − 20 %) ; après la zone, partage 80 / 20.",
+    "Quand la performance est suffisante, le carry vaut 20 % du gain total, quel que soit le catch-up.",
+    "Le catch-up change le résultat pour des performances moyennes, quand les distributions s'arrêtent dans la zone.",
+    "Les comparaisons se font en net : frais et carry réduisent fortement le rendement brut."
+   ],
+   "entretien": [
+    {
+     "q": "Explique le hurdle et le catch-up avec un exemple.",
+     "r": "Prenons 100 M€ investis 5 ans et un hurdle de 8 % : les LP doivent d'abord récupérer leurs 100 M€ puis 47 M€ de hurdle. Ensuite, avec un catch-up à 100 %, le GP reçoit tout jusqu'à avoir 20 % du gain total distribué, soit environ 12 M€. Après, on partage 80 / 20. Si le fonds distribue 250 M€, le GP touche au total 30 M€, soit 20 % du gain de 150 M€ : le hurdle a seulement décalé le moment où le GP est payé."
+    },
+    {
+     "q": "Pourquoi le rendement net d'un fonds est-il bien plus bas que son rendement brut ?",
+     "r": "Parce que les frais de gestion réduisent le capital réellement investi et que le carried interest prélève environ 20 % des gains. Sur un fonds qui revend ses participations 2,5x en brut, les LP peuvent ne récupérer que 1,9x à 2,0x en net. L'écart de TRI dépasse souvent 4 à 6 points. C'est pourquoi on compare toujours les fonds en net."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Fonds de 600 M€, frais de 1,75 % par an sur les engagements pendant 5 ans. Total des frais sur cette période (en M€) ?",
+     "r": 52.5,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "1,75 % × 600 × 5 = 52,5 M€."
+    },
+    {
+     "t": "num",
+     "q": "Après la période d'investissement, le fonds facture 1,25 % sur le coût des participations restantes : 400, 320, 200, 120 puis 40 M€ sur 5 ans. Frais de cette période (en M€) ?",
+     "r": 13.5,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "1,25 % × (400 + 320 + 200 + 120 + 40) = 1,25 % × 1 080 = 13,5 M€."
+    },
+    {
+     "t": "num",
+     "q": "Capital appelé 200 M€, immobilisé 4 ans, hurdle de 8 % composé. Quel est le montant du hurdle (en M€, une décimale) ?",
+     "r": 72.1,
+     "tol": 0.2,
+     "u": "M€",
+     "e": "1,08^4 = 1,3605 ; hurdle = 200 × 0,3605 ≈ 72,1 M€."
+    },
+    {
+     "t": "num",
+     "q": "Hurdle de 50 M€, carry 20 %, catch-up à 100 %. Quelle est la taille de la zone de catch-up (en M€) ?",
+     "r": 12.5,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "x = 0,2 × 50 / (1 − 0,2) = 12,5 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même hurdle de 50 M€, mais catch-up à 80 %. Quelle est la taille de la zone (en M€, une décimale) ?",
+     "r": 16.7,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "x = 0,2 × 50 / (0,8 − 0,2) = 10 / 0,6 ≈ 16,7 M€."
+    },
+    {
+     "t": "num",
+     "q": "Capital 100 M€, distributions totales 300 M€, hurdle franchi et catch-up complet. Quel est le carried interest (en M€) ?",
+     "r": 40,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "Quand le catch-up est complet, le carry vaut 20 % du gain total : 20 % × (300 − 100) = 40 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Dans quel cas le choix entre catch-up total et partiel change-t-il le carry final ?",
+     "o": [
+      "Toujours, quel que soit le niveau de distributions",
+      "Quand les distributions s'arrêtent dans la zone de rattrapage",
+      "Seulement si le hurdle est nul",
+      "Jamais"
+     ],
+     "a": 1,
+     "e": "Si la performance dépasse la zone de rattrapage, le GP finit à 20 % du gain total dans les deux cas. La différence n'apparaît que si les distributions s'arrêtent dans la zone."
+    },
+    {
+     "t": "num",
+     "q": "Capital 100 M€, hurdle 46,9 M€, distributions totales 155 M€, carry 20 %, catch-up total (zone de 11,7 M€). Quel carry touche le GP (en M€, une décimale) ?",
+     "r": 8.1,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Reste après capital et hurdle : 155 − 146,9 = 8,1 M€, inférieur à la zone de 11,7 M€ : tout va au GP, soit 8,1 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même cas (reste de 8,1 M€ après capital et hurdle), mais sans catch-up : le GP touche 20 % du gain au-delà du hurdle. Quel carry (en M€, deux décimales) ?",
+     "r": 1.62,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "20 % × 8,1 = 1,62 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : les LP ont versé 100 M€ (dont 12 M€ de frais) ; les 88 M€ investis sont revendus 2,4x. Avec un carry de 20 % du gain total (catch-up complet), quel MOIC net obtiennent les LP (deux décimales) ?",
+     "r": 1.89,
+     "tol": 0.02,
+     "u": "x",
+     "e": "Produits = 88 × 2,4 = 211,2 M€. Gain = 211,2 − 100 = 111,2 M€ ; carry = 22,24 M€. LP : 211,2 − 22,24 = 188,96 M€, soit 1,89x net (contre 2,4x brut)."
+    },
+    {
+     "t": "qcm",
+     "q": "Sur quelle base sont généralement calculés les frais de gestion pendant la période d'investissement ?",
+     "o": [
+      "Sur la valeur de marché du portefeuille",
+      "Sur les engagements totaux",
+      "Sur les distributions",
+      "Sur le carried interest"
+     ],
+     "a": 1,
+     "e": "Pendant la période d'investissement, la base est en général l'engagement total, appelé ou non ; ensuite, ce sont les montants restant investis."
     }
    ]
   }

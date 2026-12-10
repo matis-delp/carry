@@ -103,11 +103,11 @@ Module lbo (#1d4ed8) — LBO & Private Equity
 - [x] lbo-5 Le paper LBO
 - [x] lbo-6 Management package et sortie
 - [x] lbo-7 Due diligence et plan de 100 jours (thèse d'investissement, comité d'investissement, mémo d'investissement, red flags)
-- [ ] lbo-8 Le modèle LBO sur Excel (architecture, sources & emplois, échéancier de dette, cash sweep, circularité des intérêts, sorties et sensibilités)
+- [x] lbo-8 Le modèle LBO sur Excel (architecture, sources & emplois, échéancier de dette, cash sweep, circularité des intérêts, sorties et sensibilités)
 
 Module fonds (#7c3aed) — Fonds & industrie
-- [ ] fonds-1 GP, LP et structure d'un fonds (société de gestion agréée AMF, FPCI, SLP, engagement, appels de fonds, durée de vie)
-- [ ] fonds-2 Frais de gestion, carried interest, hurdle et catch-up
+- [x] fonds-1 GP, LP et structure d'un fonds (société de gestion agréée AMF, FPCI, SLP, engagement, appels de fonds, durée de vie)
+- [x] fonds-2 Frais de gestion, carried interest, hurdle et catch-up
 - [ ] fonds-3 Le waterfall européen et américain, chiffré pas à pas
 - [ ] fonds-4 Mesurer la performance d'un fonds (TRI net, TVPI, DPI, RVPI, courbe en J, quartiles, PME)
 - [ ] fonds-5 Secondaire, continuation funds, co-investissement et NAV financing
