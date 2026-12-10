@@ -21,6 +21,6 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Historique de la justesse jour par jour (courbe des 30 derniers jours) (10/12/2026)
 - [x] Estimations et market sizing guidés (méthode en étapes) (10/12/2026)
 - [x] S'enregistrer à l'oral et se réécouter (10/12/2026)
-- [ ] Révision espacée du glossaire
+- [x] Révision espacée du glossaire (10/12/2026)
 - [ ] Brainteasers et probabilités d'entretien
 - [ ] Plan de préparation J-7 avant un entretien

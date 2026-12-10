@@ -1,4 +1,4 @@
-const C="carry-v21",CORE=["./","index.html","weekly.json","lessons.json","manifest.json","icon-180.png","icon-192.png","icon-512.png"];
+const C="carry-v22",CORE=["./","index.html","weekly.json","lessons.json","manifest.json","icon-180.png","icon-192.png","icon-512.png"];
 /* installation : toujours aller chercher les fichiers sur le réseau, jamais dans le cache HTTP du navigateur */
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(CORE.map(u=>new Request(u,{cache:"reload"})))));self.skipWaiting()});
 /* activation : supprime les anciens caches et recharge les fenêtres ouvertes pour afficher la nouvelle version */
