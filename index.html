@@ -908,9 +908,25 @@ function openEx(id){openPanel(EXS.find(e=>e.id===id).n,sEx(id,(Math.random()*1e9
 function renderReview(){const d=due(),tot=Object.keys(st.q).length,mast=Object.values(st.q).filter(c=>c.b>=4).length;
 $("revpage").innerHTML=`<h1>Réviser</h1><p class="sub">Une question ratée revient le lendemain. Une question réussie revient de plus en plus tard : 1, 3, 7, 16, 35, puis 90 jours.</p>
 <div class="card" style="background:${d.length?"var(--acc)":"var(--ink2)"};color:#fff"><h3 style="font-size:28px">${d.length?d.length+" question"+(d.length>1?"s":"")+" à revoir":"Tout est à jour"}</h3><p class="sub" style="color:rgba(255,255,255,.85);margin:6px 0 14px">${d.length?"Environ "+Math.max(1,Math.round(d.length*.25))+" min.":tot?"Reviens demain, ou avance dans un thème.":"Réponds à des questions pour remplir ta pile de révision."}</p>${d.length?'<button class="btn" data-act="revgo">Commencer</button>':""}</div>
+${(()=>{const w=weakest();return w?`<div class="card" style="border-left:4px solid ${notionCol(w.k)}"><h3>Point faible : ${esc(notionName(w.k))}</h3><p class="sub" style="margin:4px 0 12px">${Math.round(w.r*100)} % de bonnes réponses. Une série ciblée pour le corriger.</p><button class="btn" data-act="weak" data-k="${esc(w.k)}">S'entraîner</button></div>`:""})()}
 <div class="stats"><div class="stat"><b>${tot}</b><span>dans la pile</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${tot-mast}</b><span>en cours</span></div></div>`}
 function startReview(){const d=due().sort((a,b)=>st.q[a].b-st.q[b].b).slice(0,30);let h=d.map(id=>Q[id].oral!=null?sOral(Q[id].oral,"Révision"):Q[id].num?sNum(id,"Révision"):sQ(id,"Révision")).join("");h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Révisé.</div><p class="story">Les prochaines reviendront au bon moment.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;openPanel("Révision",h)}
 
+/* ===== points faibles par notion ===== */
+const slideOf=(id,label)=>Q[id].oral!=null?sOral(Q[id].oral,label):Q[id].num?sNum(id,label):sQ(id,label);
+const notionKey=q=>q.oral!=null?"oral:"+q.ctx:(q.col||"autre");
+function notionName(k){if(k.startsWith("oral:"))return"Oral · "+k.slice(5);if(k==="deals")return"Histoires & deals";if(COL[k])return COL[k].n;const m=LES.modules.find(x=>x.id===k);return m?m.n:k}
+function notionCol(k){if(k.startsWith("oral:"))return"#7c3aed";if(k==="deals")return"#ff5a4e";if(COL[k])return COL[k].col;const m=LES.modules.find(x=>x.id===k);return m?m.col:"#555"}
+function notionStats(){const g={};for(const[id,c]of Object.entries(st.q)){const q=Q[id];if(!q)continue;const k=notionKey(q),o=g[k]||(g[k]={k,n:0,ok:0,q:0,mast:0});o.n+=c.n||0;o.ok+=c.ok||0;o.q++;if(c.b>=4)o.mast++}
+ return Object.values(g).filter(o=>o.n>0).map(o=>Object.assign(o,{r:o.ok/o.n})).sort((a,b)=>a.r-b.r||b.n-a.n)}
+function weakest(){return notionStats().filter(o=>o.n>=3&&o.r<.75)[0]||null}
+function openWeak(k){const mine=Object.keys(st.q).filter(id=>Q[id]&&notionKey(Q[id])===k).sort((a,b)=>{const A=st.q[a],B=st.q[b];return(A.ok/A.n-B.ok/B.n)||(A.b-B.b)});
+ let ids=mine.slice(0,15);if(ids.length<10){const extra=Object.keys(Q).filter(id=>!st.q[id]&&notionKey(Q[id])===k).sort(()=>Math.random()-.5).slice(0,10-ids.length);ids=ids.concat(extra)}
+ const h=ids.map(id=>slideOf(id,"Point faible")).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fait.</div><p class="story">Tes réponses mettent à jour ton taux de réussite sur « ${esc(notionName(k))} ».</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
+ openPanel(notionName(k),h)}
+function weakCardHtml(){const S=notionStats();if(!S.length)return`<div class="card"><h3>Points faibles</h3><p class="sub" style="margin:0">Réponds à quelques questions : tes notions les moins maîtrisées apparaîtront ici.</p></div>`;
+ return`<div class="card"><h3>Par notion</h3><p class="sub">Taux de bonnes réponses, du plus faible au plus solide. Touche une notion pour la travailler.</p><div class="exlist">${S.map(o=>{const pc=Math.round(o.r*100),c=o.n<3?"var(--mute)":pc<60?"var(--ko)":pc<80?"#fbbf24":"var(--ok)";
+ return`<button class="exitem" data-act="weak" data-k="${esc(o.k)}" style="border-left:4px solid ${notionCol(o.k)}"><div><b>${esc(notionName(o.k))}</b><span>${o.q} question${o.q>1?"s":""} · ${o.mast} maîtrisée${o.mast>1?"s":""}${o.n<3?" · peu de données":""}</span></div><em style="color:${c};font-weight:700;font-size:16px">${pc} %</em></button>`}).join("")}</div></div>`}
 /* ===== progrès ===== */
 function renderMe(){const n=streak(),best=bestStreak(),seenC=CARDS.filter((c,i)=>st.seen[cid(i)]).length,qs=Object.values(st.q),ok=qs.reduce((s,c)=>s+c.ok,0),tt=qs.reduce((s,c)=>s+c.n,0);
 const rows=[...COLLS,{id:"deals",n:"Histoires",col:"#ff5a4e"},{id:"oral",n:"Oral",col:"#a78bfa"}].map(c=>{const k=colCount(c.id);return`<div><span>${esc(c.n)}</span><div class="t"><i style="width:${k.s/k.t*100}%;background:${c.id==="deals"?c.col:c.col}"></i></div><em>${k.s}/${k.t}</em></div>`}).join("");
@@ -918,6 +934,7 @@ const exr=EXS.filter(e=>st.ex[e.id]).map(e=>{const s=st.ex[e.id];return`<div><sp
 $("mepage").innerHTML=`<h1>Progrès</h1><p class="sub">${n?`Série de ${n} jour${n>1?"s":""}. Record : ${best}.`:"Termine ta dose du jour pour démarrer une série."}</p>
 <div class="stats"><div class="stat"><b>${n}</b><span>jours de série</span></div><div class="stat"><b>${seenC}</b><span>fiches lues / ${CARDS.length}</span></div><div class="stat"><b>${tt?Math.round(ok/tt*100)+"%":"—"}</b><span>bonnes réponses</span></div></div>
 ${LES.lessons.length?`<div class="card"><h3>Cours</h3><p class="sub">Leçons validées.</p><div class="bars">${LES.modules.map(m=>{const ls=modLessons(m.id);if(!ls.length)return"";const d=ls.filter(isDone).length;return`<div><span>${esc(m.n)}</span><div class="t"><i style="width:${d/ls.length*100}%;background:${m.col}"></i></div><em>${d}/${ls.length}</em></div>`}).join("")}</div></div>`:""}
+${weakCardHtml()}
 <div class="card"><h3>Par thème</h3><p class="sub" style="margin-top:-2px">Fiches express.</p><p class="sub">Fiches et histoires lues.</p><div class="bars">${rows}</div></div>
 ${st.mock&&st.mock.n?`<div class="card"><h3>Entretien blanc</h3><p class="sub" style="margin:0">${st.mock.n} session${st.mock.n>1?"s":""} · record ${st.mock.best}/8${st.mock.last?" · dernier "+st.mock.last.s+"/8 en "+mkClock(st.mock.last.t):""}</p></div>`:""}
 <div class="card"><h3>Exercices</h3>${exr?`<div class="bars">${exr}</div>`:'<p class="sub" style="margin:0">Pas encore d\'exercice fait.</p>'}</div>
@@ -971,6 +988,7 @@ else if(a==="ltoc"){const t=b.dataset.i==="x"?(LS&&!$("lsx")&&lExos(),$("lsx")||
 else if(a==="lans"){if(!LS)return;const i=+b.dataset.x,x=LS.l.exos[i];if(LS.res[i]!=null)return;const box=b.closest(".lx"),j=+b.dataset.i,ok=j===x.a;box.querySelectorAll(".opt").forEach(o=>{o.disabled=true;if(+o.dataset.i===x.a)o.classList.add("good")});if(!ok)b.classList.add("bad");box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> ${fmt(x.e)}`;lRec(i,ok)}
 else if(a==="close"){if(MM)clearInterval(MM.tm);closePanel()}
 else if(a==="revgo")startReview();
+else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="tab")go(b.dataset.t);
 else if(a==="lvl"){st.lvl=b.dataset.v;save();renderMe()}
 else if(a==="reset")$("modal").classList.add("on");
