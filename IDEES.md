@@ -30,6 +30,6 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Formulaire : 30 formules en cartes à retourner, en révision espacée (10/12/2026)
 - [x] Questions techniques en anglais (entretiens à Londres) (10/12/2026)
 - [x] Objectif quotidien réglable avec anneau de progression (10/12/2026)
-- [ ] Sauvegarde de la progression dans un fichier (export / import)
+- [x] Sauvegarde de la progression dans un fichier (export / import) (10/12/2026)
 - [ ] Reprendre une leçon là où on l'a laissée
 - [ ] Notes personnelles sur une fiche ou une question

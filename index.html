@@ -1342,6 +1342,11 @@ const goalN=()=>st.goal||20, todayN=()=>((st.log||{})[dkey()]||{n:0}).n;
 function ringSvg(v,mx,sz){const r=(sz-8)/2,c=2*Math.PI*r,p=Math.min(1,v/mx);return`<svg width="${sz}" height="${sz}" viewBox="0 0 ${sz} ${sz}" aria-hidden="true"><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="#232734" stroke-width="7"/><circle cx="${sz/2}" cy="${sz/2}" r="${r}" fill="none" stroke="${p>=1?"#34d399":"#ff5a4e"}" stroke-width="7" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${(c*(1-p)).toFixed(1)}" transform="rotate(-90 ${sz/2} ${sz/2})"/></svg>`}
 function goalHtml(){const n=todayN(),g=goalN();return`<div class="goal">${ringSvg(n,g,64)}<div><b>${n}/${g} réponses aujourd'hui</b><span>${n>=g?"Objectif atteint. Bravo.":"Encore "+(g-n)+" pour ton objectif du jour."}</span></div></div>`}
 function goalCard(){return`<div class="card"><h3>Objectif quotidien</h3>${goalHtml()}<p class="sub" style="margin:12px 0 8px">Nombre de réponses par jour (questions, calculs, oral) :</p><div class="chips">${[10,20,30,50].map(v=>`<button class="chip ${goalN()===v?"on":""}" data-act="goal" data-v="${v}">${v}</button>`).join("")}</div></div>`}
+/* ===== sauvegarde fichier ===== */
+function backupCard(){return`<div class="card"><h3>Sauvegarde</h3><p class="sub">Télécharge ta progression dans un fichier, ou restaure-la : le fichier est fusionné avec ta progression actuelle, rien n'est effacé.</p><div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="bkout">Télécharger</button><label class="btn ghost" style="cursor:pointer">Restaurer<input type="file" accept="application/json,.json" id="bkin" hidden></label></div><p class="fb" id="bkfb"></p></div>`}
+function backupOut(){const blob=new Blob([JSON.stringify({app:"carry",v:1,at:new Date().toISOString(),st})],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="carry-progression-"+dkey()+".json";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);const f=$("bkfb");if(f){f.className="fb ok";f.textContent="Fichier téléchargé."}}
+function backupIn(file){const fb=$("bkfb"),rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result),d=o&&o.st?o.st:o;if(!d||typeof d!=="object"||!d.q)throw 0;const n=syncMerge(d);fb.className="fb ok";fb.textContent="Restauré : "+n+" élément"+(n>1?"s":"")+" ajouté"+(n>1?"s":"")+".";renderToday();setTimeout(renderMe,1200)}catch(e){fb.className="fb ko";fb.textContent="Ce fichier n'est pas une sauvegarde Carry."}};rd.readAsText(file)}
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="bkin"&&e.target.files[0])backupIn(e.target.files[0])});
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1413,6 +1418,7 @@ ${kbdCard()}
 <div class="row" style="justify-content:flex-start;margin-bottom:12px"><button class="btn ghost" data-act="news">Nouveautés</button></div>
 <div class="card"><h3>Niveau des doses quotidiennes</h3><p class="sub">S'applique à partir de la prochaine dose.</p><div class="chips">${[["all","Tout"],["12","Base + entretien"],["23","Entretien + avancé"]].map(([v,l])=>`<button class="chip ${st.lvl===v?"on":""}" data-act="lvl" data-v="${v}">${l}</button>`).join("")}</div></div>
 ${syncCardHtml()}
+${backupCard()}
 <div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="reset">Remettre à zéro</button></div>
 <p class="note">${LES.lessons.length} leçons, ${CARDS.length} fiches, ${DEALS.length} histoires, ${ORAL.length} questions d'oral, ${EXS.length} types d'exercices.${WEEK?" Dernière mise à jour : "+esc(WEEK.label)+".":""} Progression enregistrée sur cet appareil.</p>`}
 function bestStreak(){const s=[...st.days].sort();let b=0,c=0,p=null;for(const k of s){const d=new Date(k+"T12:00");c=p&&(d-p)/864e5<1.5?c+1:1;b=Math.max(b,c);p=d}return b}
@@ -1465,6 +1471,7 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="bkout")backupOut();
 else if(a==="goal"){st.goal=+b.dataset.v;save();renderMe();renderToday()}
 else if(a==="form")openForm();
 else if(a==="formquiz")formQuiz();
