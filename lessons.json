@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10p",
+ "version": "2026-12-10r",
  "modules": [
   {
    "id": "compta",
@@ -13147,6 +13147,1008 @@
      ],
      "a": 1,
      "e": "Des ajustements généreux gonflent l'EBITDA au sens du contrat et masquent la dégradation du levier réel."
+    }
+   ]
+  },
+  {
+   "id": "dette-3",
+   "module": "dette",
+   "n": 3,
+   "titre": "High yield, notation et spreads de crédit",
+   "sous": "Comment les agences notent le risque, comment se forme le prix d'une obligation à haut rendement, et ce que les spreads disent du marché.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Lire une échelle de notation et situer la frontière investment grade / high yield",
+    "Comprendre ce qui détermine une notation",
+    "Calculer un rendement à l'échéance et un rendement au premier remboursement anticipé",
+    "Interpréter les spreads et les taux de défaut"
+   ],
+   "sections": [
+    {
+     "h": "Qu'est-ce que le high yield",
+     "b": [
+      "Les **obligations à haut rendement** (high yield) sont émises par des entreprises dont la notation est inférieure à la catégorie investissement : leur risque de défaut est plus élevé, d'où un rendement supérieur. On parlait autrefois de « junk bonds », obligations pourries, un nom hérité des années 1980.",
+      "Le marché high yield finance des entreprises très endettées, dont de nombreux LBO de grande taille, mais aussi des sociétés industrielles cycliques ou des « anges déchus » (fallen angels), anciennes sociétés investment grade dont la note a été dégradée.",
+      "En Europe, le marché high yield est plus petit qu'aux États-Unis, mais il reste une source majeure de financement pour les grandes entreprises non notées investment grade et pour les plus gros LBO.",
+      {
+       "note": "Pour un fonds de LBO, une émission high yield offre une dette longue (souvent 7 à 8 ans), à taux fixe, sans covenant de maintien. En contrepartie, elle est plus chère qu'un prêt bancaire et moins flexible à rembourser par anticipation."
+      }
+     ]
+    },
+    {
+     "h": "Les agences et l'échelle de notation",
+     "b": [
+      "Trois agences dominent le marché : **S&P Global Ratings**, **Moody's** et **Fitch**. Elles attribuent une note qui exprime leur opinion sur la probabilité qu'un émetteur ne rembourse pas sa dette.",
+      {
+       "table": {
+        "cols": [
+         "S&P / Fitch",
+         "Moody's",
+         "Catégorie"
+        ],
+        "rows": [
+         [
+          "AAA",
+          "Aaa",
+          "Investment grade : qualité maximale"
+         ],
+         [
+          "AA",
+          "Aa",
+          "Investment grade"
+         ],
+         [
+          "A",
+          "A",
+          "Investment grade"
+         ],
+         [
+          "BBB",
+          "Baa",
+          "Investment grade : le plus bas échelon (BBB- / Baa3)"
+         ],
+         [
+          "BB",
+          "Ba",
+          "High yield : spéculatif"
+         ],
+         [
+          "B",
+          "B",
+          "High yield : très spéculatif, l'essentiel des LBO"
+         ],
+         [
+          "CCC et moins",
+          "Caa et moins",
+          "Risque de défaut élevé"
+         ],
+         [
+          "D",
+          "C",
+          "Défaut"
+         ]
+        ]
+       }
+      },
+      "Chaque catégorie se divise en crans (+ et − chez S&P et Fitch, 1, 2, 3 chez Moody's). La frontière décisive se situe entre **BBB-** et **BB+** : de nombreux investisseurs institutionnels ne peuvent détenir que des titres investment grade, si bien qu'une dégradation sous ce seuil provoque des ventes forcées et une hausse brutale du coût de financement.",
+      {
+       "warn": "Une notation est une opinion, pas une garantie. Les agences ont été très critiquées après la crise de 2008 pour des notes trop généreuses sur des produits structurés. Les investisseurs font leur propre analyse de crédit."
+      }
+     ]
+    },
+    {
+     "h": "Ce qui détermine une notation",
+     "b": [
+      "Les agences combinent une analyse du **risque d'activité** et du **risque financier** :",
+      {
+       "ul": [
+        "**Risque d'activité** : secteur (cyclicité, intensité concurrentielle), taille, diversification, position de marché, rentabilité et sa stabilité.",
+        "**Risque financier** : levier (dette / EBITDA), couverture des intérêts, génération de free cash flow, liquidité disponible, échéancier de la dette.",
+        "**Politique financière** : un actionnaire de private equity, qui privilégie le levier et les dividendes, pèse souvent sur la note.",
+        "**Structure** : rang de la dette (senior garantie, senior non garantie, subordonnée) et taux de recouvrement attendu."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : profils typiques",
+        "l": [
+         "Société BB : leader de son marché, peu cyclique, levier de 3 à 4x, free cash flow régulier.",
+         "Société B : LBO classique, levier de 5 à 6x, bonne position mais marge de manœuvre limitée.",
+         "Société CCC : levier de 7x ou plus, free cash flow faible ou négatif, échéances proches à refinancer."
+        ]
+       }
+      },
+      {
+       "note": "La plupart des grands LBO européens financés sur les marchés sont notés dans la catégorie B. Une amélioration de la note (par exemple après désendettement) réduit le coût de refinancement : c'est un levier de création de valeur."
+      },
+      {
+       "def": [
+        "Fallen angel et rising star",
+        "Un fallen angel est un émetteur dégradé d'investment grade en high yield ; un rising star fait le chemin inverse. Les rising stars voient leur coût de financement baisser nettement, car de nouveaux investisseurs peuvent acheter leurs titres : pour un fonds, faire passer une société en BBB- avant la sortie est un atout important."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Rendement, prix et premier remboursement anticipé",
+     "b": [
+      "Comme toute obligation, une obligation high yield a un prix qui dépend du rendement exigé (voir la leçon sur les obligations). Avec un coupon de 7 %, une échéance de 5 ans et un rendement de marché de 9 %, son prix est d'environ 92,2 : elle cote sous le pair.",
+      "Particularité : les obligations high yield sont presque toujours **remboursables par anticipation** (callable) au gré de l'émetteur, après une période de protection (non-call, souvent 2 à 3 ans), à un prix décroissant : par exemple 104 la troisième année, 102 la quatrième, 100 ensuite.",
+      {
+       "def": [
+        "Rendement au pire (yield to worst)",
+        "Le plus faible des rendements calculés jusqu'à l'échéance et jusqu'à chaque date de remboursement anticipé possible. C'est le rendement que les investisseurs retiennent, par prudence."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : rendement à l'échéance ou au premier call",
+        "l": [
+         "Obligation à 8 % de coupon, échéance dans 6 ans, cotée 104.",
+         "Rendement à l'échéance : environ 7,2 %.",
+         "L'émetteur peut la rembourser à 104 dans 2 ans. Rendement si elle est remboursée à cette date : environ 7,7 %.",
+         "Ici le rendement à l'échéance est le plus faible : c'est le yield to worst. Si l'obligation cotait 106, le rendement au call deviendrait le pire, car le porteur perdrait la différence entre 106 et 104 dès la deuxième année."
+        ]
+       }
+      },
+      {
+       "warn": "Quand les taux baissent, l'émetteur rembourse par anticipation pour refinancer moins cher : le prix de l'obligation monte peu au-delà du prix de remboursement. C'est la convexité négative des obligations callable."
+      }
+     ]
+    },
+    {
+     "h": "Émettre une obligation high yield",
+     "b": [
+      "Une émission high yield suit un processus de quelques semaines, mené par des banques (les teneurs de livre) :",
+      {
+       "ol": [
+        "**Préparation** : due diligence des banques et des avocats, rédaction du prospectus (offering memorandum) avec la description de l'activité, les facteurs de risque et les engagements (covenants d'incurrence).",
+        "**Notation** : présentation aux agences, qui attribuent une note à l'émetteur et à l'émission.",
+        "**Roadshow** : rencontres entre la direction, le fonds actionnaire et les investisseurs (gérants obligataires, assureurs, fonds spécialisés).",
+        "**Constitution du livre d'ordres** (book-building) : les investisseurs indiquent les montants et les rendements souhaités ; les banques fixent le coupon et le prix d'émission en fonction de la demande.",
+        "**Règlement-livraison** et souvent cotation sur une bourse (Luxembourg, Irlande, Euronext) pour faciliter la détention par les institutionnels."
+       ]
+      },
+      "Les obligations sont ensuite échangées sur un marché secondaire de gré à gré : leur prix varie avec les taux, les spreads et la situation de l'émetteur, ce qui donne une information en continu sur la perception du risque de crédit de la société."
+     ]
+    },
+    {
+     "h": "Les spreads de crédit et le cycle",
+     "b": [
+      "Le rendement d'une obligation high yield se décompose en taux sans risque et **spread de crédit**. Les spreads moyens du marché high yield sont un baromètre de l'appétit pour le risque :",
+      {
+       "ul": [
+        "Ils se **resserrent** quand l'économie va bien, que les défauts sont rares et que les investisseurs recherchent du rendement.",
+        "Ils s'**écartent** brutalement en période de crise ou de récession : les investisseurs exigent plus pour porter le risque de défaut, et certains marchés se ferment presque complètement aux nouveaux émetteurs."
+       ]
+      },
+      "Les investisseurs suivent aussi le **taux de défaut** du marché high yield, publié par les agences sur douze mois glissants. Historiquement, il reste faible en période d'expansion et peut monter à plus de 10 % lors des récessions sévères, ce qui explique l'ampleur des mouvements de spreads.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : ce que le spread rémunère",
+        "l": [
+         "Spread du marché high yield : 4,0 points.",
+         "Taux de défaut annuel attendu : 3 % ; taux de recouvrement : 40 %. Perte attendue : 3 % × 60 % = 1,8 point.",
+         "Le reste (2,2 points) rémunère l'incertitude sur les défauts futurs, l'illiquidité et la volatilité des prix.",
+         "En récession, si les défauts attendus passent à 8 %, la perte attendue monte à 4,8 points : le spread doit s'écarter fortement."
+        ]
+       }
+      },
+      "Pour un fonds de LBO, les spreads déterminent directement le coût de la dette et la capacité à financer de nouvelles opérations. Des spreads serrés favorisent les rachats et les dividend recaps ; des spreads larges les freinent."
+     ]
+    },
+    {
+     "h": "Défauts et recouvrements",
+     "b": [
+      "Un **défaut** survient quand l'émetteur ne paie pas un coupon ou le principal, demande une protection judiciaire, ou réalise un échange de dette « en détresse » (distressed exchange) par lequel les créanciers acceptent moins que ce qui leur était promis.",
+      "Le **taux de recouvrement** dépend du rang : la dette senior garantie récupère en moyenne nettement plus que les obligations senior non garanties, elles-mêmes mieux traitées que la dette subordonnée. Cette hiérarchie se reflète dans les spreads de chaque tranche.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la cascade de recouvrement",
+        "l": [
+         "Valeur d'entreprise en restructuration : 600 M€.",
+         "Prêt senior garanti : 450 M€ → recouvrement de 100 %.",
+         "Obligations senior non garanties : 300 M€ → il reste 150 M€, soit 50 % de recouvrement.",
+         "Obligations subordonnées : 100 M€ → recouvrement nul ; les actionnaires perdent tout.",
+         "Les porteurs d'obligations senior deviendront probablement les nouveaux actionnaires dans la restructuration."
+        ]
+       }
+      },
+      {
+       "note": "Les fonds « distressed » achètent des obligations d'émetteurs en difficulté avec une forte décote, en pariant sur un recouvrement supérieur au prix payé, voire sur la prise de contrôle de la société après une conversion de dette en capital."
+      }
+     ]
+    },
+    {
+     "h": "High yield ou prêt : le choix d'un fonds",
+     "b": [
+      "Pour financer un grand LBO, un fonds compare souvent un **term loan B** (taux variable, remboursable à tout moment au pair) et une **obligation high yield** (taux fixe, non remboursable pendant 2 à 3 ans, puis avec une prime).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le coût d'un remboursement anticipé",
+        "l": [
+         "Obligation de 500 M€ à 7 %, remboursable au plus tôt dans 3 ans à 103,5.",
+         "Le fonds vend la société au bout de 2 ans : l'obligation est encore protégée. Il doit la racheter au prix d'une prime calculée pour compenser les coupons jusqu'à la fin de la protection (make-whole), soit ici de l'ordre de 10 % du nominal : environ 50 M€.",
+         "S'il vend au bout de 4 ans, il rembourse à 103,5 : une prime de 17,5 M€.",
+         "Avec un term loan B remboursable au pair, la prime aurait été nulle ou presque : c'est la flexibilité que le fonds paie en acceptant une marge variable."
+        ]
+       }
+      },
+      {
+       "ul": [
+        "L'obligation high yield convient aux sociétés que le fonds compte garder longtemps, ou quand le marché offre un taux fixe attractif.",
+        "Le prêt convient mieux à une stratégie de cession ou de refinancement rapide, ou quand le fonds veut profiter d'une baisse future des taux.",
+        "Beaucoup de structures combinent les deux : un term loan B senior et une tranche obligataire."
+       ]
+      },
+      {
+       "warn": "Le montant d'une prime de remboursement anticipé change le rendement d'une sortie : il doit figurer dans le modèle LBO, dans le calcul de l'equity de sortie."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Quelle est la différence entre investment grade et high yield ? » (la frontière BBB- / BB+ et ses conséquences), « Qu'est-ce que le yield to worst ? », « Que nous disent les spreads aujourd'hui ? » (à relier à l'actualité). Pour un poste en dette privée ou en leveraged finance, on attend aussi que tu saches décomposer un spread en perte attendue et prime de risque.",
+      {
+       "note": "Une bonne habitude : suivre chaque semaine le niveau des spreads high yield européens (indices publiés par les grandes banques et dans la presse financière) et le relier aux conditions de financement des LBO."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "High yield : notation inférieure à BBB- / Baa3 ; l'essentiel des LBO notés est en catégorie B.",
+    "Trois agences : S&P, Moody's, Fitch ; la frontière BBB- / BB+ déclenche des ventes forcées en cas de dégradation.",
+    "Notation = risque d'activité + risque financier (levier, couverture, free cash flow, liquidité) + politique financière.",
+    "Obligations callable : protection de non-call, puis remboursement à prix décroissant ; on retient le yield to worst.",
+    "Spread ≈ perte attendue (défaut × perte en cas de défaut) + prime d'incertitude et d'illiquidité ; il s'écarte en crise.",
+    "Le recouvrement dépend du rang : senior garanti > senior non garanti > subordonné."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle est la différence entre investment grade et high yield ?",
+     "r": "C'est une question de notation : de AAA à BBB- chez S&P et Fitch, ou Baa3 chez Moody's, on est en investment grade ; en dessous, en high yield, c'est-à-dire spéculatif. La frontière compte énormément, car beaucoup d'investisseurs institutionnels ne peuvent détenir que de l'investment grade : une dégradation sous BBB- entraîne des ventes forcées et renchérit fortement le financement. Les LBO sont presque tous notés en high yield, souvent dans la catégorie B."
+    },
+    {
+     "q": "Qu'est-ce que le yield to worst ?",
+     "r": "C'est le plus faible des rendements possibles d'une obligation remboursable par anticipation : on calcule le rendement jusqu'à l'échéance et jusqu'à chaque date de remboursement anticipé, au prix prévu, et on retient le minimum. C'est le rendement que retiennent les investisseurs par prudence, surtout quand l'obligation cote au-dessus de son prix de remboursement anticipé."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quelle est la note la plus basse de la catégorie investment grade chez S&P ?",
+     "o": [
+      "A-",
+      "BBB-",
+      "BB+",
+      "B"
+     ],
+     "a": 1,
+     "e": "BBB- est le dernier cran investment grade ; BB+ est le premier cran high yield."
+    },
+    {
+     "t": "num",
+     "q": "Obligation 6 %, nominal 100, 3 ans, rendement exigé 8 %. Quel prix (deux décimales) ?",
+     "r": 94.85,
+     "tol": 0.03,
+     "u": "€",
+     "e": "6 / 1,08 + 6 / 1,08² + 106 / 1,08³ ≈ 5,56 + 5,14 + 84,15 ≈ 94,85."
+    },
+    {
+     "t": "num",
+     "q": "Taux de défaut attendu 4 %, recouvrement 45 %. Quelle perte attendue (en points de %) ?",
+     "r": 2.2,
+     "tol": 0.01,
+     "u": "pt",
+     "e": "4 % × (1 − 45 %) = 2,2 points."
+    },
+    {
+     "t": "num",
+     "q": "Spread de 5,0 points et perte attendue de 2,2 points. Quelle prime au-delà de la perte attendue (en points) ?",
+     "r": 2.8,
+     "tol": 0.01,
+     "u": "pt",
+     "e": "5,0 − 2,2 = 2,8 points, pour l'incertitude et l'illiquidité."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi une dégradation de BBB- à BB+ est-elle si coûteuse pour un émetteur ?",
+     "o": [
+      "Parce que l'AMF interdit ses obligations",
+      "Parce que de nombreux investisseurs ne peuvent détenir que de l'investment grade et doivent vendre",
+      "Parce que le coupon double automatiquement",
+      "Parce que la société est en défaut"
+     ],
+     "a": 1,
+     "e": "Le passage en high yield exclut une partie des acheteurs naturels : ventes forcées, prix en baisse, coût de refinancement en hausse."
+    },
+    {
+     "t": "num",
+     "q": "Valeur d'entreprise en restructuration 500 M€. Senior garantie 350 M€, obligations senior non garanties 300 M€. Quel recouvrement pour les obligations (en %) ?",
+     "r": 50,
+     "tol": 0.1,
+     "u": "%",
+     "e": "Il reste 150 M€ après la senior garantie : 150 / 300 = 50 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Que se passe-t-il typiquement pour une obligation callable quand les taux baissent fortement ?",
+     "o": [
+      "Son prix monte sans limite",
+      "L'émetteur la rembourse par anticipation pour se refinancer moins cher, ce qui plafonne le gain du porteur",
+      "Elle devient investment grade",
+      "Son coupon baisse"
+     ],
+     "a": 1,
+     "e": "C'est la convexité négative : le prix monte peu au-delà du prix de remboursement anticipé."
+    },
+    {
+     "t": "qcm",
+     "q": "Dans quelle catégorie de notation se trouvent la plupart des grands LBO européens ?",
+     "o": [
+      "AA",
+      "A",
+      "BBB",
+      "B"
+     ],
+     "a": 3,
+     "e": "Leur levier élevé les place généralement en catégorie B."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : en récession, le taux de défaut attendu passe de 3 % à 7 %, le recouvrement reste à 40 %. De combien la perte attendue augmente-t-elle (en points) ?",
+     "r": 2.4,
+     "tol": 0.01,
+     "u": "pt",
+     "e": "Avant : 1,8 point ; après : 4,2 points ; hausse de 2,4 points, que le spread doit au moins intégrer."
+    }
+   ]
+  },
+  {
+   "id": "dette-4",
+   "module": "dette",
+   "n": 4,
+   "titre": "Restructuring : quand le LBO tourne mal",
+   "sous": "Signaux de détresse, options de l'actionnaire et des créanciers, conversion de dette en capital : la mécanique d'une restructuration financière.",
+   "duree": 18,
+   "niveau": 3,
+   "objectifs": [
+    "Repérer les signaux de détresse financière",
+    "Connaître les options : amend and extend, apport en capital, cessions, rachat de dette décotée",
+    "Calculer l'effet d'une conversion de dette en capital sur le levier et la répartition du capital",
+    "Comprendre les intérêts divergents du fonds et des créanciers"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi certains LBO dérapent",
+     "b": [
+      "Un LBO est conçu pour fonctionner avec une dette élevée, remboursée grâce aux cash-flows. Si l'EBITDA baisse fortement (récession, perte d'un client, rupture technologique, hausse des coûts) ou si les taux montent, la société peut ne plus pouvoir servir sa dette. On entre alors en **détresse financière**, et une **restructuration** devient nécessaire.",
+      "Une restructuration financière vise à ramener la dette à un niveau **soutenable**, c'est-à-dire compatible avec les cash-flows futurs réalistes de l'entreprise, tout en préservant son activité. Elle se traduit presque toujours par une perte pour une partie des créanciers et, souvent, pour les actionnaires.",
+      "Ce n'est pas forcément la fin de l'entreprise : beaucoup de sociétés restructurées repartent sur de bonnes bases, avec de nouveaux actionnaires.",
+      {
+       "note": "Le restructuring est un métier à part entière : conseils spécialisés (banques, boutiques), fonds distressed, avocats et administrateurs judiciaires. Comprendre ses mécanismes aide aussi un investisseur en LBO à éviter les pièges."
+      }
+     ]
+    },
+    {
+     "h": "Les signaux de détresse",
+     "b": [
+      {
+       "ul": [
+        "**Liquidité** : trésorerie qui fond, crédit renouvelable tiré à fond, retards de paiement aux fournisseurs ou aux organismes sociaux.",
+        "**Covenants** : marge de manœuvre qui se réduit, demandes répétées de waivers, equity cures successives.",
+        "**Mur de maturités** : une échéance importante approche alors que le refinancement est impossible aux conditions de marché.",
+        "**Performance** : EBITDA en baisse durable, free cash flow négatif, perte de clients clés.",
+        "**Marché** : prix de la dette sur le marché secondaire nettement sous le pair (par exemple sous 80 %), spreads très larges, dégradations de notation."
+       ]
+      },
+      "Les prêteurs suivent ces signaux dans le reporting trimestriel et dans les prévisions de trésorerie à 13 semaines, un outil standard des situations tendues : il montre semaine par semaine les encaissements, les décaissements et le point bas de trésorerie, et donc le temps disponible pour négocier.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : de la tension à la détresse",
+        "l": [
+         "Au closing : EBITDA 80 M€, dette 480 M€ (6,0x), intérêts 36 M€, couverture 2,2x.",
+         "Deux ans plus tard : EBITDA 60 M€ ; la dette n'a presque pas baissé (470 M€) et les taux ont monté (intérêts 42 M€).",
+         "Levier : 470 / 60 ≈ 7,8x ; couverture : 60 / 42 ≈ 1,4x.",
+         "Après impôts, capex et BFR, le free cash flow est négatif : la société consomme sa trésorerie. Sans action, elle ne pourra plus payer ses intérêts d'ici quelques trimestres."
+        ]
+       }
+      },
+      {
+       "warn": "Plus on agit tôt, plus les options sont nombreuses et moins elles coûtent. Attendre le dernier moment conduit souvent à une procédure judiciaire subie, qui détruit davantage de valeur."
+      }
+     ]
+    },
+    {
+     "h": "Les options sans restructuration lourde",
+     "b": [
+      "Quand la difficulté est temporaire, des solutions légères peuvent suffire :",
+      {
+       "ul": [
+        "**Waiver et reset des covenants**, contre une commission et une hausse de marge.",
+        "**Amend and extend** : les prêteurs acceptent de repousser les échéances, souvent contre une marge plus élevée ou un remboursement partiel.",
+        "**Apport en capital** (equity injection) du fonds, s'il croit au redressement : il renforce la liquidité ou rembourse une partie de la dette.",
+        "**Cession d'actifs** non stratégiques pour rembourser la dette.",
+        "**Mesures opérationnelles** : réduction des coûts, optimisation du BFR, report de capex non essentiels.",
+        "**Paiement en nature** : transformer temporairement une partie des intérêts en PIK pour préserver la trésorerie."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le rachat de dette décotée",
+        "l": [
+         "La dette cote 60 % du nominal sur le marché secondaire.",
+         "Le fonds (ou la société, si le contrat le permet) rachète 100 M€ de nominal pour 60 M€.",
+         "La dette baisse de 100 M€ pour une dépense de 60 M€ : un gain de 40 M€ pour les actionnaires.",
+         "Les contrats de crédit encadrent strictement ces rachats (procédures ouvertes à tous les prêteurs, plafonds), car ils peuvent désavantager les créanciers qui ne vendent pas."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La restructuration de bilan",
+     "b": [
+      "Quand la dette est durablement trop élevée, il faut la réduire réellement. L'outil central est la **conversion de dette en capital** (debt-for-equity swap) : les créanciers abandonnent une partie de leur créance en échange d'actions de la société.",
+      {
+       "ol": [
+        "On estime la **valeur d'entreprise** réaliste de la société et le niveau de dette soutenable (par exemple 4x l'EBITDA normatif).",
+        "La dette au-delà de ce niveau est convertie en capital, en commençant par les tranches les plus subordonnées.",
+        "Les actionnaires existants sont fortement dilués, voire perdent tout.",
+        "Souvent, de l'**argent frais** (new money) est apporté, avec un rang prioritaire, par les créanciers ou par l'actionnaire pour financer le redressement."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une conversion de dette en capital",
+        "l": [
+         "EBITDA normatif : 60 M€. Valeur d'entreprise estimée : 7x, soit 420 M€. Dette existante : 520 M€ (8,7x).",
+         "Dette soutenable visée : 4x, soit 240 M€, conservée par les prêteurs.",
+         "Les 280 M€ restants sont convertis en capital. La valeur des fonds propres après restructuration est de 420 − 240 = 180 M€.",
+         "Les créanciers reçoivent, par exemple, 90 % du capital (162 M€) pour 280 M€ convertis : ils récupèrent au total 240 + 162 = 402 M€ sur 520 M€, soit environ 77 %.",
+         "L'ancien actionnaire garde 10 % (18 M€), souvent en échange d'un apport d'argent frais ou pour obtenir son accord."
+        ]
+       }
+      },
+      {
+       "note": "La répartition du capital entre créanciers et ancien actionnaire est le cœur de la négociation. Elle dépend de la valeur estimée, du rang de chacun, et du pouvoir de blocage des parties dans la procédure applicable."
+      }
+     ]
+    },
+    {
+     "h": "Les intérêts divergents du fonds et des créanciers",
+     "b": [
+      "En difficulté, le fonds actionnaire et les créanciers n'ont plus les mêmes intérêts :",
+      {
+       "table": {
+        "cols": [
+         "Acteur",
+         "Ce qu'il veut",
+         "Sa position"
+        ],
+        "rows": [
+         [
+          "Fonds actionnaire",
+          "Garder une part du capital et l'option de la reprise",
+          "Son equity est souvent « hors de la monnaie » ; il ne remet de l'argent que si le redressement est crédible"
+         ],
+         [
+          "Créanciers senior",
+          "Être remboursés au maximum, au besoin en prenant le contrôle",
+          "Protégés par les sûretés (nantissement des titres)"
+         ],
+         [
+          "Créanciers subordonnés",
+          "Ne pas être écrasés par la senior",
+          "Peu de valeur couverte ; pouvoir de nuisance dans la procédure"
+         ],
+         [
+          "Management",
+          "Préserver l'entreprise et sa position",
+          "Souvent courtisé par les deux camps"
+         ]
+        ]
+       }
+      },
+      "Le fonds doit décider s'il **soutient** la société (nouvel apport, en espérant récupérer sa mise) ou s'il **rend les clés** aux créanciers. Cette décision dépend de la valeur qu'il peut encore espérer, de sa réputation auprès des prêteurs (avec qui il travaillera sur d'autres deals), et de la taille de l'apport demandé.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : soutenir ou rendre les clés",
+        "l": [
+         "Le fonds a investi 200 M€ ; son equity vaut aujourd'hui presque zéro.",
+         "Les prêteurs proposent : un apport de 50 M€ d'argent frais en échange de 40 % du capital après conversion, avec une valeur des fonds propres estimée à 150 M€.",
+         "Valeur de la part du fonds : 40 % × 150 = 60 M€ pour 50 M€ apportés : l'apport a un sens s'il croit à la valeur estimée, et sans espoir de récupérer les 200 M€ initiaux.",
+         "La perte des 200 M€ est un coût passé : seule compte la rentabilité du nouvel apport."
+        ]
+       }
+      },
+      {
+       "warn": "Certaines opérations de « liability management » très agressives (transfert d'actifs vers des filiales hors des sûretés, création de tranches prioritaires au profit d'une partie seulement des prêteurs) ont été vivement contestées et ont conduit les prêteurs à renforcer les clauses de protection dans les contrats récents."
+      }
+     ]
+    },
+    {
+     "h": "Valoriser une entreprise en difficulté",
+     "b": [
+      "Toute la négociation repose sur une question : **combien vaut l'entreprise** ? Plus la valeur estimée est faible, plus les créanciers seniors peuvent revendiquer une grande part du capital ; plus elle est élevée, plus les subordonnés et l'actionnaire peuvent espérer garder quelque chose. Chaque partie a donc intérêt à défendre une valeur différente.",
+      {
+       "ul": [
+        "**Business plan de redressement** : établi par la direction, souvent revu par un cabinet indépendant (independent business review) mandaté par les prêteurs.",
+        "**Méthodes** : DCF sur le plan révisé, multiples de sociétés comparables appliqués à un EBITDA normatif, et valeur de liquidation comme plancher.",
+        "**Valeur de liquidation** : ce que rapporteraient les actifs vendus séparément, souvent bien inférieure à la valeur de continuité ; elle sert de référence pour vérifier qu'un plan ne traite aucun créancier plus mal qu'une liquidation."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : où « casse » la valeur",
+        "l": [
+         "Dette senior 300 M€, dette subordonnée 150 M€.",
+         "Si la valeur d'entreprise est estimée à 280 M€ : la senior n'est pas entièrement couverte ; la subordonnée et l'actionnaire n'ont aucune valeur économique.",
+         "À 380 M€ : la senior est couverte, la subordonnée récupère 80 M€ sur 150, l'actionnaire rien.",
+         "À 480 M€ : tous les créanciers sont couverts et l'actionnaire garde 30 M€.",
+         "La tranche dans laquelle « casse » la valeur (la fulcrum security) est celle dont les porteurs deviendront les nouveaux actionnaires."
+        ]
+       }
+      },
+      {
+       "note": "Les fonds distressed concentrent leurs achats sur la fulcrum security : c'est elle qui sera convertie en capital et qui offre le plus de potentiel si le redressement réussit."
+      }
+     ]
+    },
+    {
+     "h": "Négociation amiable ou procédure",
+     "b": [
+      "Une restructuration se négocie d'abord à l'amiable, souvent dans un cadre confidentiel, entre la société, son actionnaire et ses créanciers, avec l'aide de conseils et parfois d'un médiateur. Mais l'amiable a une limite : il faut l'accord de tous les créanciers concernés, et un petit créancier peut bloquer (« hold-out »).",
+      "C'est pourquoi les droits nationaux prévoient des **procédures** permettant d'imposer un plan à une minorité, voire à une catégorie entière de créanciers ou aux actionnaires, sous le contrôle d'un tribunal. En France, ces procédures (mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement) font l'objet de la leçon suivante.",
+      {
+       "note": "Les plans de restructuration combinent presque toujours plusieurs outils : abandon ou conversion de dette, rééchelonnement, argent frais prioritaire, cessions d'actifs et plan opérationnel. La crédibilité du business plan de redressement conditionne tout le reste."
+      }
+     ]
+    },
+    {
+     "h": "Les acteurs d'une restructuration",
+     "b": [
+      {
+       "ul": [
+        "**Conseil financier de la société** : prépare le plan, modélise les options, mène la négociation avec les créanciers.",
+        "**Conseils des créanciers** : souvent un comité de créanciers (coordinating committee) représente les principaux prêteurs, avec ses propres banquiers et avocats, payés par la société.",
+        "**Chief restructuring officer** (CRO) : dirigeant de transition spécialisé, parfois nommé pour piloter la trésorerie et le plan.",
+        "**Fonds distressed et spéciaux** : achètent la dette décotée, participent à la négociation, apportent l'argent frais.",
+        "**Tribunal et mandataires** : dans les procédures, ils encadrent et valident les accords."
+       ]
+      },
+      "Pour un jeune financier, le restructuring est une école exigeante : modélisation de trésorerie semaine par semaine, analyse juridique des rangs et des sûretés, négociation multipartite. Les compétences acquises sont très recherchées en private equity, surtout en période de ralentissement."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Une société de ton portefeuille va franchir ses covenants : que fais-tu ? », « Qu'est-ce qu'un debt-for-equity swap ? », « Pourquoi un fonds rendrait-il les clés à ses prêteurs ? ». Montre que tu raisonnes en valeur : quelle est la valeur réaliste de l'entreprise, quelle dette elle peut supporter, et comment la valeur se répartit selon le rang de chacun.",
+      {
+       "note": "Une phrase utile : « En restructuration, la valeur d'entreprise ne change pas selon qu'on la découpe en dette ou en capital ; la question est de savoir qui la détient, et cela suit l'ordre de priorité des créanciers. »"
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Une restructuration ramène la dette à un niveau soutenable ; elle impose des pertes à une partie des créanciers et souvent aux actionnaires.",
+    "Signaux : liquidité qui fond, covenants sous tension, mur de maturités, EBITDA en baisse, dette cotée sous le pair.",
+    "Options légères : waiver, amend and extend, apport en capital, cessions, PIK, rachat de dette décotée.",
+    "Restructuration de bilan : conversion de la dette excédentaire en capital, argent frais prioritaire, dilution des actionnaires.",
+    "Fonds et créanciers ont des intérêts divergents ; le fonds soutient ou rend les clés selon la rentabilité du nouvel apport.",
+    "L'amiable bute sur les créanciers bloquants : les procédures judiciaires permettent d'imposer un plan."
+   ],
+   "entretien": [
+    {
+     "q": "Qu'est-ce qu'un debt-for-equity swap ?",
+     "r": "C'est une opération par laquelle les créanciers d'une société trop endettée abandonnent une partie de leur créance en échange d'actions. On ramène la dette à un niveau soutenable, par exemple 4 fois l'EBITDA, et la dette excédentaire devient du capital. Les créanciers deviennent souvent les nouveaux actionnaires majoritaires, et les anciens actionnaires sont fortement dilués, sauf s'ils apportent de l'argent frais."
+    },
+    {
+     "q": "Pourquoi un fonds rendrait-il les clés aux prêteurs ?",
+     "r": "Parce que son investissement initial ne vaut plus rien et qu'un nouvel apport ne serait pas rentable : il faudrait remettre beaucoup d'argent pour une part de capital qui ne vaudrait pas plus que l'apport, dans une société dont le redressement est incertain. La perte initiale est un coût passé ; la décision se prend sur la rentabilité de l'argent nouveau, en tenant compte de la relation avec les prêteurs."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Dette 450 M€, EBITDA tombé à 55 M€. Quel levier (deux décimales) ?",
+     "r": 8.18,
+     "tol": 0.02,
+     "u": "x",
+     "e": "450 / 55 ≈ 8,18x."
+    },
+    {
+     "t": "num",
+     "q": "La dette cote 55 % du nominal. Combien coûte le rachat de 80 M€ de nominal (en M€) ?",
+     "r": 44,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "55 % × 80 = 44 M€, soit un gain de 36 M€ de dette éteinte."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA normatif 50 M€, dette soutenable 4x. Dette existante 380 M€. Combien de dette faut-il convertir ou abandonner (en M€) ?",
+     "r": 180,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Dette soutenable : 200 M€ ; 380 − 200 = 180 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même cas : valeur d'entreprise 350 M€. Quelle valeur des fonds propres après restructuration (en M€) ?",
+     "r": 150,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "350 − 200 = 150 M€."
+    },
+    {
+     "t": "num",
+     "q": "Les créanciers reçoivent 85 % du capital (fonds propres de 150 M€) et gardent 200 M€ de dette. Quel est leur taux de recouvrement sur 380 M€ (en %, une décimale) ?",
+     "r": 86.2,
+     "tol": 0.2,
+     "u": "%",
+     "e": "200 + 85 % × 150 = 327,5 M€ ; 327,5 / 380 ≈ 86,2 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'un amend and extend ?",
+     "o": [
+      "Une conversion de dette en capital",
+      "Un report des échéances de la dette, souvent contre une marge plus élevée",
+      "Une cession de la société",
+      "Un rachat d'actions"
+     ],
+     "a": 1,
+     "e": "Les prêteurs acceptent de repousser les maturités pour éviter un mur de refinancement, en général contre une compensation."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi l'amiable peut-il échouer ?",
+     "o": [
+      "Parce qu'il est illégal",
+      "Parce qu'il faut l'accord de tous les créanciers concernés, et qu'un créancier minoritaire peut bloquer",
+      "Parce que le tribunal l'interdit",
+      "Parce que les actionnaires décident seuls"
+     ],
+     "a": 1,
+     "e": "Le hold-out d'un créancier minoritaire peut bloquer un accord amiable ; les procédures permettent d'imposer un plan."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : le fonds apporte 40 M€ d'argent frais pour 35 % du capital ; fonds propres estimés après opération à 140 M€. Quelle valeur pour sa part (en M€) ?",
+     "r": 49,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "35 % × 140 = 49 M€ pour 40 M€ apportés : un apport qui a un sens si l'estimation est crédible."
+    }
+   ]
+  },
+  {
+   "id": "dette-5",
+   "module": "dette",
+   "n": 5,
+   "titre": "Les procédures collectives en France",
+   "sous": "Mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement et liquidation : la boîte à outils française des entreprises en difficulté, depuis la réforme de 2021.",
+   "duree": 18,
+   "niveau": 3,
+   "objectifs": [
+    "Distinguer les procédures amiables et les procédures collectives",
+    "Connaître le critère central de la cessation des paiements",
+    "Comprendre les classes de parties affectées et l'application forcée interclasses",
+    "Savoir quelle procédure un fonds et ses prêteurs privilégient selon la situation"
+   ],
+   "sections": [
+    {
+     "h": "Une logique de prévention",
+     "b": [
+      "Le droit français des entreprises en difficulté repose sur une idée : **plus on agit tôt, mieux on sauve l'entreprise**. Il offre donc une gradation d'outils, des plus discrets aux plus contraignants, selon la gravité de la situation.",
+      "Le système français a longtemps été réputé protecteur des débiteurs et des actionnaires, au détriment des créanciers. Les réformes successives, et surtout celle de 2021, l'ont rapproché des standards internationaux, en donnant plus de poids aux créanciers dans l'adoption des plans, tout en conservant la priorité donnée à la poursuite de l'activité et à l'emploi.",
+      {
+       "table": {
+        "cols": [
+         "Procédure",
+         "Nature",
+         "Condition principale",
+         "Confidentialité"
+        ],
+        "rows": [
+         [
+          "Mandat ad hoc",
+          "Amiable",
+          "Difficultés, sans cessation des paiements",
+          "Confidentielle"
+         ],
+         [
+          "Conciliation",
+          "Amiable",
+          "Difficultés, cessation des paiements depuis 45 jours au plus",
+          "Confidentielle (sauf homologation)"
+         ],
+         [
+          "Sauvegarde",
+          "Collective, judiciaire",
+          "Difficultés insurmontables seule, pas de cessation des paiements",
+          "Publique"
+         ],
+         [
+          "Sauvegarde accélérée",
+          "Collective, judiciaire",
+          "Conciliation en cours avec un projet de plan largement soutenu",
+          "Publique"
+         ],
+         [
+          "Redressement judiciaire",
+          "Collective, judiciaire",
+          "Cessation des paiements, redressement possible",
+          "Publique"
+         ],
+         [
+          "Liquidation judiciaire",
+          "Collective, judiciaire",
+          "Cessation des paiements, redressement manifestement impossible",
+          "Publique"
+         ]
+        ]
+       }
+      },
+      {
+       "def": [
+        "Cessation des paiements",
+        "Situation de l'entreprise qui ne peut pas faire face à son passif exigible avec son actif disponible. Le dirigeant doit la déclarer au tribunal dans les 45 jours, sauf s'il a demandé l'ouverture d'une conciliation dans ce délai."
+       ]
+      },
+      {
+       "note": "Ces procédures concernent toutes les entreprises, mais elles sont au cœur des LBO en difficulté : la plupart des grandes restructurations françaises de sociétés sous LBO passent par un mandat ad hoc ou une conciliation, souvent suivis d'une sauvegarde accélérée."
+      }
+     ]
+    },
+    {
+     "h": "Les procédures amiables : mandat ad hoc et conciliation",
+     "b": [
+      "Le **mandat ad hoc** et la **conciliation** sont ouverts à la demande du dirigeant, auprès du président du tribunal (de commerce ou des activités économiques). Un professionnel, le mandataire ad hoc ou le conciliateur, aide à négocier un accord avec les principaux créanciers et l'actionnaire.",
+      "Le dirigeant n'a pas à prévenir ses salariés, ses clients ou ses fournisseurs : seules les parties invitées à la négociation sont informées, et elles sont tenues à la confidentialité.",
+      {
+       "ul": [
+        "**Confidentialité** : c'est leur principal atout. Clients, fournisseurs et salariés n'en sont pas informés, ce qui évite d'aggraver la situation.",
+        "**Mandat ad hoc** : souple, sans durée légale, pour une entreprise qui n'est pas en cessation des paiements.",
+        "**Conciliation** : durée limitée (quatre mois, prolongeable d'un mois), accessible même en cessation des paiements depuis moins de 45 jours. L'accord peut être simplement **constaté** (il reste confidentiel) ou **homologué** par le tribunal (il devient public mais offre davantage de protections)."
+       ]
+      },
+      {
+       "def": [
+        "Privilège de conciliation (new money)",
+        "Les créanciers qui apportent de l'argent frais dans le cadre d'un accord de conciliation homologué bénéficient d'un rang de remboursement prioritaire si une procédure collective est ouverte ensuite. C'est une incitation essentielle à financer le redressement."
+       ]
+      },
+      {
+       "warn": "Limite majeure de l'amiable : un accord ne lie que ceux qui le signent. Un créancier minoritaire peut refuser et garder ses droits, ce qui oblige souvent à basculer vers une procédure collective pour imposer le plan."
+      }
+     ]
+    },
+    {
+     "h": "La sauvegarde et la sauvegarde accélérée",
+     "b": [
+      "La **sauvegarde** est une procédure judiciaire ouverte à la demande d'une entreprise qui n'est pas en cessation des paiements mais rencontre des difficultés qu'elle ne peut surmonter seule. Elle ouvre une **période d'observation** pendant laquelle les poursuites des créanciers sont suspendues et les dettes antérieures gelées ; un plan est ensuite préparé, qui peut étaler les dettes jusqu'à dix ans.",
+      "La **sauvegarde accélérée** est conçue pour les restructurations financières préparées en conciliation : quand un projet de plan est largement soutenu mais que quelques créanciers bloquent, elle permet de l'adopter rapidement (en quelques mois au plus) par un vote des créanciers concernés, et de l'imposer aux minoritaires.",
+      {
+       "ex": {
+        "t": "Exemple : le schéma classique d'une restructuration de LBO",
+        "l": [
+         "Étape 1 : conciliation confidentielle ; négociation entre la société, le fonds et les prêteurs ; accord de principe sur une conversion de dette en capital et un apport d'argent frais.",
+         "Étape 2 : quelques prêteurs minoritaires refusent ; la société demande l'ouverture d'une sauvegarde accélérée.",
+         "Étape 3 : vote des classes de créanciers ; le plan est adopté et arrêté par le tribunal, puis imposé aux opposants.",
+         "Étape 4 : mise en œuvre : la dette est réduite, les créanciers deviennent actionnaires, l'entreprise poursuit son activité."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "La réforme de 2021 : les classes de parties affectées",
+     "b": [
+      "En transposant une directive européenne, la France a profondément modifié son droit en 2021. Auparavant, les créanciers votaient en comités (établissements de crédit, principaux fournisseurs, obligataires) et les actionnaires gardaient un pouvoir de blocage important. Désormais, dans les procédures de sauvegarde, sauvegarde accélérée et redressement des entreprises les plus importantes, les **parties affectées** par le plan sont réparties en **classes**.",
+      {
+       "ul": [
+        "**Qui ?** Les créanciers dont les droits sont modifiés par le plan, et les **actionnaires**, qui forment eux-mêmes une ou plusieurs classes.",
+        "**Comment ?** Les classes regroupent des parties ayant une communauté d'intérêt économique suffisante (par exemple créanciers garantis, non garantis, subordonnés, actionnaires).",
+        "**Quand ?** Elles sont obligatoires au-delà de certains seuils de taille (nombre de salariés et chiffre d'affaires), et possibles sur demande pour les autres entreprises.",
+        "**Vote** : chaque classe adopte le plan à la majorité des deux tiers des voix exprimées."
+       ]
+      },
+      {
+       "def": [
+        "Application forcée interclasses (cross-class cram-down)",
+        "Possibilité pour le tribunal d'imposer un plan à une ou plusieurs classes qui l'ont rejeté, y compris celle des actionnaires, sous des conditions strictes : notamment l'approbation par au moins une classe « dans la monnaie », le respect de l'ordre de priorité (règle de priorité absolue, avec des exceptions) et le critère du meilleur intérêt des créanciers."
+       ]
+      },
+      {
+       "def": [
+        "Critère du meilleur intérêt des créanciers",
+        "Une partie qui vote contre le plan ne doit pas être moins bien traitée que dans une liquidation, une cession ou une meilleure solution alternative. C'est là qu'intervient la valeur de liquidation."
+       ]
+      },
+      {
+       "note": "La réforme a rééquilibré le rapport de force : les actionnaires (donc les fonds) ne peuvent plus bloquer un plan qui les dilue fortement si leur equity n'a plus de valeur économique. Les prêteurs ont ainsi obtenu un levier décisif dans les restructurations de LBO."
+      }
+     ]
+    },
+    {
+     "h": "Redressement et liquidation",
+     "b": [
+      "Si l'entreprise est en **cessation des paiements** et que la conciliation n'a pas abouti, le dirigeant doit demander l'ouverture d'un **redressement judiciaire**. Un administrateur judiciaire est souvent nommé pour assister ou remplacer la direction, et un mandataire judiciaire représente les créanciers. À l'issue de la période d'observation, le tribunal arrête soit un **plan de redressement** (poursuite de l'activité avec étalement ou restructuration des dettes), soit un **plan de cession** à un repreneur.",
+      "Quand le redressement est manifestement impossible, le tribunal prononce la **liquidation judiciaire** : l'activité cesse (sauf cession rapide), les actifs sont vendus et le produit est réparti entre les créanciers selon leur rang. Certains créanciers sont très privilégiés : les salariés (avec la garantie de l'AGS), certains frais de justice, et les créanciers de la procédure ou de la conciliation.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la répartition en liquidation",
+        "l": [
+         "Produit de la vente des actifs : 120 M€.",
+         "Créances prioritaires (salaires, frais de procédure, new money privilégié) : 30 M€ → payées intégralement.",
+         "Dette senior garantie par les actifs : 150 M€ → reçoit les 90 M€ restants, soit 60 %.",
+         "Dette subordonnée et actionnaires : rien.",
+         "Comparé à une valeur de continuité de 250 M€, la liquidation détruit beaucoup de valeur : c'est pourquoi toutes les parties ont intérêt à un plan."
+        ]
+       }
+      },
+      {
+       "warn": "Le dirigeant qui tarde à déclarer la cessation des paiements, ou qui aggrave le passif par des fautes de gestion, peut voir sa responsabilité personnelle engagée. Les administrateurs nommés par un fonds au conseil d'une société en difficulté doivent aussi y être attentifs."
+      }
+     ]
+    },
+    {
+     "h": "Ce que change l'ouverture d'une procédure",
+     "b": [
+      "L'ouverture d'une sauvegarde ou d'un redressement a des effets immédiats, qui protègent l'entreprise pendant qu'elle prépare son plan :",
+      {
+       "ul": [
+        "**Gel du passif** : interdiction de payer les dettes nées avant le jugement (sauf exceptions), et obligation pour les créanciers de déclarer leurs créances.",
+        "**Arrêt des poursuites** : les créanciers ne peuvent plus saisir les biens ni engager d'actions en paiement pour ces dettes.",
+        "**Continuation des contrats en cours** : les cocontractants (fournisseurs, bailleurs, clients) doivent continuer à exécuter les contrats si l'administrateur le demande, et les clauses qui prévoient la résiliation du seul fait de l'ouverture de la procédure sont sans effet.",
+        "**Arrêt du cours des intérêts** pour la plupart des prêts de moins d'un an, et suspension des majorations."
+       ]
+      },
+      "Ces effets expliquent pourquoi une procédure peut être un **outil** de restructuration, et pas seulement un aveu d'échec : elle donne du temps et un cadre pour imposer une solution.",
+      {
+       "note": "D'autres acteurs participent à la prévention : le commissaire aux comptes, qui doit déclencher une procédure d'alerte s'il relève des faits de nature à compromettre la continuité de l'exploitation ; les services de l'État, notamment le CIRI (Comité interministériel de restructuration industrielle), qui accompagne les restructurations des entreprises de plus de 400 salariés ; et les tribunaux, qui peuvent convoquer un dirigeant en difficulté."
+      }
+     ]
+    },
+    {
+     "h": "Comment les fonds et les prêteurs utilisent ces outils",
+     "b": [
+      {
+       "ol": [
+        "**Anticiper** : dès les premiers signaux, ouvrir un mandat ad hoc pour négocier confidentiellement un waiver, un reset ou un amend and extend.",
+        "**Négocier le plan** en conciliation : conversion de dette en capital, argent frais privilégié, éventuelle cession d'actifs.",
+        "**Imposer le plan** si nécessaire par une sauvegarde accélérée, avec le vote des classes et, au besoin, l'application forcée interclasses.",
+        "**Éviter le redressement et la liquidation**, qui sont publics, longs et destructeurs de valeur."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : ce que la réforme change pour un fonds",
+        "l": [
+         "Valeur d'entreprise : 300 M€ ; dette senior : 350 M€. L'equity du fonds n'a plus de valeur économique.",
+         "Plan proposé : 200 M€ de dette conservée, 150 M€ convertis en capital ; les prêteurs détiendront 95 % du capital, le fonds 5 % s'il ne remet pas d'argent.",
+         "Avant 2021, le fonds actionnaire pouvait bloquer ou retarder un tel plan et négocier une part plus importante.",
+         "Depuis la réforme, la classe des actionnaires peut se voir imposer le plan si les conditions sont réunies : le fonds doit négocier en apportant de l'argent frais, ou accepter sa dilution."
+        ]
+       }
+      },
+      {
+       "note": "Une autre voie fréquente : le fonds trouve un repreneur ou les prêteurs organisent une cession de la société (en amiable ou via un plan de cession), si personne ne veut porter le redressement."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles en restructuring ou en dette : « Quelle différence entre conciliation et sauvegarde ? » (amiable et confidentielle contre judiciaire et publique, avec gel des dettes), « Qu'est-ce que la cessation des paiements ? », « Qu'a changé la réforme de 2021 ? » (classes de parties affectées, actionnaires inclus, application forcée interclasses).",
+      {
+       "note": "Ces règles sont techniques et évoluent : en entretien, on attend la logique (prévention, confidentialité, possibilité d'imposer un plan à une minorité) plus que les délais exacts."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Gradation : mandat ad hoc et conciliation (amiables, confidentiels), puis sauvegarde, sauvegarde accélérée, redressement et liquidation (judiciaires, publics).",
+    "Cessation des paiements : impossibilité de faire face au passif exigible avec l'actif disponible ; déclaration dans les 45 jours.",
+    "Conciliation : 4 mois (+1), accord constaté ou homologué ; privilège de new money.",
+    "Sauvegarde accélérée : pour imposer un plan préparé en conciliation à des créanciers minoritaires.",
+    "Depuis 2021 : classes de parties affectées (actionnaires inclus), vote aux deux tiers, application forcée interclasses sous conditions.",
+    "Redressement : plan de redressement ou de cession ; liquidation si le redressement est impossible."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle différence entre une conciliation et une sauvegarde ?",
+     "r": "La conciliation est une procédure amiable et confidentielle, ouverte à la demande du dirigeant, même en cessation des paiements depuis moins de 45 jours, pour négocier un accord avec les principaux créanciers ; elle ne lie que ses signataires. La sauvegarde est une procédure judiciaire et publique, pour une entreprise qui n'est pas en cessation des paiements ; elle gèle les dettes antérieures et suspend les poursuites, et permet d'adopter un plan imposé aux minoritaires par le vote des classes."
+    },
+    {
+     "q": "Qu'a changé la réforme de 2021 pour les LBO en difficulté ?",
+     "r": "Elle a remplacé les comités de créanciers par des classes de parties affectées, qui incluent les actionnaires, et permis l'application forcée interclasses : un plan peut être imposé à une classe qui l'a rejeté, y compris aux actionnaires, si certaines conditions sont réunies, comme le respect de l'ordre de priorité et le meilleur intérêt des créanciers. Un fonds dont l'equity ne vaut plus rien ne peut donc plus bloquer une conversion de dette en capital."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces procédures est confidentielle ?",
+     "o": [
+      "La sauvegarde",
+      "Le redressement judiciaire",
+      "Le mandat ad hoc",
+      "La liquidation judiciaire"
+     ],
+     "a": 2,
+     "e": "Le mandat ad hoc et la conciliation (non homologuée) sont confidentiels ; les procédures collectives sont publiques."
+    },
+    {
+     "t": "qcm",
+     "q": "Comment définit-on la cessation des paiements ?",
+     "o": [
+      "Des capitaux propres négatifs",
+      "L'impossibilité de faire face au passif exigible avec l'actif disponible",
+      "Un levier supérieur à 6x",
+      "Un bris de covenant"
+     ],
+     "a": 1,
+     "e": "C'est le critère central : le passif exigible ne peut pas être payé avec l'actif disponible."
+    },
+    {
+     "t": "num",
+     "q": "Dans quel délai (en jours) le dirigeant doit-il déclarer la cessation des paiements, sauf ouverture d'une conciliation ?",
+     "r": 45,
+     "tol": 0,
+     "u": "jours",
+     "e": "45 jours à compter de la cessation des paiements."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l'intérêt de la sauvegarde accélérée ?",
+     "o": [
+      "Liquider rapidement la société",
+      "Imposer rapidement un plan préparé en conciliation à des créanciers minoritaires qui bloquent",
+      "Rendre la procédure confidentielle",
+      "Augmenter le capital sans vote"
+     ],
+     "a": 1,
+     "e": "Elle prolonge une conciliation qui a réuni un large soutien, pour adopter le plan par le vote des classes et l'imposer aux opposants."
+    },
+    {
+     "t": "num",
+     "q": "Une classe de parties affectées vote : 75 % des voix exprimées pour, 25 % contre. Le seuil est de deux tiers. Le plan est-il adopté par cette classe ? (1 = oui, 0 = non)",
+     "r": 1,
+     "tol": 0,
+     "u": "",
+     "e": "75 % ≥ 66,7 % : la classe adopte le plan."
+    },
+    {
+     "t": "num",
+     "q": "Liquidation : actifs vendus 80 M€, créances prioritaires 20 M€, dette senior 100 M€. Quel recouvrement pour la senior (en %) ?",
+     "r": 60,
+     "tol": 0.1,
+     "u": "%",
+     "e": "Il reste 60 M€ après les prioritaires : 60 / 100 = 60 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Depuis 2021, les actionnaires d'une société en sauvegarde accélérée…",
+     "o": [
+      "Ne sont jamais concernés par le plan",
+      "Forment une classe de parties affectées et peuvent se voir imposer le plan sous conditions",
+      "Ont toujours un droit de veto",
+      "Sont remboursés en priorité"
+     ],
+     "a": 1,
+     "e": "Les actionnaires forment une ou plusieurs classes ; l'application forcée interclasses peut leur imposer le plan."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : valeur d'entreprise 300 M€, dette conservée 200 M€, prêteurs à 95 % du capital après conversion. Quelle valeur garde le fonds (en M€) ?",
+     "r": 5,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Fonds propres = 100 M€ ; 5 % × 100 = 5 M€."
     }
    ]
   },

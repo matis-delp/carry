@@ -124,9 +124,9 @@ Module ma (#be185d) — M&A
 Module dette (#b91c1c) — Dette & financement
 - [x] dette-1 Le marché du leveraged finance : banques, dette privée, syndication
 - [x] dette-2 Covenants et documentation de crédit (LMA, baskets, EBITDA add-backs, cov-lite)
-- [ ] dette-3 High yield, notation et spreads de crédit
-- [ ] dette-4 Restructuring : signaux de détresse, liability management, debt-for-equity
-- [ ] dette-5 Les procédures collectives en France (mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement, classes de parties affectées)
+- [x] dette-3 High yield, notation et spreads de crédit
+- [x] dette-4 Restructuring : signaux de détresse, liability management, debt-for-equity
+- [x] dette-5 Les procédures collectives en France (mandat ad hoc, conciliation, sauvegarde, sauvegarde accélérée, redressement, classes de parties affectées)
 
 Module taux (#0e7490) — Taux & marchés
 - [x] taux-1 La courbe des taux, la BCE et la transmission monétaire
