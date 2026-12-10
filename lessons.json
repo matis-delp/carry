@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10h",
+ "version": "2026-12-10i",
  "modules": [
   {
    "id": "compta",
@@ -13854,6 +13854,360 @@
      "tol": 0.01,
      "u": "M€",
      "e": "Déductible : max(3 ; 12) = 12 M€. Résultat imposable : 50 − 12 = 38 M€. Impôt : 38 × 25 % = 9,5 M€ (contre 8,5 M€ si tout était déductible)."
+    }
+   ]
+  },
+  {
+   "id": "fr-3",
+   "module": "fr",
+   "n": 3,
+   "titre": "Pacte d'actionnaires et droit des sociétés",
+   "sous": "SAS, gouvernance, préemption, inaliénabilité, drag-along, tag-along et clauses de leaver : les règles du jeu entre le fonds et le management.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Comprendre pourquoi la SAS est la forme reine des LBO français",
+    "Organiser la gouvernance entre le fonds et le management",
+    "Connaître les clauses de transfert : inaliénabilité, préemption, agrément, drag-along, tag-along",
+    "Calculer un prix de good leaver et de bad leaver"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi un pacte d'actionnaires",
+     "b": [
+      "Dans un LBO, plusieurs actionnaires cohabitent pendant plusieurs années : le fonds majoritaire, le management, parfois un co-investisseur ou le vendeur qui a réinvesti. Leurs intérêts convergent (créer de la valeur et vendre bien) mais pas sur tout : qui décide, qui peut vendre, à quel moment, et que se passe-t-il si un manager part ?",
+      "Ces règles sont fixées à deux endroits : les **statuts** de la société, publics et opposables à tous, et le **pacte d'actionnaires**, contrat confidentiel entre les signataires. En pratique, le pacte détaille l'essentiel et les statuts reprennent les clauses qui doivent être opposables à la société et aux tiers (agrément, inaliénabilité, exclusion).",
+      {
+       "note": "Comme analyste en fonds, tu liras ces documents pour comprendre les droits du fonds dans chaque participation, et tu participeras à leur négociation lors des nouvelles opérations, notamment sur le management package."
+      }
+     ]
+    },
+    {
+     "h": "La SAS, forme reine des LBO",
+     "b": [
+      "La **société par actions simplifiée** (SAS) est presque toujours retenue pour les holdings de LBO en France, et souvent pour les cibles.",
+      {
+       "ul": [
+        "**Liberté statutaire** : la gouvernance est librement organisée dans les statuts (président, directeurs généraux, comités), contrairement à la SA, plus encadrée.",
+        "**Clauses spécifiques** prévues par la loi : inaliénabilité des actions jusqu'à 10 ans, agrément des nouveaux actionnaires, exclusion d'un associé, changement de contrôle d'un associé personne morale.",
+        "**Actions de préférence** : on peut créer des catégories d'actions aux droits différents (financiers, vote, information), outil clé des management packages.",
+        "**Fiscalité de cession** : les cessions d'actions supportent un droit d'enregistrement de 0,1 %."
+       ]
+      },
+      {
+       "def": [
+        "Président de SAS",
+        "Seul organe de direction imposé par la loi ; il représente la société. Les statuts peuvent créer à ses côtés des directeurs généraux et des organes collégiaux (comité stratégique, conseil de surveillance)."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "La gouvernance entre fonds et management",
+     "b": [
+      "Le management dirige la société au quotidien ; le fonds veut contrôler les décisions importantes et être informé. La gouvernance type :",
+      {
+       "ul": [
+        "Un **comité stratégique** ou **conseil de surveillance**, où siègent le fonds (majoritaire), le management, parfois des indépendants.",
+        "Une liste de **décisions importantes** soumises à l'accord préalable du comité, souvent à la majorité incluant le fonds : budget annuel, acquisitions et cessions au-delà d'un seuil, endettement, investissements significatifs, nominations et rémunérations des dirigeants, changement d'activité.",
+        "Des **droits d'information** renforcés : reporting mensuel, budget, accès aux comptes, alerte en cas de difficulté.",
+        "Pour le management minoritaire, des protections : siège au comité, veto sur les décisions qui modifieraient ses droits, information équivalente."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : une liste de décisions importantes",
+        "l": [
+         "Approbation du budget annuel et du business plan.",
+         "Acquisition ou cession de plus de 2 M€.",
+         "Nouvelle dette au-delà du financement LBO, ou sûretés.",
+         "Recrutement, licenciement et rémunération des cadres dirigeants.",
+         "Distribution de dividendes, modification du capital.",
+         "Toute opération avec un actionnaire ou une personne liée."
+        ]
+       }
+      },
+      {
+       "warn": "Trop de décisions soumises à autorisation paralysent le management ; trop peu laissent le fonds sans contrôle. La liste se négocie, et un fonds minoritaire (en capital-développement) se contentera de quelques veto stratégiques."
+      }
+     ]
+    },
+    {
+     "h": "Les clauses de transfert",
+     "b": [
+      "Le pacte organise qui peut vendre ses actions, à qui et quand.",
+      {
+       "table": {
+        "cols": [
+         "Clause",
+         "Effet",
+         "À qui elle profite"
+        ],
+        "rows": [
+         [
+          "Inaliénabilité (lock-up)",
+          "Interdiction de céder ses actions pendant une période (souvent jusqu'à la sortie pour le management)",
+          "Au fonds, qui garde une équipe engagée"
+         ],
+         [
+          "Préemption",
+          "Un actionnaire qui veut vendre doit d'abord proposer ses titres aux autres, au même prix",
+          "Aux actionnaires en place, qui évitent l'arrivée d'un tiers"
+         ],
+         [
+          "Agrément",
+          "L'entrée d'un nouvel actionnaire doit être approuvée",
+          "Aux actionnaires en place"
+         ],
+         [
+          "Sortie conjointe (tag-along)",
+          "Si le majoritaire vend, le minoritaire peut vendre aux mêmes conditions",
+          "Au minoritaire (management)"
+         ],
+         [
+          "Sortie forcée (drag-along)",
+          "Si le majoritaire (ou un seuil, par exemple 70 %) accepte une offre, il peut obliger les autres à vendre aux mêmes conditions",
+          "Au majoritaire (fonds), qui peut vendre 100 %"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : drag-along et tag-along",
+        "l": [
+         "Le fonds détient 80 %, le management 20 %. Un acheteur offre 500 M€ pour 100 % des titres, soit 5 € par action pour 100 millions d'actions.",
+         "Avec un drag-along au seuil de 75 %, le fonds peut obliger le management à céder ses 20 millions d'actions à 5 € : la vente porte sur 100 % du capital, ce que veulent presque tous les acheteurs.",
+         "À l'inverse, si un acheteur n'offrait de reprendre que les 80 % du fonds, le tag-along permettrait au management de vendre aussi, aux mêmes conditions de prix.",
+         "Tag-along proportionnel : si l'acheteur ne veut que 60 % du capital, chaque actionnaire vend la même proportion de ses titres (75 % de ses actions)."
+        ]
+       }
+      },
+      {
+       "note": "Le drag-along est essentiel pour le fonds : sans lui, un minoritaire pourrait bloquer la vente de 100 % de la société, que les acheteurs exigent presque toujours. Le tag-along protège le minoritaire contre un changement de majoritaire qui le laisserait seul."
+      }
+     ]
+    },
+    {
+     "h": "Les clauses de leaver",
+     "b": [
+      "Que se passe-t-il quand un manager actionnaire quitte la société avant la sortie ? Les clauses de **leaver** obligent le partant à revendre ses actions, et fixent le prix selon les circonstances de son départ.",
+      {
+       "ul": [
+        "**Good leaver** : départ pour des raisons non fautives (décès, invalidité, retraite, licenciement sans faute, parfois démission après une certaine durée). Prix en général égal à la **valeur de marché** (juste valeur) des actions.",
+        "**Bad leaver** : démission prématurée, licenciement pour faute, violation du pacte ou de la non-concurrence. Prix égal au **plus faible** du prix de souscription et de la valeur de marché, parfois avec une décote.",
+        "Des variantes intermédiaires existent, avec une acquisition progressive des droits (vesting) : la part d'actions rachetée à la valeur de marché augmente avec l'ancienneté."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : good leaver ou bad leaver",
+        "l": [
+         "Un manager a souscrit 200 000 actions à 1,00 €, soit 200 000 €.",
+         "Trois ans plus tard, la valeur de marché est de 2,50 € par action.",
+         "Good leaver : rachat à 2,50 €, soit 500 000 €, plus-value de 300 000 €.",
+         "Bad leaver : rachat au plus faible du prix de souscription (1,00 €) et de la valeur de marché (2,50 €), soit 200 000 € : il récupère sa mise, sans plus-value.",
+         "Si la société avait perdu de la valeur (0,60 € par action), le bad leaver serait racheté 0,60 €, soit 120 000 €."
+        ]
+       }
+      },
+      {
+       "warn": "Les clauses de bad leaver très punitives (décote importante, définition large de la faute) peuvent être contestées devant les tribunaux et peser sur la relation avec le management. Un pacte équilibré protège le fonds sans décourager les managers."
+      }
+     ]
+    },
+    {
+     "h": "Fixer la valeur de marché : qui décide ?",
+     "b": [
+      "Les clauses de leaver, de préemption ou de liquidité renvoient souvent à une « valeur de marché » des actions. Comme la société n'est pas cotée, il faut une méthode convenue à l'avance, sinon chaque départ devient un conflit.",
+      {
+       "ul": [
+        "**Formule contractuelle** : par exemple, un multiple d'EBITDA fixé dans le pacte (souvent le multiple d'entrée), appliqué au dernier EBITDA, moins la dette nette, puis réparti selon la cascade entre instruments.",
+        "**Dernière valorisation du fonds** : la valeur retenue dans le reporting trimestriel aux LP.",
+        "**Expert** : à défaut d'accord, un expert indépendant désigné (en droit français, l'article 1843-4 du Code civil prévoit le recours à un expert dans certains cas de cession forcée), dont l'avis s'impose selon les termes prévus."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : valeur d'une action ordinaire par formule",
+        "l": [
+         "Formule du pacte : 9x le dernier EBITDA, moins la dette nette, moins la valeur des actions de préférence du fonds.",
+         "EBITDA 40 M€ → VE = 360 M€. Dette nette 180 M€ → equity totale 180 M€.",
+         "Actions de préférence du fonds (avec coupon capitalisé) : 130 M€. Reste pour les ordinaires : 50 M€.",
+         "Avec 25 millions d'actions ordinaires, la valeur de marché est de 2,00 € par action. C'est sur cette base que serait racheté un good leaver."
+        ]
+       }
+      },
+      {
+       "warn": "Une formule trop mécanique peut donner des résultats absurdes en cas de mauvaise année (EBITDA déprimé) ou au contraire d'acquisition récente non encore intégrée. Les pactes prévoient souvent des ajustements ou un recours à l'expert dans ces cas."
+      }
+     ]
+    },
+    {
+     "h": "Les actions de préférence dans les statuts",
+     "b": [
+      "Le management package s'appuie sur des **catégories d'actions** créées dans les statuts. Les actions de préférence permettent de différencier les droits financiers (dividende prioritaire, coupon capitalisé, priorité à la liquidation, part variable de la plus-value), les droits de vote et les droits d'information.",
+      "Typiquement, le fonds investit l'essentiel de son ticket en actions de préférence à rendement fixe (ou en obligations convertibles), et une petite partie en actions ordinaires aux côtés du management. C'est ce qui crée la « sweet equity » du management : sur un petit capital ordinaire, chaque euro de valeur créée au-delà du rendement des préférences a un effet de levier important (voir la leçon sur le management package).",
+      "Créer ou modifier ces catégories nécessite une décision collective des actionnaires et, souvent, un rapport d'un commissaire aux avantages particuliers. Le pacte et les statuts doivent être parfaitement cohérents avec la cascade de répartition prévue à la sortie : une incohérence peut changer de plusieurs millions ce que touche chacun."
+     ]
+    },
+    {
+     "h": "Les autres clauses importantes",
+     "b": [
+      {
+       "ul": [
+        "**Clause de liquidité** : si aucune sortie n'a eu lieu après une certaine durée, le fonds peut déclencher un process de vente, ou les minoritaires peuvent demander une solution de liquidité.",
+        "**Ratchet** : ajustement de la répartition des gains en fonction de la performance (par exemple, le management reçoit une part supplémentaire de la plus-value si le TRI du fonds dépasse 20 %).",
+        "**Non-concurrence et non-sollicitation** des managers pendant leur présence et quelque temps après leur départ, limitées dans le temps et l'espace et, en droit du travail, compensées financièrement.",
+        "**Anti-dilution et droit préférentiel** : protection contre une augmentation de capital à bas prix.",
+        "**Changement de contrôle d'un actionnaire** : si un actionnaire personne morale change de main, les autres peuvent racheter ses titres."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un ratchet simple",
+        "l": [
+         "Le management détient 10 % des actions ordinaires. Ratchet : si le MOIC du fonds dépasse 2,5x, le management reçoit 15 % des ordinaires au lieu de 10 %.",
+         "Equity ordinaire de sortie : 400 M€. Le MOIC du fonds atteint 2,8x : le ratchet joue.",
+         "Part du management : 15 % × 400 = 60 M€ au lieu de 40 M€.",
+         "Le fonds cède 20 M€ de valeur, mais seulement parce que la performance a dépassé son objectif."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Les questions sur le pacte sont surtout posées en fonds, parfois en M&A : « Qu'est-ce qu'un drag-along ? », « Quelle différence entre good et bad leaver ? », « Pourquoi la SAS ? ». Montre que tu comprends la logique d'équilibre : le fonds veut contrôler les décisions majeures et pouvoir vendre 100 % de la société ; le management veut être associé à la création de valeur, protégé en cas de départ non fautif et pouvoir sortir aux mêmes conditions que le fonds.",
+      {
+       "note": "Retiens la paire tag-along et drag-along : le tag protège le minoritaire (il peut suivre le majoritaire), le drag protège le majoritaire (il peut entraîner le minoritaire)."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Statuts (publics, opposables) et pacte d'actionnaires (confidentiel) organisent la vie entre fonds et management.",
+    "La SAS offre une grande liberté statutaire, les actions de préférence et l'inaliénabilité jusqu'à 10 ans.",
+    "Gouvernance : comité stratégique, liste de décisions importantes soumises au fonds, reporting renforcé.",
+    "Préemption et agrément contrôlent l'entrée de tiers ; l'inaliénabilité bloque les cessions.",
+    "Tag-along : le minoritaire suit le majoritaire ; drag-along : le majoritaire entraîne le minoritaire.",
+    "Leaver : good leaver à la valeur de marché, bad leaver au plus faible du prix de souscription et de la valeur de marché."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle est la différence entre un drag-along et un tag-along ?",
+     "r": "Le drag-along permet au majoritaire, ou à des actionnaires détenant un seuil fixé, d'obliger les minoritaires à vendre leurs titres aux mêmes conditions quand ils acceptent une offre portant sur 100 % du capital : il protège le fonds, car les acheteurs veulent presque toujours tout le capital. Le tag-along permet au minoritaire de vendre aux mêmes conditions si le majoritaire cède ses titres : il protège le management contre un changement de majoritaire."
+    },
+    {
+     "q": "À quoi servent les clauses de good et bad leaver ?",
+     "r": "Elles organisent le rachat des actions d'un manager qui quitte la société avant la sortie. En cas de départ non fautif, le good leaver est racheté à la valeur de marché et garde sa plus-value. En cas de départ fautif ou prématuré, le bad leaver est racheté au plus faible du prix payé et de la valeur de marché. Elles fidélisent le management et évitent qu'un manager parti profite de la création de valeur réalisée par les autres."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quelle clause permet au fonds majoritaire d'obliger le management à vendre ses titres à un acheteur qui veut 100 % du capital ?",
+     "o": [
+      "Tag-along",
+      "Drag-along",
+      "Préemption",
+      "Agrément"
+     ],
+     "a": 1,
+     "e": "Le drag-along (sortie forcée) permet d'entraîner les minoritaires aux mêmes conditions."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle clause protège un manager minoritaire si le fonds vend sa participation à un tiers ?",
+     "o": [
+      "Drag-along",
+      "Inaliénabilité",
+      "Tag-along",
+      "Bad leaver"
+     ],
+     "a": 2,
+     "e": "Le tag-along (sortie conjointe) permet au minoritaire de vendre aux mêmes conditions que le majoritaire."
+    },
+    {
+     "t": "num",
+     "q": "Un manager a souscrit 150 000 actions à 2 € ; la valeur de marché est de 5 € quand il part en good leaver. Quel prix total reçoit-il (en €) ?",
+     "r": 750000,
+     "tol": 1,
+     "u": "€",
+     "e": "150 000 × 5 = 750 000 €."
+    },
+    {
+     "t": "num",
+     "q": "Même manager (150 000 actions souscrites à 2 €, valeur de marché 5 €), mais bad leaver au plus faible du prix de souscription et de la valeur de marché. Quel prix total (en €) ?",
+     "r": 300000,
+     "tol": 1,
+     "u": "€",
+     "e": "min(2 ; 5) = 2 € ; 150 000 × 2 = 300 000 €."
+    },
+    {
+     "t": "num",
+     "q": "Bad leaver avec une valeur de marché tombée à 1,40 € (souscription à 2 €), 150 000 actions. Quel prix total (en €) ?",
+     "r": 210000,
+     "tol": 1,
+     "u": "€",
+     "e": "min(2 ; 1,40) = 1,40 € ; 150 000 × 1,40 = 210 000 €."
+    },
+    {
+     "t": "num",
+     "q": "Tag-along proportionnel : un acheteur ne veut que 50 % du capital. Le fonds détient 70 %, le management 30 %. Quel pourcentage du capital total le management vend-il ?",
+     "r": 15,
+     "tol": 0.01,
+     "u": "%",
+     "e": "Chacun vend la même proportion de ses titres : 50 % / 100 % = 50 % de ses actions. Le management vend 50 % × 30 % = 15 % du capital."
+    },
+    {
+     "t": "num",
+     "q": "Ratchet : le management passe de 8 % à 12 % des ordinaires si le MOIC du fonds dépasse 2,5x. Equity ordinaire de sortie 300 M€, MOIC 2,7x. Combien le management reçoit-il (en M€) ?",
+     "r": 36,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Ratchet déclenché : 12 % × 300 = 36 M€ (au lieu de 24 M€)."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi la SAS est-elle la forme privilégiée des holdings de LBO ?",
+     "o": [
+      "Elle est obligatoirement cotée",
+      "Elle offre une grande liberté statutaire, les actions de préférence et des clauses comme l'inaliénabilité",
+      "Elle interdit les pactes d'actionnaires",
+      "Elle exonère d'impôt sur les sociétés"
+     ],
+     "a": 1,
+     "e": "La SAS permet d'organiser librement la gouvernance et les droits des actionnaires, et ses cessions d'actions sont peu taxées."
+    },
+    {
+     "t": "num",
+     "q": "Drag-along au seuil de 75 % des actions. Le fonds détient 68 % et un co-investisseur 10 %, alliés pour vendre. Quel pourcentage cumulé détiennent-ils (le seuil est-il atteint) ?",
+     "r": 78,
+     "tol": 0.01,
+     "u": "%",
+     "e": "68 + 10 = 78 % ≥ 75 % : ils peuvent déclencher le drag-along."
+    },
+    {
+     "t": "qcm",
+     "q": "Où se trouvent en général les clauses qui doivent être opposables à la société et aux tiers, comme l'agrément ?",
+     "o": [
+      "Uniquement dans le pacte",
+      "Dans les statuts",
+      "Dans le SPA",
+      "Dans le contrat de crédit"
+     ],
+     "a": 1,
+     "e": "Les statuts sont publics et opposables ; le pacte est un contrat confidentiel entre signataires."
+    },
+    {
+     "t": "num",
+     "q": "Formule du pacte : 8x l'EBITDA de 30 M€, dette nette 120 M€, actions de préférence 80 M€, 20 millions d'actions ordinaires. Quelle valeur par action ordinaire (en €) ?",
+     "r": 2,
+     "tol": 0.01,
+     "u": "€",
+     "e": "VE = 240 M€ ; equity = 120 M€ ; ordinaires = 120 − 80 = 40 M€ ; 40 / 20 = 2,00 €."
     }
    ]
   }

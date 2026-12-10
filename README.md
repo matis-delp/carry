@@ -143,7 +143,7 @@ Module corp (#4338ca) — Corporate finance
 Module fr (#1e3a8a) — Spécificités France
 - [x] fr-1 Fiscalité d'un LBO : intégration fiscale, régime mère-fille, limitation de la déductibilité des intérêts
 - [ ] fr-2 Fiscalité du dirigeant cédant et du management (apport-cession, PFU, plus-values)
-- [ ] fr-3 Pacte d'actionnaires et droit des sociétés (SAS, gouvernance, préemption, drag/tag along, leaver)
+- [x] fr-3 Pacte d'actionnaires et droit des sociétés (SAS, gouvernance, préemption, drag/tag along, leaver)
 
 Module secteurs (#a16207) — Analyse sectorielle
 - [ ] secteurs-1 Analyser un secteur et une entreprise (cinq forces, unit economics, moat)
