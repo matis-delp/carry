@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10g",
+ "version": "2026-12-10h",
  "modules": [
   {
    "id": "compta",
@@ -42,6 +42,12 @@
    "n": "Taux & marchés",
    "d": "BCE et courbe des taux, obligations, couverture du risque de taux",
    "col": "#0e7490"
+  },
+  {
+   "id": "fr",
+   "n": "Spécificités France",
+   "d": "Fiscalité des LBO, fiscalité du dirigeant, pacte d'actionnaires et droit des sociétés",
+   "col": "#1e3a8a"
   }
  ],
  "lessons": [
@@ -13551,6 +13557,303 @@
      "tol": 0.02,
      "u": "M€",
      "e": "5,5 × 1,2 % = 6,6 % ; 6,6 % × 50 = 3,30 M€."
+    }
+   ]
+  },
+  {
+   "id": "fr-1",
+   "module": "fr",
+   "n": 1,
+   "titre": "La fiscalité d'un LBO en France",
+   "sous": "Holding de reprise, intégration fiscale, régime mère-fille et plafonnement des intérêts : comment l'impôt finance une partie de la dette.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Comprendre pourquoi un LBO passe par une holding de reprise",
+    "Calculer l'économie d'impôt apportée par l'intégration fiscale",
+    "Connaître le régime mère-fille et son rôle dans la remontée des dividendes",
+    "Appliquer la limitation de déductibilité des charges financières"
+   ],
+   "sections": [
+    {
+     "h": "Le problème fiscal du LBO",
+     "b": [
+      "Dans un LBO, la dette d'acquisition est portée par une **holding de reprise** (NewCo, ou BidCo) qui rachète les titres de la cible. La holding n'a pas d'activité : son seul revenu, ce sont les dividendes de la cible, qui lui servent à payer les intérêts et à rembourser la dette.",
+      "Sans régime particulier, deux problèmes se poseraient. D'abord, les dividendes remontés de la cible vers la holding seraient taxés une seconde fois. Ensuite, les intérêts de la dette d'acquisition, logés dans la holding, créeraient un déficit inutilisable, alors que la cible paie l'impôt sur ses bénéfices. Le droit fiscal français offre des solutions à ces deux problèmes, avec des limites.",
+      "Les montages fiscaux d'un LBO ne sont pas des optimisations agressives : ils appliquent des régimes de droit commun, ouverts à tous les groupes, qui évitent que la même richesse soit taxée deux fois et permettent de déduire les intérêts comme n'importe quelle entreprise endettée. Le législateur a toutefois ajouté des garde-fous pour éviter les abus, comme le plafonnement des intérêts.",
+      {
+       "note": "La fiscalité est rarement le cœur d'un entretien de stage, mais savoir expliquer en deux phrases l'intégration fiscale et le régime mère-fille est très apprécié en France, où la structure de chaque LBO est construite autour d'eux."
+      }
+     ]
+    },
+    {
+     "h": "Le régime mère-fille : éviter la double imposition",
+     "b": [
+      "Le **régime mère-fille** permet à une société mère de recevoir les dividendes de ses filiales presque sans impôt.",
+      "Il s'applique sur option, dès lors que les conditions sont remplies, et concerne aussi bien les holdings de reprise que les groupes industriels qui détiennent des filiales.",
+      {
+       "ul": [
+        "Conditions principales : détenir au moins **5 % du capital** de la filiale, et conserver les titres au moins **deux ans**.",
+        "Effet : les dividendes sont exonérés d'impôt sur les sociétés, sauf une **quote-part de frais et charges de 5 %** réintégrée au résultat imposable.",
+        "Cette quote-part est ramenée à **1 %** pour les dividendes reçus de sociétés du même groupe fiscalement intégré (ou d'équivalents européens qui rempliraient les conditions)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la remontée d'un dividende",
+        "l": [
+         "La cible verse 20 M€ de dividendes à la holding, qui la détient à 100 %.",
+         "Sans régime mère-fille : 20 M€ imposables à 25 %, soit 5 M€ d'impôt.",
+         "Avec le régime mère-fille (hors intégration) : seule la quote-part de 5 % est imposée : 20 × 5 % × 25 % = 0,25 M€.",
+         "En intégration fiscale, la quote-part tombe à 1 % : 20 × 1 % × 25 % = 0,05 M€."
+        ]
+       }
+      },
+      {
+       "warn": "Le régime mère-fille règle la double imposition des dividendes, mais pas le problème des intérêts : la holding reste déficitaire si ses intérêts dépassent ses autres revenus imposables. C'est le rôle de l'intégration fiscale."
+      }
+     ]
+    },
+    {
+     "h": "L'intégration fiscale : compenser intérêts et bénéfices",
+     "b": [
+      "L'**intégration fiscale** permet à une société mère et à ses filiales détenues à **95 % au moins** de former un **groupe fiscal** : une seule société (la tête de groupe) paie l'impôt sur la somme des résultats des sociétés du groupe. Les déficits des unes compensent les bénéfices des autres.",
+      "Dans un LBO, la holding de reprise et la cible forment ce groupe. Les intérêts de la dette d'acquisition, déficitaires dans la holding, viennent réduire le bénéfice imposable de la cible.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'économie d'impôt de l'intégration",
+        "l": [
+         "Cible : résultat imposable de 40 M€. Holding : charges d'intérêts de 12 M€, pas d'autre revenu imposable. IS à 25 %.",
+         "Sans intégration : la cible paie 40 × 25 % = 10 M€ ; la holding a un déficit de 12 M€ qu'elle ne peut pas utiliser avant longtemps.",
+         "Avec intégration : résultat du groupe = 40 − 12 = 28 M€ ; impôt = 7 M€.",
+         "Économie d'impôt : 3 M€ par an (12 × 25 %), qui servent à rembourser la dette."
+        ]
+       }
+      },
+      "Conditions principales : détention directe ou indirecte d'au moins 95 % du capital, exercices de même durée et coïncidant, option exercée pour au moins cinq ans. Le management qui investit aux côtés du fonds doit donc le faire dans la holding de tête, pas directement dans la cible, pour ne pas faire tomber la détention sous 95 %.",
+      {
+       "def": [
+        "Amendement Charasse",
+        "Dispositif anti-abus qui limite la déductibilité des intérêts dans un groupe intégré lorsque la holding rachète une société à ses propres actionnaires de contrôle (par exemple un dirigeant qui se vend la société à lui-même via une holding) : une partie des charges financières est réintégrée pendant plusieurs années."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "La limitation générale des charges financières",
+     "b": [
+      "Depuis 2019, en application de la directive européenne ATAD, la France plafonne la déduction des **charges financières nettes** (intérêts payés moins intérêts reçus) : elles ne sont déductibles qu'à hauteur du **plus élevé** de deux montants.",
+      {
+       "formule": "Charges financières nettes déductibles ≤ max(3 M€ ; 30 % de l'EBITDA fiscal)"
+      },
+      "Dans un groupe intégré, la règle s'applique au niveau du groupe. Les intérêts non déductibles une année sont **reportables sans limite de temps** ; la capacité de déduction inutilisée peut être reportée pendant cinq ans. Des règles complémentaires visent les entreprises sous-capitalisées financées par des prêts d'entités liées.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le plafond appliqué au LBO",
+        "l": [
+         "Groupe intégré : EBITDA fiscal de 30 M€, charges financières nettes de 12 M€, résultat avant intérêts de 40 M€ (comme plus haut).",
+         "Plafond de déduction : max(3 M€ ; 30 % × 30 = 9 M€) = 9 M€.",
+         "Intérêts non déductibles : 12 − 9 = 3 M€, reportés sur les exercices suivants.",
+         "Résultat imposable du groupe : 40 − 9 = 31 M€ ; impôt = 7,75 M€, au lieu de 7 M€ sans plafond.",
+         "L'économie d'impôt annuelle de la dette tombe de 3,0 à 2,25 M€."
+        ]
+       }
+      },
+      {
+       "warn": "Plus le levier est élevé et les taux sont hauts, plus le plafond de 30 % mord. Dans un modèle LBO français, il faut modéliser la part non déductible : l'avantage fiscal de la dette n'est plus illimité."
+      }
+     ]
+    },
+    {
+     "h": "Les autres impôts de l'opération",
+     "b": [
+      {
+       "ul": [
+        "**Droits d'enregistrement** sur la cession : la vente d'actions d'une SA ou d'une SAS supporte un droit de 0,1 % du prix ; les parts sociales (SARL) sont taxées plus lourdement (3 % après un abattement). C'est l'une des raisons de la popularité de la SAS.",
+        "**TVA sur les frais** : la holding de reprise peut récupérer la TVA sur les honoraires de l'opération si elle est une holding dite animatrice, qui fournit des services à ses filiales ; sinon, la TVA est un coût.",
+        "**Imposition des vendeurs** : les plus-values des personnes physiques relèvent en principe du prélèvement forfaitaire unique (PFU) ou, sur option, du barème ; les sociétés cédantes peuvent bénéficier d'un régime quasi exonéré pour les titres de participation détenus depuis plus de deux ans (quote-part de 12 % imposée).",
+        "**Management package** : selon sa structure, le gain des managers peut être imposé comme une plus-value ou requalifié en salaire (voir la leçon sur la fiscalité du dirigeant)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : les droits d'enregistrement",
+        "l": [
+         "Cession de 100 % des actions d'une SAS pour 250 M€.",
+         "Droits : 0,1 % × 250 = 0,25 M€, en général à la charge de l'acheteur.",
+         "Si la cible était une SARL, les droits seraient d'environ 3 % de la valeur, soit environ 7,5 M€ : un écart majeur, qui explique les transformations en SAS avant les cessions."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Déficits reportables et modélisation",
+     "b": [
+      "Une cible peut arriver avec des **déficits fiscaux reportables**, ou le groupe peut en créer les premières années si les intérêts sont élevés. En France, ces déficits se reportent sans limite de durée, mais leur imputation est plafonnée chaque année : on peut imputer **1 M€, plus 50 % du bénéfice au-delà de 1 M€**. Le report en arrière (carry-back) est limité à un an et à 1 M€.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : imputer un déficit reportable",
+        "l": [
+         "Déficits reportables : 10 M€. Bénéfice imposable de l'année : 6 M€.",
+         "Imputation maximale : 1 + 50 % × (6 − 1) = 1 + 2,5 = 3,5 M€.",
+         "Bénéfice imposable après imputation : 6 − 3,5 = 2,5 M€ ; impôt à 25 % = 0,625 M€.",
+         "Déficit restant : 10 − 3,5 = 6,5 M€, reporté sur les années suivantes."
+        ]
+       }
+      },
+      "Attention : un changement d'activité réel peut faire perdre les déficits, et l'entrée d'une société dans un groupe intégré obéit à des règles particulières (les déficits antérieurs d'une filiale ne s'imputent en principe que sur ses propres bénéfices). Ces points sont vérifiés en due diligence fiscale, car des déficits utilisables ont une valeur : ils réduisent l'impôt futur.",
+      "Dans un **modèle LBO**, la fiscalité se modélise en quelques lignes : résultat avant impôt du groupe, intérêts déductibles (plafonnés), report des intérêts non déduits, imputation éventuelle des déficits, puis impôt au taux en vigueur. Un modèle qui déduit tous les intérêts sans plafond surestime le cash disponible et donc le rendement.",
+      {
+       "note": "Une bonne pratique : présenter dans le mémo d'investissement le montant d'impôt payé chaque année et l'économie d'impôt liée à la dette. Les comités apprécient de voir que l'avantage fiscal a été calculé avec les vraies règles, pas supposé."
+      }
+     ]
+    },
+    {
+     "h": "La structure type d'un LBO français",
+     "b": [
+      "En combinant ces règles, on obtient la structure classique :",
+      {
+       "ol": [
+        "Le fonds et le management créent une **holding de tête** (souvent une SAS), où le management investit, parfois via une société dédiée.",
+        "La holding emprunte la dette d'acquisition et achète **au moins 95 %** de la cible.",
+        "Le groupe opte pour l'**intégration fiscale** : les intérêts de la holding réduisent le bénéfice imposable de la cible, dans la limite du plafond de 30 % de l'EBITDA fiscal.",
+        "La cible remonte des **dividendes** à la holding sous le **régime mère-fille** (quote-part de 1 % en intégration), qui servent au service de la dette.",
+        "À la sortie, le fonds cède les titres de la holding de tête."
+       ]
+      },
+      {
+       "note": "Dans les grands LBO, la structure comporte souvent plusieurs étages de holdings (TopCo, MidCo, BidCo), pour loger différents niveaux de dette (senior, mezzanine, PIK) et organiser la subordination structurelle. Le principe fiscal reste le même."
+      },
+      {
+       "warn": "La fiscalité change régulièrement (taux, plafonds, règles anti-abus). Dans un vrai dossier, les avocats fiscalistes valident la structure ; en entretien, on attend les mécanismes, pas les derniers détails techniques."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Question type : « Pourquoi utilise-t-on une holding dans un LBO, et quels régimes fiscaux sont utilisés en France ? ». Réponse : la holding porte la dette et le capital du fonds et du management ; elle détient au moins 95 % de la cible pour opter pour l'intégration fiscale, qui permet d'imputer les intérêts de la dette sur les bénéfices de la cible, dans la limite de 30 % de l'EBITDA fiscal (ou 3 M€) ; les dividendes remontent à la holding presque sans impôt grâce au régime mère-fille. L'économie d'impôt contribue au remboursement de la dette.",
+      {
+       "note": "Un chiffre à retenir pour les calculs rapides : avec un IS à 25 %, chaque euro d'intérêt déductible économise 25 centimes d'impôt. Le coût après impôt d'une dette à 8 % est donc de 6 %, tant que les intérêts restent déductibles."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "La holding de reprise porte la dette ; ses seuls revenus sont les dividendes de la cible.",
+    "Régime mère-fille : détention d'au moins 5 % pendant 2 ans ; dividendes exonérés sauf une quote-part de 5 % (1 % en intégration).",
+    "Intégration fiscale : détention d'au moins 95 % ; les intérêts de la holding réduisent le bénéfice imposable de la cible.",
+    "Limitation : charges financières nettes déductibles jusqu'à max(3 M€ ; 30 % de l'EBITDA fiscal) ; l'excédent est reportable.",
+    "Cession d'actions de SAS : droits de 0,1 % ; parts de SARL beaucoup plus taxées.",
+    "Le management investit dans la holding de tête pour préserver le seuil de 95 %."
+   ],
+   "entretien": [
+    {
+     "q": "Pourquoi la holding de reprise doit-elle détenir 95 % de la cible ?",
+     "r": "Pour pouvoir opter pour l'intégration fiscale, qui exige une détention d'au moins 95 %. Le groupe paie alors l'impôt sur la somme des résultats : les intérêts de la dette d'acquisition, logés dans la holding, réduisent le bénéfice imposable de la cible. Sans cela, la holding accumulerait des déficits inutilisables pendant que la cible paierait l'impôt plein. C'est aussi pourquoi le management investit dans la holding plutôt que directement dans la cible."
+    },
+    {
+     "q": "Les intérêts d'un LBO sont-ils entièrement déductibles en France ?",
+     "r": "Pas nécessairement. Depuis 2019, les charges financières nettes ne sont déductibles qu'à hauteur du plus élevé de 3 millions d'euros et de 30 % de l'EBITDA fiscal, calculé au niveau du groupe intégré. Dans un LBO très endetté, une partie des intérêts n'est donc pas déductible l'année même, même si elle est reportable. Il existe aussi des règles anti-abus spécifiques, comme l'amendement Charasse en cas de rachat à soi-même."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Une cible verse 30 M€ de dividendes à sa holding (100 %), hors intégration fiscale, sous le régime mère-fille. IS 25 %. Quel impôt la holding paie-t-elle sur ces dividendes (en M€, deux décimales) ?",
+     "r": 0.38,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Quote-part de 5 % : 30 × 5 % = 1,5 M€ imposables ; × 25 % = 0,375 ≈ 0,38 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même dividende de 30 M€, mais en intégration fiscale (quote-part de 1 %). Quel impôt (en M€, deux décimales) ?",
+     "r": 0.08,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "30 × 1 % × 25 % = 0,075 ≈ 0,08 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel seuil de détention permet l'intégration fiscale ?",
+     "o": [
+      "5 %",
+      "50 %",
+      "75 %",
+      "95 %"
+     ],
+     "a": 3,
+     "e": "L'intégration fiscale exige au moins 95 % du capital, directement ou indirectement."
+    },
+    {
+     "t": "num",
+     "q": "Cible : bénéfice imposable 25 M€. Holding : intérêts 8 M€. IS 25 %, intérêts entièrement déductibles. Quelle économie d'impôt l'intégration apporte-t-elle (en M€) ?",
+     "r": 2,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "8 × 25 % = 2 M€ : le groupe est imposé sur 17 M€ au lieu de 25 M€."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA fiscal du groupe 40 M€, charges financières nettes 15 M€. Quel montant d'intérêts est déductible cette année (en M€) ?",
+     "r": 12,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Plafond = max(3 ; 30 % × 40 = 12) = 12 M€. Les 3 M€ restants sont reportables."
+    },
+    {
+     "t": "num",
+     "q": "Petit LBO : EBITDA fiscal 6 M€, charges financières nettes 2,5 M€. Quel montant est déductible (en M€) ?",
+     "r": 2.5,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Plafond = max(3 ; 30 % × 6 = 1,8) = 3 M€ ; les 2,5 M€ sont entièrement déductibles grâce au seuil de 3 M€."
+    },
+    {
+     "t": "num",
+     "q": "Cession de 100 % des actions d'une SAS pour 180 M€. Quels droits d'enregistrement (en M€) ?",
+     "r": 0.18,
+     "tol": 0.005,
+     "u": "M€",
+     "e": "0,1 % × 180 = 0,18 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi le management investit-il en général dans la holding de tête plutôt que dans la cible ?",
+     "o": [
+      "Pour payer moins de droits d'enregistrement",
+      "Pour ne pas faire passer la détention de la holding sous 95 % et préserver l'intégration fiscale",
+      "Parce que la loi l'interdit dans la cible",
+      "Pour bénéficier du régime mère-fille"
+     ],
+     "a": 1,
+     "e": "Une participation directe des managers dans la cible pourrait faire tomber la détention de la holding sous 95 %, ce qui ferait perdre l'intégration fiscale."
+    },
+    {
+     "t": "num",
+     "q": "Dette d'acquisition de 150 M€ à 8 %, intérêts entièrement déductibles, IS 25 %. Quel est le coût annuel après impôt (en M€) ?",
+     "r": 9,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Intérêts : 12 M€ ; économie d'impôt : 3 M€ ; coût après impôt : 9 M€ (6 %)."
+    },
+    {
+     "t": "num",
+     "q": "Déficits reportables 8 M€, bénéfice imposable de l'année 5 M€. Quel montant de déficit peut-on imputer cette année (en M€) ?",
+     "r": 3,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "1 + 50 % × (5 − 1) = 1 + 2 = 3 M€. Il reste 5 M€ de déficits à reporter."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : résultat de la cible avant intérêts 50 M€, EBITDA fiscal du groupe 40 M€, intérêts de la holding 16 M€, IS 25 %. Quel impôt le groupe intégré paie-t-il (en M€) ?",
+     "r": 9.5,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Déductible : max(3 ; 12) = 12 M€. Résultat imposable : 50 − 12 = 38 M€. Impôt : 38 × 25 % = 9,5 M€ (contre 8,5 M€ si tout était déductible)."
     }
    ]
   }
