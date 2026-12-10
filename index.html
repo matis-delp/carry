@@ -227,10 +227,20 @@ input.field{font-size:18px}
 .mkq .exp{font:400 16px/1.45 Newsreader,serif}
 .mkcomp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mkcomp div{background:var(--ink2);border-radius:14px;padding:12px;text-align:center}.mkcomp b{display:block;font-size:26px;color:var(--acc)}.mkcomp span{font-size:12px;color:var(--mute)}
 .mkmiss{border-top:1px solid var(--ink3);padding:10px 0;display:flex;flex-direction:column;gap:3px}.mkmiss small{color:var(--acc);font-weight:700;font-size:12px}.mkmiss b{font-size:15px;line-height:1.35}.mkmiss span{font-size:14px;color:var(--mute);line-height:1.4}
+.tbtn{width:36px;height:36px;border-radius:50%;border:0;background:rgba(11,13,18,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;color:#fff;padding:0}
+.tbtn svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.star{border:0;background:none;color:inherit;font-size:22px;line-height:1;padding:4px 6px;margin-left:auto;min-width:40px;min-height:36px}
+.star.on{color:#fde047}.qs .star.on,.mkq .star.on{color:#ca8a04}
+.srch{position:sticky;top:0;z-index:2;background:var(--ink);padding:calc(var(--top) + 64px) clamp(16px,5vw,32px) 10px;max-width:720px;margin:0 auto}
+.sres{padding:0 clamp(16px,5vw,32px) 40px;max-width:720px;margin:0 auto}
+.sres .exitem{grid-template-columns:minmax(0,1fr);margin-bottom:8px}
+.sres .exitem span{display:block;margin-top:3px;line-height:1.4}
+.sres mark{background:rgba(255,90,78,.35);color:#fff;border-radius:3px;padding:0 1px}
+.sres small{font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase}
 </style>
 </head>
 <body>
-<div class="topbar"><div class="logo">Carry<i>.</i></div><div class="flame" id="flame"></div></div>
+<div class="topbar"><div class="logo">Carry<i>.</i></div><div style="display:flex;gap:8px;align-items:center"><button class="tbtn" data-act="search" aria-label="Rechercher"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button><div class="flame" id="flame"></div></div></div>
 
 <section class="view feed on" id="v-today"></section>
 
@@ -553,10 +563,10 @@ function renderBadge(){const n=due().length;$("rbadge").innerHTML=n?`<span class
 /* ===== slides ===== */
 const lvlOk=l=>st.lvl==="all"||(st.lvl==="12"&&l<3)||(st.lvl==="23"&&l>1);
 function sFiche(i,last){const c=CARDS[i],k=COL[c[0]];return`<div class="slide fiche" style="background:${k.col}" data-seen="${cid(i)}"><div class="in">
-<div class="lab"><span class="pill">${esc(k.n)}</span><span>${LV[c[1]]}</span></div>
+<div class="lab"><span class="pill">${esc(k.n)}</span><span>${LV[c[1]]}</span>${starBtn(cid(i))}</div>
 <h2>${esc(c[2])}</h2><p class="story">${esc(c[3])}</p><div class="key"><b>À retenir</b>${esc(c[4])}</div></div>${last?"":'<div class="hint">Glisse pour la question</div>'}</div>`}
 function sDeal(i){const d=DEALS[i];return`<div class="slide deal" data-seen="${did(i)}"><div class="yr">${d[0]}</div><div class="in">
-<div class="lab"><span class="pill">Histoire · ${esc(d[8])}</span><span>${d[0]}</span></div>
+<div class="lab"><span class="pill">Histoire · ${esc(d[8])}</span><span>${d[0]}</span>${starBtn(did(i))}</div>
 <h2>${esc(d[1])}</h2><p class="story">${esc(d[2])}</p><div class="key"><b>La leçon</b>${esc(d[3])}</div></div><div class="hint">Glisse pour la question</div></div>`}
 function sQ(id,label){const q=Q[id],seed=hash(id+dkey()),r=rng(seed);const ord=q.o.map((_,i)=>i).sort(()=>r()-.5);
 return`<div class="slide qs"><div class="in"><div class="lab"><span class="pill">${label||"Question"}</span><span>${esc(q.ctx)}</span></div>
@@ -568,7 +578,7 @@ const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
 function sNum(id,label){const q=Q[id];return`<div class="slide qs"><div class="in"><div class="lab"><span class="pill">${label||"Calcul"}</span><span>${esc(q.ctx)}</span></div>
 <h2 style="font-size:clamp(20px,5.4vw,26px);line-height:1.3">${fmt(q.q)}</h2><form class="nf" data-q="${id}" autocomplete="off"><input class="field" inputmode="decimal" placeholder="Ta réponse${q.u?" ("+esc(q.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form><div class="exp"></div></div></div>`}
 function sOral(i,label){const o=ORAL[i],id=oid(i);const body=o[3].split("\n").map(l=>`<p>${esc(l)}</p>`).join("");
-return`<div class="slide oral" data-seen="${id}"><div class="in"><div class="lab"><span class="pill">${label||"Oral"} · ${esc(o[0])}</span><span>${LV[o[1]]}</span></div>
+return`<div class="slide oral" data-seen="${id}"><div class="in"><div class="lab"><span class="pill">${label||"Oral"} · ${esc(o[0])}</span><span>${LV[o[1]]}</span>${starBtn(id)}</div>
 <h2>${esc(o[2])}</h2><p class="say">Réponds à voix haute, puis compare.</p>
 <div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Voir la réponse modèle</button></div>
 <div class="ans">${body}<p class="trap">Piège : ${esc(o[4])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
@@ -849,6 +859,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  const mm=ob(o.mm);st.mm={best:Math.max(st.mm.best||0,mm.best||0),n:Math.max(st.mm.n||0,mm.n||0)};
  const mine=new Set(st.my.map(d=>JSON.stringify(d)));(Array.isArray(o.my)?o.my:[]).forEach(d=>{if(d&&!mine.has(JSON.stringify(d))){st.my.push(d);add++}});
  for(const[k,v]of Object.entries(ob(o.les))){const c=st.les[k];if(!c){st.les[k]=v;add++}else st.les[k]={done:!!(c.done||v.done),best:Math.max(c.best||0,v.best||0),at:Math.max(c.at||0,v.at||0)}}
+ if(o.fav){st.fav=st.fav||{};for(const[k,v]of Object.entries(ob(o.fav))){const c=st.fav[k];if(!c||(v&&v.t>c.t)){st.fav[k]=v;if(!c)add++}}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}
 async function sbAuth(path,body){const r=await fetch(SB.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("Erreur "+r.status));return j}
@@ -912,6 +923,42 @@ ${(()=>{const w=weakest();return w?`<div class="card" style="border-left:4px sol
 <div class="stats"><div class="stat"><b>${tot}</b><span>dans la pile</span></div><div class="stat"><b>${mast}</b><span>maîtrisées</span></div><div class="stat"><b>${tot-mast}</b><span>en cours</span></div></div>`}
 function startReview(){const d=due().sort((a,b)=>st.q[a].b-st.q[b].b).slice(0,30);let h=d.map(id=>Q[id].oral!=null?sOral(Q[id].oral,"Révision"):Q[id].num?sNum(id,"Révision"):sQ(id,"Révision")).join("");h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Révisé.</div><p class="story">Les prochaines reviendront au bon moment.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;openPanel("Révision",h)}
 
+/* ===== favoris ===== */
+const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
+const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
+function toggleFav(id){st.fav=st.fav||{};const on=!isFav(id);st.fav[id]={on,t:Date.now()};save();
+ document.querySelectorAll(`.star[data-id="${id}"]`).forEach(b=>{b.classList.toggle("on",on);b.textContent=on?"★":"☆";b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Retirer des favoris":"Ajouter aux favoris")});
+ if(navigator.vibrate)try{navigator.vibrate(10)}catch(_){}}
+const favIds=()=>Object.entries(st.fav||{}).filter(([id,v])=>v&&v.on&&Q[id]).sort((a,b)=>b[1].t-a[1].t).map(a=>a[0]);
+function favSlides(id){const C=CARDS.findIndex((c,i)=>cid(i)===id);if(C>=0)return sFiche(C)+sQ(id);const D=DEALS.findIndex((d,i)=>did(i)===id);if(D>=0)return sDeal(D)+sQ(id);if(Q[id]&&Q[id].oral!=null)return sOral(Q[id].oral);return Q[id]?slideOf(id):""}
+function openFavs(){const f=favIds();openPanel("Favoris",f.map(favSlides).join("")+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">${f.length} favori${f.length>1?"s":""}. Touche l'étoile pour en retirer un.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`)}
+/* ===== recherche plein texte ===== */
+const fold=t=>{let o="";for(const ch of String(t))o+=(ch.normalize("NFD")[0]||ch).toLowerCase();return o};
+let SIDX=null;
+function buildIdx(){const I=[],strip=t=>String(t).replace(/\*\*/g,"");
+ CARDS.forEach((c,i)=>I.push({k:"Fiche",col:COL[c[0]]?COL[c[0]].col:"#555",t:c[2],x:strip([c[3],c[4],c[5],c[8]].join(" · ")),a:"f",id:cid(i)}));
+ DEALS.forEach((d,i)=>I.push({k:"Deal · "+d[0],col:"#ff5a4e",t:d[1],x:strip([d[2],d[3],d[8]].join(" · ")),a:"f",id:did(i)}));
+ ORAL.forEach((o,i)=>I.push({k:"Oral · "+o[0],col:"#a78bfa",t:o[2],x:strip(o[3].replace(/\n/g," ")+" · Piège : "+o[4]),a:"f",id:oid(i)}));
+ const bt=b=>typeof b==="string"?b:JSON.stringify(Object.values(b)[0]).replace(/["\[\]{}]/g," ").replace(/\\n/g," ");
+ LES.lessons.forEach(l=>{const m=modOf(l.module);I.push({k:"Leçon · "+m.n,col:m.col,t:l.titre,x:strip(l.sous+" · "+l.objectifs.join(" · ")),a:"l",id:l.id,sec:-1});
+  l.sections.forEach((sc,j)=>I.push({k:"Leçon "+l.titre,col:m.col,t:sc.h,x:strip(sc.b.map(bt).join(" ")).replace(/\s+/g," "),a:"l",id:l.id,sec:j}))});
+ if(typeof GLOSS!=="undefined")GLOSS.forEach((g,i)=>I.push({k:"Glossaire",col:"#0ea5e9",t:g[0]+" — "+g[1],x:g[2],a:"g",id:String(i)}));
+ I.forEach(e=>{e.ft=fold(e.t);e.fx=fold(e.x)});return I}
+function hl(text,fq){const ft=fold(text),i=ft.indexOf(fq);if(i<0)return esc(text);return esc(text.slice(0,i))+"<mark>"+esc(text.slice(i,i+fq.length))+"</mark>"+esc(text.slice(i+fq.length))}
+function snippet(text,fq){const ft=fold(text),i=ft.indexOf(fq);if(i<0)return esc(text.slice(0,140))+(text.length>140?"…":"");const a=Math.max(0,i-60),b=Math.min(text.length,i+fq.length+90);return(a?"…":"")+hl(text.slice(a,b),fq)+(b<text.length?"…":"")}
+function searchRun(q){const box=$("sres");if(!box)return;const fq=fold(q.trim());
+ if(fq.length<2){const f=favIds();box.innerHTML=`<p class="sub">Cherche un terme dans les fiches, les deals, les questions d'oral${typeof GLOSS!=="undefined"?", le glossaire":""} et les leçons. Exemples : <i>locked box</i>, <i>covenant</i>, <i>WACC</i>, <i>catch-up</i>.</p>`+
+  (f.length?`<div class="sec">Tes favoris · ${f.length}</div><button class="btn" data-act="favs" style="margin-bottom:12px">Revoir mes favoris</button>`+f.slice(0,30).map(id=>{const e=SIDX.find(x=>x.id===id);return e?`<button class="exitem" data-act="sopen" data-a="f" data-id="${esc(id)}" style="border-left:4px solid ${e.col}"><div><small style="color:${e.col}">${esc(e.k)}</small><b>★ ${esc(e.t)}</b></div></button>`:""}).join(""):`<div class="sec">Favoris</div><p class="sub">Touche l'étoile ☆ sur une fiche, un deal ou une question d'oral pour la retrouver ici.</p>`);return}
+ const words=fq.split(/\s+/).filter(Boolean);const R=[];
+ for(const e of SIDX){let sc=0,ok=true;for(const w of words){const inT=e.ft.includes(w),inX=e.fx.includes(w);if(!inT&&!inX){ok=false;break}sc+=inT?(e.ft.startsWith(w)?12:8):1}if(ok){if(e.ft.includes(fq))sc+=10;if(e.a==="g")sc+=3;R.push([sc,e])}}
+ R.sort((a,b)=>b[0]-a[0]);const w0=words.sort((a,b)=>b.length-a.length)[0];
+ box.innerHTML=R.length?`<p class="sub">${R.length} résultat${R.length>1?"s":""}</p>`+R.slice(0,60).map(([,e])=>`<button class="exitem" data-act="sopen" data-a="${e.a}" data-id="${esc(e.id)}" data-sec="${e.sec==null?"":e.sec}" style="border-left:4px solid ${e.col}"><div><small style="color:${e.col}">${esc(e.k)}</small><b>${hl(e.t,e.ft.includes(fq)?fq:w0)}</b><span>${snippet(e.x,e.fx.includes(fq)?fq:w0)}</span></div></button>`).join(""):`<p class="sub">Aucun résultat pour « ${esc(q)} ». Essaie un autre mot, ou en anglais.</p>`}
+function openSearch(){SIDX=buildIdx();const p=$("panel");openPanel("Rechercher",`<div class="srch"><input class="field" id="sq" type="search" enterkeyhint="search" autocomplete="off" placeholder="Rechercher un terme, un deal…" aria-label="Rechercher" value="${esc(st.lastq||"")}"></div><div class="sres" id="sres"></div>`,false);
+ const inp=$("sq");let tm;inp.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{searchRun(inp.value)},120)};inp.onkeydown=e=>{if(e.key==="Enter")inp.blur()};searchRun(inp.value);setTimeout(()=>{try{inp.focus()}catch(_){}},350)}
+function searchOpen(a,id,sec){const q=($("sq")||{}).value||"";
+ if(a==="l"){openLesson(id);if(sec!==""&&sec!=null&&+sec>=0)setTimeout(()=>{const t=$("ls"+sec);if(t)t.scrollIntoView()},380);return}
+ if(a==="g"){openGloss(+id);return}
+ openPanel("Recherche",favSlides(id)+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="search">Retour à la recherche</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
 /* ===== points faibles par notion ===== */
 const slideOf=(id,label)=>Q[id].oral!=null?sOral(Q[id].oral,label):Q[id].num?sNum(id,label):sQ(id,label);
 const notionKey=q=>q.oral!=null?"oral:"+q.ctx:(q.col||"autre");
@@ -989,6 +1036,10 @@ else if(a==="lans"){if(!LS)return;const i=+b.dataset.x,x=LS.l.exos[i];if(LS.res[
 else if(a==="close"){if(MM)clearInterval(MM.tm);closePanel()}
 else if(a==="revgo")startReview();
 else if(a==="weak")openWeak(b.dataset.k);
+else if(a==="fav")toggleFav(b.dataset.id);
+else if(a==="favs")openFavs();
+else if(a==="search")openSearch();
+else if(a==="sopen")searchOpen(b.dataset.a,b.dataset.id,b.dataset.sec);
 else if(a==="tab")go(b.dataset.t);
 else if(a==="lvl"){st.lvl=b.dataset.v;save();renderMe()}
 else if(a==="reset")$("modal").classList.add("on");
