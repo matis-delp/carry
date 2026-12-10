@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10b",
+ "version": "2026-12-10c",
  "modules": [
   {
    "id": "compta",
@@ -9600,6 +9600,1032 @@
      ],
      "a": 1,
      "e": "Pendant la période d'investissement, la base est en général l'engagement total, appelé ou non ; ensuite, ce sont les montants restant investis."
+    }
+   ]
+  },
+  {
+   "id": "fonds-3",
+   "module": "fonds",
+   "n": 3,
+   "titre": "Waterfall européen et américain",
+   "sous": "Fonds entier ou deal par deal : deux façons de répartir les gains, chiffrées pas à pas, et le clawback qui les réconcilie.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Dérouler une cascade européenne complète sur un fonds",
+    "Dérouler une cascade américaine deal par deal",
+    "Comprendre le clawback et le séquestre de carry",
+    "Savoir quel modèle protège le mieux les LP et pourquoi"
+   ],
+   "sections": [
+    {
+     "h": "Une même règle, deux périmètres",
+     "b": [
+      "La leçon précédente a présenté les quatre étages de la cascade de distribution (waterfall) : retour du capital, hurdle, catch-up, partage 80 / 20. Reste une question décisive : **sur quel périmètre** applique-t-on cette cascade ?",
+      {
+       "ul": [
+        "**Cascade européenne** (whole fund, ou all capital first) : sur l'ensemble du fonds. Les LP doivent récupérer **tout le capital appelé** du fonds, plus le hurdle, avant que le GP touche le moindre carry.",
+        "**Cascade américaine** (deal by deal) : opération par opération. Dès qu'une participation est cédée avec plus-value, la cascade s'applique à cette participation (souvent avec le capital des opérations déjà sorties ou dépréciées), et le GP peut toucher du carry."
+       ]
+      },
+      "Le nom ne désigne pas la nationalité du fonds : de nombreux fonds américains utilisent aujourd'hui une cascade européenne, sous la pression des LP, et l'inverse existe aussi.",
+      {
+       "note": "La différence ne porte pas tant sur le montant final du carry, qui converge si le fonds est performant et que le clawback fonctionne, que sur le **moment** où le GP est payé, et donc sur le risque pris par les LP."
+      }
+     ]
+    },
+    {
+     "h": "La cascade européenne pas à pas",
+     "b": [
+      "Prenons un petit fonds qui a investi 100 M€ dans deux participations, A et B, de 50 M€ chacune. Pour simplifier, on considère que le capital est resté investi 4 ans en moyenne et on applique un hurdle de 8 % composé au niveau du fonds, avec un catch-up à 100 % et un carry de 20 %.",
+      {
+       "ul": [
+        "A est revendue 150 M€ (plus-value de 100 M€).",
+        "B est revendue 20 M€ (moins-value de 30 M€).",
+        "Distributions totales : 170 M€ ; gain total du fonds : 70 M€."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : cascade européenne sur le fonds",
+        "l": [
+         "1. Retour du capital aux LP : 100 M€. Reste 70 M€.",
+         "2. Hurdle : 100 × (1,08^4 − 1) ≈ 36,0 M€ aux LP. Reste 34,0 M€.",
+         "3. Catch-up à 100 % : zone de 0,2 × 36,0 / 0,8 ≈ 9,0 M€, entièrement au GP. Reste 25,0 M€.",
+         "4. Partage 80 / 20 : 5,0 M€ au GP, 20,0 M€ aux LP.",
+         "Carry total = 9,0 + 5,0 = 14,0 M€, soit exactement 20 % du gain de 70 M€. Les LP reçoivent 156,0 M€."
+        ]
+       }
+      },
+      "En pratique, la cascade se déroule au fil des cessions : tant que les LP n'ont pas récupéré tout le capital appelé et le hurdle, **toutes** les distributions vont aux LP. Si A est cédée en premier, ses 150 M€ vont intégralement aux LP (100 de capital, 36 de hurdle, et 14 au-delà, dont une partie au titre du catch-up), même si B n'est pas encore vendue.",
+      {
+       "warn": "Dans une cascade européenne, le GP peut attendre de nombreuses années avant de toucher son premier euro de carry, souvent après la moitié de la vie du fonds. C'est plus protecteur pour les LP, mais plus long pour l'équipe."
+      }
+     ]
+    },
+    {
+     "h": "La cascade américaine pas à pas",
+     "b": [
+      "Reprenons le même fonds, mais avec une cascade **deal par deal**. Quand A est cédée en année 3, la cascade s'applique à A seule (on suppose ici qu'aucune autre opération n'a encore été sortie ni dépréciée).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : cascade américaine sur l'opération A",
+        "l": [
+         "1. Retour du capital investi dans A : 50 M€. Reste 100 M€.",
+         "2. Hurdle sur A, 3 ans : 50 × (1,08^3 − 1) ≈ 13,0 M€ aux LP. Reste 87,0 M€.",
+         "3. Catch-up : zone de 0,2 × 13,0 / 0,8 ≈ 3,2 M€ au GP. Reste 83,8 M€.",
+         "4. Partage 80 / 20 : 16,8 M€ au GP, 67,0 M€ aux LP.",
+         "Carry versé sur A = 3,2 + 16,8 = 20,0 M€, soit 20 % de la plus-value de A (100 M€)."
+        ]
+       }
+      },
+      "Puis B est cédée en année 5 avec une perte de 30 M€ : aucun carry sur B. Au total, le GP a touché **20 M€** de carry, alors que le fonds n'a gagné que 70 M€ : 20 % du gain total ne représente que 14 M€. Le GP a donc perçu **6 M€ de trop**.",
+      {
+       "table": {
+        "cols": [
+         "",
+         "Cascade européenne",
+         "Cascade américaine (avant clawback)"
+        ],
+        "rows": [
+         [
+          "Carry total versé",
+          "14,0 M€",
+          "20,0 M€"
+         ],
+         [
+          "Moment du premier versement",
+          "Après retour de tout le capital et du hurdle",
+          "Dès la première cession gagnante"
+         ],
+         [
+          "Risque pour les LP",
+          "Faible",
+          "Le GP peut toucher trop si les opérations suivantes perdent"
+         ],
+         [
+          "Mécanisme correcteur",
+          "Peu nécessaire",
+          "Clawback, séquestre"
+         ]
+        ]
+       }
+      },
+      {
+       "note": "Pour limiter ce risque, beaucoup de cascades américaines prévoient qu'avant de toucher du carry sur une opération, le GP doit d'abord rendre aux LP le capital des opérations déjà cédées ou dépréciées, et pas seulement celui de l'opération cédée."
+      }
+     ]
+    },
+    {
+     "h": "Le clawback et le séquestre",
+     "b": [
+      "Le **clawback** est l'obligation pour le GP de rendre, à la fin du fonds (ou à certaines dates intermédiaires), le carry perçu au-delà de ce qu'il aurait dû toucher en appliquant la cascade au fonds entier.",
+      {
+       "formule": "Clawback = carry déjà perçu − carry dû sur l'ensemble du fonds"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le clawback",
+        "l": [
+         "Carry déjà versé deal par deal : 20,0 M€.",
+         "Carry dû selon la cascade appliquée au fonds entier : 14,0 M€.",
+         "Clawback = 20,0 − 14,0 = 6,0 M€ à rendre aux LP.",
+         "Souvent, le clawback est plafonné au montant net d'impôt perçu par les membres de l'équipe : si les bénéficiaires ont payé 30 % d'impôt sur ces 6 M€, ils ne rendent parfois que 4,2 M€."
+        ]
+       }
+      },
+      "Le problème pratique : récupérer de l'argent déjà distribué à des personnes, parfois des années plus tard, parfois après leur départ de la société de gestion. D'où plusieurs protections :",
+      {
+       "ul": [
+        "**Séquestre de carry** (escrow) : une partie du carry (par exemple 30 %) est bloquée sur un compte jusqu'à la fin du fonds.",
+        "**Garanties personnelles** des associés, solidaires ou individuelles.",
+        "**Tests intermédiaires** (interim clawback) à certaines dates, plutôt qu'à la seule liquidation.",
+        "**Seuil de valeur** : le GP ne touche du carry que si la valeur du portefeuille restant couvre largement (par exemple 120 %) le capital non encore remboursé."
+       ]
+      },
+      {
+       "warn": "Un clawback « net d'impôt » protège moins les LP qu'il n'y paraît. Les LP regardent donc de près la qualité des garanties et le niveau du séquestre lorsqu'ils négocient une cascade américaine."
+      }
+     ]
+    },
+    {
+     "h": "Pourquoi le moment du carry compte",
+     "b": [
+      "Même quand le carry final est identique, le **moment** du paiement modifie la valeur pour chacun. Un GP payé plus tôt dispose de cet argent plus tôt ; le LP, lui, récupère son capital plus tard dans le cas américain.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la valeur temps du carry",
+        "l": [
+         "Carry de 14 M€ versé en année 3 (américain, sans trop-perçu) ou en année 6 (européen).",
+         "Actualisé à 10 %, 14 M€ en année 3 valent aujourd'hui 14 / 1,1^3 ≈ 10,5 M€.",
+         "Les mêmes 14 M€ en année 6 valent 14 / 1,1^6 ≈ 7,9 M€.",
+         "Pour l'équipe, la cascade américaine vaut donc environ un tiers de plus, à carry égal."
+        ]
+       }
+      },
+      "C'est pourquoi la cascade est l'un des points les plus négociés lors d'une levée. Les équipes jeunes, qui ont besoin de rémunérer leurs membres plus tôt, préfèrent la cascade américaine ; les grands LP institutionnels poussent la cascade européenne. On voit aussi des formules hybrides : cascade américaine avec retour préalable du capital de toutes les opérations réalisées et dépréciées, ou cascade européenne avec avances limitées pour couvrir les impôts des bénéficiaires (tax distributions)."
+     ]
+    },
+    {
+     "h": "La cascade au niveau d'une société : un parallèle utile",
+     "b": [
+      "Le mot waterfall s'utilise aussi pour la répartition du prix de cession **entre les instruments d'une société** : dettes, actions de préférence, actions ordinaires du fonds et du management. La logique est la même : on paie les rangs dans l'ordre, chacun jusqu'à son droit, et le reste va aux instruments les plus subordonnés.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : cascade de sortie d'une société en LBO",
+        "l": [
+         "Valeur de l'equity à la sortie : 300 M€.",
+         "Actions de préférence du fonds : 150 M€ souscrits, coupon capitalisé de 8 % sur 5 ans → 150 × 1,08^5 ≈ 220,4 M€, payés en premier.",
+         "Reste pour les actions ordinaires : 300 − 220,4 = 79,6 M€.",
+         "Si le management détient 15 % des ordinaires, il reçoit environ 11,9 M€ ; le fonds reçoit le reste."
+        ]
+       }
+      },
+      "Comprendre que le même mot désigne deux cascades différentes (celle du fonds vers les LP et le GP, et celle de la société vers ses actionnaires) évite bien des confusions en entretien."
+     ]
+    },
+    {
+     "h": "Les détails qui changent la cascade",
+     "b": [
+      "Plusieurs clauses du règlement modifient ce qui entre dans la cascade, et donc ce que touchent réellement les LP et le GP.",
+      {
+       "ul": [
+        "**Les frais comptent dans le capital à rendre.** Dans la plupart des fonds, les LP doivent récupérer non seulement le capital investi dans les sociétés, mais aussi les frais de gestion et les frais du fonds qu'ils ont versés, avant tout carry. Un fonds qui a appelé 100 M€, dont 12 M€ de frais, doit rendre 100 M€, pas 88 M€.",
+        "**Le recyclage.** Le règlement autorise souvent le GP à réinvestir une partie des premiers produits de cession (par exemple jusqu'à 20 % des engagements) au lieu de les distribuer. Cela augmente le montant investi sans nouvel appel, mais retarde les distributions.",
+        "**Les distributions en titres.** Après une introduction en bourse, le fonds peut distribuer des actions cotées plutôt que du cash. Leur valeur retenue dans la cascade (cours à une date, moyenne sur plusieurs jours) se négocie.",
+        "**Les distributions pour impôts** (tax distributions). Dans certains pays, les membres de l'équipe sont imposés sur le carry avant de le toucher ; le règlement peut prévoir des avances limitées pour payer cet impôt.",
+        "**La date de calcul du hurdle.** Le hurdle court à partir de la date de chaque appel de fonds jusqu'à chaque distribution : un GP qui appelle tard et distribue tôt le franchit plus facilement."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet des frais dans le capital à rendre",
+        "l": [
+         "Les LP ont versé 100 M€ : 88 M€ investis et 12 M€ de frais. Les participations sont revendues 180 M€.",
+         "Si seuls les 88 M€ investis devaient être rendus, le gain servant de base au carry serait de 92 M€ (20 % = 18,4 M€).",
+         "Avec les frais dans le capital à rendre, le gain n'est que de 80 M€ (20 % = 16,0 M€).",
+         "La clause protège donc les LP de 2,4 M€ : le GP ne prélève pas de carry sur l'argent qui a servi à payer ses propres frais."
+        ]
+       }
+      },
+      {
+       "note": "Ces clauses sont rarement demandées en entretien de stage, mais elles montrent que la cascade n'est pas une formule unique : elle se lit dans chaque règlement, et les LP la modélisent avant d'investir."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Une question fréquente : « Quelle est la différence entre une cascade européenne et une cascade américaine ? ». Réponse en trois temps : le périmètre (fonds entier ou opération par opération), la conséquence (le GP est payé plus tôt dans le modèle américain, avec un risque de trop-perçu), et la protection (clawback et séquestre). Si tu peux ajouter un exemple chiffré simple, comme celui de cette leçon, l'effet est garanti.",
+      {
+       "note": "Une bonne façon de s'entraîner : reprendre l'exemple des opérations A et B et changer l'ordre des cessions. Si B (la perte) est cédée avant A, la cascade américaine impose souvent de rendre d'abord le capital de B, et le trop-perçu disparaît."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Cascade européenne : sur le fonds entier ; capital appelé et hurdle rendus aux LP avant tout carry.",
+    "Cascade américaine : deal par deal ; le GP peut toucher du carry dès la première cession gagnante.",
+    "À performance égale et clawback efficace, le carry final converge ; c'est le moment du paiement qui change.",
+    "Clawback = carry perçu − carry dû sur le fonds entier ; protégé par séquestre, garanties et tests intermédiaires.",
+    "Le moment du carry compte : payé plus tôt, il vaut plus pour l'équipe.",
+    "Le mot waterfall désigne aussi la répartition du prix entre les instruments d'une société."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle est la différence entre une cascade européenne et une cascade américaine ?",
+     "r": "La cascade européenne s'applique au fonds entier : les LP doivent récupérer tout le capital appelé et le hurdle avant que le GP touche du carry. La cascade américaine s'applique opération par opération : le GP peut toucher du carry dès qu'une participation est cédée avec plus-value. Le modèle américain paie l'équipe plus tôt mais crée un risque de trop-perçu si les opérations suivantes perdent de l'argent, corrigé par un clawback, souvent garanti par un séquestre."
+    },
+    {
+     "q": "Qu'est-ce qu'un clawback ?",
+     "r": "C'est l'obligation pour le GP de rendre aux LP le carry perçu au-delà de ce qu'il aurait touché si la cascade avait été appliquée au fonds entier. Il est surtout utile dans une cascade deal par deal. Comme il est difficile de récupérer de l'argent déjà distribué, on le sécurise par un séquestre d'une partie du carry, des garanties des associés et des tests intermédiaires."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Dans une cascade européenne, quand le GP touche-t-il son premier euro de carry ?",
+     "o": [
+      "Dès la première cession avec plus-value",
+      "Après que les LP ont récupéré tout le capital appelé et le hurdle",
+      "À la levée du fonds",
+      "Chaque année, sur les plus-values latentes"
+     ],
+     "a": 1,
+     "e": "Le carry n'est versé qu'une fois le capital appelé du fonds entier et le hurdle rendus aux LP."
+    },
+    {
+     "t": "num",
+     "q": "Capital du fonds 200 M€, hurdle 70 M€, distributions totales 400 M€, catch-up à 100 %, carry 20 %. Quel est le carry total (en M€) ?",
+     "r": 40,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "Après capital (200) et hurdle (70), il reste 130 M€, plus que la zone de catch-up (0,2 × 70 / 0,8 = 17,5) : le carry vaut 20 % du gain total, 20 % × 200 = 40 M€."
+    },
+    {
+     "t": "num",
+     "q": "Opération seule : 40 M€ investis, cédée 100 M€ après 2 ans. Hurdle 8 % composé. Quel est le hurdle sur cette opération (en M€, deux décimales) ?",
+     "r": 6.66,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "40 × (1,08² − 1) = 40 × 0,1664 = 6,66 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même opération (40 M€ investis, cédée 100 M€), cascade deal par deal avec catch-up complet. Quel carry le GP touche-t-il sur cette opération (en M€) ?",
+     "r": 12,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "Plus-value 60 M€, largement au-delà du hurdle et de la zone de catch-up : carry = 20 % × 60 = 12 M€."
+    },
+    {
+     "t": "num",
+     "q": "Le GP a perçu 25 M€ de carry deal par deal. Sur le fonds entier, le carry dû n'est que de 18 M€. Quel est le clawback (en M€) ?",
+     "r": 7,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "25 − 18 = 7 M€ à rendre aux LP."
+    },
+    {
+     "t": "num",
+     "q": "Même clawback de 7 M€, plafonné au montant net d'impôt, avec un impôt de 34 % payé par les bénéficiaires. Combien les LP récupèrent-ils (en M€, deux décimales) ?",
+     "r": 4.62,
+     "tol": 0.02,
+     "u": "M€",
+     "e": "7 × (1 − 34 %) = 4,62 M€ : le plafond « net d'impôt » réduit la protection des LP."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel mécanisme sécurise le mieux un clawback ?",
+     "o": [
+      "Un séquestre d'une partie du carry jusqu'à la fin du fonds",
+      "Une hausse des frais de gestion",
+      "Un hurdle plus bas",
+      "Une cascade deal par deal"
+     ],
+     "a": 0,
+     "e": "Le séquestre (escrow) garde une partie du carry en réserve : l'argent est disponible si un trop-perçu apparaît."
+    },
+    {
+     "t": "num",
+     "q": "Carry de 20 M€ versé dans 2 ans ou dans 6 ans. Actualisé à 10 %, quelle différence de valeur actuelle (en M€, une décimale) ?",
+     "r": 5.2,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "20 / 1,1² ≈ 16,53 ; 20 / 1,1^6 ≈ 11,29 ; différence ≈ 5,2 M€."
+    },
+    {
+     "t": "num",
+     "q": "Cascade de sortie : equity de 250 M€, actions de préférence de 120 M€ avec un coupon capitalisé de 10 % sur 4 ans. Que reste-t-il pour les actions ordinaires (en M€, une décimale) ?",
+     "r": 74.3,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Préférence : 120 × 1,1^4 = 175,7 M€. Ordinaires : 250 − 175,7 ≈ 74,3 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : même société, le management détient 12 % des actions ordinaires. Combien reçoit-il (en M€, une décimale) ?",
+     "r": 8.9,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "12 % × 74,3 ≈ 8,9 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les grands LP institutionnels préfèrent-ils en général la cascade européenne ?",
+     "o": [
+      "Elle augmente le carry du GP",
+      "Elle réduit le risque de trop-perçu et paie le carry seulement après le retour du capital",
+      "Elle supprime le hurdle",
+      "Elle permet des frais plus élevés"
+     ],
+     "a": 1,
+     "e": "Le carry n'est payé qu'une fois le capital et le hurdle rendus sur l'ensemble du fonds : moins de risque de trop-perçu et pas besoin de compter sur un clawback."
+    }
+   ]
+  },
+  {
+   "id": "fonds-4",
+   "module": "fonds",
+   "n": 4,
+   "titre": "Mesurer la performance d'un fonds",
+   "sous": "TRI net, TVPI, DPI, RVPI, quartiles et PME : lire un rapport de performance comme un LP.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Calculer et interpréter TVPI, DPI et RVPI",
+    "Comprendre les forces et limites du TRI net",
+    "Comparer un fonds à ses pairs (quartiles) et à la bourse (PME)",
+    "Repérer ce qui peut flatter une performance affichée"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi plusieurs indicateurs",
+     "b": [
+      "Un fonds de private equity ne se mesure pas comme une action cotée. Pas de cours quotidien, des flux d'argent irréguliers (appels et distributions), une partie de la valeur encore non réalisée et estimée par le GP. Aucun indicateur ne résume seul la performance : les LP en regardent plusieurs, chacun répondant à une question précise.",
+      {
+       "table": {
+        "cols": [
+         "Indicateur",
+         "Question à laquelle il répond"
+        ],
+        "rows": [
+         [
+          "DPI",
+          "Combien de cash m'a-t-on réellement rendu ?"
+         ],
+         [
+          "RVPI",
+          "Combien vaut encore ce qui n'est pas vendu ?"
+         ],
+         [
+          "TVPI",
+          "Combien vaut au total ce que j'ai investi, réalisé et non réalisé ?"
+         ],
+         [
+          "TRI net",
+          "Quel rendement annuel, compte tenu du calendrier des flux ?"
+         ],
+         [
+          "Quartile",
+          "Ce fonds fait-il mieux que les fonds du même millésime ?"
+         ],
+         [
+          "PME",
+          "Aurais-je fait mieux en investissant en bourse aux mêmes dates ?"
+         ]
+        ]
+       }
+      },
+      {
+       "note": "Dans un entretien en fonds, et plus encore en fonds de fonds ou en secondaire, on attend que tu saches définir ces indicateurs et dire lequel compte le plus selon la situation."
+      }
+     ]
+    },
+    {
+     "h": "Les multiples : DPI, RVPI, TVPI",
+     "b": [
+      "Les trois multiples se calculent par rapport au **capital versé** par les LP (paid-in capital), frais compris.",
+      {
+       "formule": "DPI = distributions / capital versé ; RVPI = valeur résiduelle (NAV) / capital versé ; TVPI = DPI + RVPI"
+      },
+      {
+       "def": [
+        "NAV (valeur liquidative)",
+        "Valeur estimée des participations encore en portefeuille, calculée par le GP chaque trimestre selon des règles d'évaluation (en France, les recommandations professionnelles et les lignes directrices internationales IPEV)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un fonds en milieu de vie",
+        "l": [
+         "Capital versé par les LP : 80 M€.",
+         "Distributions reçues : 40 M€ → DPI = 40 / 80 = 0,5x.",
+         "Valeur résiduelle des participations : 100 M€ → RVPI = 100 / 80 = 1,25x.",
+         "TVPI = 0,5 + 1,25 = 1,75x.",
+         "Lecture : le fonds semble créer de la valeur (1,75x), mais seulement 0,5x a été transformé en cash. Les 1,25x restants dépendent des futures cessions."
+        ]
+       }
+      },
+      "Le **DPI** est l'indicateur le plus objectif : c'est du cash rendu. Le **TVPI** est plus complet mais dépend de la NAV, donc des hypothèses du GP. En début de vie, le DPI est proche de zéro et le TVPI proche de 1 (ou un peu en dessous, à cause des frais) ; en fin de vie, le DPI rejoint le TVPI.",
+      {
+       "warn": "Un TVPI élevé avec un DPI faible en fin de vie de fonds doit alerter : soit les sorties sont difficiles, soit la NAV est optimiste. Les LP disent souvent : « on ne mange pas du TVPI »."
+      }
+     ]
+    },
+    {
+     "h": "Le TRI net",
+     "b": [
+      "Le TRI net est le taux qui annule la valeur actuelle de tous les flux du LP : appels (négatifs), distributions (positives) et NAV restante (comptée comme une distribution fictive à la date de calcul). Il tient compte du calendrier, ce que les multiples ignorent.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : même multiple, TRI différents",
+        "l": [
+         "Fonds X : le LP verse 100 en année 0 et récupère 180 en année 5. MOIC 1,8x, TRI ≈ 12,5 %.",
+         "Fonds Y : le LP verse 100 en année 0 et récupère 180 en année 3. MOIC 1,8x, TRI ≈ 21,6 %.",
+         "Même multiple, mais Y a rendu l'argent deux ans plus tôt.",
+         "À l'inverse, un fonds qui revend très vite avec un faible multiple peut afficher un TRI flatteur tout en ayant rendu peu de cash."
+        ]
+       }
+      },
+      "Le TRI a des limites connues : il suppose implicitement que les distributions sont réinvesties au même taux, il est très sensible aux premières années, et il peut être amélioré par la gestion du calendrier des flux sans création de valeur réelle.",
+      {
+       "warn": "Un TRI élevé sur un petit multiple (par exemple 30 % de TRI pour 1,3x en un an) rapporte peu de cash au LP. C'est pourquoi les LP regardent toujours le TRI **et** le multiple."
+      }
+     ]
+    },
+    {
+     "h": "Ce qui peut flatter un TRI : la ligne de crédit de souscription",
+     "b": [
+      "Beaucoup de fonds utilisent une **ligne de crédit de souscription** (subscription line) : un prêt bancaire garanti par les engagements des LP. Le fonds achète une société en tirant sur la ligne, puis appelle les fonds auprès des LP quelques mois plus tard pour rembourser la banque.",
+      "Avantage opérationnel : moins d'appels de fonds, plus de rapidité. Effet mécanique : le capital des LP est appelé plus tard, donc la durée de leur investissement raccourcit, et le **TRI augmente** sans que la performance des sociétés change. Le multiple, lui, baisse légèrement à cause des intérêts.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'une ligne de souscription",
+        "l": [
+         "Sans ligne : le LP verse 100 en année 0 et récupère 180 en année 5. TRI ≈ 12,5 %, multiple 1,8x.",
+         "Avec ligne : l'achat est financé par la banque pendant un an. Le LP verse 104 en année 1 (100 + 4 d'intérêts) et récupère 180 en année 5.",
+         "TRI ≈ 14,7 %, multiple 180 / 104 ≈ 1,73x.",
+         "Le TRI gagne plus de 2 points alors que le LP récupère moins par euro investi."
+        ]
+       }
+      },
+      {
+       "note": "Les associations de LP recommandent aux GP de publier leur performance avec et sans l'effet des lignes de souscription. Quand tu compares deux fonds, vérifie ce point."
+      }
+     ]
+    },
+    {
+     "h": "Comparer aux pairs : millésime et quartiles",
+     "b": [
+      "La performance d'un fonds dépend beaucoup de l'année où il a commencé à investir, son **millésime** (vintage) : un fonds qui a investi au point bas d'un cycle profite de prix d'achat faibles, un fonds qui a investi au sommet souffre. On compare donc un fonds aux fonds **du même millésime et de la même stratégie** (LBO mid-cap européen, capital-risque américain…).",
+      "Les bases de données du secteur classent les fonds en **quartiles** : le premier quartile (top quartile) regroupe les 25 % meilleurs fonds d'un millésime. Être « top quartile » est un argument majeur de levée de fonds.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : situer un fonds",
+        "l": [
+         "Millésime 2017, LBO européen. Seuils de TVPI net observés : premier quartile au-delà de 2,2x, médiane 1,8x, troisième quartile en dessous de 1,5x (chiffres illustratifs).",
+         "Un fonds à 2,0x de TVPI se situe dans le deuxième quartile : au-dessus de la médiane, mais pas top quartile.",
+         "Avec un DPI de 1,4x, il a déjà rendu une bonne partie de sa valeur en cash, ce qui renforce la crédibilité de son TVPI."
+        ]
+       }
+      },
+      {
+       "warn": "Presque tous les GP se présentent comme « top quartile » : selon la base de données, la stratégie de référence ou l'indicateur choisi (TRI, TVPI, DPI), on trouve souvent un classement favorable. Demande toujours sur quelle base et sur quel indicateur."
+      }
+     ]
+    },
+    {
+     "h": "Comparer à la bourse : le PME",
+     "b": [
+      "Le private equity doit rapporter plus que la bourse pour compenser l'illiquidité et les frais. Comparer un TRI de fonds au rendement annuel d'un indice est imparfait, car les flux du fonds sont irréguliers. La méthode **PME** (public market equivalent) simule l'investissement des mêmes montants, aux mêmes dates, dans un indice coté.",
+      "La variante la plus utilisée, le **KS-PME** (Kaplan-Schoar), rapporte les distributions du fonds, capitalisées ou actualisées avec la performance de l'indice, aux appels de fonds, traités de la même façon.",
+      {
+       "formule": "KS-PME = Σ distributions ajustées de l'indice / Σ appels ajustés de l'indice ; > 1 : le fonds a battu l'indice"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un KS-PME simple",
+        "l": [
+         "Le LP verse 100 en année 0, l'indice vaut alors 100.",
+         "Il reçoit 180 en année 5 ; l'indice vaut alors 160.",
+         "Distribution ajustée de l'indice : 180 × 100 / 160 = 112,5.",
+         "KS-PME = 112,5 / 100 = 1,125 : le fonds a fait 12,5 % de mieux que l'indice sur la période, en cumulé."
+        ]
+       }
+      },
+      {
+       "note": "Un KS-PME de 1,2 à 1,3 sur un cycle complet est généralement considéré comme une très bonne performance relative. Le choix de l'indice (large cap, small cap, européen, mondial) change sensiblement le résultat."
+      }
+     ]
+    },
+    {
+     "h": "Derrière les moyennes : dispersion et taux de perte",
+     "b": [
+      "Un multiple de fonds est une moyenne pondérée des multiples de chaque participation. Deux fonds à 2,0x peuvent cacher des réalités très différentes : l'un a dix participations entre 1,5x et 2,5x, l'autre une participation à 8x et plusieurs pertes. Les LP analysent donc la **performance ligne à ligne** (track record par opération) lors de la due diligence d'un GP.",
+      {
+       "ul": [
+        "**Taux de perte** (loss ratio) : part du capital investi dans des opérations revendues sous leur prix d'achat. En LBO, un bon gérant perd rarement plus de 10 à 15 % de son capital.",
+        "**Dépendance à quelques succès** : que devient le multiple du fonds si l'on retire la meilleure opération ?",
+        "**Régularité entre fonds successifs** : une équipe qui livre des fonds tous au-dessus de la médiane rassure plus qu'une équipe qui alterne fonds exceptionnels et fonds décevants.",
+        "**Attribution de la performance** : part de la croissance de l'EBITDA, du désendettement et de l'expansion de multiple, comme dans le pont de création de valeur d'une opération."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un fonds porté par une seule opération",
+        "l": [
+         "Un fonds a investi 100 M€ dans cinq opérations de 20 M€ chacune.",
+         "Résultats : une opération à 6,0x (120 M€), deux à 1,5x (30 M€ chacune), une à 1,0x (20 M€), une perdue (0).",
+         "Total : 200 M€, soit un multiple brut de 2,0x.",
+         "Sans la meilleure opération : 80 M€ pour 80 M€ investis, soit 1,0x.",
+         "Taux de perte : 20 M€ sur 100 M€, soit 20 % du capital investi. Un LP voudra comprendre si le succès est reproductible ou s'il tient à une seule bonne intuition."
+        ]
+       }
+      },
+      {
+       "note": "En capital-risque, cette concentration est normale : quelques succès paient pour beaucoup d'échecs. En LBO, où l'on achète des sociétés rentables avec de la dette, on attend une distribution plus régulière des résultats."
+      }
+     ]
+    },
+    {
+     "h": "Lire un rapport trimestriel",
+     "b": [
+      "Chaque trimestre, le GP envoie aux LP un rapport : NAV par participation et méthode d'évaluation, événements marquants, dette des sociétés, flux du trimestre, multiples et TRI à date. Un LP attentif regarde notamment :",
+      {
+       "ul": [
+        "**L'évolution de la NAV** et ses causes : performance opérationnelle (EBITDA), multiples de marché retenus, dette remboursée.",
+        "**Les écarts entre NAV et prix de cession** : un GP qui revend régulièrement au-dessus de sa dernière NAV est prudent dans ses évaluations ; l'inverse doit alerter.",
+        "**La concentration** : un fonds dont la moitié de la valeur repose sur une ou deux participations est plus risqué.",
+        "**La part réalisée** : DPI par rapport au TVPI, rythme des sorties.",
+        "**Les frais et le carry provisionné** : ce qui sera prélevé avant que les LP touchent la valeur affichée."
+       ]
+      },
+      "Pour toi, analyste dans un fonds, ce rapport est aussi un exercice récurrent : tu participeras à la valorisation trimestrielle des participations, avec les mêmes outils que pour une acquisition (multiples, DCF), appliqués de façon cohérente d'un trimestre à l'autre."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Question classique : « Un fonds affiche un TRI de 25 % et un TVPI de 1,4x. Qu'en penses-tu ? ». Réponse attendue : un TRI élevé avec un faible multiple suggère des sorties rapides ou un effet de calendrier (ligne de souscription) ; il faut regarder le DPI pour savoir quelle part est réalisée, la durée moyenne de détention, et comparer aux fonds du même millésime et à un PME. Tu montres ainsi que tu raisonnes comme un LP.",
+      {
+       "note": "Retiens l'ordre de lecture d'un LP : DPI (le cash), TVPI (la valeur totale), TRI net (le temps), puis comparaison aux pairs (quartile) et à la bourse (PME)."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "DPI = distributions / capital versé ; RVPI = NAV / capital versé ; TVPI = DPI + RVPI.",
+    "Le DPI est le seul indicateur purement réalisé ; le TVPI dépend des évaluations du GP.",
+    "Le TRI net tient compte du calendrier ; il faut toujours le lire avec le multiple.",
+    "Une ligne de crédit de souscription retarde les appels et augmente le TRI sans créer de valeur.",
+    "On compare un fonds aux fonds du même millésime et de la même stratégie, par quartiles.",
+    "Le PME compare le fonds à un indice coté aux mêmes dates ; KS-PME > 1 : le fonds a battu l'indice."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle est la différence entre DPI et TVPI, et lequel compte le plus ?",
+     "r": "Le DPI rapporte les distributions déjà reçues au capital versé : c'est du cash réalisé. Le TVPI ajoute la valeur résiduelle estimée des participations non vendues. Le TVPI mesure la performance totale, mais il dépend des évaluations du GP. En fin de vie de fonds, et quand les sorties sont difficiles, les LP regardent d'abord le DPI, car c'est le seul argent réellement rendu."
+    },
+    {
+     "q": "Pourquoi un TRI élevé peut-il être trompeur ?",
+     "r": "Parce qu'il dépend fortement du calendrier des flux. Une sortie rapide à faible multiple, ou l'utilisation d'une ligne de crédit de souscription qui retarde les appels de fonds, augmentent le TRI sans rapporter beaucoup de cash. Il faut donc toujours le lire avec le multiple (TVPI, DPI), et le comparer aux fonds du même millésime et à un équivalent coté."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Capital versé 120 M€, distributions 90 M€, NAV 84 M€. Quel est le DPI (deux décimales) ?",
+     "r": 0.75,
+     "tol": 0.01,
+     "u": "x",
+     "e": "90 / 120 = 0,75x."
+    },
+    {
+     "t": "num",
+     "q": "Même fonds (capital versé 120 M€, distributions 90 M€, NAV 84 M€). Quel est le TVPI (deux décimales) ?",
+     "r": 1.45,
+     "tol": 0.01,
+     "u": "x",
+     "e": "DPI 0,75 + RVPI 84 / 120 = 0,70 → TVPI = 1,45x."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel indicateur mesure uniquement la performance réalisée ?",
+     "o": [
+      "TVPI",
+      "RVPI",
+      "DPI",
+      "TRI brut"
+     ],
+     "a": 2,
+     "e": "Le DPI ne tient compte que des distributions reçues, sans valeur estimée."
+    },
+    {
+     "t": "num",
+     "q": "Un LP verse 100 en année 0 et reçoit 200 en année 4. Quel TRI (en %, une décimale) ?",
+     "r": 18.9,
+     "tol": 0.2,
+     "u": "%",
+     "e": "2^(1/4) − 1 ≈ 18,9 %."
+    },
+    {
+     "t": "num",
+     "q": "Même gain (200 pour 100), mais reçu en année 6. Quel TRI (en %, une décimale) ?",
+     "r": 12.2,
+     "tol": 0.2,
+     "u": "%",
+     "e": "2^(1/6) − 1 ≈ 12,2 % : même multiple, TRI beaucoup plus bas car le cash arrive plus tard."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l'effet principal d'une ligne de crédit de souscription sur la performance affichée aux LP ?",
+     "o": [
+      "Elle augmente le multiple",
+      "Elle augmente le TRI en retardant les appels de fonds",
+      "Elle réduit le TRI",
+      "Elle n'a aucun effet"
+     ],
+     "a": 1,
+     "e": "Le capital est appelé plus tard, la durée d'investissement du LP raccourcit : le TRI monte. Le multiple baisse légèrement à cause des intérêts."
+    },
+    {
+     "t": "num",
+     "q": "Le LP verse 100 quand l'indice vaut 200 ; il reçoit 150 quand l'indice vaut 250. Quel est le KS-PME (deux décimales) ?",
+     "r": 1.2,
+     "tol": 0.01,
+     "u": "",
+     "e": "Distribution ajustée : 150 × 200 / 250 = 120. KS-PME = 120 / 100 = 1,20 : le fonds a battu l'indice."
+    },
+    {
+     "t": "num",
+     "q": "Le LP verse 100 quand l'indice vaut 100 ; il reçoit 140 quand l'indice vaut 160. Quel est le KS-PME (deux décimales) ?",
+     "r": 0.88,
+     "tol": 0.01,
+     "u": "",
+     "e": "140 × 100 / 160 = 87,5 ; KS-PME = 0,875 ≈ 0,88 : le fonds a fait moins bien que l'indice, malgré un multiple de 1,4x."
+    },
+    {
+     "t": "qcm",
+     "q": "Un fonds de 12 ans affiche un TVPI de 1,9x mais un DPI de 0,8x. Quelle est la lecture la plus juste ?",
+     "o": [
+      "Excellent fonds, rien à signaler",
+      "Une grande partie de la valeur n'est pas réalisée tardivement : sorties difficiles ou NAV optimiste à vérifier",
+      "Le DPI est toujours inférieur de moitié au TVPI",
+      "Le fonds a trop distribué"
+     ],
+     "a": 1,
+     "e": "En fin de vie, le DPI devrait se rapprocher du TVPI. Un écart important signale des participations difficiles à vendre ou des évaluations à challenger."
+    },
+    {
+     "t": "num",
+     "q": "Un fonds a investi 20 M€ dans chacune de cinq opérations ; une est perdue, une revendue au prix d'achat, les autres avec plus-value. Quel est le taux de perte (en % du capital investi) ?",
+     "r": 20,
+     "tol": 0.1,
+     "u": "%",
+     "e": "Seule l'opération perdue est une perte : 20 / 100 = 20 %. L'opération revendue au prix d'achat n'est pas une perte en capital."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : sans ligne de souscription, le LP verse 100 en année 0 et reçoit 160 en année 4. Avec la ligne, il verse 103 en année 1 et reçoit 160 en année 4. Quel est le TRI avec la ligne (en %, une décimale) ?",
+     "r": 15.8,
+     "tol": 0.3,
+     "u": "%",
+     "e": "(160 / 103)^(1/3) − 1 ≈ 15,8 %, contre 1,6^(1/4) − 1 ≈ 12,5 % sans ligne. Le multiple, lui, passe de 1,60x à 1,55x."
+    }
+   ]
+  },
+  {
+   "id": "fonds-5",
+   "module": "fonds",
+   "n": 5,
+   "titre": "Secondaire, fonds de continuation, co-investissement et NAV financing",
+   "sous": "Les outils qui donnent de la liquidité aux LP, du temps aux GP et de nouveaux rendements aux investisseurs spécialisés.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Comprendre le marché secondaire et le prix d'une transaction en % de la NAV",
+    "Distinguer opérations initiées par les LP et par les GP, dont les fonds de continuation",
+    "Expliquer l'intérêt et les risques du co-investissement",
+    "Savoir ce qu'est un NAV financing et comment se mesure son levier"
+   ],
+   "sections": [
+    {
+     "h": "Le problème de départ : l'illiquidité",
+     "b": [
+      "Un engagement dans un fonds de private equity bloque l'argent d'un LP pendant une dizaine d'années, sans possibilité de sortie prévue. Or les besoins des LP changent : un assureur doit réduire son exposition aux actifs risqués, un fonds de pension rééquilibre son allocation, une fondation a besoin de liquidités. Du côté des GP, une belle société peut avoir encore du potentiel alors que la durée du fonds arrive à son terme.",
+      "Pour répondre à ces besoins, un ensemble d'outils s'est développé, au point de former un segment à part entière du private equity : le **marché secondaire**, les **fonds de continuation**, le **co-investissement** et les **financements adossés à la NAV**.",
+      "Tous ces outils ont un point commun : ils transforment une partie de la valeur latente d'un portefeuille en liquidité, ou donnent du temps à un actif pour atteindre son plein potentiel. Chacun a un coût, qu'il faut savoir mesurer : une décote, des frais, un levier supplémentaire ou un conflit d'intérêts à encadrer.",
+      {
+       "note": "Ces sujets sont souvent abordés en entretien sous l'angle de l'actualité : ralentissement des sorties, montée du DPI dans les priorités des LP, essor des opérations initiées par les GP. Savoir les expliquer simplement est un vrai atout."
+      }
+     ]
+    },
+    {
+     "h": "Le secondaire classique : un LP vend ses parts",
+     "b": [
+      "Dans une opération **initiée par un LP** (LP-led), un investisseur vend ses parts dans un ou plusieurs fonds à un acheteur spécialisé, un fonds secondaire. L'acheteur reprend la valeur résiduelle des participations et les **engagements non appelés** restant à verser.",
+      "Le prix s'exprime en **pourcentage de la NAV** la plus récente : 90 % signifie une décote de 10 %. La décote dépend de la qualité des fonds, de leur âge, du montant restant à appeler, et des conditions de marché.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'achat d'une part de fonds",
+        "l": [
+         "NAV de la part : 50 M€. Engagements non appelés : 10 M€.",
+         "Prix négocié : 88 % de la NAV, soit 44 M€.",
+         "L'acheteur paie 44 M€ au vendeur et devra verser jusqu'à 10 M€ d'appels futurs : exposition totale de 54 M€.",
+         "Si les participations sont revendues pour 60 M€ et que les 10 M€ appelés produisent 15 M€, l'acheteur récupère 75 M€ pour 54 M€ investis : environ 1,39x, sur une durée souvent courte (3 à 5 ans)."
+        ]
+       }
+      },
+      "Pour l'acheteur, l'intérêt est triple : une décote à l'entrée, une visibilité sur des sociétés déjà achetées (pas de risque d'aveugle), et une **courbe en J atténuée**, puisque les distributions arrivent vite.",
+      {
+       "warn": "La décote n'est pas un gain garanti : la NAV de référence est souvent ancienne de plusieurs mois et peut être optimiste. L'acheteur refait sa propre évaluation, participation par participation."
+      }
+     ]
+    },
+    {
+     "h": "Les opérations initiées par les GP et les fonds de continuation",
+     "b": [
+      "Dans une opération **initiée par un GP** (GP-led), c'est le gérant qui organise une solution de liquidité. La forme la plus courante est le **fonds de continuation** : un nouveau véhicule, géré par le même GP, rachète un ou plusieurs actifs de l'ancien fonds.",
+      {
+       "ol": [
+        "Le GP identifie un ou plusieurs actifs à fort potentiel qu'il souhaite garder plus longtemps.",
+        "Un acheteur secondaire principal (lead investor) fixe le prix, souvent avec l'appui d'une évaluation indépendante.",
+        "Chaque LP de l'ancien fonds choisit : vendre (et toucher du cash) ou réinvestir dans le nouveau véhicule (rollover).",
+        "Le nouveau véhicule a ses propres frais et un nouveau carried interest pour le GP, souvent avec des conditions plus exigeantes."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un fonds de continuation",
+        "l": [
+         "L'actif est valorisé 400 M€ (valeur des titres) dans le fonds de continuation.",
+         "Les LP de l'ancien fonds détiennent 100 % de l'actif ; 60 % d'entre eux choisissent de vendre, 40 % de réinvestir.",
+         "Les acheteurs secondaires apportent 60 % × 400 = 240 M€, versés aux LP vendeurs.",
+         "Le GP réinvestit souvent une partie de son carry de l'ancien fonds dans le nouveau véhicule, signe d'alignement.",
+         "Pour l'ancien fonds, l'opération est une sortie : elle génère du DPI pour ceux qui vendent."
+        ]
+       }
+      },
+      {
+       "warn": "Le conflit d'intérêts est au cœur de ces opérations : le GP est à la fois vendeur (pour l'ancien fonds) et acheteur (pour le nouveau). D'où l'importance d'un processus compétitif, d'un avis indépendant sur le prix (fairness opinion) et de l'accord du comité consultatif des LP."
+      },
+      {
+       "def": [
+        "Strip sale",
+        "Variante où l'acheteur secondaire achète une fraction (par exemple 20 %) de toutes les participations d'un fonds, plutôt qu'une part de LP ou un actif isolé."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Le co-investissement",
+     "b": [
+      "Quand une opération est trop grosse pour le fonds, ou qu'il ne veut pas y concentrer trop de capital, le GP propose à certains LP d'investir **directement** à ses côtés dans la société : c'est le **co-investissement**.",
+      {
+       "ul": [
+        "**Pour le LP** : un accès direct à une opération sélectionnée, souvent **sans frais de gestion ni carry**, ce qui réduit fortement le coût moyen de son programme de private equity.",
+        "**Pour le GP** : la possibilité de faire des opérations plus grosses, et une relation renforcée avec ses LP, qui réinvestiront dans le fonds suivant.",
+        "**Le risque pour le LP** : il doit décider vite (quelques semaines), avec des équipes capables d'analyser une opération, et il concentre son risque sur une seule société."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet des frais évités",
+        "l": [
+         "Une opération multiplie la mise par 2,5x en 5 ans en brut.",
+         "Via le fonds, après environ 2 % de frais par an et 20 % de carry, le LP obtient environ 2,1x.",
+         "En co-investissement sans frais ni carry, il obtient les 2,5x bruts.",
+         "Mélanger fonds et co-investissements à parts égales ramène le coût moyen d'environ un tiers à la moitié de celui d'un programme 100 % fonds."
+        ]
+       }
+      },
+      {
+       "note": "Le risque de sélection est réel : les opérations proposées en co-investissement sont-elles les meilleures du fonds, ou celles où le GP veut partager le risque ? Les études récentes montrent des résultats en moyenne comparables à ceux des fonds, avec une forte dispersion."
+      }
+     ]
+    },
+    {
+     "h": "Le NAV financing",
+     "b": [
+      "Le **NAV financing** est un prêt accordé à un fonds (et non à une société) garanti par la valeur de son portefeuille. Il se distingue de la ligne de souscription, garantie par les engagements non appelés des LP et utilisée en début de vie.",
+      {
+       "table": {
+        "cols": [
+         "",
+         "Ligne de souscription",
+         "NAV financing"
+        ],
+        "rows": [
+         [
+          "Garantie",
+          "Engagements non appelés des LP",
+          "Valeur des participations (NAV)"
+         ],
+         [
+          "Moment",
+          "Début de vie du fonds",
+          "Milieu et fin de vie"
+         ],
+         [
+          "Usage",
+          "Retarder les appels, simplifier la gestion",
+          "Financer des build-ups, soutenir une société, distribuer de la liquidité"
+         ],
+         [
+          "Indicateur de risque",
+          "Qualité des LP",
+          "Loan-to-value (dette / NAV)"
+         ]
+        ]
+       }
+      },
+      {
+       "formule": "LTV d'un NAV financing = montant du prêt / NAV du portefeuille"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un NAV loan",
+        "l": [
+         "NAV du portefeuille : 800 M€, réparti sur 10 participations.",
+         "Prêt de 120 M€ : LTV = 120 / 800 = 15 %.",
+         "Si la NAV baisse de 30 % (à 560 M€), le LTV monte à 120 / 560 ≈ 21 %, et peut déclencher des clauses (marge plus élevée, remboursement anticipé).",
+         "Le prêt est remboursé par les produits des futures cessions, avant les distributions aux LP."
+        ]
+       }
+      },
+      {
+       "warn": "Utiliser un NAV loan pour distribuer du cash aux LP améliore le DPI, mais ajoute un levier au niveau du fonds, en plus de celui des sociétés. Beaucoup de LP demandent à être consultés avant ce type d'utilisation."
+      }
+     ]
+    },
+    {
+     "h": "Comment un acheteur secondaire fixe son prix",
+     "b": [
+      "Un fonds secondaire ne paie pas « la NAV moins une décote » au hasard. Il refait l'évaluation du portefeuille **de bas en haut** (bottom-up), participation par participation, puis en déduit le prix qui lui permet d'atteindre son rendement cible.",
+      {
+       "ol": [
+        "Il obtient l'information sur chaque participation : performance récente, dette, plan, perspectives de sortie.",
+        "Il projette, pour chacune, une date et une valeur de sortie probables, avec plusieurs scénarios.",
+        "Il en déduit les **flux de distribution** attendus pour la part, nets des frais et du carry du fonds sous-jacent, et les appels restants.",
+        "Il actualise ces flux à son **TRI cible** (souvent 12 à 20 % selon le risque) : le résultat est le prix maximal qu'il peut payer, qu'il exprime ensuite en pourcentage de la NAV."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : du flux attendu au prix",
+        "l": [
+         "Part de fonds avec une NAV de 80 M€, sans engagement restant à verser.",
+         "L'acheteur prévoit des distributions de 20, 30, 25 et 15 M€ dans 1, 2, 3 et 4 ans (90 M€ au total).",
+         "Actualisés à 15 %, ces flux valent environ 65 M€.",
+         "Le prix maximal est donc d'environ 65 M€, soit 81 % de la NAV : une décote d'environ 19 %.",
+         "S'il paie ce prix et que les flux se réalisent, il obtient exactement 15 % de TRI et un multiple de 90 / 65 ≈ 1,38x."
+        ]
+       }
+      },
+      "Deux leviers améliorent encore le rendement de l'acheteur : le **paiement différé** (une partie du prix payée un an plus tard, ce qui équivaut à un financement par le vendeur) et le **levier** (un financement bancaire de l'acquisition, adossé au portefeuille acheté).",
+      {
+       "warn": "Comme toujours, le TRI élevé d'un secondaire peut masquer un multiple modeste : un 1,3x en trois ans donne un TRI d'environ 9 %, un 1,3x en deux ans environ 14 %. Les LP des fonds secondaires regardent donc les deux, comme pour un fonds primaire."
+      },
+      {
+       "note": "Plus les fonds achetés sont jeunes, plus la part non investie et les engagements restants sont importants, et plus l'opération ressemble à un investissement primaire : la décote est alors généralement plus forte, car l'acheteur prend plus de risque d'aveugle."
+      }
+     ]
+    },
+    {
+     "h": "Pourquoi ce marché a explosé",
+     "b": [
+      "Trois tendances de fond expliquent la croissance du secondaire et des solutions de liquidité :",
+      {
+       "ul": [
+        "**Le ralentissement des sorties** depuis la remontée des taux : moins d'introductions en bourse et de cessions, donc moins de distributions pour les LP.",
+        "**La maturité du private equity** : le stock de participations non cotées est énorme, et les LP gèrent activement leur portefeuille au lieu d'attendre la fin de chaque fonds.",
+        "**La spécialisation des acteurs** : des fonds secondaires de grande taille, des équipes dédiées chez les GP, des banques et des fonds de dette qui financent ces opérations."
+       ]
+      },
+      "Pour un candidat, le secondaire est un métier à part entière : il demande d'évaluer rapidement des portefeuilles entiers, de comprendre la mécanique des fonds (frais, carry, cascade) et de négocier des prix en pourcentage de la NAV."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Pourquoi un LP vendrait-il ses parts avec une décote ? » (besoin de liquidité, rééquilibrage, réglementation, fin de relation avec un GP), « Qu'est-ce qu'un fonds de continuation et quel est le risque ? » (garder un bon actif plus longtemps ; conflit d'intérêts du GP), « Pourquoi les LP aiment-ils le co-investissement ? » (pas de frais ni de carry, sélection directe).",
+      {
+       "note": "Un bon réflexe : relier chaque outil au besoin qu'il résout. Secondaire LP-led : liquidité pour le LP. Fonds de continuation : temps pour le GP et liquidité pour les LP qui le souhaitent. Co-investissement : coût et taille. NAV financing : flexibilité en fin de vie du fonds."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Secondaire LP-led : un LP vend ses parts à un fonds secondaire, à un prix exprimé en % de la NAV.",
+    "L'acheteur reprend aussi les engagements non appelés ; il profite d'une décote et d'une courbe en J atténuée.",
+    "Fonds de continuation (GP-led) : un nouveau véhicule du même GP rachète des actifs ; chaque LP choisit vendre ou réinvestir.",
+    "Le conflit d'intérêts du GP impose un processus compétitif, une évaluation indépendante et l'accord du comité des LP.",
+    "Co-investissement : investissement direct aux côtés du fonds, souvent sans frais ni carry, mais concentré et à décider vite.",
+    "NAV financing : prêt au fonds garanti par la NAV ; son risque se mesure par le LTV."
+   ],
+   "entretien": [
+    {
+     "q": "Qu'est-ce qu'un fonds de continuation, et pourquoi en voit-on autant ?",
+     "r": "Le GP crée un nouveau véhicule qui rachète un ou plusieurs actifs de son ancien fonds, avec l'argent d'investisseurs secondaires. Les LP existants choisissent de vendre, et récupèrent du cash, ou de réinvestir. Cela permet de garder plus longtemps un actif qui a encore du potentiel quand la durée du fonds s'achève, alors que les sorties classiques sont difficiles. Le risque est le conflit d'intérêts, puisque le GP est des deux côtés : d'où un processus compétitif, une évaluation indépendante et l'accord des LP."
+    },
+    {
+     "q": "Pourquoi un LP accepterait-il de vendre ses parts avec une décote ?",
+     "r": "Parce qu'il a besoin de liquidité, qu'il veut rééquilibrer son allocation ou réduire le nombre de ses GP, ou qu'une contrainte réglementaire l'y pousse. Il échange une partie de la valeur contre du cash immédiat et la fin de ses engagements non appelés. L'acheteur, lui, accepte d'attendre et d'analyser le portefeuille en échange de cette décote."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Une part de fonds a une NAV de 80 M€. Elle est vendue à 92 % de la NAV. Quel prix paie l'acheteur (en M€, une décimale) ?",
+     "r": 73.6,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "92 % × 80 = 73,6 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même opération, avec 15 M€ d'engagements non appelés repris par l'acheteur. Quelle est son exposition totale maximale (en M€, une décimale) ?",
+     "r": 88.6,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "73,6 + 15 = 88,6 M€."
+    },
+    {
+     "t": "num",
+     "q": "Une part est achetée 45 M€ pour une NAV de 60 M€. Quelle est la décote (en %) ?",
+     "r": 25,
+     "tol": 0.1,
+     "u": "%",
+     "e": "1 − 45 / 60 = 25 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Dans un fonds de continuation, que peut faire un LP de l'ancien fonds ?",
+     "o": [
+      "Seulement vendre",
+      "Vendre ou réinvestir dans le nouveau véhicule",
+      "Seulement réinvestir",
+      "Exiger la liquidation du GP"
+     ],
+     "a": 1,
+     "e": "Chaque LP choisit entre la liquidité (vente) et le réinvestissement (rollover) dans le nouveau véhicule."
+    },
+    {
+     "t": "num",
+     "q": "Un actif est valorisé 300 M€ dans un fonds de continuation ; 70 % des LP de l'ancien fonds choisissent de vendre. Combien les acheteurs secondaires doivent-ils apporter (en M€) ?",
+     "r": 210,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "70 % × 300 = 210 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est le principal avantage économique du co-investissement pour un LP ?",
+     "o": [
+      "Une garantie de rendement",
+      "L'absence fréquente de frais de gestion et de carry",
+      "Une liquidité quotidienne",
+      "Un hurdle plus élevé"
+     ],
+     "a": 1,
+     "e": "Le co-investissement se fait souvent sans frais ni carry, ce qui baisse le coût moyen du programme du LP."
+    },
+    {
+     "t": "num",
+     "q": "NAV de portefeuille 600 M€, NAV loan de 90 M€. Quel est le LTV (en %) ?",
+     "r": 15,
+     "tol": 0.1,
+     "u": "%",
+     "e": "90 / 600 = 15 %."
+    },
+    {
+     "t": "num",
+     "q": "Même prêt de 90 M€ ; la NAV baisse de 25 %. Quel devient le LTV (en %) ?",
+     "r": 20,
+     "tol": 0.1,
+     "u": "%",
+     "e": "NAV = 600 × 0,75 = 450 M€ ; LTV = 90 / 450 = 20 %."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un acheteur paie 40 M€ une part (NAV 50 M€) et verse ensuite 8 M€ d'appels. Il reçoit 70 M€ au total. Quel multiple obtient-il (deux décimales) ?",
+     "r": 1.46,
+     "tol": 0.02,
+     "u": "x",
+     "e": "70 / (40 + 8) = 70 / 48 ≈ 1,46x."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle garantie distingue un NAV financing d'une ligne de souscription ?",
+     "o": [
+      "Les engagements non appelés des LP",
+      "La valeur des participations du fonds",
+      "Le carried interest du GP",
+      "Les actifs de la société de gestion"
+     ],
+     "a": 1,
+     "e": "La ligne de souscription est garantie par les engagements des LP ; le NAV financing par la valeur du portefeuille."
     }
    ]
   }

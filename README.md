@@ -108,9 +108,9 @@ Module lbo (#1d4ed8) — LBO & Private Equity
 Module fonds (#7c3aed) — Fonds & industrie
 - [x] fonds-1 GP, LP et structure d'un fonds (société de gestion agréée AMF, FPCI, SLP, engagement, appels de fonds, durée de vie)
 - [x] fonds-2 Frais de gestion, carried interest, hurdle et catch-up
-- [ ] fonds-3 Le waterfall européen et américain, chiffré pas à pas
-- [ ] fonds-4 Mesurer la performance d'un fonds (TRI net, TVPI, DPI, RVPI, courbe en J, quartiles, PME)
-- [ ] fonds-5 Secondaire, continuation funds, co-investissement et NAV financing
+- [x] fonds-3 Le waterfall européen et américain, chiffré pas à pas
+- [x] fonds-4 Mesurer la performance d'un fonds (TRI net, TVPI, DPI, RVPI, courbe en J, quartiles, PME)
+- [x] fonds-5 Secondaire, continuation funds, co-investissement et NAV financing
 - [ ] fonds-6 Le paysage du private equity en France (segments, acteurs, France Invest, fonds de place)
 
 Module ma (#be185d) — M&A
