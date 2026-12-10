@@ -146,7 +146,7 @@ Module fr (#1e3a8a) — Spécificités France
 - [x] fr-3 Pacte d'actionnaires et droit des sociétés (SAS, gouvernance, préemption, drag/tag along, leaver)
 
 Module secteurs (#a16207) — Analyse sectorielle
-- [ ] secteurs-1 Analyser un secteur et une entreprise (cinq forces, unit economics, moat)
+- [x] secteurs-1 Analyser un secteur et une entreprise (cinq forces, unit economics, moat)
 - [ ] secteurs-2 Logiciel et SaaS : ARR, rétention, rule of 40
 - [ ] secteurs-3 Santé, services B2B et industrie : thèses typiques du PE
 - [ ] secteurs-4 Infrastructures et transition énergétique

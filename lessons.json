@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10k",
+ "version": "2026-12-10l",
  "modules": [
   {
    "id": "compta",
@@ -54,6 +54,12 @@
    "n": "Corporate finance",
    "d": "Structure du capital, dividendes et rachats, IPO, instruments hybrides",
    "col": "#4338ca"
+  },
+  {
+   "id": "secteurs",
+   "n": "Analyse sectorielle",
+   "d": "Analyser un secteur, unit economics, avantages concurrentiels, thèses typiques du PE",
+   "col": "#a16207"
   }
  ],
  "lessons": [
@@ -14794,6 +14800,377 @@
      "tol": 0.1,
      "u": "%",
      "e": "(6 − 4,9) / 30 ≈ 3,7 % : le levier amplifie aussi la baisse (contre 6 % sans dette)."
+    }
+   ]
+  },
+  {
+   "id": "secteurs-1",
+   "module": "secteurs",
+   "n": 1,
+   "titre": "Analyser un secteur et une entreprise",
+   "sous": "Taille de marché, cinq forces, unit economics et avantages concurrentiels : la grille d'un investisseur pour dire si une société mérite d'être achetée.",
+   "duree": 18,
+   "niveau": 2,
+   "objectifs": [
+    "Estimer et décomposer la taille d'un marché",
+    "Appliquer les cinq forces de Porter à un secteur",
+    "Calculer les unit economics d'une activité",
+    "Identifier un avantage concurrentiel durable et ce qui fait une bonne cible de PE"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi l'analyse sectorielle est au cœur du métier",
+     "b": [
+      "Avant de construire un modèle, un investisseur doit répondre à une question simple : **est-ce une bonne entreprise, dans un bon secteur ?** Un excellent montage financier ne sauve pas une société dont le marché décline ou dont les concurrents grignotent les marges. À l'inverse, une entreprise bien positionnée sur un marché porteur pardonne beaucoup d'erreurs de structure.",
+      "En entretien, cette analyse apparaît sous plusieurs formes : « Pitch-moi une société que tu achèterais », « Que penses-tu de ce secteur ? », « Quels sont les risques de ce deal ? ». La grille de cette leçon te permet de répondre de façon structurée.",
+      {
+       "note": "Les fonds de private equity se spécialisent souvent par secteur (santé, logiciel, services aux entreprises, industrie, consommation). Chaque équipe développe une thèse sur ses secteurs, et cherche activement des cibles qui y correspondent."
+      }
+     ]
+    },
+    {
+     "h": "Le marché : taille, croissance, structure",
+     "b": [
+      "On commence par le marché adressable : combien vaut-il, à quelle vitesse grandit-il, et qui s'en partage la valeur ?",
+      {
+       "ul": [
+        "**Taille** : chiffre d'affaires total du marché sur lequel la société est présente (et non celui de tout le secteur au sens large).",
+        "**Croissance** : tendance de fond, portée par des moteurs identifiables (démographie, réglementation, digitalisation, transition énergétique, externalisation).",
+        "**Cyclicité** : sensibilité à la conjoncture, aux taux, aux prix des matières premières.",
+        "**Fragmentation** : un marché morcelé entre de nombreux petits acteurs offre des opportunités de consolidation (buy-and-build)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : décomposer une croissance de marché",
+        "l": [
+         "Marché de la maintenance d'ascenseurs dans un pays : parc de 500 000 appareils, contrat moyen de 2 400 € par an.",
+         "Taille : 500 000 × 2 400 € = 1,2 Md€.",
+         "Moteurs de croissance : le parc progresse de 2 % par an et les prix de 2 % : croissance d'environ 1,02 × 1,02 − 1 ≈ 4 % par an.",
+         "Caractéristiques : revenus récurrents, obligations réglementaires d'entretien, faible cyclicité. Un profil très recherché par les fonds."
+        ]
+       }
+      },
+      {
+       "warn": "Méfie-toi des tailles de marché gonflées dans les mémorandums (« un marché de 50 milliards ») : la question est la part réellement accessible à la société, avec son offre, ses clients et sa géographie actuels."
+      }
+     ]
+    },
+    {
+     "h": "Les cinq forces de Porter",
+     "b": [
+      "Michael Porter a proposé une grille pour comprendre la rentabilité durable d'un secteur. Cinq forces déterminent la part de la valeur que les entreprises du secteur peuvent conserver.",
+      {
+       "table": {
+        "cols": [
+         "Force",
+         "Question",
+         "Bon signe pour l'investisseur"
+        ],
+        "rows": [
+         [
+          "Rivalité entre concurrents",
+          "La concurrence se fait-elle surtout par les prix ?",
+          "Peu d'acteurs rationnels, différenciation"
+         ],
+         [
+          "Menace des nouveaux entrants",
+          "Est-il facile d'entrer ?",
+          "Barrières élevées : réglementation, capital, réseau, marque"
+         ],
+         [
+          "Pouvoir des clients",
+          "Les clients peuvent-ils imposer leurs prix ?",
+          "Clients nombreux et fragmentés, coûts de changement élevés"
+         ],
+         [
+          "Pouvoir des fournisseurs",
+          "Les fournisseurs captent-ils la marge ?",
+          "Fournisseurs nombreux, intrants substituables"
+         ],
+         [
+          "Menace des substituts",
+          "Une autre solution peut-elle remplacer le produit ?",
+          "Peu de substituts crédibles"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple : deux secteurs comparés",
+        "l": [
+         "Laboratoires d'analyses médicales : barrières réglementaires, prix encadrés par l'assurance maladie (pouvoir fort d'un « client » unique), forte consolidation. Rentabilité correcte mais exposée aux décisions tarifaires.",
+         "Logiciel de gestion pour une profession réglementée : clients nombreux et fragmentés, coûts de changement élevés (données, formation), peu de substituts. Rentabilité élevée et durable : un profil type de LBO à haut multiple."
+        ]
+       }
+      },
+      {
+       "note": "En entretien, inutile de réciter les cinq forces : cite les deux ou trois qui comptent vraiment pour le secteur en question, avec un exemple concret."
+      }
+     ]
+    },
+    {
+     "h": "Les unit economics",
+     "b": [
+      "Les **unit economics** décomposent la rentabilité au niveau d'une unité : un client, un magasin, une clinique, un contrat. Elles disent si la croissance crée de la valeur ou en détruit.",
+      {
+       "ul": [
+        "**Magasin ou site** : chiffre d'affaires par site, marge, investissement d'ouverture, délai de retour sur investissement.",
+        "**Abonnement** : revenu par client, marge brute, durée de vie, coût d'acquisition (LTV / CAC).",
+        "**Contrat de service** : marge par contrat, taux de renouvellement, coût de mobilisation."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la rentabilité d'une nouvelle clinique",
+        "l": [
+         "Investissement d'ouverture : 1,5 M€ (travaux, équipements).",
+         "Chiffre d'affaires à maturité (année 3) : 2,0 M€ ; marge d'EBITDA : 20 %, soit 0,4 M€ par an.",
+         "Retour sur investissement à maturité : 0,4 / 1,5 ≈ 27 % par an ; délai de récupération d'environ 4 ans, montée en charge comprise.",
+         "Si le groupe peut ouvrir 10 cliniques par an avec ce profil, chaque euro investi crée de la valeur bien au-delà du coût du capital : la croissance est un levier, pas une charge."
+        ]
+       }
+      },
+      {
+       "warn": "Une société dont la croissance repose sur des unités peu rentables (magasins qui n'atteignent jamais leur point mort, clients acquis trop cher) détruit de la valeur en grandissant. Les unit economics se vérifient en due diligence, par cohortes de sites ou de clients."
+      }
+     ]
+    },
+    {
+     "h": "La chaîne de valeur : où se crée la marge",
+     "b": [
+      "Un secteur se décompose en maillons : fournisseurs de matières ou de technologies, fabricants, distributeurs, prestataires de services, clients finaux. La marge ne se répartit pas également entre eux. Comprendre **qui capte la valeur** dit où il faut investir.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la chaîne de valeur d'un produit de grande consommation",
+        "l": [
+         "Prix de vente au consommateur : 10,00 € hors taxes.",
+         "Distributeur : achète 7,00 €, marge brute de 3,00 € (30 %), mais coûts de magasins élevés.",
+         "Marque : coût de production 3,50 €, vend 7,00 €, marge brute de 50 %, avant marketing.",
+         "Fournisseur d'emballages : vend 0,40 € par unité, avec une marge faible dans un marché concurrentiel.",
+         "La marque capte la plus grande part de la valeur grâce à sa notoriété : c'est elle qu'un fonds voudra acheter, plutôt que le fournisseur d'emballages."
+        ]
+       }
+      },
+      "Les tendances qui déplacent la valeur dans une chaîne sont souvent à l'origine des meilleures thèses d'investissement : la vente directe aux consommateurs qui contourne les distributeurs, l'externalisation qui fait naître des prestataires spécialisés, la réglementation qui crée de nouveaux besoins (contrôles, certifications, données)."
+     ]
+    },
+    {
+     "h": "L'avantage concurrentiel (moat)",
+     "b": [
+      "Une entreprise peut être rentable aujourd'hui sans l'être demain. Ce qui protège ses marges dans la durée, c'est un **avantage concurrentiel durable**, souvent appelé moat (fossé, selon l'expression de Warren Buffett).",
+      {
+       "ul": [
+        "**Coûts de changement** : il est long, cher ou risqué pour un client de changer de fournisseur (logiciel métier, données, certifications).",
+        "**Effets de réseau** : le service vaut plus quand il y a plus d'utilisateurs (places de marché, plateformes).",
+        "**Actifs incorporels** : marques, brevets, autorisations réglementaires, licences.",
+        "**Avantage de coût** : taille, densité de réseau, accès privilégié à une ressource.",
+        "**Position locale** : densité géographique difficile à reproduire (réseaux de services, logistique de proximité)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : lire un avantage dans les chiffres",
+        "l": [
+         "Deux sociétés de services B2B réalisent chacune 100 M€ de chiffre d'affaires.",
+         "A : marge d'EBITDA de 25 %, taux de rétention des clients de 96 %, hausses de prix annuelles de 3 % acceptées.",
+         "B : marge de 12 %, rétention de 80 %, prix stables depuis cinq ans.",
+         "A montre un pouvoir de prix et des coûts de changement élevés ; elle mérite un multiple nettement supérieur à B, même à chiffre d'affaires égal."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Ce qui fait une bonne cible de LBO",
+     "b": [
+      "En combinant ces éléments, on obtient le portrait-robot d'une cible attractive pour un fonds :",
+      {
+       "ol": [
+        "Un marché en croissance régulière, peu cyclique, idéalement fragmenté.",
+        "Une position de leader ou de challenger crédible, avec un avantage concurrentiel identifiable.",
+        "Des revenus récurrents ou très prévisibles, et une base de clients diversifiée.",
+        "Des marges élevées ou en amélioration, avec des leviers identifiés.",
+        "Une bonne conversion de l'EBITDA en cash : peu de capex, BFR maîtrisé.",
+        "Une équipe de direction solide, prête à s'associer au projet.",
+        "Plusieurs voies de sortie crédibles : industriels du secteur, fonds plus gros, voire bourse."
+       ]
+      },
+      {
+       "note": "Les secteurs qui reviennent souvent dans les thèses des fonds européens : logiciels métiers, services aux entreprises (conformité, tests et certification, maintenance), santé (laboratoires, cliniques vétérinaires, dentaires, services aux patients), éducation, services financiers et courtage, infrastructures numériques. Les modules suivants détaillent certains de ces secteurs."
+      }
+     ]
+    },
+    {
+     "h": "Des chiffres à la valeur : relier analyse et multiple",
+     "b": [
+      "L'analyse sectorielle n'est pas un exercice littéraire : elle explique pourquoi deux sociétés d'apparence proche se valorisent à des multiples très différents. Les marchés et les acheteurs paient plus cher, à EBITDA égal, pour :",
+      {
+       "ul": [
+        "une **croissance** plus forte et plus visible ;",
+        "des **revenus récurrents** (abonnements, contrats pluriannuels, maintenance obligatoire) plutôt que ponctuels ;",
+        "des **marges** élevées et stables, signe d'un pouvoir de prix ;",
+        "une **conversion en cash** élevée : peu de capex, BFR faible ou négatif ;",
+        "une **faible cyclicité** et une base de clients diversifiée ;",
+        "un **potentiel de consolidation** qui permet des build-ups relutifs."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la conversion en cash change la valeur",
+        "l": [
+         "Deux sociétés ont 50 M€ d'EBITDA.",
+         "A investit 5 M€ par an (capex) et son BFR est stable : free cash flow avant impôt d'environ 45 M€.",
+         "B investit 20 M€ par an et son BFR augmente de 5 M€ : free cash flow d'environ 25 M€.",
+         "À rendement en cash égal (par exemple 7 % du prix), A vaut environ 640 M€ (12,9x l'EBITDA) et B environ 360 M€ (7,1x). L'EBITDA est identique ; le cash ne l'est pas."
+        ]
+       }
+      },
+      "C'est pourquoi un bon pitch relie toujours les caractéristiques du secteur à la valorisation : « Cette société mérite 12x parce que 85 % de ses revenus sont récurrents, que ses clients restent en moyenne dix ans et qu'elle convertit 90 % de son EBITDA en cash. »"
+     ]
+    },
+    {
+     "h": "Les risques sectoriels à toujours examiner",
+     "b": [
+      {
+       "ul": [
+        "**Réglementation** : prix encadrés (santé), nouvelles normes, changement de fiscalité ; un risque, mais aussi une barrière à l'entrée.",
+        "**Disruption technologique** : un nouveau modèle (logiciel, intelligence artificielle, plateformes) peut rendre obsolète une activité rentable.",
+        "**Concentration** des clients ou des fournisseurs, et dépendance à quelques contrats.",
+        "**Cyclicité et sensibilité aux prix** des matières premières ou de l'énergie.",
+        "**ESG** : exposition au climat et à la transition énergétique, acceptabilité sociale, risques de réputation ; de plus en plus regardés par les LP.",
+        "**Main-d'œuvre** : pénurie de compétences, hausse des salaires dans les métiers de services."
+       ]
+      },
+      "Pour chaque risque, l'investisseur se demande : quelle probabilité, quel impact sur l'EBITDA, et comment s'en protéger (prix, structure, plan d'action, diversification) ?",
+      {
+       "note": "Sources utiles pour analyser un secteur : rapports annuels et présentations des sociétés cotées comparables, études des cabinets de conseil, fédérations professionnelles, statistiques publiques, presse spécialisée, et surtout entretiens avec des clients, des concurrents et d'anciens dirigeants, que les fonds organisent via des réseaux d'experts."
+      }
+     ]
+    },
+    {
+     "h": "Pitcher une société en entretien",
+     "b": [
+      "La question « quelle société achèterais-tu ? » est une occasion de montrer cette grille. Une structure efficace en deux minutes :",
+      {
+       "ol": [
+        "**La société** en une phrase : activité, taille, clients.",
+        "**Le marché** : taille, croissance, moteurs, structure.",
+        "**Le positionnement** : part de marché, avantage concurrentiel, preuve chiffrée (marge, rétention, pouvoir de prix).",
+        "**La thèse** : les leviers de création de valeur (croissance organique, build-up, marges, international).",
+        "**Les risques** et comment tu les couvrirais.",
+        "**La sortie** : à qui la revendre, à quel multiple."
+       ]
+      },
+      {
+       "warn": "Évite les géants cotés (trop gros pour un LBO) et les start-up déficitaires (profil de capital-risque). Choisis une société de taille moyenne, rentable, que tu connais bien, et prépare deux chiffres précis sur elle."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Bonne entreprise dans un bon secteur : la première question avant tout modèle.",
+    "Marché : taille accessible, croissance et ses moteurs, cyclicité, fragmentation.",
+    "Cinq forces de Porter : rivalité, nouveaux entrants, clients, fournisseurs, substituts ; cite celles qui comptent.",
+    "Unit economics : la croissance crée de la valeur si chaque unité rapporte plus que son coût du capital.",
+    "Moat : coûts de changement, effets de réseau, incorporels, avantage de coût, densité locale.",
+    "Cible type de LBO : marché porteur, position forte, revenus récurrents, bonne conversion en cash, équipe solide, sorties crédibles."
+   ],
+   "entretien": [
+    {
+     "q": "Comment analyses-tu un secteur ?",
+     "r": "Je regarde d'abord le marché : sa taille réellement accessible, sa croissance et ce qui la porte, sa cyclicité et sa structure, fragmentée ou concentrée. Puis la dynamique concurrentielle avec les forces qui comptent le plus, comme le pouvoir des clients ou les barrières à l'entrée. Enfin, les unit economics et les avantages concurrentiels des acteurs, que je vérifie dans les chiffres : marges, rétention, pouvoir de prix. J'en déduis si le secteur permet une rentabilité durable et des leviers de création de valeur."
+    },
+    {
+     "q": "Qu'est-ce qu'un avantage concurrentiel durable ?",
+     "r": "C'est ce qui permet à une entreprise de garder des marges supérieures à celles de ses concurrents dans la durée. Les sources les plus fréquentes sont les coûts de changement pour les clients, les effets de réseau, les actifs incorporels comme les marques ou les autorisations, un avantage de coût lié à la taille, ou une densité locale difficile à reproduire. Il se lit dans les chiffres : marges élevées et stables, forte rétention, capacité à augmenter les prix."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Parc de 300 000 équipements, contrat de maintenance moyen de 1 800 € par an. Quelle est la taille du marché (en M€) ?",
+     "r": 540,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "300 000 × 1 800 € = 540 M€."
+    },
+    {
+     "t": "num",
+     "q": "Le parc croît de 3 % par an et les prix de 2 %. Quelle croissance annuelle du marché (en %, deux décimales) ?",
+     "r": 5.06,
+     "tol": 0.02,
+     "u": "%",
+     "e": "1,03 × 1,02 − 1 = 5,06 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel élément réduit le plus le pouvoir de négociation des clients ?",
+     "o": [
+      "Des clients peu nombreux et très gros",
+      "Des coûts de changement élevés et des clients fragmentés",
+      "Un produit standardisé",
+      "De nombreux substituts"
+     ],
+     "a": 1,
+     "e": "Des clients nombreux et petits, qui auraient du mal à changer de fournisseur, ne peuvent pas imposer leurs prix."
+    },
+    {
+     "t": "num",
+     "q": "Ouverture d'un site : investissement 2 M€, EBITDA à maturité 0,5 M€ par an. Quel rendement annuel à maturité (en %) ?",
+     "r": 25,
+     "tol": 0.1,
+     "u": "%",
+     "e": "0,5 / 2 = 25 %."
+    },
+    {
+     "t": "num",
+     "q": "Client d'un logiciel : 150 € de marge brute par mois, durée de vie moyenne 40 mois, coût d'acquisition 1 500 €. Quel ratio LTV / CAC ?",
+     "r": 4,
+     "tol": 0.01,
+     "u": "x",
+     "e": "LTV = 150 × 40 = 6 000 € ; 6 000 / 1 500 = 4x."
+    },
+    {
+     "t": "qcm",
+     "q": "Laquelle de ces caractéristiques est la plus typique d'un avantage concurrentiel durable ?",
+     "o": [
+      "Une croissance d'une année exceptionnelle",
+      "Une forte rétention des clients et des hausses de prix acceptées",
+      "Un chiffre d'affaires très concentré sur un client",
+      "Un marché sans barrière à l'entrée"
+     ],
+     "a": 1,
+     "e": "Rétention élevée et pouvoir de prix montrent que les clients ont du mal à partir et valorisent l'offre."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle société correspond le mieux au profil d'une cible de LBO ?",
+     "o": [
+      "Une start-up de biotech sans chiffre d'affaires",
+      "Un éditeur de logiciel métier rentable, à revenus récurrents, sur un marché fragmenté",
+      "Un sidérurgiste au résultat très cyclique",
+      "Un géant coté valant 200 Md€"
+     ],
+     "a": 1,
+     "e": "Revenus récurrents, rentabilité, marché fragmenté (build-up possible) : le profil type d'un LBO."
+    },
+    {
+     "t": "num",
+     "q": "Deux sociétés de 80 M€ de chiffre d'affaires : marge d'EBITDA de 22 % pour A, 11 % pour B. Valorisées respectivement 12x et 7x l'EBITDA, quel écart de valeur d'entreprise (en M€, une décimale) ?",
+     "r": 149.6,
+     "tol": 0.2,
+     "u": "M€",
+     "e": "A : 17,6 × 12 = 211,2 M€ ; B : 8,8 × 7 = 61,6 M€ ; écart = 149,6 M€ pour le même chiffre d'affaires."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un réseau ouvre 12 sites par an à 1,2 M€ chacun ; chaque site atteint 0,3 M€ d'EBITDA à maturité. Combien d'EBITDA annuel les ouvertures d'une année ajoutent-elles à maturité (en M€) ?",
+     "r": 3.6,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "12 × 0,3 = 3,6 M€, pour 14,4 M€ investis (25 % de rendement)."
     }
    ]
   }
