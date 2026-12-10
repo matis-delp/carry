@@ -32,4 +32,4 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Objectif quotidien réglable avec anneau de progression (10/12/2026)
 - [x] Sauvegarde de la progression dans un fichier (export / import) (10/12/2026)
 - [x] Reprendre une leçon là où on l'a laissée (10/12/2026)
-- [ ] Notes personnelles sur une fiche ou une question
+- [x] Notes personnelles sur une fiche ou une question (10/12/2026)
