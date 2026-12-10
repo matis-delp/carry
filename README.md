@@ -85,7 +85,7 @@ Module compta (#c2410c) — Compta pour financiers
 - [x] compta-3 BFR et cash
 - [x] compta-4 Le free cash flow
 - [x] compta-5 Dette nette et bilan du financier
-- [ ] compta-6 Consolidation et IFRS clés pour un financier (périmètre, intérêts minoritaires, goodwill, PPA, dépréciation, IFRS 15/16 en bref)
+- [x] compta-6 Consolidation et IFRS clés pour un financier (périmètre, intérêts minoritaires, goodwill, PPA, dépréciation, IFRS 15/16 en bref)
 
 Module valo (#0f766e) — Valorisation
 - [x] valo-1 Valeur d'entreprise et valeur des titres : le bridge
@@ -93,7 +93,7 @@ Module valo (#0f766e) — Valorisation
 - [x] valo-3 Le DCF pas à pas
 - [x] valo-4 Le WACC
 - [x] valo-5 Valeur terminale, sensibilités et football field
-- [ ] valo-6 Cas particuliers : sociétés de croissance, sommes des parties, sociétés cycliques, banques et foncières (en culture générale)
+- [x] valo-6 Cas particuliers : sociétés de croissance, sommes des parties, sociétés cycliques, banques et foncières (en culture générale)
 
 Module lbo (#1d4ed8) — LBO & Private Equity
 - [x] lbo-1 Qu'est-ce qu'un LBO
@@ -102,7 +102,7 @@ Module lbo (#1d4ed8) — LBO & Private Equity
 - [x] lbo-4 TRI et MOIC
 - [x] lbo-5 Le paper LBO
 - [x] lbo-6 Management package et sortie
-- [ ] lbo-7 Due diligence et plan de 100 jours (thèse d'investissement, comité d'investissement, mémo d'investissement, red flags)
+- [x] lbo-7 Due diligence et plan de 100 jours (thèse d'investissement, comité d'investissement, mémo d'investissement, red flags)
 - [ ] lbo-8 Le modèle LBO sur Excel (architecture, sources & emplois, échéancier de dette, cash sweep, circularité des intérêts, sorties et sensibilités)
 
 Module fonds (#7c3aed) — Fonds & industrie

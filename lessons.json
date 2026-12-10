@@ -1,5 +1,5 @@
 {
- "version": "2026-11-29",
+ "version": "2026-12-10",
  "modules": [
   {
    "id": "compta",
@@ -7389,6 +7389,1122 @@
      ],
      "a": 0,
      "e": "Le régime de l’article 163 bis H du CGI distingue le gain d’investisseur, imposé comme une plus-value jusqu’à un plafond lié à la performance de la société, et la fraction excédentaire, considérée comme une rémunération et imposée comme un salaire."
+    }
+   ]
+  },
+  {
+   "id": "compta-6",
+   "module": "compta",
+   "n": 6,
+   "titre": "Consolidation et IFRS clés",
+   "sous": "Lire les comptes d'un groupe : périmètre, minoritaires, goodwill, PPA, dépréciations, IFRS 15 et 16.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Savoir quelle méthode de consolidation s'applique selon le niveau de contrôle",
+    "Calculer un goodwill, avec ou sans intérêts minoritaires, après une PPA",
+    "Comprendre un test de dépréciation et son effet sur les comptes",
+    "Retraiter l'effet d'IFRS 16 sur l'EBITDA, la dette et les multiples"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi un financier doit comprendre la consolidation",
+     "b": [
+      "Presque toutes les sociétés que tu analyseras en LBO ou en M&A sont des **groupes** : une société mère et des filiales, parfois des dizaines. Les comptes que tu lis dans une data room ou un document d'enregistrement universel sont des **comptes consolidés** : ils présentent le groupe comme s'il ne formait qu'une seule entreprise.",
+      "Pour un investisseur, c'est essentiel pour trois raisons. D'abord, la valeur d'entreprise se calcule sur le périmètre consolidé : si tu prends 100 % de l'EBITDA d'une filiale détenue à 70 %, il faut retirer la part des autres actionnaires dans le bridge. Ensuite, chaque acquisition laisse des traces au bilan (goodwill, actifs réévalués, impôts différés) qui influencent le résultat pendant des années. Enfin, certaines normes, comme IFRS 16 sur les locations, changent l'EBITDA et la dette sans changer un euro de cash.",
+      "En France, les sociétés cotées publient leurs comptes consolidés en **normes IFRS**. Les groupes non cotés peuvent utiliser les normes françaises (règlement ANC 2020-01) ou les IFRS. Dans un process de cession, le vendeur fournit souvent les deux, et la due diligence financière fait le pont.",
+      {
+       "note": "En entretien, on ne te demandera pas de détailler les normes, mais on attend que tu saches lire une ligne « intérêts minoritaires », expliquer ce qu'est un goodwill et pourquoi l'EBITDA d'une enseigne de distribution a bondi en 2019."
+      }
+     ]
+    },
+    {
+     "h": "Le périmètre : trois niveaux de contrôle, trois méthodes",
+     "b": [
+      "La méthode de consolidation dépend du **contrôle** que la mère exerce sur la société détenue, pas seulement du pourcentage de capital. En pratique, les seuils de détention donnent une bonne première indication.",
+      {
+       "table": {
+        "cols": [
+         "Situation",
+         "Indice habituel",
+         "Méthode",
+         "Ce qu'on voit dans les comptes"
+        ],
+        "rows": [
+         [
+          "Contrôle exclusif (filiale)",
+          "Plus de 50 % des droits de vote, ou contrôle de fait",
+          "Intégration globale",
+          "100 % des actifs, passifs, produits et charges ; la part des tiers isolée en intérêts minoritaires"
+         ],
+         [
+          "Contrôle conjoint (coentreprise)",
+          "Décisions clés prises à l'unanimité entre partenaires",
+          "Mise en équivalence (IFRS 11)",
+          "Une ligne « participation » au bilan et une ligne « quote-part de résultat »"
+         ],
+         [
+          "Influence notable (entreprise associée)",
+          "En général entre 20 % et 50 %",
+          "Mise en équivalence",
+          "Idem : une seule ligne au bilan et au compte de résultat"
+         ],
+         [
+          "Simple participation",
+          "Moins de 20 %, sans influence",
+          "Juste valeur (titres)",
+          "Les titres à leur valeur ; les dividendes en produits"
+         ]
+        ]
+       }
+      },
+      {
+       "def": [
+        "Intégration globale",
+        "On additionne 100 % des comptes de la filiale à ceux de la mère, on élimine les opérations entre sociétés du groupe, puis on isole la part des actionnaires minoritaires."
+       ]
+      },
+      {
+       "def": [
+        "Mise en équivalence",
+        "On ne reprend pas les lignes de la société : on inscrit au bilan la quote-part de ses capitaux propres, et au compte de résultat la quote-part de son résultat net."
+       ]
+      },
+      "L'élimination des **opérations intra-groupe** est une étape clé : si une filiale vend 30 M€ de marchandises à une autre filiale, ce chiffre d'affaires disparaît du consolidé, sinon le groupe se vendrait des produits à lui-même. De même, un prêt de la mère à sa filiale n'apparaît ni en créance ni en dette.",
+      {
+       "warn": "Une société détenue à 45 % peut être une filiale si la mère contrôle le conseil d'administration grâce à un pacte d'actionnaires. Inversement, 60 % du capital sans le contrôle des décisions clés peut mener à une mise en équivalence. Regarde toujours la gouvernance, pas seulement le pourcentage."
+      }
+     ]
+    },
+    {
+     "h": "Les intérêts minoritaires",
+     "b": [
+      "Quand une filiale est détenue à 80 %, l'intégration globale reprend 100 % de son chiffre d'affaires, de son EBITDA et de sa dette. Mais 20 % de sa valeur appartient à d'autres actionnaires. Les comptes le montrent à deux endroits.",
+      {
+       "ul": [
+        "Au compte de résultat, le résultat net consolidé est ventilé entre la **part du groupe** et la **part des minoritaires** (ou participations ne donnant pas le contrôle).",
+        "Au bilan, les capitaux propres sont séparés entre capitaux propres part du groupe et **intérêts minoritaires**."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une filiale à 80 %",
+        "l": [
+         "La mère détient 80 % de F. F réalise un résultat net de 50 M€ et un EBITDA de 90 M€.",
+         "Dans les comptes consolidés, l'EBITDA du groupe inclut les 90 M€ en totalité.",
+         "Le résultat net consolidé inclut 50 M€ : 40 M€ en part du groupe (80 %), 10 M€ en part des minoritaires (20 %).",
+         "Si tu valorises le groupe à 8x l'EBITDA, ta valeur d'entreprise contient 100 % de F. Pour arriver à la valeur des titres de la mère, tu dois retirer la valeur des 20 % qui ne lui appartiennent pas : c'est la ligne « intérêts minoritaires » du bridge."
+        ]
+       }
+      },
+      "Dans le bridge, on retire les minoritaires idéalement à leur **valeur de marché** (par exemple 20 % de la valeur de F calculée avec un multiple), et non à leur valeur comptable, souvent bien inférieure. Faute de mieux, on applique au résultat des minoritaires le PER du groupe.",
+      {
+       "warn": "Erreur classique : diviser une valeur d'entreprise par 100 % de l'EBITDA consolidé, puis oublier de retirer les minoritaires. On surévalue alors la valeur des titres de la mère."
+      },
+      "À l'inverse, les sociétés **mises en équivalence** ne sont pas dans l'EBITDA consolidé, mais leur valeur appartient bien au groupe : on les **ajoute** dans le bridge (participations dans les entreprises associées)."
+     ]
+    },
+    {
+     "h": "Le goodwill et la PPA",
+     "b": [
+      "Quand un groupe rachète une société, il paie rarement le montant de ses capitaux propres comptables. Le prix reflète des actifs que le bilan ne montre pas : une marque, une base de clients, des brevets, des synergies attendues, une équipe. La norme IFRS 3 impose de répartir le prix payé : c'est l'**affectation du prix d'acquisition**, ou PPA (purchase price allocation).",
+      {
+       "ol": [
+        "On réévalue à leur juste valeur les actifs et passifs identifiables de la cible : immobilisations, stocks, mais surtout les incorporels identifiables (marques, relations clients, technologies).",
+        "On constate un **impôt différé passif** sur ces réévaluations, car leur valeur fiscale n'a pas changé.",
+        "Ce qui reste du prix après l'actif net réévalué est le **goodwill** (écart d'acquisition)."
+       ]
+      },
+      {
+       "formule": "Goodwill = prix payé − (capitaux propres de la cible + réévaluations − impôt différé sur les réévaluations)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : PPA d'une acquisition à 100 %",
+        "l": [
+         "Prix payé pour 100 % des titres : 500 M€. Capitaux propres comptables de la cible : 200 M€.",
+         "Réévaluation de la marque : +120 M€. Impôt différé passif à 25 % : 120 × 25 % = 30 M€.",
+         "Actif net réévalué = 200 + 120 − 30 = 290 M€.",
+         "Goodwill = 500 − 290 = 210 M€.",
+         "Au bilan consolidé apparaissent donc une marque de 120 M€ de plus, un impôt différé passif de 30 M€ et un goodwill de 210 M€."
+        ]
+       }
+      },
+      "Si la cible n'est pas rachetée à 100 %, IFRS 3 laisse le choix pour chaque acquisition : évaluer les minoritaires à leur quote-part de l'actif net réévalué (**goodwill partiel**), ou à leur juste valeur (**goodwill complet**).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : goodwill partiel ou complet",
+        "l": [
+         "Le groupe paie 400 M€ pour 80 % de F, dont l'actif net réévalué est de 300 M€.",
+         "Goodwill partiel : 400 − 80 % × 300 = 400 − 240 = 160 M€. Les minoritaires sont inscrits à 20 % × 300 = 60 M€.",
+         "Goodwill complet : on estime la juste valeur des 20 % des minoritaires, par exemple 95 M€. Goodwill = 400 + 95 − 300 = 195 M€.",
+         "La différence (35 M€) correspond au goodwill attribuable aux minoritaires."
+        ]
+       }
+      },
+      {
+       "note": "En pratique, les incorporels réévalués à durée de vie finie (relations clients, technologies) sont amortis, ce qui pèse sur l'EBIT pendant des années sans toucher au cash. C'est pourquoi beaucoup de groupes publient un résultat « ajusté » qui exclut l'amortissement des incorporels issus des acquisitions, et pourquoi les analystes aiment l'EBITA."
+      }
+     ]
+    },
+    {
+     "h": "Les tests de dépréciation",
+     "b": [
+      "En IFRS, le goodwill n'est **pas amorti**. En contrepartie, il doit être testé au moins une fois par an, et dès qu'un indice de perte de valeur apparaît. Les normes françaises, elles, prévoient en général un amortissement du goodwill sur sa durée d'utilisation lorsque celle-ci est limitée.",
+      "Le test se fait au niveau d'une **unité génératrice de trésorerie** (UGT) : le plus petit groupe d'actifs qui génère des flux de trésorerie largement indépendants, par exemple un pays ou une division. On compare la valeur comptable de l'UGT (goodwill compris) à sa **valeur recouvrable**.",
+      {
+       "formule": "Valeur recouvrable = max(juste valeur diminuée des coûts de cession ; valeur d'utilité)"
+      },
+      "La valeur d'utilité est un DCF : les flux futurs de l'UGT actualisés. Si la valeur recouvrable est inférieure à la valeur comptable, on constate une **dépréciation**, imputée d'abord sur le goodwill.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une dépréciation de goodwill",
+        "l": [
+         "Une UGT a une valeur comptable de 500 M€, dont 150 M€ de goodwill.",
+         "Son activité ralentit ; la direction refait son DCF : valeur d'utilité 420 M€. La juste valeur nette des coûts de cession est estimée à 400 M€.",
+         "Valeur recouvrable = max(400 ; 420) = 420 M€.",
+         "Dépréciation = 500 − 420 = 80 M€, imputée sur le goodwill, qui tombe à 70 M€.",
+         "Le résultat net baisse de 80 M€, mais le cash ne bouge pas. En IFRS, une dépréciation de goodwill ne peut jamais être reprise."
+        ]
+       }
+      },
+      {
+       "warn": "Une grosse dépréciation de goodwill n'est pas une perte de cash : c'est l'aveu qu'une acquisition passée a été payée trop cher. Pour un investisseur, c'est un signal sur la discipline d'allocation du capital de la direction, pas un problème de trésorerie."
+      }
+     ]
+    },
+    {
+     "h": "IFRS 15 : quand reconnaître le chiffre d'affaires",
+     "b": [
+      "IFRS 15 encadre la reconnaissance du chiffre d'affaires en cinq étapes : identifier le contrat, identifier les obligations de prestation (ce qu'on promet au client), déterminer le prix, le répartir entre les obligations, puis reconnaître le chiffre d'affaires quand chaque obligation est remplie, à une date donnée ou au fil du temps.",
+      "Pour un financier, l'enjeu est surtout de comprendre le **décalage entre facturation et chiffre d'affaires**. Un éditeur de logiciel qui facture un abonnement annuel de 120 € en janvier ne reconnaît que 10 € de chiffre d'affaires par mois : les 110 € restants à fin janvier figurent au passif en **produits constatés d'avance** (deferred revenue).",
+      {
+       "note": "Les produits constatés d'avance sont une excellente nouvelle pour la trésorerie : le client a payé avant d'être servi. C'est l'une des raisons pour lesquelles les éditeurs SaaS ont souvent un BFR négatif. En due diligence, on vérifie aussi que le chiffre d'affaires n'est pas reconnu trop tôt sur des contrats pluriannuels."
+      }
+     ]
+    },
+    {
+     "h": "IFRS 16 : les locations au bilan",
+     "b": [
+      "Depuis 2019, IFRS 16 impose d'inscrire presque tous les contrats de location au bilan : un **droit d'utilisation** à l'actif et une **dette locative** au passif, égale à la valeur actuelle des loyers futurs. Le loyer disparaît des charges d'exploitation : il est remplacé par l'amortissement du droit d'utilisation (sous l'EBITDA) et par des intérêts sur la dette locative (en résultat financier).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : un bail de 5 ans",
+        "l": [
+         "Loyer de 10 M€ par an pendant 5 ans, taux d'actualisation de 5 %.",
+         "Dette locative à l'origine = valeur actuelle des 5 loyers = 10 × (1 − 1,05^−5) / 0,05 ≈ 43,3 M€. Le droit d'utilisation est inscrit pour le même montant.",
+         "Année 1 : l'EBITDA augmente de 10 M€ (le loyer n'est plus une charge d'exploitation).",
+         "Sous l'EBITDA : amortissement de 43,3 / 5 ≈ 8,7 M€ et intérêts de 43,3 × 5 % ≈ 2,2 M€, soit 10,8 M€ de charges en année 1, un peu plus que le loyer : la charge est plus lourde au début du bail.",
+         "Le cash payé reste de 10 M€ : rien ne change pour la trésorerie, seule la présentation change (le remboursement de la dette locative passe en flux de financement)."
+        ]
+       }
+      },
+      "Conséquence : pour les secteurs qui louent beaucoup (distribution, restauration, hôtellerie, cliniques), l'EBITDA publié a fortement augmenté en 2019, la dette nette aussi, et les multiples VE / EBITDA ne sont plus comparables avec ceux d'avant.",
+      {
+       "table": {
+        "cols": [
+         "Indicateur",
+         "Effet d'IFRS 16"
+        ],
+        "rows": [
+         [
+          "EBITDA",
+          "Augmente du montant des loyers"
+         ],
+         [
+          "EBIT",
+          "Augmente légèrement (loyer remplacé par l'amortissement)"
+         ],
+         [
+          "Résultat net",
+          "Quasi inchangé, un peu plus bas en début de bail"
+         ],
+         [
+          "Dette nette",
+          "Augmente de la dette locative"
+         ],
+         [
+          "Cash-flow opérationnel",
+          "Augmente ; le flux de financement baisse d'autant"
+         ],
+         [
+          "Trésorerie",
+          "Inchangée"
+         ]
+        ]
+       }
+      },
+      {
+       "warn": "Règle d'or de cohérence : soit tu travailles « post-IFRS 16 » (EBITDA après IFRS 16 et dette locative dans la dette nette), soit « pré-IFRS 16 » (EBITDA après loyers, sans dette locative). Les prêteurs en LBO raisonnent le plus souvent pré-IFRS 16 pour calculer le levier."
+      }
+     ]
+    },
+    {
+     "h": "En due diligence et en entretien",
+     "b": [
+      "Lors d'une acquisition, la due diligence financière vérifie notamment le **périmètre** (quelles filiales, quelles participations minoritaires), la qualité du goodwill et des incorporels, les dépréciations passées, les retraitements IFRS 16 et la reconnaissance du chiffre d'affaires. Ces points modifient directement l'EBITDA retenu pour le prix et les éléments du bridge.",
+      {
+       "ul": [
+        "Une filiale détenue à moins de 100 % : prévoir les minoritaires dans le bridge, et vérifier les clauses du pacte (options de vente des minoritaires, qui sont souvent comptabilisées comme des dettes).",
+        "Un goodwill élevé par rapport aux capitaux propres : la société a grandi par acquisitions ; regarder si ces acquisitions ont tenu leurs promesses.",
+        "Des dépréciations récurrentes : signal de mauvaises acquisitions ou d'un marché qui se dégrade.",
+        "Un EBITDA post-IFRS 16 : retirer les loyers pour comparer avec les transactions anciennes et calculer le levier bancaire."
+       ]
+      },
+      "Si on te demande en entretien « que se passe-t-il dans les comptes quand on rachète une société ? », la réponse attendue : on consolide 100 % de la cible si on la contrôle, on réévalue ses actifs (PPA), on constate un goodwill égal à l'excédent du prix sur l'actif net réévalué, on isole les minoritaires si on n'a pas 100 %, et le goodwill est ensuite testé chaque année plutôt qu'amorti en IFRS."
+     ]
+    }
+   ],
+   "retenir": [
+    "La méthode de consolidation dépend du contrôle : intégration globale pour une filiale, mise en équivalence pour une coentreprise ou une entreprise associée.",
+    "Intégration globale : 100 % des comptes, puis les minoritaires isolés au résultat et dans les capitaux propres.",
+    "Dans le bridge : on retire les minoritaires (à leur valeur de marché) et on ajoute les sociétés mises en équivalence.",
+    "Goodwill = prix − (capitaux propres + réévaluations − impôt différé sur réévaluations).",
+    "En IFRS, le goodwill n'est pas amorti mais testé chaque année ; une dépréciation baisse le résultat, pas le cash, et n'est jamais reprise.",
+    "IFRS 15 : le chiffre d'affaires suit les obligations remplies ; un abonnement payé d'avance crée des produits constatés d'avance.",
+    "IFRS 16 : EBITDA et dette nette augmentent, la trésorerie ne change pas ; rester cohérent entre EBITDA et dette."
+   ],
+   "entretien": [
+    {
+     "q": "Qu'est-ce qu'un goodwill, et que devient-il après l'acquisition ?",
+     "r": "Le goodwill est l'excédent du prix payé sur la juste valeur de l'actif net identifiable de la cible, après réévaluation de ses actifs (marques, clients) et impôts différés correspondants. Il représente ce qu'on paie pour des éléments non identifiables : synergies, équipe, position de marché. En IFRS, il n'est pas amorti mais testé au moins une fois par an au niveau d'une unité génératrice de trésorerie. Si la valeur recouvrable devient inférieure à la valeur comptable, on le déprécie, ce qui baisse le résultat sans toucher au cash."
+    },
+    {
+     "q": "Comment IFRS 16 change-t-il la valorisation d'un distributeur ?",
+     "r": "Les loyers sortent des charges d'exploitation : l'EBITDA augmente du montant des loyers et la dette nette augmente de la dette locative. Le multiple VE / EBITDA post-IFRS 16 n'est donc pas comparable à un multiple pré-IFRS 16. Il faut être cohérent : soit EBITDA et dette après IFRS 16, soit les deux avant. Les prêteurs calculent souvent le levier pré-IFRS 16, ce qui compte pour dimensionner la dette d'un LBO."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Une société détient 35 % d'une autre, sans contrôle mais avec deux sièges au conseil sur neuf. Quelle méthode s'applique en principe ?",
+     "o": [
+      "Intégration globale",
+      "Mise en équivalence",
+      "Juste valeur par résultat",
+      "Intégration proportionnelle"
+     ],
+     "a": 1,
+     "e": "Entre 20 % et 50 % avec une influence notable (représentation au conseil), on applique la mise en équivalence. L'intégration proportionnelle n'existe plus en IFRS pour les coentreprises."
+    },
+    {
+     "t": "num",
+     "q": "La mère détient 75 % de F, dont le résultat net est de 60 M€. Quel montant revient aux minoritaires dans le résultat consolidé ?",
+     "r": 15,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Les minoritaires détiennent 25 % : 25 % × 60 = 15 M€. La part du groupe est de 45 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Dans le bridge VE → valeur des titres, que fait-on des participations mises en équivalence ?",
+     "o": [
+      "On les retire",
+      "On les ignore car elles sont dans l'EBITDA",
+      "On les ajoute",
+      "On les ajoute seulement si elles versent un dividende"
+     ],
+     "a": 2,
+     "e": "Leur résultat n'est pas dans l'EBITDA consolidé, mais leur valeur appartient au groupe : on les ajoute pour passer de la VE à la valeur des titres."
+    },
+    {
+     "t": "num",
+     "q": "Prix payé pour 100 % des titres : 360 M€. Capitaux propres de la cible : 140 M€. Réévaluation des relations clients : +80 M€. Taux d'IS : 25 %. Quel est le goodwill ?",
+     "r": 160,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Impôt différé = 80 × 25 % = 20 M€. Actif net réévalué = 140 + 80 − 20 = 200 M€. Goodwill = 360 − 200 = 160 M€."
+    },
+    {
+     "t": "num",
+     "q": "Un groupe paie 300 M€ pour 60 % d'une société dont l'actif net réévalué est de 250 M€. Il choisit la méthode du goodwill partiel. Quel est le goodwill ?",
+     "r": 150,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Goodwill partiel = 300 − 60 % × 250 = 300 − 150 = 150 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même opération (300 M€ pour 60 %, actif net réévalué 250 M€), mais en goodwill complet, avec une juste valeur des 40 % minoritaires de 180 M€. Quel est le goodwill ?",
+     "r": 230,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Goodwill complet = 300 + 180 − 250 = 230 M€. Les 80 M€ de différence avec le goodwill partiel sont attribuables aux minoritaires."
+    },
+    {
+     "t": "num",
+     "q": "Une UGT a une valeur comptable de 800 M€, dont 200 M€ de goodwill. Valeur d'utilité : 650 M€ ; juste valeur nette des coûts de cession : 700 M€. Quelle dépréciation faut-il constater ?",
+     "r": 100,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "Valeur recouvrable = max(700 ; 650) = 700 M€. Dépréciation = 800 − 700 = 100 M€, imputée sur le goodwill (qui passe à 100 M€)."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel est l'effet d'une dépréciation de goodwill de 50 M€ sur la trésorerie de l'année ?",
+     "o": [
+      "−50 M€",
+      "−37,5 M€ après impôt",
+      "Aucun",
+      "+12,5 M€ grâce à l'économie d'impôt"
+     ],
+     "a": 2,
+     "e": "C'est une écriture non décaissée : le résultat baisse, la trésorerie ne bouge pas. Une dépréciation de goodwill n'est en général pas déductible fiscalement, donc pas d'économie d'impôt non plus."
+    },
+    {
+     "t": "num",
+     "q": "Un client paie le 1er janvier un abonnement annuel de 1 200 € à un éditeur de logiciel. Quel montant de produits constatés d'avance figure au bilan de l'éditeur au 31 mars ?",
+     "r": 900,
+     "tol": 0.5,
+     "u": "€",
+     "e": "Trois mois sont reconnus en chiffre d'affaires (3 × 100 = 300 €). Il reste 9 mois à servir : 900 € de produits constatés d'avance au passif."
+    },
+    {
+     "t": "num",
+     "q": "Une enseigne paie 20 M€ de loyers par an. Elle passe en IFRS 16. De combien son EBITDA augmente-t-il, toutes choses égales par ailleurs ?",
+     "r": 20,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Le loyer sort des charges d'exploitation : l'EBITDA augmente de 20 M€. En contrepartie, amortissement et intérêts apparaissent sous l'EBITDA."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : EBITDA post-IFRS 16 de 100 M€, dont 25 M€ correspondent aux loyers retraités. Dette financière nette 280 M€, dette locative 150 M€. Quel est le levier pré-IFRS 16 (dette financière nette / EBITDA pré-IFRS 16), à une décimale ?",
+     "r": 3.7,
+     "tol": 0.05,
+     "u": "x",
+     "e": "EBITDA pré-IFRS 16 = 100 − 25 = 75 M€. Levier pré-IFRS 16 = 280 / 75 ≈ 3,7x. (Post-IFRS 16 : (280 + 150) / 100 = 4,3x.)"
+    }
+   ]
+  },
+  {
+   "id": "valo-6",
+   "module": "valo",
+   "n": 6,
+   "titre": "Cas particuliers de valorisation",
+   "sous": "Sociétés de croissance, somme des parties, cycliques, banques et foncières : quand les méthodes classiques ne suffisent plus.",
+   "duree": 18,
+   "niveau": 3,
+   "objectifs": [
+    "Valoriser une société en forte croissance encore peu rentable",
+    "Construire une somme des parties et expliquer une décote de conglomérat",
+    "Normaliser les résultats d'une société cyclique",
+    "Savoir pourquoi banques et foncières se valorisent sur leurs fonds propres ou leur actif net"
+   ],
+   "sections": [
+    {
+     "h": "Quand la méthode standard ne marche pas",
+     "b": [
+      "Les leçons précédentes t'ont donné la boîte à outils standard : multiples de VE / EBITDA, DCF au WACC, bridge vers la valeur des titres. Elle fonctionne bien pour une entreprise mature, rentable, avec un seul métier et une dette « classique ». C'est le profil typique d'une cible de LBO.",
+      "Mais beaucoup de sociétés ne rentrent pas dans ce moule. Une jeune société de logiciel perd de l'argent tout en valant des milliards. Un conglomérat additionne des métiers qui n'ont rien à voir. Un sidérurgiste gagne beaucoup une année et perd la suivante. Une banque n'a pas d'EBITDA au sens habituel. Une foncière vaut d'abord par ses immeubles.",
+      "Le principe reste le même : la valeur d'un actif est la valeur actuelle des flux qu'il générera. Ce qui change, c'est **l'indicateur qui résume le mieux ces flux** et la façon d'éviter les pièges propres à chaque profil.",
+      {
+       "note": "En entretien de stage, ces cas tombent surtout en question de culture générale : « Comment valoriserais-tu une start-up qui perd de l'argent ? », « Pourquoi ne pas utiliser l'EBITDA pour une banque ? ». On attend une réponse structurée, pas un modèle complet."
+      }
+     ]
+    },
+    {
+     "h": "Les sociétés de croissance peu ou pas rentables",
+     "b": [
+      "Une société qui croît de 40 % par an et réinvestit tout dans son développement a un EBITDA faible ou négatif : un multiple d'EBITDA n'a pas de sens. On utilise alors des indicateurs plus haut dans le compte de résultat, puis on vérifie que la rentabilité future justifie le prix.",
+      {
+       "ul": [
+        "**VE / chiffre d'affaires** (ou VE / revenu récurrent annuel, ARR, pour le logiciel par abonnement) : on compare à des sociétés de croissance et de qualité similaires.",
+        "**Indicateurs d'efficacité** : marge brute, rétention nette (NRR), coût d'acquisition client, ratio LTV / CAC.",
+        "**DCF long** : 10 ans ou plus, avec une montée progressive vers une marge normative, et un poids encore plus fort de la valeur terminale."
+       ]
+      },
+      "Dans le logiciel, on cite souvent la **règle des 40** : croissance du chiffre d'affaires + marge de free cash flow (ou d'EBITDA) devrait dépasser 40 %. Une société qui croît de 30 % avec 10 % de marge y est ; une qui croît de 15 % en perdant 10 % n'y est pas.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : valoriser un éditeur SaaS sur son ARR",
+        "l": [
+         "Un éditeur affiche 50 M€ d'ARR, une croissance de 35 % et une marge de free cash flow de 5 %. Règle des 40 : 35 + 5 = 40 %, dans la norme.",
+         "Des sociétés comparables, de croissance et de rétention proches, se valorisent autour de 8x l'ARR.",
+         "VE ≈ 8 × 50 = 400 M€.",
+         "Contrôle de cohérence : si dans 5 ans l'ARR atteint 50 × 1,25^5 ≈ 153 M€ (croissance ralentie à 25 %) avec 25 % de marge, le free cash flow sera d'environ 38 M€. Payer 400 M€ aujourd'hui revient à payer environ 10x ce flux futur : plausible pour une société encore en croissance."
+        ]
+       }
+      },
+      {
+       "warn": "Un multiple de chiffre d'affaires cache les différences de rentabilité : 8x le chiffre d'affaires peut être bon marché pour un logiciel à 80 % de marge brute et très cher pour un distributeur à 20 %. Compare toujours des modèles économiques proches."
+      }
+     ]
+    },
+    {
+     "h": "La somme des parties",
+     "b": [
+      "Un groupe diversifié exerce plusieurs métiers aux profils très différents : par exemple une activité de concessions autoroutières, une activité de construction et une activité d'énergie. Chacune mérite un multiple différent. Appliquer un multiple moyen à l'EBITDA total serait faux.",
+      "La **somme des parties** (SOTP, sum of the parts) valorise chaque activité séparément, avec la méthode et le multiple adaptés, puis additionne. On retire ensuite la dette nette du groupe, les coûts du siège non affectés, et les minoritaires.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une somme des parties",
+        "l": [
+         "Division A, services récurrents : EBITDA 120 M€, comparables à 11x → 1 320 M€.",
+         "Division B, industrie cyclique : EBITDA 80 M€, comparables à 6x → 480 M€.",
+         "Participation de 30 % dans une société cotée valant 500 M€ en bourse → 150 M€.",
+         "Coûts du siège : 10 M€ par an, valorisés à 8x → −80 M€.",
+         "VE totale = 1 320 + 480 + 150 − 80 = 1 870 M€. Avec 470 M€ de dette nette, la valeur des titres ressort à 1 400 M€."
+        ]
+       }
+      },
+      "Souvent, la bourse valorise le groupe **moins cher** que la somme de ses parties : c'est la **décote de holding** ou de conglomérat, couramment de 10 à 30 %. Elle reflète la complexité, le manque de focalisation, les coûts du siège, une allocation du capital jugée moins efficace, et le fait que l'investisseur ne peut pas choisir le métier qu'il veut détenir.",
+      {
+       "note": "Cette décote est le moteur de nombreuses opérations : scissions (spin-off), cessions de divisions (carve-out) ou campagnes d'investisseurs activistes qui réclament le démantèlement d'un groupe pour « libérer » la valeur."
+      }
+     ]
+    },
+    {
+     "h": "Les sociétés cycliques",
+     "b": [
+      "Dans la sidérurgie, la chimie de base, l'automobile ou les semi-conducteurs, les résultats suivent le cycle économique. L'EBITDA peut doubler ou être divisé par deux en deux ans. Le piège : appliquer un multiple moyen à un EBITDA de haut de cycle surestime fortement la valeur, et l'inverse en bas de cycle.",
+      "La solution consiste à **normaliser** les résultats : on raisonne sur un EBITDA moyen de cycle, par exemple la moyenne sur 7 à 10 ans, ou sur une marge moyenne appliquée au chiffre d'affaires actuel.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le piège du haut de cycle",
+        "l": [
+         "Un chimiste affiche un EBITDA de 300 M€ cette année, un record. Sa moyenne sur dix ans est de 180 M€.",
+         "Les comparables se valorisent 7x l'EBITDA moyen de cycle.",
+         "Valeur sur l'EBITDA record : 7 × 300 = 2 100 M€. Valeur sur l'EBITDA normatif : 7 × 180 = 1 260 M€.",
+         "L'écart de 840 M€ montre le risque d'acheter au sommet. C'est pour cela que le multiple d'une cyclique paraît souvent bas en haut de cycle et élevé en bas de cycle : le marché anticipe le retour à la moyenne."
+        ]
+       }
+      },
+      {
+       "warn": "Un PER très bas sur une cyclique n'est pas forcément une affaire : il peut signaler que les bénéfices sont au plus haut et vont baisser. Inversement, un PER très élevé en bas de cycle peut être un bon point d'entrée."
+      },
+      "En LBO, les fonds évitent en général les sociétés très cycliques, ou les financent avec beaucoup moins de dette : le levier se dimensionne sur l'EBITDA de bas de cycle, pas sur celui du moment."
+     ]
+    },
+    {
+     "h": "Banques et assurances",
+     "b": [
+      "Pour une banque, la dette n'est pas un mode de financement parmi d'autres : c'est la **matière première** du métier. Elle collecte des dépôts et emprunte pour prêter. Les intérêts payés sont un coût d'exploitation, pas une charge financière. La notion de valeur d'entreprise et d'EBITDA perd donc son sens.",
+      "On valorise les banques directement sur leurs **fonds propres** :",
+      {
+       "ul": [
+        "**Price to book** (P/B) ou, mieux, **price to tangible book** (P/TBV) : capitalisation rapportée aux fonds propres, hors goodwill et incorporels.",
+        "**PER** : capitalisation rapportée au résultat net.",
+        "**Rentabilité des fonds propres tangibles** (ROTE) : c'est elle qui justifie le multiple de fonds propres."
+       ]
+      },
+      {
+       "formule": "P/TBV justifié ≈ (ROTE − g) / (coût des fonds propres − g)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : quel multiple de fonds propres pour une banque ?",
+        "l": [
+         "Une banque dégage un ROTE de 12 %. Son coût des fonds propres est de 10 % et sa croissance de long terme de 2 %.",
+         "P/TBV justifié ≈ (12 % − 2 %) / (10 % − 2 %) = 10 / 8 = 1,25x.",
+         "Si ses fonds propres tangibles valent 40 Md€, sa valeur ressort à environ 50 Md€.",
+         "Une banque dont le ROTE est inférieur à son coût des fonds propres doit logiquement coter sous ses fonds propres tangibles."
+        ]
+       }
+      },
+      "La solidité se lit dans le **ratio CET1** (fonds propres durs rapportés aux actifs pondérés des risques), surveillé par le superviseur. Pour les assureurs, on regarde le ratio combiné en assurance dommages, la marge sur affaires nouvelles en vie, et le ratio de solvabilité (Solvabilité II).",
+      {
+       "note": "Les fonds de private equity investissent rarement dans des banques, très réglementées. En revanche, ils sont très présents dans les métiers proches : courtage en assurance, gestion d'actifs, services financiers, logiciels pour la banque."
+      }
+     ]
+    },
+    {
+     "h": "Les foncières",
+     "b": [
+      "Une foncière détient et loue des immeubles : bureaux, commerces, logistique, logement. Sa valeur vient d'abord de ses actifs, expertisés régulièrement par des experts indépendants. On la valorise donc sur son **actif net réévalué** (ANR, ou NAV), c'est-à-dire la valeur d'expertise des immeubles moins la dette nette.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : ANR et décote",
+        "l": [
+         "Patrimoine expertisé : 5 000 M€. Dette nette : 2 000 M€. ANR = 3 000 M€.",
+         "Avec 100 millions d'actions, l'ANR par action est de 30 €.",
+         "Si l'action cote 24 €, la foncière se traite avec une décote de 20 % sur son ANR.",
+         "Le loan-to-value (LTV) = dette nette / patrimoine = 2 000 / 5 000 = 40 %, l'indicateur de levier des foncières."
+        ]
+       }
+      },
+      "On regarde aussi le **rendement locatif** (loyers nets / valeur des actifs), le cash-flow récurrent par action (souvent appelé EPRA earnings) et le taux d'occupation. La valeur des immeubles dépend fortement des taux : quand les taux montent, les taux de capitalisation exigés montent aussi, et les expertises baissent.",
+      {
+       "formule": "Valeur d'un immeuble ≈ loyers nets / taux de capitalisation"
+      },
+      {
+       "warn": "Une hausse du taux de capitalisation de 4,5 % à 5,5 % fait baisser la valeur d'un immeuble d'environ 18 % à loyers constants (4,5 / 5,5 = 0,82). Avec un LTV de 40 %, l'ANR baisse alors d'environ 30 % : le levier joue dans les deux sens."
+      }
+     ]
+    },
+    {
+     "h": "Deux autres cas fréquents : sociétés en difficulté et sociétés de ressources",
+     "b": [
+      "**Les sociétés en difficulté.** Quand une société est trop endettée, la question n'est plus seulement « combien vaut l'entreprise ? » mais « qui récupère cette valeur ? ». On calcule une valeur d'entreprise prudente (souvent sur un EBITDA de redressement réaliste, avec un multiple décoté), puis on la répartit selon le **rang des créanciers** : dette senior d'abord, puis dette subordonnée, et enfin les actionnaires s'il reste quelque chose.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la cascade de recouvrement",
+        "l": [
+         "Valeur d'entreprise estimée en restructuration : 400 M€.",
+         "Dette senior : 300 M€, remboursée intégralement (100 % de recouvrement).",
+         "Dette subordonnée : 200 M€ ; il reste 100 M€, soit 50 % de recouvrement.",
+         "Actionnaires : rien. Dans une restructuration, la dette subordonnée deviendrait probablement le nouvel actionnaire via une conversion de dette en capital."
+        ]
+       }
+      },
+      "C'est la logique des fonds de dette « distressed » : acheter une dette décotée (par exemple à 40 % du nominal) quand ils estiment que son recouvrement sera supérieur, voire qu'elle se transformera en contrôle de la société.",
+      "**Les sociétés de ressources** (pétrole, mines) se valorisent souvent à partir de leurs **réserves** : un DCF actif par actif, gisement par gisement, avec une hypothèse de prix des matières premières, puis une somme des parties (NAV). Les multiples comme VE / EBITDA existent mais dépendent fortement du prix du moment, comme pour toute cyclique.",
+      {
+       "note": "Retiens l'idée générale : plus les flux d'une société sont incertains ou atypiques, plus il faut revenir à la question de base, qui récupère quels flux, et quand ? C'est exactement ce que font un DCF bien construit et une analyse de la cascade de recouvrement."
+      }
+     ]
+    },
+    {
+     "h": "Ce qu'il faut retenir pour l'entretien",
+     "b": [
+      "Face à un cas particulier, la bonne démarche est toujours la même : identifier ce qui crée la valeur, choisir l'indicateur qui la résume, trouver des comparables vraiment comparables, puis faire un contrôle de cohérence avec un DCF ou un rendement implicite.",
+      {
+       "table": {
+        "cols": [
+         "Profil",
+         "Indicateur principal",
+         "Piège à éviter"
+        ],
+        "rows": [
+         [
+          "Croissance peu rentable",
+          "VE / chiffre d'affaires ou ARR, règle des 40, DCF long",
+          "Comparer des modèles économiques différents"
+         ],
+         [
+          "Groupe diversifié",
+          "Somme des parties",
+          "Oublier la décote de holding et les coûts du siège"
+         ],
+         [
+          "Cyclique",
+          "Multiple d'un EBITDA normatif de cycle",
+          "Valoriser le haut de cycle comme s'il durait"
+         ],
+         [
+          "Banque",
+          "P/TBV, PER, ROTE",
+          "Utiliser la VE et l'EBITDA"
+         ],
+         [
+          "Foncière",
+          "ANR, LTV, rendement",
+          "Ignorer la sensibilité aux taux"
+         ]
+        ]
+       }
+      },
+      "Une phrase utile à retenir : « La méthode s'adapte à ce qui crée la valeur. Pour une banque, ce sont les fonds propres et leur rentabilité ; pour une foncière, ses immeubles ; pour une cyclique, son résultat moyen de cycle ; pour une société de croissance, sa trajectoire vers la rentabilité. »"
+     ]
+    }
+   ],
+   "retenir": [
+    "La valeur reste la valeur actuelle des flux futurs ; seul change l'indicateur qui les résume le mieux.",
+    "Croissance peu rentable : VE / chiffre d'affaires ou ARR, rétention, règle des 40, et contrôle par un DCF long.",
+    "Somme des parties : chaque métier à son multiple, moins le siège et la dette ; la bourse applique souvent une décote de holding de 10 à 30 %.",
+    "Cycliques : raisonner sur un EBITDA normatif de cycle ; un PER bas en haut de cycle est un piège.",
+    "Banques : pas de VE ni d'EBITDA ; P/TBV justifié par le ROTE comparé au coût des fonds propres.",
+    "Foncières : actif net réévalué, LTV et rendement ; forte sensibilité de la valeur aux taux."
+   ],
+   "entretien": [
+    {
+     "q": "Comment valoriserais-tu une start-up qui perd de l'argent ?",
+     "r": "Je partirais du chiffre d'affaires ou du revenu récurrent, avec des multiples de sociétés au modèle et à la croissance comparables, en regardant la marge brute, la rétention nette et le rapport entre valeur d'un client et coût d'acquisition. Je ferais ensuite un DCF long, avec une montée progressive vers une marge normative, pour vérifier que le prix est cohérent avec une rentabilité future crédible. Je présenterais une fourchette, car la valeur terminale pèse énormément."
+    },
+    {
+     "q": "Pourquoi ne valorise-t-on pas une banque avec un multiple de VE / EBITDA ?",
+     "r": "Parce que la dette fait partie de son activité : elle collecte des dépôts et emprunte pour prêter, et les intérêts sont un coût d'exploitation. La valeur d'entreprise et l'EBITDA n'ont donc pas de sens. On raisonne sur les fonds propres : price to tangible book, PER, et surtout la rentabilité des fonds propres tangibles comparée au coût des fonds propres, qui justifie le multiple."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Un éditeur SaaS croît de 28 % avec une marge de free cash flow de 9 %. Quel est son score à la règle des 40 (en points) ?",
+     "r": 37,
+     "tol": 0.01,
+     "u": "",
+     "e": "28 + 9 = 37 : légèrement sous le seuil de 40."
+    },
+    {
+     "t": "num",
+     "q": "Des comparables se traitent à 6x l'ARR. La cible affiche 75 M€ d'ARR. Quelle valeur d'entreprise implicite ?",
+     "r": 450,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "6 × 75 = 450 M€."
+    },
+    {
+     "t": "num",
+     "q": "Somme des parties : division A, EBITDA 60 M€ à 10x ; division B, EBITDA 40 M€ à 5x ; coûts du siège de 5 M€ valorisés à 8x ; dette nette 300 M€. Quelle est la valeur des titres ?",
+     "r": 460,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "A = 600, B = 200, siège = −40 → VE = 760 M€. Titres = 760 − 300 = 460 M€."
+    },
+    {
+     "t": "num",
+     "q": "La somme des parties d'un groupe donne 2 000 M€ de valeur des titres ; sa capitalisation boursière est de 1 600 M€. Quelle est la décote de holding (en %) ?",
+     "r": 20,
+     "tol": 0.1,
+     "u": "%",
+     "e": "1 − 1 600 / 2 000 = 20 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi le PER d'une société cyclique paraît-il souvent bas au sommet du cycle ?",
+     "o": [
+      "Parce que ses bénéfices sont au plus haut et que le marché anticipe leur baisse",
+      "Parce que sa dette est plus faible",
+      "Parce que ses dividendes augmentent",
+      "Parce que les taux baissent toujours en haut de cycle"
+     ],
+     "a": 0,
+     "e": "Le marché valorise le résultat moyen futur ; en haut de cycle, le bénéfice du moment surestime ce niveau moyen, donc le PER paraît bas."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA du moment 250 M€, EBITDA moyen de cycle 160 M€, multiple de cycle 6x. De combien la valorisation sur l'EBITDA du moment surestime-t-elle la valeur normative ?",
+     "r": 540,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "6 × 250 = 1 500 ; 6 × 160 = 960 ; écart = 540 M€."
+    },
+    {
+     "t": "num",
+     "q": "Une banque a un ROTE de 14 %, un coût des fonds propres de 11 % et une croissance de long terme de 2 %. Quel P/TBV justifié (deux décimales) ?",
+     "r": 1.33,
+     "tol": 0.02,
+     "u": "x",
+     "e": "(14 − 2) / (11 − 2) = 12 / 9 ≈ 1,33x."
+    },
+    {
+     "t": "qcm",
+     "q": "Une banque dont le ROTE est durablement inférieur à son coût des fonds propres devrait plutôt coter…",
+     "o": [
+      "Au-dessus de ses fonds propres tangibles",
+      "Sous ses fonds propres tangibles",
+      "Exactement à ses fonds propres",
+      "À un multiple d'EBITDA élevé"
+     ],
+     "a": 1,
+     "e": "Si elle rapporte moins que ce qu'exigent les actionnaires, chaque euro de fonds propres vaut moins d'un euro : P/TBV < 1."
+    },
+    {
+     "t": "num",
+     "q": "Une foncière a un patrimoine expertisé de 8 000 M€ et une dette nette de 3 200 M€. Quel est son LTV (en %) ?",
+     "r": 40,
+     "tol": 0.1,
+     "u": "%",
+     "e": "3 200 / 8 000 = 40 %."
+    },
+    {
+     "t": "num",
+     "q": "Même foncière (patrimoine 8 000 M€, dette nette 3 200 M€, 120 millions d'actions). L'action cote 30 €. Quelle est la décote sur l'ANR (en %, une décimale) ?",
+     "r": 25,
+     "tol": 0.2,
+     "u": "%",
+     "e": "ANR = 8 000 − 3 200 = 4 800 M€, soit 40 € par action. Décote = 1 − 30 / 40 = 25 %."
+    },
+    {
+     "t": "num",
+     "q": "Valeur d'entreprise en restructuration : 350 M€. Dette senior 250 M€, dette subordonnée 200 M€. Quel taux de recouvrement pour la dette subordonnée (en %) ?",
+     "r": 50,
+     "tol": 0.1,
+     "u": "%",
+     "e": "Après la senior (250 M€), il reste 100 M€ pour 200 M€ de subordonnée : 50 % de recouvrement. Les actionnaires ne récupèrent rien."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un immeuble rapporte 9 M€ de loyers nets ; le taux de capitalisation passe de 4,5 % à 5,0 %. De combien sa valeur baisse-t-elle (en M€) ?",
+     "r": 20,
+     "tol": 0.2,
+     "u": "M€",
+     "e": "Avant : 9 / 4,5 % = 200 M€. Après : 9 / 5 % = 180 M€. Baisse de 20 M€ (−10 %)."
+    }
+   ]
+  },
+  {
+   "id": "lbo-7",
+   "module": "lbo",
+   "n": 7,
+   "titre": "Due diligence et plan de 100 jours",
+   "sous": "De la thèse d'investissement au comité, puis aux 100 premiers jours : comment un fonds décide et prépare la création de valeur.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Formuler une thèse d'investissement en quelques arguments vérifiables",
+    "Connaître les différentes due diligences et ce que chacune doit trancher",
+    "Analyser une quality of earnings et ses ajustements d'EBITDA",
+    "Repérer les red flags et savoir ce que contient un plan de 100 jours"
+   ],
+   "sections": [
+    {
+     "h": "Du dossier à la décision : le parcours d'un deal",
+     "b": [
+      "Un fonds de private equity regarde chaque année des centaines de dossiers et n'en réalise que quelques-uns. Entre le premier teaser et la signature, il passe par plusieurs filtres. Comprendre ce parcours t'aide à savoir à quoi sert chaque tâche d'analyste.",
+      {
+       "ol": [
+        "**Screening** : lecture du teaser et du mémorandum, premières questions. Le dossier correspond-il à la stratégie du fonds (taille, secteur, géographie, profil de croissance) ?",
+        "**Premier passage en comité** : une note courte présente l'opportunité, la thèse en quelques points et un premier calcul de rendement. Le comité décide de remettre une offre indicative.",
+        "**Due diligences** : le fonds mandate des conseils (financier, juridique, fiscal, stratégique, ESG) et rencontre le management.",
+        "**Comité final** : le mémo d'investissement complet est présenté, avec le prix, la structure, le financement et les risques. Le comité autorise une offre ferme.",
+        "**Signature, closing et plan de 100 jours** : la création de valeur commence."
+       ]
+      },
+      "Le rôle de l'analyste ou du stagiaire : construire et mettre à jour le modèle, préparer les questions pour le management et les conseils, synthétiser les rapports de due diligence et rédiger une partie du mémo.",
+      {
+       "note": "Un bon réflexe : chaque travail doit servir à confirmer ou à infirmer un point de la thèse. Une analyse qui ne change aucune décision est souvent une analyse inutile."
+      }
+     ]
+    },
+    {
+     "h": "La thèse d'investissement",
+     "b": [
+      "La thèse répond à une question simple : **pourquoi ce deal va-t-il rapporter, et pourquoi maintenant ?** Elle tient en trois à cinq arguments vérifiables, qui guideront les due diligences.",
+      {
+       "ul": [
+        "**Le marché** : taille, croissance, tendances de fond, fragmentation.",
+        "**Le positionnement** : parts de marché, avantages concurrentiels, pouvoir de prix, qualité des clients.",
+        "**Les leviers de création de valeur** : croissance organique, build-up, amélioration des marges, internationalisation, optimisation du BFR.",
+        "**La sortie** : qui rachètera la société dans cinq ans, et à quel multiple ?"
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : une thèse en quatre points",
+        "l": [
+         "Société : éditeur de logiciels de gestion pour cabinets d'expertise comptable.",
+         "1. Un marché récurrent et peu cyclique, porté par la digitalisation et les nouvelles obligations réglementaires (facturation électronique).",
+         "2. Un leader de niche avec 90 % de revenus récurrents et un taux d'attrition faible.",
+         "3. Des leviers clairs : hausse de prix modérée, vente de modules additionnels, rachat d'éditeurs régionaux.",
+         "4. Une sortie naturelle vers un grand éditeur ou un fonds plus gros, à un multiple au moins équivalent."
+        ]
+       }
+      },
+      "À chaque argument correspond un **risque** à vérifier. La thèse du point 2 suppose une attrition faible : la due diligence devra la mesurer client par client. Le point 3 suppose du pouvoir de prix : on regardera l'historique des hausses et leur effet sur l'attrition.",
+      {
+       "warn": "Une thèse trop générale (« un beau marché et une bonne équipe ») ne se vérifie pas et ne protège de rien. Chaque argument doit pouvoir être faux."
+      }
+     ]
+    },
+    {
+     "h": "Les grandes due diligences",
+     "b": [
+      "La due diligence est l'audit approfondi de la cible avant l'offre ferme. Dans un process d'enchères, le vendeur fournit souvent des rapports de **vendor due diligence** (VDD) ; l'acheteur les complète par ses propres travaux sur les points critiques.",
+      {
+       "table": {
+        "cols": [
+         "Due diligence",
+         "Qui la fait",
+         "Ce qu'elle doit trancher"
+        ],
+        "rows": [
+         [
+          "Financière",
+          "Cabinet d'audit (transaction services)",
+          "EBITDA normatif (quality of earnings), BFR normatif, dette nette et éléments assimilés"
+         ],
+         [
+          "Stratégique / commerciale",
+          "Cabinet de conseil en stratégie",
+          "Taille et croissance du marché, position concurrentielle, crédibilité du business plan"
+         ],
+         [
+          "Juridique",
+          "Avocats",
+          "Contrats clés, propriété intellectuelle, litiges, changement de contrôle, conformité"
+         ],
+         [
+          "Fiscale",
+          "Avocats fiscalistes",
+          "Risques fiscaux passés, structure d'acquisition, déductibilité des intérêts"
+         ],
+         [
+          "Sociale",
+          "Avocats en droit social",
+          "Contrats de travail, accords collectifs, contentieux, rémunérations des dirigeants"
+         ],
+         [
+          "ESG",
+          "Conseil spécialisé",
+          "Risques environnementaux, sociaux et de gouvernance, conformité réglementaire, plan d'action"
+         ],
+         [
+          "IT / cyber, assurance, technique",
+          "Experts dédiés selon le secteur",
+          "Fiabilité des systèmes, couverture des risques, état des sites industriels"
+         ]
+        ]
+       }
+      },
+      "Les conclusions alimentent directement trois choses : le **prix** (l'EBITDA retenu et les éléments de dette), le **contrat** (garanties, conditions, indemnités spécifiques) et le **plan de création de valeur**.",
+      {
+       "def": [
+        "Clause de changement de contrôle",
+        "Clause d'un contrat (client, fournisseur, financement) qui permet à la contrepartie de le résilier ou de le renégocier si l'actionnaire de contrôle change. À identifier absolument en due diligence juridique."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "La quality of earnings : quel EBITDA paie-t-on ?",
+     "b": [
+      "Le prix d'un LBO est un multiple de l'EBITDA. Chaque million d'EBITDA mal évalué coûte donc 8, 10 ou 12 millions de prix. La **quality of earnings** (QoE) analyse l'EBITDA présenté par le vendeur pour obtenir un **EBITDA normatif** : récurrent, reproductible, à périmètre comparable.",
+      "Les ajustements les plus fréquents :",
+      {
+       "ul": [
+        "**Éléments non récurrents** : coûts d'un litige, frais de restructuration, coûts de la vente elle-même. On les rajoute à l'EBITDA s'ils ne se reproduiront pas.",
+        "**Normalisation des rémunérations** : un dirigeant-fondateur sous-payé (ou surpayé) ; on aligne sur le coût d'un dirigeant de marché.",
+        "**Effet année pleine** (pro forma) : une acquisition réalisée en cours d'année, une hausse de prix récente, une nouvelle usine.",
+        "**Retraitements comptables** : capitalisation de coûts de développement, provisions reprises, IFRS 16 (EBITDA avant ou après loyers).",
+        "**Synergies ou économies annoncées mais pas encore réalisées** : souvent poussées par le vendeur, à regarder avec prudence."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : de l'EBITDA publié à l'EBITDA normatif",
+        "l": [
+         "EBITDA publié : 40,0 M€.",
+         "+ 2,5 M€ de coûts non récurrents (litige terminé, frais de la vente).",
+         "− 1,0 M€ : le fondateur se paie 200 k€ alors qu'un directeur général de marché coûterait 1,2 M€ charges comprises.",
+         "+ 3,0 M€ : effet année pleine d'une acquisition faite en septembre.",
+         "− 1,5 M€ : reprise exceptionnelle de provision qui a gonflé l'année.",
+         "EBITDA normatif = 40,0 + 2,5 − 1,0 + 3,0 − 1,5 = 43,0 M€.",
+         "À 10x, la différence avec l'EBITDA publié représente 30 M€ de valeur d'entreprise."
+        ]
+       }
+      },
+      {
+       "warn": "Le vendeur présente souvent un « EBITDA ajusté » avec de nombreux ajouts favorables. Un ajustement qui revient chaque année (des coûts « exceptionnels » tous les ans) n'est pas exceptionnel : il fait partie de l'activité."
+      },
+      "La due diligence financière fixe aussi le **BFR normatif** (le niveau de référence pour l'ajustement de prix en completion accounts, ou pour vérifier le bilan d'une locked box) et la liste des **éléments assimilés à de la dette** : dettes fiscales et sociales anciennes, dividendes votés non versés, retraites non financées, compléments de prix dus sur des acquisitions passées."
+     ]
+    },
+    {
+     "h": "Le comité et le mémo d'investissement",
+     "b": [
+      "Le **comité d'investissement** réunit les associés du fonds. Il décide, à chaque étape clé, de poursuivre ou non, et à quel prix maximal. Il s'appuie sur le **mémo d'investissement**, un document structuré que l'équipe de deal rédige.",
+      {
+       "ol": [
+        "Résumé : l'opération, le prix, la structure, le rendement attendu, la recommandation.",
+        "La société : activité, marché, positionnement, historique financier.",
+        "La thèse d'investissement et le plan de création de valeur.",
+        "Les conclusions des due diligences et les points ouverts.",
+        "La valorisation : multiples d'entrée, comparables, transactions récentes.",
+        "La structure : sources et emplois, dette, management package.",
+        "Les rendements : cas central, cas haut, cas bas, avec les hypothèses de chacun.",
+        "Les risques et leurs parades, puis la sortie envisagée."
+       ]
+      },
+      "Le comité attaque surtout trois questions : les hypothèses du business plan sont-elles crédibles ? Que se passe-t-il dans le cas bas (le fonds perd-il de l'argent, la dette est-elle encore remboursable) ? Le prix laisse-t-il une marge de sécurité ?",
+      {
+       "ex": {
+        "t": "Exemple : un tableau de rendements par scénario",
+        "l": [
+         "Cas haut : croissance de 9 % par an, sortie à 11x → MOIC 3,2x, TRI 26 %.",
+         "Cas central : croissance de 6 %, sortie à 10x → MOIC 2,4x, TRI 19 %.",
+         "Cas bas : croissance de 2 %, sortie à 8x → MOIC 1,3x, TRI 5 %.",
+         "Lecture du comité : même dans le cas bas, le capital est préservé. Le dossier est acceptable si le cas central est crédible."
+        ]
+       }
+      },
+      {
+       "note": "Un bon mémo n'est pas un catalogue : il prend position. Les associés veulent savoir ce que l'équipe recommande, pourquoi, et ce qui pourrait la faire changer d'avis."
+      }
+     ]
+    },
+    {
+     "h": "Les red flags",
+     "b": [
+      "Certains signaux doivent alerter, parfois au point d'abandonner le dossier ou de renégocier le prix.",
+      {
+       "ul": [
+        "**Concentration** : un client qui pèse plus de 20 à 30 % du chiffre d'affaires, un fournisseur unique, un contrat clé avec une clause de changement de contrôle.",
+        "**Qualité des résultats** : écart croissant entre EBITDA et cash, BFR qui gonfle, ajustements d'EBITDA nombreux et récurrents, changement de méthode comptable récent.",
+        "**Business plan en crosse de hockey** : des années de croissance modeste, puis une accélération forte juste après la vente.",
+        "**Dépendance à une personne** : un fondateur qui détient les relations clients et souhaite partir.",
+        "**Contentieux, conformité, ESG** : litige significatif, risque de pollution sur un site, pratiques commerciales contestables, cybersécurité faible.",
+        "**Management** : équipe incomplète, désaccords visibles, rotation élevée des cadres."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la conversion en cash",
+        "l": [
+         "Sur trois ans, l'EBITDA passe de 20 à 26 M€ (+30 %).",
+         "Sur la même période, le BFR passe de 15 à 27 M€ et le free cash flow stagne autour de 8 M€.",
+         "Taux de conversion (free cash flow / EBITDA) : 40 % la première année, environ 31 % la dernière (8 / 26).",
+         "Question à poser : la croissance vient-elle de délais de paiement accordés aux clients pour gonfler les ventes ? C'est un red flag classique de qualité des résultats."
+        ]
+       }
+      },
+      {
+       "warn": "Un red flag n'est pas forcément éliminatoire : il peut se traiter par le prix, par une garantie spécifique dans le contrat (indemnité dédiée), par un earn-out, ou par une condition suspensive. L'important est de l'identifier avant de signer."
+      }
+     ]
+    },
+    {
+     "h": "Le plan de 100 jours",
+     "b": [
+      "Une fois l'opération réalisée, le fonds et le management déroulent un **plan de 100 jours** : les actions prioritaires pour sécuriser l'activité et lancer la création de valeur.",
+      {
+       "ul": [
+        "**Gouvernance** : composition du conseil, comités (audit, rémunérations), calendrier de reporting mensuel.",
+        "**Reporting et pilotage** : tableaux de bord, indicateurs clés, suivi de trésorerie hebdomadaire, prévisions du respect des covenants.",
+        "**Équipe** : recrutements clés (souvent un directeur financier rompu aux LBO), mise en place du management package.",
+        "**Quick wins** : renégociation des achats, hausses de prix, optimisation du BFR, arrêt des activités non rentables.",
+        "**Projets de fond** : lancement de la stratégie de build-up, internationalisation, digitalisation, plan ESG."
+       ]
+      },
+      "Le plan découle directement de la thèse et des due diligences : chaque levier identifié devient un chantier, avec un responsable, un calendrier et un indicateur de suivi.",
+      {
+       "note": "Beaucoup de fonds disposent d'une équipe opérationnelle (operating partners) qui accompagne les sociétés sur les achats, le pricing, le digital ou les build-ups. En entretien, montrer que tu sais que la création de valeur se joue après l'achat est un vrai plus."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Les questions liées à ce chapitre sont fréquentes : « Quelles due diligences ferais-tu sur cette société ? », « Quels sont les principaux risques de ce deal ? », « Comment créerais-tu de la valeur pendant la détention ? ». La bonne réponse suit toujours la même logique : partir de la thèse, identifier les hypothèses critiques, dire comment on les vérifie et comment on se protège.",
+      "Pour un deal que tu présentes (« parle-moi d'un deal »), prépare explicitement les risques et ce que tu aurais vérifié en due diligence : c'est souvent ce qui distingue un candidat qui a lu un communiqué de presse d'un candidat qui raisonne comme un investisseur."
+     ]
+    }
+   ],
+   "retenir": [
+    "Un deal passe par plusieurs filtres : screening, premier comité, due diligences, comité final, puis plan de 100 jours.",
+    "La thèse tient en 3 à 5 arguments vérifiables : marché, positionnement, leviers, sortie ; chaque argument a son risque.",
+    "Chaque due diligence doit trancher une question : EBITDA et BFR normatifs, crédibilité du plan, risques juridiques, fiscaux, sociaux, ESG.",
+    "La quality of earnings détermine l'EBITDA payé : non récurrents, normalisation, effet année pleine, retraitements.",
+    "Le mémo d'investissement prend position et présente des cas haut, central et bas.",
+    "Red flags : concentration, mauvaise conversion en cash, business plan en crosse de hockey, dépendance à une personne, contentieux.",
+    "Le plan de 100 jours traduit la thèse en chantiers concrets : gouvernance, reporting, équipe, quick wins, projets de fond."
+   ],
+   "entretien": [
+    {
+     "q": "Quelles due diligences mènerais-tu sur une cible de LBO, et dans quel but ?",
+     "r": "Une due diligence financière pour fixer l'EBITDA normatif, le BFR normatif et la dette nette, qui déterminent le prix. Une due diligence stratégique pour valider le marché et la crédibilité du business plan. Juridique, fiscale et sociale pour identifier les risques et les clauses de changement de contrôle. Et ESG, de plus en plus attendue par les LP. Chacune sert à confirmer un point de la thèse ou à se protéger, par le prix ou par une garantie dans le contrat."
+    },
+    {
+     "q": "Qu'est-ce qu'une quality of earnings ?",
+     "r": "C'est l'analyse de l'EBITDA présenté par le vendeur pour obtenir un EBITDA normatif, récurrent et reproductible. On retire ou on ajoute les éléments non récurrents, on normalise les rémunérations des dirigeants, on intègre l'effet année pleine des acquisitions et on corrige les retraitements comptables. Comme le prix est un multiple de l'EBITDA, chaque million d'écart représente 8 à 12 millions de valeur."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "EBITDA publié : 30 M€. Ajustements : +1,8 M€ de frais de cession, −0,6 M€ de normalisation du salaire du dirigeant, +2,0 M€ d'effet année pleine d'une acquisition. Quel est l'EBITDA normatif ?",
+     "r": 33.2,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "30 + 1,8 − 0,6 + 2,0 = 33,2 M€."
+    },
+    {
+     "t": "num",
+     "q": "Le fonds valorise la cible à 9x l'EBITDA. La due diligence ramène l'EBITDA de 50 M€ (présenté par le vendeur) à 46 M€. De combien la valeur d'entreprise baisse-t-elle ?",
+     "r": 36,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "4 M€ d'EBITDA × 9 = 36 M€ de valeur d'entreprise en moins."
+    },
+    {
+     "t": "qcm",
+     "q": "Une société classe chaque année environ 2 M€ de coûts en « exceptionnels ». Comment les traiter dans l'EBITDA normatif ?",
+     "o": [
+      "Les rajouter car ils sont exceptionnels",
+      "Ne pas les rajouter : récurrents, ils font partie de l'activité",
+      "Les rajouter pour moitié",
+      "Les déduire de la dette nette"
+     ],
+     "a": 1,
+     "e": "Des coûts qui reviennent chaque année ne sont pas exceptionnels. Les rajouter gonflerait artificiellement l'EBITDA, donc le prix."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle due diligence doit trancher la crédibilité du business plan et la taille du marché ?",
+     "o": [
+      "Juridique",
+      "Fiscale",
+      "Stratégique / commerciale",
+      "Sociale"
+     ],
+     "a": 2,
+     "e": "La due diligence stratégique ou commerciale analyse le marché, la concurrence et la crédibilité des hypothèses de croissance."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA de 25 M€, free cash flow de 7,5 M€. Quel est le taux de conversion en cash (en %) ?",
+     "r": 30,
+     "tol": 0.1,
+     "u": "%",
+     "e": "7,5 / 25 = 30 %. Un taux faible ou en baisse doit faire regarder l'évolution du BFR et du capex."
+    },
+    {
+     "t": "qcm",
+     "q": "Lequel de ces éléments est un red flag typique ?",
+     "o": [
+      "Un client qui représente 40 % du chiffre d'affaires",
+      "Un BFR stable",
+      "Une marge brute en légère hausse",
+      "Un conseil d'administration avec deux indépendants"
+     ],
+     "a": 0,
+     "e": "Une forte concentration client expose à la perte d'un contrat clé, surtout s'il contient une clause de changement de contrôle."
+    },
+    {
+     "t": "num",
+     "q": "Un fondateur se verse 150 k€ par an ; un directeur général de marché coûterait 900 k€ charges comprises. Quel ajustement faut-il appliquer à l'EBITDA (en k€, avec le signe) ?",
+     "r": -750,
+     "tol": 1,
+     "u": "k€",
+     "e": "Il faut constater le vrai coût d'un dirigeant : −(900 − 150) = −750 k€ sur l'EBITDA."
+    },
+    {
+     "t": "qcm",
+     "q": "À quoi sert une clause de changement de contrôle dans un contrat client ?",
+     "o": [
+      "À protéger le vendeur contre un earn-out",
+      "À permettre au client de résilier ou renégocier si l'actionnaire de contrôle change",
+      "À fixer le BFR normatif",
+      "À plafonner la dette d'acquisition"
+     ],
+     "a": 1,
+     "e": "Elle donne un droit au cocontractant en cas de changement d'actionnaire : à identifier en due diligence juridique, car un LBO est un changement de contrôle."
+    },
+    {
+     "t": "num",
+     "q": "Scénarios : equity investi 100 M€. Cas haut 320 M€ à la sortie, cas central 240 M€, cas bas 130 M€, après 5 ans. Quel est le TRI du cas central (en %, arrondi à l'entier) ?",
+     "r": 19,
+     "tol": 1,
+     "u": "%",
+     "e": "MOIC = 2,4x ; TRI = 2,4^(1/5) − 1 ≈ 19,1 %."
+    },
+    {
+     "t": "num",
+     "q": "Même dossier : quel est le TRI du cas bas (MOIC 1,3x sur 5 ans), en %, une décimale ?",
+     "r": 5.4,
+     "tol": 0.3,
+     "u": "%",
+     "e": "1,3^(1/5) − 1 ≈ 5,4 % : le capital est préservé, mais le rendement est très inférieur à l'objectif."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : EBITDA présenté par le vendeur 60 M€, dont 4 M€ d'économies « à venir » non encore réalisées et 1,5 M€ de reprise exceptionnelle de provision. Le fonds retient l'EBITDA sans ces deux éléments, et paie 10x. Quel prix (VE) propose-t-il ?",
+     "r": 545,
+     "tol": 1,
+     "u": "M€",
+     "e": "EBITDA retenu = 60 − 4 − 1,5 = 54,5 M€. VE = 54,5 × 10 = 545 M€, contre 600 M€ sur la base vendeur."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle action relève typiquement du plan de 100 jours ?",
+     "o": [
+      "Choisir la banque conseil du vendeur",
+      "Mettre en place un reporting mensuel et un suivi de trésorerie hebdomadaire",
+      "Rédiger le teaser",
+      "Fixer le hurdle du fonds"
+     ],
+     "a": 1,
+     "e": "Le plan de 100 jours sécurise le pilotage (reporting, trésorerie, covenants) et lance les chantiers de création de valeur."
     }
    ]
   }
