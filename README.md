@@ -152,7 +152,7 @@ Module secteurs (#a16207) — Analyse sectorielle
 - [ ] secteurs-4 Infrastructures et transition énergétique
 
 Module culture (#57534e) — Culture PE & grands deals
-- [ ] culture-1 Histoire du private equity, des bootstrap acquisitions aux mégafonds
+- [x] culture-1 Histoire du private equity, des bootstrap acquisitions aux mégafonds
 - [ ] culture-2 Les grands LBO et leurs leçons (succès et faillites)
 - [ ] culture-3 Le private equity en France depuis les années 1980
 - [ ] culture-4 Les grands acteurs mondiaux et français et leurs stratégies

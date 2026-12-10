@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10l",
+ "version": "2026-12-10m",
  "modules": [
   {
    "id": "compta",
@@ -60,6 +60,12 @@
    "n": "Analyse sectorielle",
    "d": "Analyser un secteur, unit economics, avantages concurrentiels, thèses typiques du PE",
    "col": "#a16207"
+  },
+  {
+   "id": "culture",
+   "n": "Culture PE & grands deals",
+   "d": "Histoire du private equity, grands LBO, le PE en France, les grands acteurs",
+   "col": "#57534e"
   }
  ],
  "lessons": [
@@ -15171,6 +15177,281 @@
      "tol": 0.01,
      "u": "M€",
      "e": "12 × 0,3 = 3,6 M€, pour 14,4 M€ investis (25 % de rendement)."
+    }
+   ]
+  },
+  {
+   "id": "culture-1",
+   "module": "culture",
+   "n": 1,
+   "titre": "Histoire du private equity",
+   "sous": "Des bootstrap acquisitions des années 1960 aux mégafonds d'aujourd'hui : comment le LBO est devenu une industrie mondiale.",
+   "duree": 16,
+   "niveau": 1,
+   "objectifs": [
+    "Situer les grandes étapes de l'histoire du private equity",
+    "Comprendre le rôle des junk bonds et des années 1980",
+    "Expliquer ce qui a changé après 2008 et pendant la décennie de taux bas",
+    "Relier cette histoire aux débats actuels du métier"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi connaître cette histoire",
+     "b": [
+      "Le private equity est une industrie jeune : ses méthodes modernes datent d'une cinquantaine d'années. Pourtant, ses grands débats reviennent par vagues : excès de dette, prix trop élevés, rôle des fonds dans l'économie, rémunération des gérants. Connaître l'histoire aide à mettre en perspective l'actualité, et c'est un sujet de culture générale apprécié en entretien.",
+      "Cette histoire est aussi celle d'une idée : qu'une entreprise peut être mieux gérée quand ses dirigeants sont actionnaires, que sa dette l'oblige à la discipline, et qu'un actionnaire actif, présent quelques années, peut accélérer sa transformation. Chaque époque a mis l'accent sur un levier différent, financier ou opérationnel, selon les conditions de marché.",
+      {
+       "note": "Les recruteurs aiment les candidats curieux de leur métier. Citer avec justesse un grand deal historique et la leçon qu'on en tire montre que tu t'intéresses au secteur au-delà des techniques."
+      }
+     ]
+    },
+    {
+     "h": "Les origines : des bootstrap acquisitions aux premiers fonds",
+     "b": [
+      "Dans les années 1950 et 1960, aux États-Unis, des financiers rachètent des entreprises familiales en finançant l'achat principalement par de la dette, remboursée grâce aux flux de trésorerie de la société : on parle alors de **bootstrap acquisitions**. Le principe du LBO est né.",
+      "Au sein de la banque d'affaires Bear Stearns, **Jerome Kohlberg** et ses deux jeunes collaborateurs, **Henry Kravis** et **George Roberts**, réalisent plusieurs de ces opérations. En 1976, ils fondent leur propre société : **KKR**. Ils lèvent des fonds auprès d'investisseurs institutionnels, s'associent aux dirigeants des sociétés rachetées et définissent les grands principes encore en vigueur : forte dette, management actionnaire, horizon de quelques années, puis revente.",
+      "Au même moment, le **capital-risque** se structure en Californie pour financer les jeunes sociétés technologiques. Les deux métiers partagent le modèle du fonds avec GP et LP, mais pas la même logique : le capital-risque finance la croissance de jeunes sociétés sans dette, le LBO rachète des sociétés matures avec beaucoup de dette.",
+      {
+       "def": [
+        "Limited partnership",
+        "Structure juridique qui s'impose aux États-Unis pour les fonds : les LP apportent le capital avec une responsabilité limitée, le GP gère. Elle est à l'origine du vocabulaire GP / LP encore utilisé partout."
+       ]
+      }
+     ]
+    },
+    {
+     "h": "Les années 1980 : l'âge d'or et les excès",
+     "b": [
+      "Les années 1980 voient l'explosion des LBO aux États-Unis. Plusieurs facteurs se combinent : des conglomérats sous-valorisés qu'il est rentable de démanteler, une fiscalité favorable à la dette, des dirigeants peu actionnaires, et surtout un nouvel instrument de financement.",
+      "Ce nouvel instrument, ce sont les **obligations à haut rendement** (junk bonds), popularisées par **Michael Milken** et la banque **Drexel Burnham Lambert**. Elles permettent de financer des rachats de très grande taille, y compris des offres hostiles, en levant des milliards sur le marché obligataire.",
+      "Le symbole de cette époque est le rachat de **RJR Nabisco** par KKR en 1988-1989, pour environ 25 milliards de dollars, au terme d'une bataille d'enchères spectaculaire racontée dans le livre *Barbarians at the Gate*. Ce fut pendant près de vingt ans le plus grand LBO de l'histoire.",
+      "Les années 1980 voient aussi naître la figure du « raider », investisseur qui lance des offres hostiles sur des conglomérats jugés mal gérés, avec l'idée que la menace d'un rachat discipline les dirigeants. Ce débat sur le rôle de l'actionnaire dans la gestion des entreprises reste d'actualité.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : pourquoi le levier des années 1980 était si puissant",
+        "l": [
+         "Une société est rachetée 1 000 M$, financée à 90 % par dette (900 M$) et 10 % par fonds propres (100 M$).",
+         "Cinq ans plus tard, elle est revendue 1 300 M$ et la dette a été réduite à 700 M$.",
+         "Equity de sortie : 1 300 − 700 = 600 M$, soit 6x la mise de 100 M$.",
+         "Mais si la valeur avait baissé à 850 M$ sans désendettement, l'equity aurait été entièrement perdue. Avec 10 % de fonds propres, la marge d'erreur est minime."
+        ]
+       }
+      },
+      {
+       "warn": "La fin de la décennie est brutale : de nombreux LBO trop endettés font faillite, le marché des junk bonds s'effondre, Milken est condamné et Drexel fait faillite en 1990. Les fonds en retiennent une leçon durable : la dette amplifie les erreurs autant que les succès."
+      }
+     ]
+    },
+    {
+     "h": "Les années 1990 et 2000 : institutionnalisation et premier boom",
+     "b": [
+      "Après la crise, le métier se professionnalise. Les grandes sociétés de gestion qui dominent encore le secteur se développent : **Blackstone** (fondée en 1985), **Carlyle** (1987), **TPG** (1992), puis de nombreux acteurs européens. Les fonds mettent davantage de fonds propres dans leurs opérations (souvent 30 à 40 %) et insistent sur l'amélioration opérationnelle plutôt que sur le seul démantèlement.",
+      "Les **investisseurs institutionnels** (fonds de pension, assureurs, fonds souverains) allouent une part croissante de leurs actifs au private equity, attirés par des rendements supérieurs à ceux des marchés cotés.",
+      "Entre 2005 et 2007, les taux bas et l'abondance de crédit déclenchent un nouveau boom. Les fonds rachètent des sociétés de plus en plus grandes : en 2007, le rachat de l'électricien texan **TXU** pour environ 45 milliards de dollars devient le plus grand LBO de l'histoire. Il finira en faillite en 2014, après l'effondrement des prix du gaz qui a ruiné sa thèse.",
+      {
+       "note": "Plusieurs grands gérants entrent en bourse à cette période, à commencer par Blackstone en 2007 : le private equity devient une industrie de la gestion d'actifs, avec ses propres actionnaires."
+      }
+     ]
+    },
+    {
+     "h": "L'arrivée du LBO en Europe",
+     "b": [
+      "En Europe, le modèle arrive dans les années 1980, d'abord au **Royaume-Uni**, où se multiplient les rachats d'entreprises par leurs dirigeants (management buy-outs, MBO), souvent des filiales cédées par de grands groupes ou des sociétés privatisées. Londres devient rapidement la place européenne du private equity.",
+      "En **France**, les premières opérations de « rachat d'entreprise par ses salariés » (RES) sont encouragées par la loi au milieu des années 1980, puis le marché se développe avec des équipes issues de banques et d'assureurs. Les grands acteurs français et européens se structurent dans les années 1990 et 2000. La leçon dédiée au private equity en France détaille cette histoire.",
+      "Les opérations européennes ont longtemps été plus petites et moins endettées que leurs équivalents américains, avec une part plus importante de sociétés familiales et de cessions de filiales. Le marché s'est ensuite largement internationalisé : les grands fonds américains sont très présents en Europe, et les fonds européens investissent au-delà de leurs frontières."
+     ]
+    },
+    {
+     "h": "La crise de 2008 et la décennie de l'argent bon marché",
+     "b": [
+      "La crise financière de 2008 ferme brutalement les marchés du crédit. Des LBO conclus au sommet souffrent, certains font défaut, mais beaucoup survivent grâce aux financements cov-lite et à la patience des prêteurs. Les fonds qui investissent en 2009-2010, à des prix bas, réalisent souvent d'excellentes performances.",
+      "Les années 2010 sont marquées par des **taux d'intérêt historiquement bas** et des politiques monétaires très accommodantes. Les conséquences pour le private equity sont massives :",
+      {
+       "ul": [
+        "Des multiples d'acquisition en hausse continue, soutenus par une dette bon marché.",
+        "Des levées de fonds records et l'apparition de **mégafonds** de plus de 10 à 20 milliards.",
+        "L'essor de la **dette privée**, qui remplace les banques dans le financement des LBO du mid-market.",
+        "Le développement du **secondaire**, des co-investissements et des stratégies de croissance (growth equity)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet de l'expansion des multiples",
+        "l": [
+         "Une société achetée 8x un EBITDA de 50 M€ (400 M€) est revendue cinq ans plus tard 12x un EBITDA de 65 M€ (780 M€).",
+         "Création de valeur : 380 M€, dont la croissance de l'EBITDA explique 15 × 8 = 120 M€, et la hausse du multiple 4 × 65 = 260 M€.",
+         "Plus des deux tiers du gain viennent du multiple, porté par la baisse des taux plutôt que par l'entreprise elle-même.",
+         "Quand les taux remontent, ce moteur disparaît, voire s'inverse."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Depuis 2022 : le retour des taux",
+     "b": [
+      "La remontée rapide des taux à partir de 2022 met fin à la décennie de l'argent bon marché. La dette des LBO coûte beaucoup plus cher, les multiples baissent, les acheteurs et les vendeurs ne s'accordent plus sur les prix, et les **sorties ralentissent** fortement.",
+      "Les fonds gardent leurs participations plus longtemps, les LP reçoivent moins de distributions et deviennent plus sélectifs. Les solutions de liquidité se multiplient : fonds de continuation, cessions sur le marché secondaire, financements adossés à la NAV. La création de valeur opérationnelle redevient le principal levier, puisque ni la baisse des taux ni l'expansion des multiples ne peuvent plus porter les rendements.",
+      "Parallèlement, l'industrie se concentre autour de très grands gérants diversifiés (private equity, dette privée, infrastructures, immobilier), qui ouvrent progressivement leurs produits aux particuliers fortunés."
+     ]
+    },
+    {
+     "h": "Ce que l'histoire enseigne",
+     "b": [
+      {
+       "ol": [
+        "**La dette est un amplificateur** : elle a fait la fortune des fonds dans les bonnes périodes et causé les faillites dans les mauvaises.",
+        "**Le prix d'entrée compte** : les millésimes investis au sommet des cycles (1988-1989, 2006-2007) ont souvent sous-performé ; ceux investis après les crises ont souvent surperformé.",
+        "**Les sources de rendement changent** : démantèlement des conglomérats dans les années 1980, levier et expansion des multiples dans les années 2010, amélioration opérationnelle aujourd'hui.",
+        "**L'industrie s'adapte** : nouveaux instruments (junk bonds, cov-lite, unitranche), nouvelles stratégies (secondaire, continuation, dette privée)."
+       ]
+      },
+      {
+       "note": "En entretien, une bonne réponse à « que penses-tu de l'environnement actuel pour le private equity ? » s'appuie sur cette perspective : le retour des taux rappelle les fins de cycle précédentes, mais les fonds disposent aujourd'hui d'outils de liquidité et d'équipes opérationnelles qui n'existaient pas dans les années 1980."
+      }
+     ]
+    },
+    {
+     "h": "Les critiques et les réponses du secteur",
+     "b": [
+      "Dès les années 1980, le private equity suscite des critiques, qui reviennent à chaque cycle :",
+      {
+       "ul": [
+        "**Excès de dette** : des entreprises fragilisées pour enrichir les actionnaires, parfois jusqu'à la faillite.",
+        "**Court-termisme** : réductions de coûts et d'investissements pour maximiser la valeur de sortie.",
+        "**Emploi** : restructurations et suppressions de postes après les rachats.",
+        "**Rémunération des gérants** : carried interest jugé excessif et parfois fiscalement avantagé.",
+        "**Opacité** : peu d'informations publiques sur des sociétés pourtant importantes."
+       ]
+      },
+      "Le secteur répond en mettant en avant les études qui montrent, en moyenne, des gains de productivité et de gestion dans les sociétés rachetées, la professionnalisation de PME familiales, le financement de la croissance externe et de l'internationalisation, et des rendements qui financent les retraites des salariés via les fonds de pension. La réalité est contrastée : les effets varient fortement selon les périodes, les secteurs et les gérants.",
+      {
+       "note": "La réglementation a suivi : en Europe, la directive AIFM de 2011 encadre les gestionnaires de fonds alternatifs (agrément, dépositaire, transparence, règles en cas de prise de contrôle). Les exigences de reporting ESG des LP et de la réglementation européenne ont ensuite renforcé la transparence."
+      },
+      {
+       "warn": "En entretien, ne nie pas ces critiques : montre que tu les connais et explique comment un bon fonds y répond (levier raisonnable, investissements dans la croissance, alignement du management, création de valeur opérationnelle)."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Les bootstrap acquisitions des années 1950-1960 posent le principe du LBO ; KKR est fondé en 1976.",
+    "Les années 1980 : junk bonds (Milken, Drexel), RJR Nabisco (environ 25 Md$ en 1988-1989), puis vague de faillites et chute de Drexel en 1990.",
+    "Années 1990-2000 : institutionnalisation, grands gérants (Blackstone, Carlyle, TPG), boom de 2005-2007 et TXU (environ 45 Md$).",
+    "Après 2008 : décennie de taux bas, mégafonds, dette privée, secondaire, expansion des multiples.",
+    "Depuis 2022 : retour des taux, sorties ralenties, solutions de liquidité, primauté de la création de valeur opérationnelle.",
+    "Leçons : la dette amplifie, le prix d'entrée compte, les sources de rendement changent selon les cycles."
+   ],
+   "entretien": [
+    {
+     "q": "Quels sont les grands moments de l'histoire du LBO ?",
+     "r": "Les bootstrap acquisitions des années 1950-1960 posent le principe, puis KKR en 1976 crée le modèle moderne des fonds. Les années 1980, avec les junk bonds de Drexel et le rachat de RJR Nabisco, sont l'âge d'or et des excès, suivi de nombreuses faillites. Les années 1990-2000 voient l'institutionnalisation et le boom de 2005-2007. Après 2008, une décennie de taux bas fait exploser les levées et les multiples, jusqu'au retour des taux en 2022 qui ralentit fortement les sorties."
+    },
+    {
+     "q": "Qu'est-ce que la crise de la fin des années 1980 a appris aux fonds ?",
+     "r": "Que la dette amplifie les erreurs autant que les succès. Des LBO financés à 90 % par dette ne laissaient aucune marge en cas de ralentissement, et beaucoup ont fait faillite quand le marché des junk bonds s'est effondré. Les fonds ont ensuite mis davantage de fonds propres dans leurs opérations et misé sur l'amélioration opérationnelle plutôt que sur le seul levier financier."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "En quelle année KKR a-t-il été fondé ?",
+     "o": [
+      "1958",
+      "1976",
+      "1989",
+      "2001"
+     ],
+     "a": 1,
+     "e": "Jerome Kohlberg, Henry Kravis et George Roberts fondent KKR en 1976 après avoir réalisé des bootstrap acquisitions chez Bear Stearns."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel instrument a permis le financement des très grands LBO des années 1980 ?",
+     "o": [
+      "Les obligations à haut rendement (junk bonds)",
+      "Les crypto-actifs",
+      "Les prêts unitranche",
+      "Les obligations vertes"
+     ],
+     "a": 0,
+     "e": "Les junk bonds, popularisés par Michael Milken et Drexel Burnham Lambert, ont financé des rachats géants, y compris hostiles."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel rachat symbolise l'apogée des LBO des années 1980 ?",
+     "o": [
+      "TXU",
+      "RJR Nabisco",
+      "Hilton",
+      "Toys R Us"
+     ],
+     "a": 1,
+     "e": "Le rachat de RJR Nabisco par KKR en 1988-1989, pour environ 25 milliards de dollars, raconté dans Barbarians at the Gate."
+    },
+    {
+     "t": "num",
+     "q": "Rachat de 500 M$ financé à 90 % par dette. Revente 600 M$ cinq ans plus tard, dette ramenée à 380 M$. Quel MOIC pour les fonds propres ?",
+     "r": 4.4,
+     "tol": 0.01,
+     "u": "x",
+     "e": "Equity initiale : 50 M$ ; equity de sortie : 600 − 380 = 220 M$ ; MOIC = 4,4x."
+    },
+    {
+     "t": "num",
+     "q": "Même rachat (500 M$, 450 M$ de dette), mais la valeur tombe à 470 M$ et la dette reste à 450 M$. Quelle perte en % de l'equity investie ?",
+     "r": 60,
+     "tol": 0.1,
+     "u": "%",
+     "e": "Equity de sortie : 20 M$ pour 50 M$ investis : perte de 60 %. Une baisse de valeur de 6 % fait perdre 60 % des fonds propres."
+    },
+    {
+     "t": "num",
+     "q": "Achat 9x un EBITDA de 40 M€, revente 11x un EBITDA de 50 M€. Quelle part de la hausse de VE vient de l'expansion du multiple (en %, arrondi) ?",
+     "r": 53,
+     "tol": 1,
+     "u": "%",
+     "e": "Hausse de VE : 550 − 360 = 190 M€. Croissance : 10 × 9 = 90 M€ ; multiple : 2 × 50 = 100 M€ ; 100 / 190 ≈ 53 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle conséquence la décennie de taux bas des années 2010 a-t-elle eue sur le private equity ?",
+     "o": [
+      "Une baisse des levées de fonds",
+      "Des multiples en hausse, des mégafonds et l'essor de la dette privée",
+      "La disparition du secondaire",
+      "L'interdiction des LBO en Europe"
+     ],
+     "a": 1,
+     "e": "La dette bon marché a soutenu les multiples, les levées record et la croissance de la dette privée."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi les sorties ont-elles fortement ralenti à partir de 2022 ?",
+     "o": [
+      "Les fonds n'avaient plus de sociétés à vendre",
+      "La hausse des taux a fait baisser les multiples et créé un écart de prix entre acheteurs et vendeurs",
+      "Les introductions en bourse ont été interdites",
+      "Les LP ont exigé de garder les actifs"
+     ],
+     "a": 1,
+     "e": "Dette plus chère et multiples en baisse : les acheteurs offrent moins que ce qu'espèrent les vendeurs, et les transactions ralentissent."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un fonds investit 100 au sommet du cycle et récupère 140 après 6 ans ; un fonds investit 100 après une crise et récupère 260 après 5 ans. Quel est le TRI du second (en %, une décimale) ?",
+     "r": 21.1,
+     "tol": 0.2,
+     "u": "%",
+     "e": "2,6^(1/5) − 1 ≈ 21,1 % (contre 1,4^(1/6) − 1 ≈ 5,8 % pour le premier) : le prix d'entrée compte."
+    },
+    {
+     "t": "num",
+     "q": "Une société rachetée améliore sa marge d'EBITDA de 12 % à 16 % sur un chiffre d'affaires stable de 200 M€. À un multiple de 9x, quelle valeur cette amélioration crée-t-elle (en M€) ?",
+     "r": 72,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "EBITDA : 24 → 32 M€, soit +8 M€ ; × 9 = 72 M€ de valeur d'entreprise créée par l'opérationnel, sans levier ni multiple."
     }
    ]
   }
