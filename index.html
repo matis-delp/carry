@@ -249,6 +249,10 @@ input.field{font-size:18px}
 .cal i{aspect-ratio:1;border-radius:3px;background:var(--ink3)}.cal i.on{background:var(--acc)}.cal i.fut{background:transparent}.cal i.now{outline:1.5px solid #fff;outline-offset:1px}
 .calm{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));font-size:11px;color:var(--mute);margin-bottom:4px;height:14px}.calm span{white-space:nowrap}
 .calk{display:none}
+.itwb{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:12px 14px;background:#d97706;color:#fff;width:100%}
+.itwb small{font-size:12px;font-weight:700;opacity:.9}.itwb b{font-size:17px}.itwb span{font-size:13px;opacity:.9}
+.appi div>span{display:block}.appi div>span>span{display:inline}
+input[type=date].field{font-size:17px;color-scheme:dark}
 </style>
 </head>
 <body>
@@ -690,7 +694,7 @@ let h=`<div class="slide cover"><div class="in"><div class="lab"><span class="pi
 <div class="day">${now.getDate()}</div><div class="mon">${now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>
 <p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, un exercice.</p>
 <div class="dots" aria-label="Les 7 derniers jours">${week.map(w=>`<i class="${w?"on":""}"></i>`).join("")}</div>
-<div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div>${atRisk()?`<div class="risk">Ta série de ${n} jour${n>1?"s":""} s'arrête à minuit : encore ${hoursLeft()} pour faire ta dose.</div>`:""}</div><div class="hint">Glisse vers le haut</div></div>`;
+<div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div>${itwBanner()}${atRisk()?`<div class="risk">Ta série de ${n} jour${n>1?"s":""} s'arrête à minuit : encore ${hoursLeft()} pour faire ta dose.</div>`:""}</div><div class="hint">Glisse vers le haut</div></div>`;
 h+=sLessonCard();h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
 D.cards.forEach(i=>{h+=sFiche(i)+sQ(cid(i),"Question")});
 if(D.oral!=null&&ORAL[D.oral])h+=sOral(D.oral,"Oral du jour");h+=sEx(D.ex,D.seed,false);
@@ -784,6 +788,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:var(--acc)" data-act="mm"><b>Calcul mental</b><span>10 questions chronométrées${st.mm.best?" · record "+st.mm.best+"/10":""}</span></button>
 <button style="background:#0f766e" data-act="mydeal"><b>Mon deal</b><span>${st.my.length?st.my.length+" deal"+(st.my.length>1?"s":"")+" préparé"+(st.my.length>1?"s":""):"Prépare « parle-moi d'un deal »"}</span></button>
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
+<button class="exitem" data-act="apps" style="width:100%;margin-top:10px;background:#d97706"><div><b>Mes candidatures</b><span style="color:rgba(255,255,255,.9)">${(()=>{const L=apps(),a=nextItw();return L.length?L.length+" suivie"+(L.length>1?"s":"")+(a?" · prochain entretien "+whenTxt(dayDiff(a.d)):""):"Fonds visés, statut, prochaine étape"})()}</span></div><em style="color:#fff">›</em></button>
 <div class="chips" style="margin-top:12px"><button class="chip" data-act="gloss">Glossaire FR / EN</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
 <div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
@@ -894,6 +899,7 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  const mine=new Set(st.my.map(d=>JSON.stringify(d)));(Array.isArray(o.my)?o.my:[]).forEach(d=>{if(d&&!mine.has(JSON.stringify(d))){st.my.push(d);add++}});
  for(const[k,v]of Object.entries(ob(o.les))){const c=st.les[k];if(!c){st.les[k]=v;add++}else st.les[k]={done:!!(c.done||v.done),best:Math.max(c.best||0,v.best||0),at:Math.max(c.at||0,v.at||0)}}
  if(o.fav){st.fav=st.fav||{};for(const[k,v]of Object.entries(ob(o.fav))){const c=st.fav[k];if(!c||(v&&v.t>c.t)){st.fav[k]=v;if(!c)add++}}}
+ if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
  if(o.mock){const a=st.mock||{n:0,best:0},b=ob(o.mock);st.mock={n:Math.max(a.n||0,b.n||0),best:Math.max(a.best||0,b.best||0),last:!a.last||(b.last&&b.last.d>a.last.d)?b.last||a.last:a.last}}
  save();return add}
 async function sbAuth(path,body){const r=await fetch(SB.url+"/auth/v1/"+path,{method:"POST",headers:{apikey:SB.key,"Content-Type":"application/json"},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error_description||j.msg||j.message||("Erreur "+r.status));return j}
@@ -1016,6 +1022,29 @@ function plEnd(){const v=PL.v,t=Math.round((Date.now()-PL.t0)/1000),o=st.plbo||{
  <div class="card"><h3>D'où vient la valeur créée ?</h3><p class="sub">À dire en entretien : croissance de l'EBITDA, variation du multiple, désendettement.</p><div class="bars">${bar("Croissance EBITDA",gE,"var(--ok)")}${gM?bar(gM>0?"Expansion du multiple":"Contraction du multiple",Math.abs(gM),gM>0?"#60a5fa":"var(--ko)"):""}${bar("Désendettement",gD,"#fbbf24")}</div>
  <p class="sub" style="margin:12px 0 0">${M(gE)} + ${gM<0?"(−"+M(-gM)+")":M(gM)} + ${M(gD)} = ${M(tot)}</p></div>
  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="plbo">Nouveau paper LBO</button><button class="btn ghost" data-act="close">Fermer</button></div></div>`;$("panel").scrollTop=0;PL=null}
+/* ===== suivi des candidatures ===== */
+const APS=[["todo","À postuler","#64748b"],["sent","Postulé","#2563eb"],["itw","Entretiens","#d97706"],["offer","Offre","#16a34a"],["ko","Refus","#be123c"]];
+const apS=k=>APS.find(a=>a[0]===k)||APS[0];
+const apps=()=>(st.apps||[]).filter(a=>a&&!a.del);
+const dayDiff=k=>{if(!k)return null;const a=new Date(k+"T12:00"),b=new Date(dkey()+"T12:00");return Math.round((a-b)/864e5)};
+const whenTxt=n=>n==null?"":n===0?"aujourd'hui":n===1?"demain":n===-1?"hier":n>1?"dans "+n+" jours":"il y a "+(-n)+" jours";
+function nextItw(){return apps().filter(a=>a.s==="itw"&&a.d&&dayDiff(a.d)>=0&&dayDiff(a.d)<=21).sort((a,b)=>a.d.localeCompare(b.d))[0]||null}
+function renderApps(edit){let h=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Candidatures</h1><p class="sub">Tes fonds et banques cibles, où tu en es et la prochaine étape. Synchronisé entre tes appareils si tu es connecté.</p>`;
+ if(edit!=null){const A=apps().find(a=>a.id===edit)||{id:"a"+Date.now().toString(36),f:"",r:"Stage",s:"todo",d:"",nx:"",n:""};
+  h+=`<form id="appf" class="card"><label class="sec" style="display:block;margin:0 0 6px">Fonds ou banque</label><input class="field" id="apf" value="${esc(A.f)}" placeholder="Ex. Ardian, Rothschild & Co…" required>
+  <label class="sec" style="display:block;margin:14px 0 6px">Poste</label><input class="field" id="apr" value="${esc(A.r)}" placeholder="Stage PE mid-cap, M&A…">
+  <label class="sec" style="display:block;margin:14px 0 6px">Statut</label><div class="chips" id="aps">${APS.map(x=>`<button type="button" class="chip ${A.s===x[0]?"on":""}" data-act="apst" data-v="${x[0]}">${x[1]}</button>`).join("")}</div>
+  <label class="sec" style="display:block;margin:14px 0 6px">Prochaine étape</label><input class="field" id="apx" value="${esc(A.nx||"")}" placeholder="Ex. entretien technique avec un associé"><input class="field" id="apd" type="date" value="${esc(A.d||"")}" style="margin-top:8px">
+  <label class="sec" style="display:block;margin:14px 0 6px">Notes</label><textarea class="field" id="apn" placeholder="Stratégie du fonds, deals récents à citer, interlocuteurs, questions à poser…">${esc(A.n||"")}</textarea>
+  <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn" type="submit">Enregistrer</button><button class="btn ghost" type="button" data-act="apps">Annuler</button>${apps().some(a=>a.id===A.id)?`<button class="btn ghost" type="button" style="color:var(--ko)" data-act="apdel" data-id="${A.id}">Supprimer</button>`:""}</div></form></div>`;
+  openPanel("Candidatures",h,false);let S=A.s;$("aps").onclick=e=>{const b=e.target.closest("[data-v]");if(!b)return;S=b.dataset.v;$("aps").querySelectorAll(".chip").forEach(c=>c.classList.toggle("on",c===b))};
+  $("appf").onsubmit=e=>{e.preventDefault();st.apps=(st.apps||[]).filter(a=>a.id!==A.id);st.apps.push({id:A.id,f:$("apf").value.trim()||"Sans nom",r:$("apr").value.trim(),s:S,nx:$("apx").value.trim(),d:$("apd").value,n:$("apn").value.trim(),t:Date.now()});save();renderApps()};return}
+ const L=apps(),cnt=APS.map(x=>[x,L.filter(a=>a.s===x[0]).length]);
+ h+=L.length?`<div class="chips" style="margin-bottom:14px">${cnt.filter(c=>c[1]).map(([x,n])=>`<span class="chip" style="border-color:${x[2]};display:inline-flex;align-items:center">${x[1]} · ${n}</span>`).join("")}</div>`:`<div class="card"><h3>Commence ta liste</h3><p class="sub" style="margin:0">Ajoute les fonds où tu veux postuler. Pour chacun, note la stratégie et deux deals récents : c'est la base de « pourquoi notre fonds ? ».</p></div>`;
+ const ord={itw:0,offer:1,sent:2,todo:3,ko:4};
+ h+=L.sort((a,b)=>(ord[a.s]-ord[b.s])||((a.d||"9")>(b.d||"9")?1:-1)).map(a=>{const x=apS(a.s),dd=dayDiff(a.d);return`<button class="exitem appi" data-act="apedit" data-id="${a.id}" style="border-left:4px solid ${x[2]};width:100%;margin-bottom:10px"><div><b>${esc(a.f)}</b><span>${esc(a.r||"")}${a.r?" · ":""}<span style="color:${x[2]};font-weight:700">${x[1]}</span></span>${a.nx||a.d?`<span>${esc(a.nx||"Prochaine étape")}${a.d?" · "+new Date(a.d+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"short"})+" ("+whenTxt(dd)+")":""}</span>`:""}</div><em style="${dd!=null&&dd>=0&&dd<=3?"color:var(--acc);font-weight:700":""}">${dd!=null&&dd>=0?(dd===0?"J":"J-"+dd):""}</em></button>`}).join("");
+ h+=`<button class="btn" data-act="apedit" data-id="">Ajouter une candidature</button></div>`;openPanel("Candidatures",h,false)}
+function itwBanner(){const a=nextItw();if(!a)return"";const n=dayDiff(a.d);return`<button class="itwb" data-act="apps"><small>${n===0?"Entretien aujourd'hui":n===1?"Entretien demain":"Entretien dans "+n+" jours"}</small><b>${esc(a.f)}${a.nx?" · "+esc(a.nx):""}</b><span>${n<=2?"Dernière ligne droite : un entretien blanc et tes notes sur le fonds.":"Garde le rythme : dose du jour + un entretien blanc tous les deux jours."}</span></button>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1133,6 +1162,9 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="apps")renderApps();
+else if(a==="apedit")renderApps(b.dataset.id||"");
+else if(a==="apdel"){const A=(st.apps||[]).find(x=>x.id===b.dataset.id);if(A&&confirm("Supprimer cette candidature ?")){A.del=true;A.t=Date.now();save();renderApps()}}
 else if(a==="plbo"){if(!$("panel").classList.contains("on"))openPanel("Paper LBO","",false);$("ptitle").textContent="Paper LBO";plStart()}
 else if(a==="plnext"){if(PL){PL.i++;plShow()}}
 else if(a==="plskip")plCheck(null);

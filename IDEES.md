@@ -11,3 +11,16 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Glossaire FR/EN des termes de finance (avec recherche) (10/12/2026)
 - [x] Synchronisation automatique Mac / iPhone (compte Supabase, fusion sans perte) (activée le 04/12/2026)
 - [x] Rappel visuel de la série (calendrier du mois, alerte si la dose du jour n'est pas faite le soir) (10/12/2026)
+
+## Nouvelles idées (10/12/2026)
+
+- [x] Suivi des candidatures : fonds et banques, statut, prochaine étape datée, notes, compte à rebours avant l'entretien (10/12/2026)
+- [ ] Questions de fit avec tes propres réponses (pourquoi le PE, pourquoi ce fonds, parle-moi de toi…), chronomètre 2 min
+- [ ] Écouter : lecture à voix haute des réponses modèles et des fiches (mode trajet)
+- [ ] Raccourcis clavier sur Mac (1-4 pour répondre, espace pour révéler, flèches pour avancer)
+- [ ] Historique de la justesse jour par jour (courbe des 30 derniers jours)
+- [ ] Estimations et market sizing guidés (méthode en étapes)
+- [ ] S'enregistrer à l'oral et se réécouter
+- [ ] Révision espacée du glossaire
+- [ ] Brainteasers et probabilités d'entretien
+- [ ] Plan de préparation J-7 avant un entretien
