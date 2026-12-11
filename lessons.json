@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11a",
+ "version": "2026-12-11b",
  "modules": [
   {
    "id": "compta",
@@ -17144,6 +17144,434 @@
      ],
      "a": 1,
      "e": "La fin du lock-up libère les fonds et dirigeants : l'offre potentielle de titres augmente, ce qui pèse sur le cours."
+    }
+   ]
+  },
+  {
+   "id": "corp-4",
+   "module": "corp",
+   "n": 4,
+   "titre": "Instruments hybrides : convertibles, OCEANE, actions de préférence",
+   "sous": "Entre dette et fonds propres : comment ces instruments fonctionnent, comment on les valorise, et pourquoi on les retrouve partout en LBO et en capital-risque.",
+   "duree": 19,
+   "niveau": 3,
+   "objectifs": [
+    "Maîtriser le vocabulaire d'une obligation convertible : ratio, prix et prime de conversion, parité, plancher obligataire",
+    "Décomposer une convertible en obligation plus option et en estimer chaque composante",
+    "Distinguer OCEANE, ORNANE et ORA, et le traitement comptable en IFRS",
+    "Calculer le partage d'une sortie avec des actions de préférence participantes ou non"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi des instruments hybrides",
+     "b": [
+      "Un **instrument hybride** combine des caractéristiques de dette (un coupon, un remboursement à échéance, une priorité sur les actionnaires) et de fonds propres (une participation à la hausse de valeur, une possible conversion en actions). Il répond à un compromis entre l'émetteur et l'investisseur.",
+      {
+       "ul": [
+        "Pour l'**émetteur** : un coupon plus faible qu'une dette classique, car l'investisseur est rémunéré en partie par l'option de conversion ; une dilution différée et conditionnée à la hausse du cours ; un accès à des investisseurs spécialisés.",
+        "Pour l'**investisseur** : une protection à la baisse (il est remboursé si l'action ne monte pas, sauf défaut) et une participation à la hausse (il convertit si l'action monte).",
+        "Pour un **fonds de LBO ou de capital-risque** : des instruments qui organisent la priorité entre investisseurs et dirigeants, et qui permettent de rémunérer l'argent investi avant de partager la plus-value."
+       ]
+      },
+      "On les rencontre dans trois contextes : les **sociétés cotées** qui émettent des obligations convertibles, les **LBO** où le fonds investit souvent une partie de son ticket en obligations convertibles ou en actions de préférence, et le **capital-risque** où presque tous les tours se font en actions de préférence.",
+      {
+       "note": "Retiens l'idée centrale : un hybride, c'est une obligation (ou une action prioritaire) à laquelle on a attaché une option. Toute la technique consiste à séparer ces deux morceaux."
+      }
+     ]
+    },
+    {
+     "h": "L'obligation convertible : le vocabulaire indispensable",
+     "b": [
+      "Une **obligation convertible** donne à son porteur le droit, et non l'obligation, d'échanger l'obligation contre un nombre fixé d'actions de l'émetteur, pendant une période ou à l'échéance. S'il ne convertit pas, il est remboursé au nominal.",
+      {
+       "def": [
+        "Ratio de conversion",
+        "Nombre d'actions reçues pour une obligation convertie."
+       ]
+      },
+      {
+       "def": [
+        "Prix de conversion",
+        "Nominal de l'obligation / ratio de conversion : le prix auquel l'investisseur « achète » l'action en convertissant."
+       ]
+      },
+      {
+       "def": [
+        "Parité (valeur de conversion)",
+        "Ratio de conversion × cours de l'action : ce que vaut l'obligation si on la convertit tout de suite."
+       ]
+      },
+      {
+       "def": [
+        "Prime de conversion",
+        "Écart entre le prix de conversion et le cours au moment de l'émission, souvent de 20 à 40 % pour une société cotée."
+       ]
+      },
+      {
+       "def": [
+        "Plancher obligataire (bond floor)",
+        "Valeur de l'obligation sans l'option : coupons et nominal actualisés au taux auquel la société emprunterait sans option de conversion."
+       ]
+      },
+      {
+       "formule": "Prix de conversion = nominal / ratio ; parité = ratio × cours ; prime = prix de conversion / cours − 1"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : lire les termes d'une convertible",
+        "l": [
+         "Nominal 1 000 €, ratio de conversion 25 actions, coupon 1 %, maturité 5 ans. Cours de l'action à l'émission : 32 €.",
+         "Prix de conversion : 1 000 / 25 = 40 €. Prime de conversion : 40 / 32 − 1 = 25 %.",
+         "Parité à l'émission : 25 × 32 = 800 €. Convertir aujourd'hui ferait perdre 200 € par rapport au nominal : personne ne convertit.",
+         "Si l'action monte à 50 €, la parité vaut 25 × 50 = 1 250 € : la conversion devient intéressante."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Valoriser une convertible : obligation plus option",
+     "b": [
+      "La valeur d'une convertible est au moins égale au plus élevé de deux planchers : le **plancher obligataire** et la **parité**. Au-dessus, elle intègre la valeur temps de l'option de conversion.",
+      {
+       "formule": "Valeur de la convertible ≈ plancher obligataire + valeur de l'option d'achat sur (ratio) actions"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : calculer le plancher obligataire",
+        "l": [
+         "Reprenons la convertible de 1 000 € à 1 % sur 5 ans. Sans option, la société emprunterait à 5 %.",
+         "Coupons : 10 € par an. Valeur actuelle des coupons : 10 × (1 − 1,05^−5) / 0,05 = 10 × 4,33 = 43,3 €.",
+         "Nominal actualisé : 1 000 / 1,05^5 = 783,5 €.",
+         "Plancher obligataire : 43,3 + 783,5 ≈ 826,8 €.",
+         "Si la convertible cote 950 €, l'option de conversion vaut environ 950 − 826,8 = 123,2 €, soit 4,9 € par action sous-jacente."
+        ]
+       }
+      },
+      "Le profil d'une convertible change avec le cours de l'action :",
+      {
+       "table": {
+        "cols": [
+         "Zone",
+         "Cours de l'action",
+         "Comportement de la convertible"
+        ],
+        "rows": [
+         [
+          "Obligataire (out of the money)",
+          "Très inférieur au prix de conversion",
+          "Se comporte comme une obligation ; sensible aux taux et au crédit"
+         ],
+         [
+          "Mixte (at the money)",
+          "Proche du prix de conversion",
+          "Sensible à la fois à l'action et aux taux ; c'est là que l'option vaut le plus en valeur temps"
+         ],
+         [
+          "Actions (in the money)",
+          "Très supérieur au prix de conversion",
+          "Suit l'action presque un pour un : la valeur est proche de la parité"
+         ],
+         [
+          "Détresse",
+          "Effondré, risque de défaut",
+          "Le plancher obligataire lui-même baisse car le crédit se dégrade"
+         ]
+        ]
+       }
+      },
+      "La sensibilité de la convertible au cours de l'action s'appelle le **delta**. Un delta de 0,6 signifie qu'une hausse de 1 € de l'action augmente la valeur de la convertible d'environ 0,6 € par action sous-jacente. Les fonds d'arbitrage achètent la convertible et vendent à découvert delta actions pour isoler la valeur de l'option (et la volatilité) : c'est l'**arbitrage de convertibles**.",
+      {
+       "warn": "Le plancher obligataire n'est pas fixe : il baisse si les taux montent ou si la qualité de crédit de l'émetteur se dégrade. Une convertible n'est donc protégée à la baisse que si l'émetteur reste solvable."
+      }
+     ]
+    },
+    {
+     "h": "Les variantes françaises : OCEANE, ORNANE, ORA",
+     "b": [
+      "Le marché français utilise des acronymes précis, qui reviennent dans les prospectus et les questions d'entretien.",
+      {
+       "table": {
+        "cols": [
+         "Instrument",
+         "Signification",
+         "Ce que reçoit l'investisseur"
+        ],
+        "rows": [
+         [
+          "OCEANE",
+          "Obligation convertible ou échangeable en actions nouvelles ou existantes",
+          "Des actions nouvelles (augmentation de capital) ou existantes (autodétention) au choix de l'émetteur, ou le remboursement en numéraire"
+         ],
+         [
+          "ORNANE",
+          "Obligation à option de remboursement en numéraire et/ou en actions nouvelles et/ou existantes",
+          "Le nominal en numéraire, et seulement la plus-value au-delà du nominal en actions : la dilution est bien plus faible"
+         ],
+         [
+          "ORA",
+          "Obligation remboursable en actions",
+          "Des actions de façon certaine à l'échéance : c'est économiquement un quasi-fonds propres"
+         ],
+         [
+          "OC en LBO",
+          "Obligation convertible souscrite par le fonds dans la holding",
+          "Des intérêts capitalisés, puis le remboursement ou la conversion à la sortie"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : OCEANE contre ORNANE",
+        "l": [
+         "Une émission de 300 M€ au prix de conversion de 40 € correspond à 7,5 millions d'actions sous-jacentes.",
+         "À l'échéance, l'action cote 60 €. Valeur de conversion : 7,5 × 60 = 450 M€.",
+         "OCEANE convertie en actions nouvelles : 7,5 millions d'actions créées.",
+         "ORNANE : la société paie 300 M€ en numéraire et livre seulement la plus-value de 150 M€ en actions, soit 150 / 60 = 2,5 millions d'actions. La dilution est divisée par trois, mais il faut disposer de 300 M€ de trésorerie."
+        ]
+       }
+      },
+      "Une émission de convertibles s'accompagne souvent d'une couverture : achat d'options (call spread) pour relever le prix de conversion effectif, ou rachat d'actions simultané auprès des fonds d'arbitrage qui vendent à découvert."
+     ]
+    },
+    {
+     "h": "Comptabilité et dilution",
+     "b": [
+      "En IFRS (IAS 32), une obligation convertible classique est un **instrument composé** : on sépare une composante dette et une composante capitaux propres.",
+      {
+       "ol": [
+        "La composante dette est évaluée à la valeur actuelle des flux, au taux d'une dette similaire sans option : c'est le plancher obligataire.",
+        "La composante capitaux propres est la différence entre le montant levé et la composante dette ; elle ne bouge plus ensuite.",
+        "La charge d'intérêts suit le taux de marché sans option (méthode du taux d'intérêt effectif), donc elle est supérieure au coupon versé."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le partage comptable",
+        "l": [
+         "Émission de 100 M€ à 1 % sur 5 ans ; taux de marché sans option 5 %.",
+         "Composante dette : 82,7 M€. Composante capitaux propres : 100 − 82,7 = 17,3 M€.",
+         "Charge d'intérêts de l'année 1 : 5 % × 82,7 = 4,1 M€, alors que le coupon payé n'est que de 1 M€. La différence (3,1 M€) augmente la dette comptable, qui remonte vers 100 M€ à l'échéance."
+        ]
+       }
+      },
+      "Pour le **BPA dilué**, on applique la méthode de la conversion supposée (if-converted) : on ajoute au nombre d'actions celles issues de la conversion, et on ajoute au résultat net la charge d'intérêts après impôt qui disparaîtrait. Si le BPA ainsi calculé est supérieur au BPA de base, l'instrument est **antidilutif** et on ne le retient pas.",
+      {
+       "formule": "BPA dilué = (résultat net + intérêts de la convertible × (1 − t)) / (actions de base + actions issues de la conversion)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : BPA de base et dilué",
+        "l": [
+         "Résultat net 80 M€, 40 millions d'actions : BPA de base 2,00 €.",
+         "Convertible de 100 M€ au prix de conversion de 40 € : 2,5 millions d'actions potentielles ; charge d'intérêts 4,1 M€, soit 3,1 M€ après impôt à 25 %.",
+         "BPA dilué : (80 + 3,1) / 42,5 ≈ 1,96 €. La convertible est dilutive et doit être retenue."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Actions de préférence : priorité et préférence de liquidation",
+     "b": [
+      "Une **action de préférence** confère des droits différents des actions ordinaires : dividende prioritaire (souvent cumulatif), droits de vote particuliers, et surtout une **préférence de liquidation** qui fixe l'ordre de partage du prix de sortie. En France, elles sont prévues par le Code de commerce (articles L. 228-11 et suivants) et sont très utilisées en capital-risque et en LBO.",
+      {
+       "def": [
+        "Préférence de liquidation 1x non participante",
+        "À la sortie, l'investisseur reçoit le plus élevé de deux montants : son investissement (1x) OU sa part en convertissant en ordinaires. Il ne cumule pas les deux."
+       ]
+      },
+      {
+       "def": [
+        "Préférence participante",
+        "L'investisseur récupère d'abord son investissement, puis participe en plus au partage du solde au prorata de sa détention. C'est plus favorable à l'investisseur, parfois plafonné (cap)."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : qui reçoit quoi à la sortie",
+        "l": [
+         "Un fonds de capital-risque investit 10 M€ pour 25 % du capital, en actions de préférence 1x.",
+         "Sortie à 30 M€, préférence non participante : convertir donnerait 25 % × 30 = 7,5 M€ < 10 M€. Le fonds prend 10 M€ ; les fondateurs se partagent 20 M€.",
+         "Sortie à 60 M€, non participante : convertir donne 15 M€ > 10 M€. Le fonds convertit et reçoit 15 M€.",
+         "Seuil d'indifférence : 10 / 25 % = 40 M€ de prix de sortie.",
+         "Préférence participante à 30 M€ : 10 + 25 % × (30 − 10) = 15 M€ ; à 60 M€ : 10 + 25 % × 50 = 22,5 M€."
+        ]
+       }
+      },
+      "Le montant qui revient aux fondateurs et aux salariés dépend donc fortement de ces clauses, surtout dans les sorties décevantes. Une valorisation « post-money » élevée obtenue en échange de préférences agressives (2x, participantes) peut valoir moins pour les fondateurs qu'une valorisation plus faible avec une préférence simple."
+     ]
+    },
+    {
+     "h": "Les hybrides dans un LBO",
+     "b": [
+      "Dans un LBO, l'apport du fonds est rarement fait uniquement en actions ordinaires. Il combine en général :",
+      {
+       "ul": [
+        "Des **actions ordinaires**, partagées avec le management, qui captent la plus-value au-delà du rendement fixe.",
+        "Des **instruments à rendement fixe** : obligations convertibles, actions de préférence à dividende cumulatif, ou prêt d'actionnaire, rémunérés autour de 8 à 12 % par an, intérêts capitalisés.",
+        "Parfois une **dette mezzanine** ou un **PIK** apportés par des tiers, assortis de bons de souscription d'actions (BSA, ou warrants) qui leur donnent une part de la plus-value."
+       ]
+      },
+      "Ce mélange crée le **sweet equity** du management : comme le fonds met l'essentiel de son argent dans l'instrument à rendement fixe, le management peut détenir une part significative des actions ordinaires avec un ticket faible. Si le deal réussit, son multiple dépasse largement celui du fonds.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le partage entre fonds et management",
+        "l": [
+         "Fonds propres investis : 100 M€. Le fonds met 90 M€ en obligations convertibles à 10 % capitalisés et 8 M€ en ordinaires ; le management met 2 M€ pour 20 % des ordinaires.",
+         "Au bout de 5 ans, les OC valent 90 × 1,10^5 ≈ 145 M€.",
+         "Sortie à 250 M€ de fonds propres : les ordinaires valent 250 − 145 = 105 M€.",
+         "Management : 20 % × 105 = 21 M€, soit 10,5x sa mise. Fonds : 145 + 84 = 229 M€ pour 98 M€, soit 2,3x."
+        ]
+       }
+      },
+      {
+       "warn": "Fiscalement, les intérêts des OC souscrites par le fonds sont déductibles dans la holding, mais dans des limites strictes (taux maximal des intérêts entre parties liées, plafonnement général des charges financières nettes). Le gain est imposé chez le fonds selon son régime propre."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Qu'est-ce qu'une obligation convertible et pourquoi une société en émet-elle ? », « Comment calcule-t-on la prime de conversion ? », « Quelle différence entre OCEANE et ORNANE ? », « Pourquoi un fonds investit-il en OC plutôt qu'en actions ordinaires ? », « Qu'est-ce qu'une préférence de liquidation 1x non participante ? ».",
+      "La bonne réponse montre que tu sais **décomposer** : une convertible, c'est une obligation plus une option ; une action de préférence, c'est une priorité plus une participation. Ensuite, tu chiffres : prix de conversion, parité, plancher obligataire, partage d'une sortie.",
+      {
+       "note": "Pour t'entraîner, prends le prospectus d'une émission d'OCEANE récente sur le site de l'AMF ou de l'émetteur : il donne le prix de conversion, la prime, le coupon et le rendement, et tu peux recalculer le plancher obligataire."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Prix de conversion = nominal / ratio ; parité = ratio × cours ; prime = prix de conversion / cours − 1.",
+    "Une convertible vaut au moins le plus élevé du plancher obligataire et de la parité ; au-dessus, c'est la valeur temps de l'option.",
+    "OCEANE : conversion en actions nouvelles ou existantes ; ORNANE : nominal en cash, plus-value en actions ; ORA : remboursement certain en actions.",
+    "En IFRS, la convertible se sépare en dette (au taux sans option) et en capitaux propres ; la charge d'intérêts dépasse le coupon.",
+    "BPA dilué : méthode de la conversion supposée, avec réintégration des intérêts après impôt.",
+    "Préférence 1x non participante : le plus élevé entre l'investissement et la part convertie ; participante : investissement puis part du solde."
+   ],
+   "entretien": [
+    {
+     "q": "Pourquoi une société émet-elle une convertible plutôt qu'une obligation classique ?",
+     "r": "Le coupon est plus faible car l'investisseur est rémunéré par l'option de conversion ; la dilution n'intervient que si le cours dépasse le prix de conversion, fixé avec une prime de 20 à 40 %. C'est donc une émission d'actions différée à un prix supérieur au cours actuel, ou une dette bon marché si l'action ne monte pas."
+    },
+    {
+     "q": "Comment valorise-t-on une obligation convertible ?",
+     "r": "Comme la somme d'un plancher obligataire (coupons et nominal actualisés au taux de la société sans option) et d'une option d'achat sur le nombre d'actions du ratio de conversion. La valeur est au moins égale au plus élevé du plancher et de la parité."
+    },
+    {
+     "q": "Quelle est la différence entre une OCEANE et une ORNANE ?",
+     "r": "L'OCEANE se convertit entièrement en actions, nouvelles ou existantes. L'ORNANE rembourse le nominal en numéraire et ne livre en actions que la plus-value au-delà du nominal : la dilution est bien plus faible, mais l'émetteur doit avoir la trésorerie."
+    },
+    {
+     "q": "Un fonds VC a une préférence 1x non participante sur 10 M€ pour 20 % du capital. Que reçoit-il pour une sortie à 40 M€ ?",
+     "r": "Convertir donnerait 20 % × 40 = 8 M€, moins que 10 M€ : il exerce sa préférence et reçoit 10 M€. Il convertira au-delà de 50 M€ de prix de sortie."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Convertible de nominal 1 000 € avec un ratio de conversion de 20 actions. Quel est le prix de conversion (en €) ?",
+     "r": 50,
+     "tol": 0.01,
+     "u": "€",
+     "e": "1 000 / 20 = 50 €."
+    },
+    {
+     "t": "num",
+     "q": "Même convertible, cours de l'action 40 € à l'émission. Quelle prime de conversion (en %) ?",
+     "r": 25,
+     "tol": 0.1,
+     "u": "%",
+     "e": "50 / 40 − 1 = 25 %."
+    },
+    {
+     "t": "num",
+     "q": "Même convertible : l'action monte à 65 €. Quelle est la parité (en €) ?",
+     "r": 1300,
+     "tol": 0.5,
+     "u": "€",
+     "e": "20 × 65 = 1 300 €."
+    },
+    {
+     "t": "num",
+     "q": "Convertible de 1 000 € à coupon zéro, maturité 4 ans, taux de crédit de l'émetteur 5 %. Quel plancher obligataire (en €, arrondi) ?",
+     "r": 822.7,
+     "tol": 1,
+     "u": "€",
+     "e": "1 000 / 1,05^4 = 1 000 / 1,2155 ≈ 822,7 €."
+    },
+    {
+     "t": "num",
+     "q": "La convertible précédente cote 940 €. Combien vaut l'option de conversion (en €) ?",
+     "r": 117.3,
+     "tol": 1,
+     "u": "€",
+     "e": "940 − 822,7 ≈ 117,3 €."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'une ORNANE ?",
+     "o": [
+      "Une obligation toujours remboursée en actions",
+      "Une obligation qui rembourse le nominal en numéraire et la plus-value en actions",
+      "Une action de préférence sans droit de vote",
+      "Une obligation à taux variable indexée sur l'Euribor"
+     ],
+     "a": 1,
+     "e": "L'ORNANE limite la dilution : seul le surplus au-delà du nominal est livré en actions."
+    },
+    {
+     "t": "num",
+     "q": "ORNANE de 200 M€ au prix de conversion de 25 €. À l'échéance, l'action cote 40 €. Combien d'actions la société livre-t-elle (en millions) ?",
+     "r": 3,
+     "tol": 0.01,
+     "u": "M d'actions",
+     "e": "Valeur de conversion : 8 M × 40 = 320 M€ ; plus-value : 120 M€ ; 120 / 40 = 3 millions d'actions (contre 8 millions pour une OCEANE)."
+    },
+    {
+     "t": "num",
+     "q": "Résultat net 60 M€, 30 millions d'actions, convertible donnant 5 millions d'actions et une charge d'intérêts de 4 M€ (impôt 25 %). Quel BPA dilué (en €, deux décimales) ?",
+     "r": 1.8,
+     "tol": 0.01,
+     "u": "€",
+     "e": "(60 + 3) / 35 = 1,80 €, contre 2,00 € de BPA de base."
+    },
+    {
+     "t": "qcm",
+     "q": "En IFRS, pourquoi la charge d'intérêts d'une convertible est-elle supérieure au coupon ?",
+     "o": [
+      "Parce que l'impôt s'ajoute au coupon",
+      "Parce que la composante dette est calculée au taux d'une dette sans option, plus élevé que le coupon",
+      "Parce que les frais d'émission sont tous passés en charges la première année",
+      "Parce que la convertible est comptabilisée en capitaux propres"
+     ],
+     "a": 1,
+     "e": "La dette est évaluée au taux de marché sans option ; la charge d'intérêts suit ce taux effectif."
+    },
+    {
+     "t": "num",
+     "q": "Un fonds investit 8 M€ pour 20 % en actions de préférence 1x non participantes. Sortie à 30 M€ : combien reçoit-il (en M€) ?",
+     "r": 8,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "Convertir donne 20 % × 30 = 6 M€ < 8 M€ : il exerce sa préférence et reçoit 8 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même investissement mais préférence participante, sortie à 30 M€ : combien reçoit-il (en M€) ?",
+     "r": 12.4,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "8 + 20 % × (30 − 8) = 8 + 4,4 = 12,4 M€."
+    },
+    {
+     "t": "num",
+     "q": "Préférence 1x non participante de 12 M€ pour 30 % du capital. À partir de quel prix de sortie le fonds a-t-il intérêt à convertir (en M€) ?",
+     "r": 40,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "12 / 30 % = 40 M€."
     }
    ]
   },

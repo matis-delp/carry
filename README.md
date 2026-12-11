@@ -138,7 +138,7 @@ Module corp (#4338ca) — Corporate finance
 - [x] corp-1 Structure du capital : Modigliani-Miller et théorie du compromis
 - [x] corp-2 Dividendes et rachats d'actions
 - [x] corp-3 IPO et augmentations de capital
-- [ ] corp-4 Instruments hybrides : convertibles, OCEANE, actions de préférence
+- [x] corp-4 Instruments hybrides : convertibles, OCEANE, actions de préférence
 
 Module fr (#1e3a8a) — Spécificités France
 - [x] fr-1 Fiscalité d'un LBO : intégration fiscale, régime mère-fille, limitation de la déductibilité des intérêts
