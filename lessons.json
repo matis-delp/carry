@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11f",
+ "version": "2026-12-11g",
  "modules": [
   {
    "id": "compta",
@@ -19406,6 +19406,372 @@
      ],
      "a": 1,
      "e": "Le taux d'utilisation (heures facturées / heures disponibles) détermine directement le chiffre d'affaires et la marge."
+    }
+   ]
+  },
+  {
+   "id": "secteurs-4",
+   "module": "secteurs",
+   "n": 4,
+   "titre": "Infrastructures et transition énergétique",
+   "sous": "Des actifs essentiels aux flux longs et prévisibles : modèles de revenus, financement de projet, coût de l'électricité renouvelable et sensibilité aux taux.",
+   "duree": 19,
+   "niveau": 3,
+   "objectifs": [
+    "Distinguer les modèles de revenus d'un actif d'infrastructure (régulé, concession, contrat, marchand)",
+    "Calculer un revenu autorisé à partir d'une base d'actifs régulés",
+    "Dimensionner une dette de projet avec un DSCR cible",
+    "Calculer un coût actualisé de l'électricité (LCOE) et mesurer la sensibilité d'une valorisation aux taux"
+   ],
+   "sections": [
+    {
+     "h": "Ce qu'est l'infrastructure pour un investisseur",
+     "b": [
+      "Pour un investisseur, l'**infrastructure** regroupe des actifs physiques essentiels au fonctionnement de l'économie : réseaux d'énergie, d'eau et de télécommunications, autoroutes, aéroports, ports, parkings, centrales renouvelables, centres de données, hôpitaux en partenariat public-privé. Leurs caractéristiques communes :",
+      {
+       "ul": [
+        "**Service essentiel** et demande peu sensible aux cycles.",
+        "**Position souvent monopolistique ou protégée** : concession, licence, réseau impossible à dupliquer.",
+        "**Flux longs et prévisibles**, souvent indexés sur l'inflation.",
+        "**Forte intensité capitalistique** au départ, puis des coûts d'exploitation modérés.",
+        "**Durée de vie longue** : 20 à 50 ans, voire plus."
+       ]
+      },
+      "Les fonds d'infrastructure classent leurs stratégies selon le risque : **core** (actifs régulés matures, rendement surtout tiré des distributions), **core+** (actifs contractés avec un peu de croissance), **value-add** (actifs à développer, à transformer ou exposés au marché) et **opportuniste**. Plus on monte en risque, plus le rendement attendu et la part de plus-value à la sortie augmentent.",
+      {
+       "note": "La frontière avec le private equity s'est brouillée : de nombreux fonds d'infrastructure achètent des sociétés de services liées aux infrastructures (maintenance de réseaux, fibre, énergie décentralisée), dont l'analyse ressemble beaucoup à celle d'un LBO."
+      }
+     ]
+    },
+    {
+     "h": "Les modèles de revenus",
+     "b": [
+      "La première question sur un actif d'infrastructure : d'où viennent les revenus, et qui porte le risque de volume et de prix ?",
+      {
+       "table": {
+        "cols": [
+         "Modèle",
+         "Fonctionnement",
+         "Risque principal"
+        ],
+        "rows": [
+         [
+          "Régulé",
+          "Un régulateur fixe le revenu autorisé à partir de la base d'actifs régulés (RAB) et d'un rendement autorisé (réseaux d'électricité, de gaz, d'eau)",
+          "Révision des paramètres régulatoires à chaque période"
+         ],
+         [
+          "Concession",
+          "Droit d'exploiter un actif (autoroute, aéroport, parking) pendant une durée fixée, avec des tarifs encadrés",
+          "Trafic, et durée finie de la concession"
+         ],
+         [
+          "Contractuel",
+          "Revenus fixés par contrat de long terme : loyer de disponibilité d'un PPP, contrat d'achat d'électricité (PPA), contrat take-or-pay",
+          "Solidité de la contrepartie, renouvellement"
+         ],
+         [
+          "Marchand",
+          "Revenus au prix de marché (électricité vendue sur le marché de gros)",
+          "Volatilité des prix, prix bas ou négatifs"
+         ]
+        ]
+       }
+      },
+      {
+       "def": [
+        "Base d'actifs régulés (RAB)",
+        "Valeur des investissements reconnue par le régulateur, sur laquelle l'opérateur est autorisé à percevoir un rendement. Elle augmente avec les investissements et diminue avec l'amortissement régulatoire."
+       ]
+      },
+      {
+       "formule": "Revenu autorisé ≈ RAB × rendement autorisé (WACC régulatoire) + amortissement régulatoire + charges d'exploitation reconnues"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le revenu d'un réseau régulé",
+        "l": [
+         "RAB : 1 000 M€. WACC régulatoire : 5 %. Amortissement régulatoire : 40 M€. Charges d'exploitation reconnues : 60 M€.",
+         "Revenu autorisé : 1 000 × 5 % + 40 + 60 = 150 M€.",
+         "Si l'opérateur investit 100 M€ de plus, la RAB passe à 1 060 M€ (100 M€ ajoutés, 40 M€ amortis) et le rendement autorisé de l'année suivante augmente de 60 × 5 % = 3 M€.",
+         "La croissance d'un réseau régulé vient donc surtout de ses investissements : c'est un modèle où l'on « investit pour croître »."
+        ]
+       }
+      },
+      {
+       "warn": "Un actif régulé se valorise souvent en multiple de sa RAB (par exemple 1,2x ou 1,4x la RAB). Une prime élevée sur la RAB suppose que l'acheteur fera mieux que les hypothèses du régulateur : coûts plus bas, financement moins cher, ou investissements supplémentaires."
+      }
+     ]
+    },
+    {
+     "h": "Le financement de projet",
+     "b": [
+      "Les nouveaux actifs (parc éolien, autoroute, data center) sont souvent financés en **financement de projet** : une société dédiée (SPV) porte l'actif et la dette, sans recours sur les actionnaires au-delà de leur apport. Les prêteurs ne comptent que sur les flux du projet.",
+      {
+       "def": [
+        "CFADS (cash flow available for debt service)",
+        "Cash-flow disponible pour le service de la dette : revenus − charges d'exploitation − impôt − variation du BFR − capex de maintenance."
+       ]
+      },
+      {
+       "def": [
+        "DSCR (debt service coverage ratio)",
+        "CFADS / service de la dette (intérêts + remboursement en capital) de la période. Les prêteurs exigent un DSCR minimal, par exemple 1,2x à 1,4x selon le risque."
+       ]
+      },
+      "La dette se **dimensionne** à partir du DSCR cible : le service de la dette maximal de chaque année vaut CFADS / DSCR, et le montant de dette est la valeur actuelle de ces services de dette au taux de la dette.",
+      {
+       "formule": "Dette maximale = Σ (CFADS de l'année / DSCR cible) actualisés au taux de la dette ; si CFADS constant : (CFADS / DSCR) × facteur d'annuité"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : dimensionner une dette de projet",
+        "l": [
+         "Un parc éolien génère un CFADS de 13 M€ par an pendant 15 ans. Les prêteurs exigent un DSCR de 1,3x ; taux de la dette 5 %.",
+         "Service de la dette maximal : 13 / 1,3 = 10 M€ par an.",
+         "Facteur d'annuité sur 15 ans à 5 % : (1 − 1,05^−15) / 0,05 ≈ 10,38.",
+         "Dette maximale : 10 × 10,38 ≈ 104 M€. Si le projet a coûté 140 M€, les actionnaires apportent environ 36 M€, soit 26 % : un levier typique d'un actif contracté."
+        ]
+       }
+      },
+      "Avec des revenus marchands, plus incertains, les prêteurs retiennent un scénario de prix prudent et un DSCR plus élevé : la dette est plus faible et la part des fonds propres plus importante.",
+      {
+       "warn": "Le DSCR d'un financement de projet joue le rôle du covenant de levier d'un LBO : s'il passe sous un seuil (lock-up), les distributions aux actionnaires sont bloquées ; plus bas encore, c'est un cas de défaut."
+      }
+     ]
+    },
+    {
+     "h": "La transition énergétique : le coût de l'électricité renouvelable",
+     "b": [
+      "Les énergies renouvelables (solaire, éolien terrestre et en mer), le stockage par batteries, les réseaux de chaleur, la mobilité électrique et l'hydrogène attirent des capitaux considérables. Pour comparer des technologies, on utilise le **LCOE** (levelised cost of electricity).",
+      {
+       "formule": "LCOE = valeur actuelle des coûts (capex + charges d'exploitation) / valeur actuelle de la production d'électricité"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le LCOE d'un parc solaire",
+        "l": [
+         "Capex 100 M€, charges d'exploitation 2 M€ par an, production 150 GWh par an pendant 25 ans, taux d'actualisation 6 %.",
+         "Facteur d'annuité sur 25 ans à 6 % : environ 12,78.",
+         "Valeur actuelle des coûts : 100 + 2 × 12,78 = 125,6 M€.",
+         "Valeur actuelle de la production : 150 × 12,78 = 1 917 GWh.",
+         "LCOE : 125,6 / 1 917 ≈ 0,0655 M€ par GWh, soit environ 65 € par MWh."
+        ]
+       }
+      },
+      "Le LCOE est très sensible au **taux d'actualisation**, car presque tout le coût est payé au départ (capex). Une hausse des taux renchérit fortement les renouvelables, ce qui explique la chute des valorisations du secteur après la remontée des taux de 2022-2023.",
+      {
+       "def": [
+        "Prix capté (capture price)",
+        "Prix moyen effectivement perçu par un producteur, pondéré par ses heures de production. Pour le solaire, il est souvent inférieur au prix moyen du marché, car tous les parcs produisent aux mêmes heures : c'est la cannibalisation."
+       ]
+      },
+      {
+       "warn": "Un projet n'est rentable que si son prix de vente (contrat d'achat, complément de rémunération, prix capté sur le marché) dépasse durablement son LCOE. Les épisodes de prix négatifs aux heures de forte production solaire rendent l'analyse des revenus marchands plus délicate, et valorisent le stockage."
+      }
+     ]
+    },
+    {
+     "h": "Valoriser un actif d'infrastructure",
+     "b": [
+      "Un actif d'infrastructure se valorise surtout par **DCF sur sa durée de vie** (ou jusqu'à la fin de la concession), souvent sur les flux aux actionnaires actualisés au coût des fonds propres. Les multiples d'EBITDA servent de vérification, et la RAB de référence pour les actifs régulés.",
+      "Deux traits dominent l'analyse :",
+      {
+       "ul": [
+        "**La durée** : les flux sont longs, donc la valeur est très sensible aux taux d'actualisation, comme une obligation de longue maturité.",
+        "**L'inflation** : si les revenus sont indexés et les coûts maîtrisés, l'actif protège contre l'inflation, ce qui compense en partie la hausse des taux."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la sensibilité aux taux",
+        "l": [
+         "Un actif distribue 50 M€ par an, croissant au rythme de l'inflation de 2 % pour toujours. Taux d'actualisation 7 %.",
+         "Valeur : 50 / (7 % − 2 %) = 1 000 M€.",
+         "Si le taux d'actualisation passe à 8 %, la valeur tombe à 50 / 6 % ≈ 833 M€, soit −17 %.",
+         "Si l'inflation monte aussi d'un point et que l'actif est bien indexé, la croissance passe à 3 % : la valeur revient à 50 / 5 % = 1 000 M€. L'indexation est la meilleure protection contre la hausse des taux nominaux."
+        ]
+       }
+      },
+      {
+       "warn": "Pour une concession à durée finie, il n'y a pas de valeur terminale : à l'échéance, l'actif revient au concédant. Appliquer une formule de Gordon à une concession de 20 ans surestime fortement sa valeur."
+      }
+     ]
+    },
+    {
+     "h": "Créer de la valeur dans l'infrastructure",
+     "b": [
+      "Les leviers ressemblent à ceux du private equity, avec leurs propres spécificités :",
+      {
+       "ul": [
+        "**Optimisation du financement** : refinancer une dette de projet après la construction, quand le risque a baissé, permet de lever plus de dette à un coût plus faible et de verser un dividende aux actionnaires.",
+        "**Développement** : construire de nouveaux actifs (repowering d'un parc éolien, nouvelles lignes de fibre, extension d'un data center) avec un rendement supérieur au prix payé pour les actifs existants.",
+        "**Efficacité opérationnelle** : maintenance prédictive, disponibilité des actifs, achats.",
+        "**Plateformes** : regrouper des actifs (parcs solaires, réseaux de chaleur) pour atteindre une taille valorisée plus cher à la sortie."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le refinancement après construction",
+        "l": [
+         "Pendant la construction, le parc éolien est financé avec 104 M€ de dette à 5 % et un DSCR de 1,3x.",
+         "En exploitation, les prêteurs acceptent un DSCR de 1,2x à 4,5 % : service de dette maximal 13 / 1,2 ≈ 10,8 M€ ; facteur d'annuité sur 15 ans à 4,5 % ≈ 10,74.",
+         "Nouvelle dette possible : 10,8 × 10,74 ≈ 116 M€, soit environ 12 M€ distribuables aux actionnaires, qui avaient apporté 36 M€."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Quelle différence entre private equity et infrastructure ? », « Qu'est-ce qu'une RAB ? », « Comment dimensionne-t-on une dette de projet ? », « Pourquoi les renouvelables ont-ils souffert de la hausse des taux ? », « Qu'est-ce que le LCOE ? ».",
+      {
+       "table": {
+        "cols": [
+         "",
+         "Private equity (LBO)",
+         "Infrastructure core / core+"
+        ],
+        "rows": [
+         [
+          "Durée de détention",
+          "4 à 6 ans",
+          "10 ans et plus, parfois fonds sans échéance"
+         ],
+         [
+          "Source du rendement",
+          "Surtout la plus-value à la sortie",
+          "Surtout les distributions annuelles"
+         ],
+         [
+          "Levier",
+          "Dette d'acquisition de 4 à 6x l'EBITDA",
+          "Dette de projet dimensionnée par le DSCR, souvent 60 à 80 % du coût de l'actif"
+         ],
+         [
+          "Risque principal",
+          "Exécution du business plan",
+          "Régulation, taux, contreparties"
+         ],
+         [
+          "Rendement visé",
+          "Élevé",
+          "Plus faible mais plus stable"
+         ]
+        ]
+       }
+      },
+      "Ce tableau résume la différence de logique : un fonds de LBO achète une transformation, un fonds d'infrastructure achète surtout des flux longs et protégés, puis cherche à les optimiser. Les deux métiers exigent cependant la même rigueur sur les flux de trésorerie, le financement et les risques.",
+      "Une bonne réponse sur un actif d'infrastructure commence toujours par le **modèle de revenus** (régulé, concession, contrat, marchand) et le risque qui en découle, puis le financement (DSCR, durée), puis la sensibilité aux taux et à l'inflation.",
+      {
+       "note": "Les fonds d'infrastructure recrutent aussi des profils issus du private equity et du financement de projet. Si un fonds infra t'intéresse, prépare un actif réel (un parc éolien en mer, un réseau de fibre, un aéroport) et son modèle de revenus."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Quatre modèles de revenus : régulé, concession, contractuel, marchand ; le risque de prix et de volume change à chaque fois.",
+    "Revenu autorisé ≈ RAB × WACC régulatoire + amortissement + charges reconnues.",
+    "DSCR = CFADS / service de la dette ; dette maximale = (CFADS / DSCR) actualisé au taux de la dette.",
+    "LCOE = valeur actuelle des coûts / valeur actuelle de la production ; très sensible au taux d'actualisation.",
+    "Les actifs d'infrastructure ont une forte duration : sensibles aux taux, protégés par l'indexation.",
+    "Pas de valeur terminale pour une concession à durée finie."
+   ],
+   "entretien": [
+    {
+     "q": "Comment dimensionne-t-on la dette d'un projet d'infrastructure ?",
+     "r": "À partir du CFADS et du DSCR exigé par les prêteurs : le service de dette maximal de chaque année vaut CFADS / DSCR, et la dette est la valeur actuelle de ces montants au taux de la dette, sur la durée du prêt. Plus les revenus sont contractés, plus le DSCR exigé est bas et la dette élevée."
+    },
+    {
+     "q": "Pourquoi les valorisations des renouvelables ont-elles baissé quand les taux ont monté ?",
+     "r": "Parce que l'essentiel du coût est le capex initial : la valeur et le LCOE dépendent fortement du taux d'actualisation. La hausse des taux a renchéri la dette et le coût des fonds propres, réduit la valeur actuelle des flux longs, et les prix de vente n'ont pas toujours suivi."
+    },
+    {
+     "q": "Qu'est-ce qu'une RAB et comment valorise-t-on un réseau régulé ?",
+     "r": "La base d'actifs régulés est la valeur des investissements reconnue par le régulateur, sur laquelle il accorde un rendement autorisé. Le revenu autorisé couvre ce rendement, l'amortissement et les charges. On valorise par DCF et on exprime souvent le prix en multiple de la RAB."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "RAB 2 000 M€, WACC régulatoire 4,5 %, amortissement 80 M€, charges reconnues 120 M€. Quel revenu autorisé (en M€) ?",
+     "r": 290,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "2 000 × 4,5 % + 80 + 120 = 90 + 80 + 120 = 290 M€."
+    },
+    {
+     "t": "num",
+     "q": "CFADS de 12 M€ par an, DSCR exigé 1,25x. Quel service de la dette maximal (en M€ par an) ?",
+     "r": 9.6,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "12 / 1,25 = 9,6 M€."
+    },
+    {
+     "t": "num",
+     "q": "Service de la dette de 9,6 M€ par an pendant 15 ans, taux 5 % (facteur d'annuité 10,38). Quelle dette maximale (en M€) ?",
+     "r": 99.6,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "9,6 × 10,38 ≈ 99,6 M€."
+    },
+    {
+     "t": "num",
+     "q": "CFADS 20 M€, service de la dette 16 M€. Quel DSCR ?",
+     "r": 1.25,
+     "tol": 0.01,
+     "u": "x",
+     "e": "20 / 16 = 1,25x."
+    },
+    {
+     "t": "num",
+     "q": "Valeur actuelle des coûts 150 M€, valeur actuelle de la production 2 500 GWh. Quel LCOE (en € par MWh) ?",
+     "r": 60,
+     "tol": 0.5,
+     "u": "€/MWh",
+     "e": "150 / 2 500 = 0,06 M€ par GWh = 60 € par MWh."
+    },
+    {
+     "t": "num",
+     "q": "Flux de 40 M€ croissant de 2 % par an pour toujours, actualisé à 6 %. Quelle valeur (en M€) ?",
+     "r": 1000,
+     "tol": 1,
+     "u": "M€",
+     "e": "40 / (6 % − 2 %) = 1 000 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même actif, le taux d'actualisation passe à 7 %. De combien la valeur baisse-t-elle (en %) ?",
+     "r": 20,
+     "tol": 0.2,
+     "u": "%",
+     "e": "40 / 5 % = 800 M€, soit −20 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel modèle de revenus expose le plus aux prix de marché ?",
+     "o": [
+      "Le modèle régulé",
+      "Le loyer de disponibilité d'un PPP",
+      "Le modèle marchand",
+      "Le contrat take-or-pay"
+     ],
+     "a": 2,
+     "e": "Les revenus marchands dépendent directement des prix de gros, très volatils."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi n'applique-t-on pas de valeur terminale de Gordon à une concession ?",
+     "o": [
+      "Parce que la concession est régulée",
+      "Parce que l'actif revient au concédant à l'échéance : les flux s'arrêtent",
+      "Parce que les concessions ne versent pas de dividendes",
+      "Parce que le taux d'actualisation est trop bas"
+     ],
+     "a": 1,
+     "e": "La durée est finie : on actualise les flux jusqu'à la fin de la concession seulement."
     }
    ]
   },

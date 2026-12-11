@@ -149,7 +149,7 @@ Module secteurs (#a16207) — Analyse sectorielle
 - [x] secteurs-1 Analyser un secteur et une entreprise (cinq forces, unit economics, moat)
 - [x] secteurs-2 Logiciel et SaaS : ARR, rétention, rule of 40
 - [x] secteurs-3 Santé, services B2B et industrie : thèses typiques du PE
-- [ ] secteurs-4 Infrastructures et transition énergétique
+- [x] secteurs-4 Infrastructures et transition énergétique
 
 Module culture (#57534e) — Culture PE & grands deals
 - [x] culture-1 Histoire du private equity, des bootstrap acquisitions aux mégafonds
