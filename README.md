@@ -77,6 +77,18 @@ Exercices :
 - Cocher les leçons ajoutées dans le programme ci-dessous (`[x]`).
 - Valider avec `python3 tools/check_content.py`.
 
+## Atelier technique (dans `index.html`)
+
+L'atelier entraîne la technique en trois temps : **à savoir par cœur** (cartes), **mémoriser** (cartes à retourner, en révision espacée), **mobiliser** (exercices chiffrés générés à l'infini).
+
+- `const ATEL=[…]` : un thème = `{id, n (nom), col (couleur), d (description), cards: [[recto, verso] × 8], drills: [générateurs]}`.
+- Un générateur reçoit `(r, ri, pk)` (aléa, entier aléatoire inclusif, choix dans une liste) et renvoie `{t: question, data: [[libellé, valeur]], a: réponse, tol, u: unité ("%", "x", "M€", "€", "ans", "jours", "M", ""), k: [indices des cartes liées], sol: correction HTML}`. Toutes les données utiles doivent être affichées dans `data` ; si la réponse peut être négative, la question doit dire « avec le signe ».
+- Exercices supplémentaires : `ATX`, `ATX2`, `ATX3` (ajoutés aux thèmes par `id`).
+- `CHAINS` : cas enchaînés (chaque étape a la même forme qu'un exercice, plus `tt` = thème).
+- `ATG` : regroupement des thèmes par parcours ; `PARC` : parcours technique en 4 semaines ; `LATEL` / `LMOD` : thème d'atelier associé à chaque leçon ou module.
+- Progression : `st.atel[id] = {n, ok, best, t}`, `st.atmix`, `st.atchain` (fusionnés par la synchronisation). Les cartes sont des questions `K-<thème>-<i>` dans `st.q`.
+- Ajouter un thème : l'insérer à la fin de `ATEL` (avant `const ATX={`), l'ajouter dans `ATG`, puis vérifier avec un test Playwright que chaque générateur donne une réponse finie sur quelques centaines de tirages.
+
 ## Programme
 
 Module compta (#c2410c) — Compta pour financiers
