@@ -1907,7 +1907,10 @@ function caseTxt(){const x=CS.c.steps[CS.i];CS.res[CS.i]=$("csi").value.trim();$
 /* ===== suggestions du jour ===== */
 function suggestions(){const S=[],d=due().length;
  if(d)S.push([`${d} question${d>1?"s":""} à revoir`,"≈ "+Math.max(1,Math.round(Math.min(d,30)*.25))+" min","revgo",""]);
- try{const w=ATEL.map(t=>[t,atStats(t)]).filter(([,x])=>x.score<55).sort((a,b)=>a[1].score-b[1].score)[0];if(w)S.push(["Atelier : "+w[0].n,w[1].lvl+" · "+w[1].score+" %","attopic",w[0].id])}catch(_){}
+ try{const done=LES.lessons.filter(l=>isDone(l)&&LATEL[l.id]).sort((a,b)=>(((st.les||{})[b.id]||{}).at||0)-(((st.les||{})[a.id]||{}).at||0));let pick=null;
+  for(const l of done){const t=atT(LATEL[l.id]);if(t){const s=atStats(t);if(s.score<55){pick=[`Ancre « ${l.titre} »`,"Atelier "+t.n+" · "+s.score+" %","attopic",t.id];break}}}
+  if(!pick){const S2=ATEL.map(t=>[t,atStats(t)]).filter(([,x])=>x.score<55).sort((a,b)=>(b[1].score>0)-(a[1].score>0)||a[1].score-b[1].score);const w=S2[0];if(w)pick=["Atelier : "+w[0].n,w[1].lvl+" · "+w[1].score+" %","attopic",w[0].id]}
+  if(pick)S.push(pick);const wk=atWeakList().length;if(wk>=3)S.push([wk+" formules à retravailler","≈ 3 min","atweak",""])}catch(_){}
  try{const w=weakest();if(w)S.push(["Point faible : "+notionName(w.k),Math.round(w.r*100)+" % de réussite","weak",w.k])}catch(_){}
  const nl=typeof nextLesson==="function"&&LES.lessons.length?nextLesson():null;if(nl)S.push(["Leçon : "+nl.titre,nl.duree+" min","lopen",nl.id]);
  const fw=FIT.filter(f=>fitA(f[0])).length;if(fw<3)S.push(["Rédige tes réponses de fit",fw+"/"+FIT.length+" rédigées","fit",""]);
