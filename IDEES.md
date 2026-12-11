@@ -33,3 +33,23 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Sauvegarde de la progression dans un fichier (export / import) (10/12/2026)
 - [x] Reprendre une leçon là où on l'a laissée (10/12/2026)
 - [x] Notes personnelles sur une fiche ou une question (10/12/2026)
+
+## Apprentissage technique (11/12/2026)
+
+- [x] Atelier technique : à savoir par cœur → cartes à mémoriser → exercices chiffrés générés à l'infini, avec indices (11/12/2026)
+- [x] 27 thèmes regroupés par parcours (bases, valorisation, LBO et PE, compta avancée, corporate et M&A, secteurs) (11/12/2026)
+- [x] Encadré « à savoir par cœur » et entraînement ciblé à la fin de chaque leçon (11/12/2026)
+- [x] Maîtrise de l'atelier dans Progrès (11/12/2026)
+- [x] Épreuve technique : 10 questions mélangées sans indice, priorité aux thèmes faibles (11/12/2026)
+- [x] Cas enchaînés (DCF → prix par action, acquisition et relution, structurer un LBO, sortie, cascade d'un fonds, bêta → valeur) (11/12/2026)
+- [x] Tout le par cœur sur une page, réponses masquables (11/12/2026)
+- [x] Formule par cœur du jour dans la dose quotidienne (11/12/2026)
+- [x] Session « à retravailler » : les formules ratées de tous les thèmes (11/12/2026)
+- [x] Quiz express (QCM) sur les formules de chaque thème (11/12/2026)
+- [x] Thème « pièges techniques classiques » (11/12/2026)
+- [x] Leçons liées sur chaque thème, cartes par cœur dans la recherche (11/12/2026)
+- [x] Leçons corp-3, corp-4, secteurs-2, secteurs-3, secteurs-4, taux-4, ma-6 (11/12/2026)
+- [ ] Mode chronométré par question dans l'épreuve technique (pression d'entretien)
+- [ ] Cas enchaîné restructuring (VE de détresse → cascade des créanciers → recouvrement)
+- [ ] Export PDF du par cœur pour réviser hors ligne sur papier
+- [ ] Leçons fonds-6, culture-3, culture-4 (laissées à la routine hebdomadaire, qui vérifie l'actualité)
