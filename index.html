@@ -993,7 +993,7 @@ drills:[
 (r,ri,pk)=>{const P=pk([80,85,90]),rt=pk([8,10,12]),m=pk([2,3,5]),s=pk([10,15,20]),V=100*pk([2,2.5,3]),Pf=P*(1+rt/100)**5,a=(Pf+(1-s/100)*(V-Pf))/(100-m);return{t:"Quel MOIC pour le fonds ?",data:[["Préférentiel du fonds",P+" M€ à "+rt+" %, 5 ans"],["Ordinaires du fonds",(100-P-m)+" M€ pour "+(100-s)+" %"],["Management",m+" M€ pour "+s+" % des ordinaires"],["Fonds propres de sortie",M(V)]],a,tol:.03,u:"x",k:[3,2],sol:`Fonds = ${f1(Pf)} + ${100-s} % × ${f1(V-Pf)} = ${f1(a*(100-m))} pour ${100-m} investis : <b>${X(a)}</b>.`}},
 (r,ri,pk)=>{const V=pk([200,220,250,300,350]),sh=pk([5,10]),fm=V/100,a=V*(10+(fm>=2.5?sh:0))/100;return{t:`Le management détient 10 %. Si le MOIC du fonds atteint 2,5x, il reçoit ${sh} % de plus de la valeur de sortie. Combien touche-t-il ?`,data:[["Fonds propres investis","100 M€ (fonds 90, management 10)"],["Fonds propres de sortie",M(V)],["Ratchet",`+${sh} % si MOIC fonds ≥ 2,5x`]],a,tol:.5,u:"M€",k:[4],sol:`MOIC du fonds avant ratchet = ${f1(.9*V)} / 90 = ${X(fm)} : ${fm>=2.5?"le ratchet joue":"le ratchet ne joue pas"}. Management = ${fm>=2.5?10+sh:10} % × ${V} = <b>${M1(a)}</b>.`}}]}];
 
-try{window.__carry={ATEL}}catch(e){}
+try{window.__carry={ATEL,get LES(){return LES}}}catch(e){}
 function buildQ(){for(const k in Q)delete Q[k];
  CARDS.forEach((c,i)=>Q[cid(i)]={id:cid(i),q:c[5],o:c[6],a:c[7],e:c[8],ctx:c[2],col:c[0]});
  DEALS.forEach((d,i)=>Q[did(i)]={id:did(i),q:d[4],o:d[5],a:d[6],e:d[7],ctx:d[1],col:"deals"});
@@ -1196,6 +1196,9 @@ function blk(b){if(typeof b==="string")return`<p>${fmt(b)}</p>`;const [k,v]=Obje
  if(k==="note")return`<div class="ln"><b>En pratique</b>${fmt(v)}</div>`;
  if(k==="def")return`<div class="ld"><b>${fmt(v[0])}</b> : ${fmt(v[1])}</div>`;return""}
 let LS=null;
+const LATEL={"compta-1":"etats","compta-2":"etats","compta-3":"bfr","compta-4":"bfr","compta-5":"bridge","compta-6":"conso","valo-1":"bridge","valo-2":"multiples","valo-3":"dcf","valo-4":"wacc","valo-5":"dcf","valo-6":"multiples","lbo-1":"lbo","lbo-2":"dette","lbo-3":"valeur","lbo-4":"irr","lbo-5":"lbo","lbo-6":"mgmt","lbo-7":"valeur","lbo-8":"lbo","fonds-1":"fonds","fonds-2":"fonds","fonds-3":"fonds","fonds-4":"fonds","fonds-5":"irr","ma-3":"ma","ma-4":"ma","ma-5":"aug","dette-1":"dette","dette-2":"dette","dette-3":"oblig","dette-4":"restr","dette-5":"restr","taux-1":"oblig","taux-2":"oblig","taux-3":"oblig","fr-2":"mgmt","fr-3":"mgmt","corp-1":"wacc","corp-2":"rent","secteurs-1":"rent"},LMOD={compta:"etats",valo:"bridge",lbo:"lbo",fonds:"fonds",ma:"ma",dette:"dette",taux:"oblig",fr:"mgmt",corp:"rent",secteurs:"multiples"};
+function lesAtel(l){try{const t=atT(LATEL[l.id]||LMOD[l.module]);if(!t)return"";const ti=ATEL.indexOf(t),cs=t.cards.slice(0,5);
+ return`<section><div class="pcoeur" style="margin:0"><b>À savoir par cœur · ${esc(t.n)}</b>${cs.map(c=>`<div class="pcl"><span class="pcn" style="background:${t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}<div class="row" style="justify-content:flex-start;margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn ink" data-act="atdrill" data-id="${t.id}">S'entraîner sur ces formules</button><button class="btn ghost" data-act="attopic" data-id="${t.id}" style="color:#12141b;border-color:#cfd3de">Les ${t.cards.length} cartes</button></div></div></section>`}catch(e){return""}}
 function openLesson(id){const l=LES.lessons.find(x=>x.id===id);if(!l)return;const m=modOf(l.module),n=modLessons(l.module).length;LS={l,res:[]};
  const h=`<div class="lprog"><i id="lbar"></i></div><div class="lesson" style="--lc:${m.col}">
 <header class="lhead" style="background:${m.col}"><div class="lab"><span class="pill">${esc(m.n)}</span><span>Leçon ${l.n}/${n} · ${l.duree} min · ${LV[l.niveau]}</span></div><h1>${esc(l.titre)}</h1><p class="story">${esc(l.sous)}</p>
@@ -1203,6 +1206,7 @@ function openLesson(id){const l=LES.lessons.find(x=>x.id===id);if(!l)return;cons
 ${(()=>{const ps=(st.lpos||{})[l.id];return ps&&ps.s>0&&!isDone(l)?`<button class="btn" style="margin-top:14px;background:#fff;color:#12141b" data-act="ltoc" data-i="${ps.s}">Reprendre à la section ${ps.s+1} : ${esc((l.sections[ps.s]||{}).h||"")}</button>`:""})()}<nav class="toc" aria-label="Sommaire">${l.sections.map((s,i)=>`<button data-act="ltoc" data-i="${i}">${i+1}. ${esc(s.h)}</button>`).join("")}<button data-act="ltoc" data-i="x">Exercices (${l.exos.length})</button></nav></header>
 <article class="lbody">${l.sections.map((s,i)=>`<section id="ls${i}"><h2><span>${i+1}</span>${esc(s.h)}${spkBtn("l:"+l.id+"|"+i)}</h2>${s.b.map(blk).join("")}</section>`).join("")}
 <section class="lret"><h2>À retenir</h2><ul>${l.retenir.map(r=>`<li>${fmt(r)}</li>`).join("")}</ul></section>
+${lesAtel(l)}
 ${(l.entretien||[]).length?`<section><h2>En entretien</h2><p class="sub" style="color:#5a6175;font:500 14px 'Instrument Sans'">Réponds dans ta tête, puis ouvre la réponse modèle.</p>${l.entretien.map(e=>`<details class="lq"><summary>${esc(e.q)}</summary><p>${fmt(e.r)}</p></details>`).join("")}</section>`:""}
 <div class="lgo"><button class="btn ink" data-act="lexos">Passer aux exercices (${l.exos.length})</button></div></article>
 <div id="lexos"></div></div>`;
