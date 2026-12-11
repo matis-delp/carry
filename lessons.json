@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11b",
+ "version": "2026-12-11c",
  "modules": [
   {
    "id": "compta",
@@ -17943,6 +17943,410 @@
      "tol": 0.01,
      "u": "M€",
      "e": "12 × 0,3 = 3,6 M€, pour 14,4 M€ investis (25 % de rendement)."
+    }
+   ]
+  },
+  {
+   "id": "secteurs-2",
+   "module": "secteurs",
+   "n": 2,
+   "titre": "Logiciel et SaaS : ARR, rétention, rule of 40",
+   "sous": "Le secteur préféré du private equity depuis quinze ans : comment lire un éditeur de logiciel, ses métriques et sa valorisation.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Construire un pont d'ARR et calculer la rétention brute et nette",
+    "Calculer CAC, LTV, LTV / CAC et délai de récupération",
+    "Appliquer la rule of 40 et comprendre la valorisation en multiple d'ARR",
+    "Identifier les leviers de création de valeur d'un LBO logiciel"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi le private equity aime le logiciel",
+     "b": [
+      "Le logiciel, et en particulier le **SaaS** (software as a service, logiciel vendu par abonnement et hébergé par l'éditeur), coche presque toutes les cases d'une bonne cible de LBO.",
+      {
+       "ul": [
+        "**Revenus récurrents** : les clients paient chaque mois ou chaque année, ce qui rend le chiffre d'affaires très prévisible.",
+        "**Marge brute élevée**, souvent de 70 à 85 % : une licence supplémentaire coûte presque rien à servir.",
+        "**Faible capex** : l'essentiel de l'investissement est humain (R&D, ventes), pas des usines.",
+        "**Coûts de changement élevés** : un logiciel métier intégré dans les processus d'un client (comptabilité, gestion d'un cabinet, ERP sectoriel) est difficile à remplacer, ce qui protège les prix.",
+        "**BFR souvent négatif** : les clients paient d'avance leur abonnement annuel ; l'éditeur encaisse avant de livrer."
+       ]
+      },
+      "C'est pourquoi certains fonds se sont spécialisés dans le logiciel, et pourquoi les éditeurs de logiciels métiers (vertical software) se valorisent souvent à des multiples supérieurs à ceux de l'industrie ou des services.",
+      {
+       "note": "Le modèle n'est pas sans risque : une croissance qui ralentit, un churn qui monte ou une rupture technologique (l'intelligence artificielle générative en est une) peuvent faire chuter fortement des valorisations construites sur des multiples élevés."
+      }
+     ]
+    },
+    {
+     "h": "Les métriques de revenu : ARR, MRR, facturation",
+     "b": [
+      {
+       "def": [
+        "ARR (annual recurring revenue)",
+        "Revenu récurrent annualisé : la valeur annuelle des abonnements en cours à une date donnée. C'est une photographie, pas un flux comptable."
+       ]
+      },
+      {
+       "def": [
+        "MRR (monthly recurring revenue)",
+        "Revenu récurrent mensuel ; ARR = MRR × 12."
+       ]
+      },
+      "Il faut distinguer trois notions qui ne coïncident pas :",
+      {
+       "table": {
+        "cols": [
+         "Notion",
+         "Définition",
+         "Exemple : contrat de 120 k€ par an signé le 1er octobre, payé d'avance"
+        ],
+        "rows": [
+         [
+          "ARR",
+          "Valeur annuelle des contrats en cours",
+          "120 k€ dès le 1er octobre"
+         ],
+         [
+          "Facturation (billings)",
+          "Montants facturés sur la période",
+          "120 k€ facturés en octobre"
+         ],
+         [
+          "Chiffre d'affaires",
+          "Revenu reconnu au fil du service (IFRS 15)",
+          "30 k€ sur l'année civile (3 mois sur 12)"
+         ]
+        ]
+       }
+      },
+      "La différence entre facturation et chiffre d'affaires est inscrite au passif en **produits constatés d'avance** (deferred revenue). C'est une ressource de BFR : quand l'éditeur croît, ces produits constatés d'avance augmentent et financent l'activité.",
+      {
+       "warn": "Les définitions de l'ARR varient d'une société à l'autre : certaines y incluent des services ou des revenus non contractuels. En due diligence, on recalcule l'ARR à partir de la base des contrats, client par client."
+      }
+     ]
+    },
+    {
+     "h": "Le pont d'ARR",
+     "b": [
+      "Le pont d'ARR (ARR bridge) explique la variation de l'ARR entre deux dates. C'est le tableau le plus regardé d'un éditeur.",
+      {
+       "formule": "ARR fin = ARR début + nouveaux clients + expansion (ventes additionnelles, hausses de prix) − contraction (baisse d'usage, remises) − churn (clients perdus)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un pont d'ARR",
+        "l": [
+         "ARR au 1er janvier : 50 M€.",
+         "Nouveaux clients : +10 M€. Expansion : +6 M€.",
+         "Contraction : −2 M€. Churn : −4 M€.",
+         "ARR au 31 décembre : 50 + 10 + 6 − 2 − 4 = 60 M€, soit +20 %.",
+         "Le moteur de croissance se décompose en 10 M€ d'acquisition et 6 − 2 − 4 = 0 sur la base existante : la base installée est stable, toute la croissance vient des nouveaux clients."
+        ]
+       }
+      },
+      "Un investisseur préfère une croissance tirée par la base existante (expansion supérieure au churn) : elle coûte beaucoup moins cher que l'acquisition de nouveaux clients et prouve que le produit crée de la valeur pour ses utilisateurs."
+     ]
+    },
+    {
+     "h": "La rétention : GRR et NRR",
+     "b": [
+      {
+       "def": [
+        "Rétention brute (GRR, gross revenue retention)",
+        "Part de l'ARR de début de période conservée, sans compter l'expansion : (ARR début − contraction − churn) / ARR début. Elle ne peut pas dépasser 100 %."
+       ]
+      },
+      {
+       "def": [
+        "Rétention nette (NRR, net revenue retention)",
+        "Part de l'ARR de début de période conservée en incluant l'expansion : (ARR début + expansion − contraction − churn) / ARR début. Elle peut dépasser 100 %."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : reprendre le pont précédent",
+        "l": [
+         "GRR = (50 − 2 − 4) / 50 = 88 %.",
+         "NRR = (50 + 6 − 2 − 4) / 50 = 100 %.",
+         "Lecture : 12 % de l'ARR fuit chaque année, mais l'expansion compense exactement. Avec une NRR de 120 %, la société croîtrait de 20 % même sans signer un seul nouveau client."
+        ]
+       }
+      },
+      "Les repères dépendent du segment : un logiciel critique vendu à de grandes entreprises affiche souvent une GRR supérieure à 90 % ; un outil vendu à de très petites entreprises subit un churn bien plus élevé, car ses clients disparaissent ou changent souvent d'outil.",
+      {
+       "warn": "Le churn se mesure en valeur (en euros d'ARR) et en nombre de clients. Un churn en nombre élevé avec un churn en valeur faible signifie qu'on perd surtout des petits clients : c'est moins grave, mais cela reste un signal sur le produit."
+      }
+     ]
+    },
+    {
+     "h": "Unit economics : CAC, LTV et délai de récupération",
+     "b": [
+      "Les **unit economics** mesurent si l'acquisition d'un client est rentable.",
+      {
+       "formule": "CAC = dépenses commerciales et marketing / nombre de nouveaux clients ; LTV = revenu annuel par client × marge brute / taux de churn annuel"
+      },
+      {
+       "formule": "Délai de récupération du CAC (payback) = CAC / (revenu annuel par client × marge brute)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : les unit economics d'un éditeur",
+        "l": [
+         "Dépenses commerciales et marketing : 12 M€ ; nouveaux clients : 400. CAC = 30 k€.",
+         "Revenu annuel moyen par client : 15 k€ ; marge brute : 80 % ; churn annuel : 10 %.",
+         "LTV = 15 × 0,8 / 0,10 = 120 k€ : un client rapporte en moyenne 120 k€ de marge brute sur sa durée de vie (10 ans en moyenne).",
+         "LTV / CAC = 120 / 30 = 4x : chaque euro investi en acquisition crée 4 € de marge brute.",
+         "Délai de récupération : 30 / (15 × 0,8) = 2,5 ans, soit 30 mois."
+        ]
+       }
+      },
+      "Les repères usuels : un LTV / CAC supérieur à 3x et un délai de récupération inférieur à 24 mois sont souvent jugés sains. Au-dessous, la croissance détruit de la valeur ; très au-dessus, la société sous-investit peut-être dans sa croissance.",
+      {
+       "warn": "La LTV est très sensible au churn : passer de 10 % à 5 % de churn double la LTV. Les hypothèses doivent être appuyées sur l'analyse des cohortes, pas sur une moyenne flatteuse."
+      }
+     ]
+    },
+    {
+     "h": "L'analyse des cohortes",
+     "b": [
+      "Les moyennes cachent beaucoup. En due diligence, on découpe la base de clients en **cohortes** : l'ensemble des clients signés la même année (ou le même trimestre), dont on suit l'ARR année après année. C'est l'outil qui permet de vérifier la rétention réelle, de détecter une dégradation récente et de fiabiliser les hypothèses du business plan.",
+      {
+       "table": {
+        "cols": [
+         "Cohorte",
+         "ARR à la signature",
+         "Après 1 an",
+         "Après 2 ans",
+         "Après 3 ans"
+        ],
+        "rows": [
+         [
+          "2022",
+          "10,0 M€",
+          "10,8 M€ (108 %)",
+          "11,5 M€ (115 %)",
+          "12,1 M€ (121 %)"
+         ],
+         [
+          "2023",
+          "12,0 M€",
+          "12,6 M€ (105 %)",
+          "13,0 M€ (108 %)",
+          "—"
+         ],
+         [
+          "2024",
+          "15,0 M€",
+          "14,7 M€ (98 %)",
+          "—",
+          "—"
+         ]
+        ]
+       }
+      },
+      "Lecture de ce tableau : les cohortes anciennes croissent chaque année (l'expansion dépasse le churn), mais la rétention à un an se dégrade d'une cohorte à l'autre (108 %, puis 105 %, puis 98 %). Plusieurs explications sont possibles et doivent être testées : des clients récents plus petits ou moins bien ciblés, une remise commerciale accordée pour signer, un nouveau concurrent, ou un produit moins adapté à une nouvelle géographie.",
+      {
+       "ul": [
+        "**Cohortes en valeur et en nombre** : on regarde à la fois l'ARR conservé et le nombre de clients restants.",
+        "**Par segment** : taille de client, géographie, produit, canal de vente ; un churn moyen correct peut masquer un segment qui fuit.",
+        "**Concentration** : part de l'ARR des 10 ou 20 premiers clients ; au-delà de 20 à 30 % pour les dix premiers, le risque de perte d'un grand compte devient un sujet de prix."
+       ]
+      },
+      {
+       "note": "Une question classique d'entretien : « Quelles analyses ferais-tu en priorité sur un éditeur ? ». Réponds : la qualité de l'ARR client par client, les cohortes de rétention, les unit economics par canal, puis les retraitements de l'EBITDA."
+      }
+     ]
+    },
+    {
+     "h": "Rule of 40 et valorisation",
+     "b": [
+      "Un éditeur peut choisir entre croître vite (en dépensant beaucoup en ventes et en R&D) et être rentable. La **rule of 40** résume cet arbitrage.",
+      {
+       "formule": "Rule of 40 : croissance du chiffre d'affaires (en %) + marge d'EBITDA (en %) ≥ 40 %"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : trois profils",
+        "l": [
+         "Éditeur A : croissance 35 %, marge d'EBITDA 5 % : 40 %, il passe.",
+         "Éditeur B : croissance 10 %, marge 35 % : 45 %, il passe, profil typique d'un LBO mature.",
+         "Éditeur C : croissance 15 %, marge 10 % : 25 %, il échoue : ni assez de croissance ni assez de rentabilité."
+        ]
+       }
+      },
+      "Les éditeurs en forte croissance se valorisent souvent en **multiple d'ARR** ou de chiffre d'affaires (VE / ARR), car leur EBITDA est faible ou négatif. Les éditeurs matures se valorisent en multiple d'EBITDA, comme les autres sociétés.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : un multiple d'ARR traduit en EBITDA",
+        "l": [
+         "ARR 60 M€ valorisé 8x : VE = 480 M€.",
+         "Si la marge d'EBITDA est de 20 % sur un chiffre d'affaires de 57 M€, l'EBITDA vaut 11,4 M€.",
+         "Le multiple implicite est de 480 / 11,4 ≈ 42x l'EBITDA : l'acheteur paie la croissance future et l'amélioration attendue des marges."
+        ]
+       }
+      },
+      {
+       "warn": "Attention aux retraitements : R&D capitalisée (qui gonfle l'EBITDA), rémunération en actions exclue de l'EBITDA « ajusté », revenus de services non récurrents. Un même éditeur peut afficher des marges très différentes selon ces choix."
+      }
+     ]
+    },
+    {
+     "h": "Le LBO d'un éditeur de logiciel",
+     "b": [
+      "Les LBO de logiciels ont des spécificités, du financement à la création de valeur.",
+      {
+       "ul": [
+        "**Financement sur l'ARR** : pour des éditeurs encore peu rentables, des prêteurs spécialisés accordent des prêts dimensionnés en multiple d'ARR (recurring revenue loans), avec un covenant sur l'ARR ou la rétention, qui bascule vers un covenant de levier sur l'EBITDA après quelques années.",
+        "**Pricing** : revoir la grille tarifaire, passer au prix par utilisateur ou par usage, indexer les contrats : c'est souvent le levier le plus rapide.",
+        "**Réduction du churn** : service client, adoption du produit, contrats pluriannuels.",
+        "**Buy-and-build** : racheter des éditeurs plus petits dans des verticales voisines ou d'autres pays, et vendre les produits à la base de clients existante (cross-selling).",
+        "**Efficacité opérationnelle** : organisation de la R&D, discipline des dépenses commerciales, migration vers le cloud."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'une hausse de prix",
+        "l": [
+         "ARR 40 M€, marge d'EBITDA 30 %, soit environ 12 M€ d'EBITDA (en supposant chiffre d'affaires ≈ ARR).",
+         "Hausse de prix de 5 % sur la base, avec 1 point de churn supplémentaire : +2 M€ − 0,4 M€ ≈ +1,6 M€ d'ARR.",
+         "Comme la hausse n'entraîne presque aucun coût, l'EBITDA monte d'environ 1,6 M€, soit +13 %. Valorisé à 15x l'EBITDA, cela crée environ 24 M€ de valeur d'entreprise."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Si on te présente un éditeur de logiciel, structure ta réponse : **qualité du revenu** (part récurrente, ARR, rétention), **croissance** (pont d'ARR, nouveaux clients contre expansion), **rentabilité** (marge brute, rule of 40, unit economics), puis **risques** (concentration clients, concurrence, rupture technologique, retraitements de l'EBITDA).",
+      "Questions fréquentes : « Qu'est-ce que la NRR et pourquoi est-elle si importante ? », « Comment calcules-tu une LTV ? », « Pourquoi valorise-t-on certains éditeurs en multiple d'ARR ? », « Quels leviers de création de valeur dans un LBO logiciel ? ».",
+      {
+       "note": "Prépare un exemple réel : un éditeur français racheté par un fonds, avec son activité, son modèle de revenus et ce que le fonds pouvait y faire. Les communiqués des fonds et la presse spécialisée donnent souvent l'ARR ou le chiffre d'affaires."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "ARR fin = ARR début + nouveaux + expansion − contraction − churn.",
+    "GRR = (ARR début − contraction − churn) / ARR début ; NRR ajoute l'expansion et peut dépasser 100 %.",
+    "CAC = dépenses commerciales / nouveaux clients ; LTV = revenu par client × marge brute / churn.",
+    "Repères : LTV / CAC > 3x, délai de récupération < 24 mois.",
+    "Rule of 40 : croissance + marge d'EBITDA ≥ 40 %.",
+    "Produits constatés d'avance : les clients paient d'avance, le BFR est souvent négatif."
+   ],
+   "entretien": [
+    {
+     "q": "Qu'est-ce que la NRR et pourquoi les investisseurs la regardent-ils autant ?",
+     "r": "La rétention nette mesure l'ARR conservé sur la base de clients existante, expansion comprise. Au-dessus de 100 %, la société croît sans nouveau client : c'est une croissance peu coûteuse et la preuve que le produit crée de la valeur. C'est un des premiers déterminants du multiple."
+    },
+    {
+     "q": "Comment calcule-t-on la LTV d'un client ?",
+     "r": "Revenu annuel par client × marge brute / taux de churn annuel. On la compare au CAC : un ratio supérieur à 3x indique que l'acquisition est rentable. On vérifie les hypothèses de churn sur les cohortes."
+    },
+    {
+     "q": "Pourquoi un éditeur peut-il valoir 40 fois son EBITDA ?",
+     "r": "Parce que l'acheteur paie la croissance future et l'amélioration des marges : un éditeur en forte croissance dépense beaucoup en ventes et en R&D, qui sont des investissements. On raisonne alors en multiple d'ARR, en vérifiant la rule of 40 et les unit economics."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "ARR début 80 M€, nouveaux clients 12 M€, expansion 8 M€, contraction 3 M€, churn 5 M€. Quel ARR de fin (en M€) ?",
+     "r": 92,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "80 + 12 + 8 − 3 − 5 = 92 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même société : quelle rétention brute (GRR, en %) ?",
+     "r": 90,
+     "tol": 0.1,
+     "u": "%",
+     "e": "(80 − 3 − 5) / 80 = 72 / 80 = 90 %."
+    },
+    {
+     "t": "num",
+     "q": "Même société : quelle rétention nette (NRR, en %) ?",
+     "r": 100,
+     "tol": 0.1,
+     "u": "%",
+     "e": "(80 + 8 − 3 − 5) / 80 = 80 / 80 = 100 %."
+    },
+    {
+     "t": "num",
+     "q": "MRR de 2,5 M€. Quel ARR (en M€) ?",
+     "r": 30,
+     "tol": 0.01,
+     "u": "M€",
+     "e": "2,5 × 12 = 30 M€."
+    },
+    {
+     "t": "num",
+     "q": "Dépenses commerciales et marketing 9 M€, 300 nouveaux clients. Quel CAC (en k€) ?",
+     "r": 30,
+     "tol": 0.1,
+     "u": "k€",
+     "e": "9 000 / 300 = 30 k€."
+    },
+    {
+     "t": "num",
+     "q": "Revenu annuel par client 20 k€, marge brute 75 %, churn annuel 12,5 %. Quelle LTV (en k€) ?",
+     "r": 120,
+     "tol": 0.5,
+     "u": "k€",
+     "e": "20 × 0,75 / 0,125 = 120 k€."
+    },
+    {
+     "t": "num",
+     "q": "CAC 36 k€, revenu annuel par client 20 k€, marge brute 75 %. Quel délai de récupération (en mois) ?",
+     "r": 28.8,
+     "tol": 0.2,
+     "u": "mois",
+     "e": "36 / (20 × 0,75) = 2,4 ans, soit 28,8 mois."
+    },
+    {
+     "t": "qcm",
+     "q": "Un éditeur croît de 12 % avec une marge d'EBITDA de 22 %. Que dit la rule of 40 ?",
+     "o": [
+      "Il passe largement",
+      "Il échoue : 34 % < 40 %",
+      "Elle ne s'applique qu'aux sociétés non rentables",
+      "Il passe, car la marge dépasse 20 %"
+     ],
+     "a": 1,
+     "e": "12 + 22 = 34 % : sous le seuil de 40 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi le BFR d'un éditeur SaaS est-il souvent négatif ?",
+     "o": [
+      "Parce qu'il n'a pas de clients professionnels",
+      "Parce que les clients paient leur abonnement d'avance (produits constatés d'avance)",
+      "Parce qu'il capitalise sa R&D",
+      "Parce qu'il n'a pas de fournisseurs"
+     ],
+     "a": 1,
+     "e": "Les encaissements précèdent la reconnaissance du chiffre d'affaires : les produits constatés d'avance financent l'activité."
+    },
+    {
+     "t": "num",
+     "q": "ARR 50 M€ valorisé 10x. Quelle valeur d'entreprise (en M€) ?",
+     "r": 500,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "50 × 10 = 500 M€."
+    },
+    {
+     "t": "num",
+     "q": "Contrat annuel de 60 k€ signé et facturé d'avance le 1er septembre. Quel chiffre d'affaires reconnu sur l'année civile (en k€) ?",
+     "r": 20,
+     "tol": 0.1,
+     "u": "k€",
+     "e": "4 mois sur 12 : 60 × 4 / 12 = 20 k€ ; les 40 k€ restants sont en produits constatés d'avance."
     }
    ]
   },
