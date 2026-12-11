@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11d",
+ "version": "2026-12-11e",
  "modules": [
   {
    "id": "compta",
@@ -18708,6 +18708,357 @@
      "tol": 0.1,
      "u": "k€",
      "e": "4 mois sur 12 : 60 × 4 / 12 = 20 k€ ; les 40 k€ restants sont en produits constatés d'avance."
+    }
+   ]
+  },
+  {
+   "id": "secteurs-3",
+   "module": "secteurs",
+   "n": 3,
+   "titre": "Santé, services B2B et industrie : thèses typiques du PE",
+   "sous": "Trois secteurs où les fonds investissent massivement, avec leurs moteurs de valeur, leurs indicateurs et leurs pièges.",
+   "duree": 19,
+   "niveau": 2,
+   "objectifs": [
+    "Formuler une thèse d'investissement type dans la santé, les services B2B et l'industrie",
+    "Calculer un levier opérationnel et l'effet d'une baisse de volume sur l'EBITDA",
+    "Distinguer capex de maintenance et capex de croissance, et en déduire un cash-flow normatif",
+    "Repérer les risques propres à chaque secteur en due diligence"
+   ],
+   "sections": [
+    {
+     "h": "Ce qu'un fonds cherche dans un secteur",
+     "b": [
+      "Avant d'analyser une société, un fonds analyse son secteur. Les secteurs privilégiés en LBO partagent quelques traits : une demande récurrente ou peu cyclique, une fragmentation qui permet de consolider, des barrières à l'entrée (réglementation, expertise, relation client), et des leviers d'amélioration opérationnelle identifiables.",
+      {
+       "ul": [
+        "**Visibilité du chiffre d'affaires** : contrats pluriannuels, besoins non discrétionnaires, base de clients large.",
+        "**Fragmentation** : beaucoup d'acteurs de petite taille, souvent familiaux, que l'on peut racheter à des multiples plus faibles que celui de la plateforme.",
+        "**Conversion du cash** : peu de capex, BFR maîtrisé, ce qui permet de rembourser la dette.",
+        "**Tendances porteuses** : vieillissement de la population, externalisation, réglementation croissante, transition énergétique."
+       ]
+      },
+      "La santé, les services aux entreprises et l'industrie de niche représentent ensemble une part importante des LBO européens. Chacun a sa logique propre, et ses pièges.",
+      {
+       "note": "Une thèse d'investissement tient en trois phrases : pourquoi ce marché, pourquoi cette société, comment le fonds va créer de la valeur. Entraîne-toi à la formuler pour chaque secteur."
+      }
+     ]
+    },
+    {
+     "h": "La santé : demande certaine, prix encadrés",
+     "b": [
+      "La santé attire les fonds par une demande structurellement croissante (vieillissement, maladies chroniques, progrès médical) et peu sensible aux cycles économiques. Mais une grande partie du secteur est financée par la collectivité, ce qui encadre les prix.",
+      {
+       "table": {
+        "cols": [
+         "Sous-secteur",
+         "Moteurs",
+         "Risques spécifiques"
+        ],
+        "rows": [
+         [
+          "Laboratoires d'analyses, imagerie",
+          "Volumes croissants, consolidation, automatisation",
+          "Baisses de tarifs décidées par l'assurance maladie"
+         ],
+         [
+          "Cliniques, soins de suite",
+          "Vieillissement, transfert d'activité vers le privé",
+          "Tarifs réglementés, pénurie de soignants, qualité des soins"
+         ],
+         [
+          "Établissements pour personnes âgées",
+          "Démographie",
+          "Risque de réputation et réglementaire très élevé, coût du personnel"
+         ],
+         [
+          "Medtech, dispositifs médicaux",
+          "Innovation, marges élevées",
+          "Certification réglementaire (marquage CE), concentration des acheteurs"
+         ],
+         [
+          "Services aux laboratoires pharmaceutiques (CRO, CDMO)",
+          "Externalisation de la recherche et de la production",
+          "Cycles de financement des biotechs, dépendance à quelques clients"
+         ],
+         [
+          "Santé animale, cliniques vétérinaires",
+          "Humanisation des animaux, dépenses peu sensibles au cycle",
+          "Pénurie de vétérinaires, intégration des cliniques rachetées"
+         ]
+        ]
+       }
+      },
+      "Le levier de création de valeur classique est le **buy-and-build** : un groupe rachète des laboratoires, des cliniques ou des cabinets indépendants, mutualise les achats, les fonctions support et les plateaux techniques, puis revend un ensemble plus grand à un multiple plus élevé.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : le risque tarifaire",
+        "l": [
+         "Un réseau de laboratoires réalise 200 M€ de chiffre d'affaires, dont 80 % remboursés par l'assurance maladie, avec une marge d'EBITDA de 25 % (50 M€).",
+         "Une baisse de tarifs de 3 % sur la part remboursée réduit le chiffre d'affaires de 200 × 80 % × 3 % = 4,8 M€.",
+         "Les coûts ne baissent pas : l'EBITDA tombe à 45,2 M€, soit −9,6 %. Une baisse de prix de 3 % coûte près de 10 % d'EBITDA.",
+         "À 12x l'EBITDA, c'est environ 58 M€ de valeur d'entreprise en moins."
+        ]
+       }
+      },
+      {
+       "warn": "Dans la santé, le risque réglementaire et de réputation domine. Un fonds doit vérifier la qualité des soins, la conformité et la dépendance aux tarifs publics aussi sérieusement que les chiffres financiers : des scandales ont montré qu'un modèle trop orienté vers la rentabilité peut détruire la valeur et la réputation de tous les acteurs impliqués."
+      }
+     ]
+    },
+    {
+     "h": "Les services B2B : récurrence et consolidation",
+     "b": [
+      "Les **services aux entreprises** couvrent des métiers très variés : tests, inspection et certification, maintenance technique, conseil en ingénierie, services informatiques, propreté et facility management, courtage d'assurance, services aux professions réglementées. Leur point commun : peu d'actifs, beaucoup de personnel, des contrats récurrents.",
+      {
+       "ul": [
+        "**Récurrence** : contrats-cadres pluriannuels, obligations réglementaires (contrôles périodiques, audits), prestations indispensables au client.",
+        "**Fragmentation** : beaucoup d'acteurs régionaux, idéal pour le buy-and-build.",
+        "**Faible intensité capitalistique** : le principal investissement est le recrutement ; le cash-flow suit de près l'EBITDA."
+       ]
+      },
+      "Le principal indicateur opérationnel d'une société de services intellectuels est le **taux d'utilisation** : la part du temps des consultants ou techniciens facturée aux clients. Il joue directement sur la marge.",
+      {
+       "formule": "Taux d'utilisation = heures facturées / heures disponibles ; chiffre d'affaires = effectif × heures disponibles × taux d'utilisation × taux horaire"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet d'un point d'utilisation",
+        "l": [
+         "500 consultants, 1 600 heures disponibles par an, taux horaire moyen de 100 €, taux d'utilisation de 75 %.",
+         "Chiffre d'affaires : 500 × 1 600 × 75 % × 100 € = 60 M€.",
+         "Si l'utilisation passe à 78 % sans embauche, le chiffre d'affaires monte de 500 × 1 600 × 3 % × 100 = 2,4 M€.",
+         "Les coûts étant presque entièrement fixes (salaires), ces 2,4 M€ tombent presque intégralement en EBITDA. Avec un EBITDA initial de 9 M€, c'est +27 %."
+        ]
+       }
+      },
+      {
+       "warn": "Les risques des services B2B : la dépendance aux personnes clés et le départ des équipes après le rachat, la pression sur les salaires, la concentration de clients, et l'intégration des acquisitions. Un buy-and-build mal intégré additionne les sociétés sans créer de synergies."
+      }
+     ]
+    },
+    {
+     "h": "L'industrie : niches, cycles et levier opérationnel",
+     "b": [
+      "Les fonds investissent dans l'**industrie de niche** : des fabricants leaders sur un marché étroit (composants pour l'aéronautique, équipements de mesure, emballages techniques, chimie de spécialité). Ces sociétés ont souvent un savoir-faire difficile à copier et des positions mondiales.",
+      "Mais l'industrie a deux caractéristiques qui changent l'analyse d'un LBO : la **cyclicité** et le **levier opérationnel**.",
+      {
+       "def": [
+        "Levier opérationnel",
+        "Sensibilité de l'EBITDA à une variation du chiffre d'affaires. Plus la part des coûts fixes est élevée, plus une baisse de volume réduit fortement l'EBITDA."
+       ]
+      },
+      {
+       "formule": "Variation de l'EBITDA = variation du chiffre d'affaires × taux de marge sur coûts variables ; levier opérationnel = (% de variation de l'EBITDA) / (% de variation du chiffre d'affaires)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une baisse de volume de 10 %",
+        "l": [
+         "Chiffre d'affaires 300 M€, coûts variables 60 % (180 M€), coûts fixes 75 M€. EBITDA : 300 − 180 − 75 = 45 M€ (15 %).",
+         "Les volumes baissent de 10 % : chiffre d'affaires 270 M€, coûts variables 162 M€, coûts fixes inchangés à 75 M€.",
+         "EBITDA : 270 − 162 − 75 = 33 M€, soit −26,7 %.",
+         "Levier opérationnel : 26,7 / 10 ≈ 2,7. Avec une dette de 4,5x l'EBITDA initial (202,5 M€), le levier passe à 6,1x : le covenant risque de sauter."
+        ]
+       }
+      },
+      "C'est pourquoi un LBO industriel est en général structuré avec **moins de dette** qu'un LBO de services ou de logiciel, et avec une marge de manœuvre plus large sur les covenants. Le business plan doit inclure un scénario de baisse de cycle.",
+      {
+       "warn": "Méfie-toi d'un EBITDA de « haut de cycle » : valoriser une société cyclique sur son meilleur EBITDA conduit à surpayer. On raisonne sur un EBITDA normatif, moyenné sur un cycle complet."
+      }
+     ]
+    },
+    {
+     "h": "Capex de maintenance, capex de croissance et cash-flow normatif",
+     "b": [
+      "Dans l'industrie et dans certains services (réseaux de laboratoires, cliniques), le capex pèse lourd. Il faut distinguer deux natures :",
+      {
+       "ul": [
+        "**Capex de maintenance** : nécessaire pour conserver l'outil et le niveau d'activité (renouvellement des machines, mises aux normes). Il est incompressible à moyen terme.",
+        "**Capex de croissance** : capacité supplémentaire, nouveaux sites, nouvelles lignes de produits. Il est discrétionnaire et doit générer un rendement."
+       ]
+      },
+      "Pour juger la capacité de remboursement de la dette, on calcule un **cash-flow normatif** qui retient le capex de maintenance seulement. Un repère utile : sur longue période, le capex de maintenance est souvent proche de la dotation aux amortissements.",
+      {
+       "formule": "Cash-flow normatif ≈ EBITDA − impôt normatif − capex de maintenance − variation normative du BFR ; conversion = cash-flow normatif / EBITDA"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : deux sociétés au même EBITDA",
+        "l": [
+         "Société de services : EBITDA 40 M€, capex de maintenance 2 M€, impôt 7 M€, BFR stable. Cash-flow normatif : 31 M€, soit 78 % de conversion.",
+         "Société industrielle : EBITDA 40 M€, capex de maintenance 12 M€, impôt 5 M€, hausse de BFR 3 M€. Cash-flow normatif : 20 M€, soit 50 % de conversion.",
+         "À dette égale, la société de services rembourse plus de 50 % plus vite. C'est une raison majeure pour laquelle elle se valorise plus cher en multiple d'EBITDA."
+        ]
+       }
+      },
+      {
+       "note": "En entretien, si on te demande pourquoi deux sociétés au même EBITDA n'ont pas le même multiple, cite la croissance, la récurrence, la cyclicité, et la conversion de l'EBITDA en cash."
+      }
+     ]
+    },
+    {
+     "h": "Le buy-and-build en chiffres",
+     "b": [
+      "Le buy-and-build est la stratégie commune aux trois secteurs : une **plateforme** rachète des sociétés plus petites (les add-ons) à des multiples plus faibles, puis l'ensemble est revendu au multiple de la plateforme.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la création de valeur d'un buy-and-build",
+        "l": [
+         "Plateforme achetée à 10x un EBITDA de 20 M€ : VE 200 M€.",
+         "Cinq add-ons rachetés à 6x un EBITDA total de 10 M€ : 60 M€ investis.",
+         "Synergies (achats, fonctions support) : +3 M€ d'EBITDA.",
+         "Croissance organique : l'EBITDA de l'ensemble passe de 33 M€ à 40 M€ en cinq ans.",
+         "Sortie à 11x, multiple plus élevé car le groupe est plus grand et plus diversifié : VE 440 M€ pour 260 M€ investis en valeur d'entreprise."
+        ]
+       }
+      },
+      "La valeur se décompose en arbitrage de multiple (racheter à 6x ce qui sera valorisé 10 ou 11x), synergies, croissance organique et prime de taille. Mais chaque acquisition comporte des risques : surpayer dans un marché où d'autres fonds font la même stratégie, intégrer mal (systèmes, cultures, départ des fondateurs vendeurs), ou épuiser les équipes.",
+      {
+       "warn": "Une stratégie de buy-and-build se finance souvent par une ligne de crédit dédiée aux acquisitions (capex ou acquisition facility). Si les add-ons sont payés avec de la dette à un multiple de 6x alors que le levier du groupe est de 5x, le levier remonte : il faut suivre le levier pro forma, synergies non comprises."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Quel secteur t'intéresse et pourquoi ? », « Quels sont les risques d'un LBO dans la santé ? », « Pourquoi met-on moins de dette sur une société industrielle ? », « Qu'est-ce qu'une stratégie de buy-and-build et quels sont ses risques ? ».",
+      {
+       "table": {
+        "cols": [
+         "Secteur",
+         "Indicateurs à citer"
+        ],
+        "rows": [
+         [
+          "Laboratoires, cliniques",
+          "Volumes d'actes, part du chiffre d'affaires remboursée, évolution des tarifs, coût du personnel en % du chiffre d'affaires, taux d'occupation"
+         ],
+         [
+          "Services B2B",
+          "Part récurrente du chiffre d'affaires, taux d'utilisation, taux horaire moyen, rotation du personnel, top 10 clients"
+         ],
+         [
+          "Industrie",
+          "Carnet de commandes, taux d'utilisation des capacités, part des coûts variables, capex de maintenance, prix des matières premières et capacité à les répercuter"
+         ],
+         [
+          "Toute société",
+          "Croissance organique contre croissance externe, conversion du cash, BFR en jours, levier et marge sur covenant"
+         ]
+        ]
+       }
+      },
+      "Citer deux ou trois de ces indicateurs, avec un ordre de grandeur, montre que tu sais ce qui fait vraiment bouger la valeur d'une société dans son secteur, au-delà des généralités sur la croissance du marché.",
+      "Une bonne réponse sectorielle suit toujours le même plan : la demande et ses moteurs, la structure de marché (fragmentation, barrières), le modèle économique (récurrence, marges, capex, BFR), les leviers de création de valeur, puis les risques et la façon de les couvrir.",
+      {
+       "note": "Choisis un secteur que tu connais un peu et prépare un deal réel : l'acquéreur, la cible, la thèse et ce qui pouvait mal tourner. Les communiqués des fonds français mentionnent souvent la stratégie de buy-and-build et les acquisitions réalisées."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Secteurs prisés en LBO : demande récurrente, fragmentation, barrières à l'entrée, bonne conversion du cash.",
+    "Santé : demande certaine mais prix encadrés ; une baisse de tarif de quelques pourcents coûte beaucoup plus en EBITDA.",
+    "Services B2B : récurrence, faible capex, taux d'utilisation ; risque humain et d'intégration.",
+    "Industrie : levier opérationnel = % de variation de l'EBITDA / % de variation du chiffre d'affaires ; moins de dette, EBITDA normatif.",
+    "Cash-flow normatif : on ne retient que le capex de maintenance ; il explique des multiples différents à EBITDA égal.",
+    "Buy-and-build : arbitrage de multiple, synergies, croissance, prime de taille, mais risque d'intégration et de levier pro forma."
+   ],
+   "entretien": [
+    {
+     "q": "Pourquoi met-on moins de dette sur un LBO industriel que sur un LBO de services ?",
+     "r": "Parce que l'industrie est plus cyclique et a un levier opérationnel élevé : une baisse de volume de 10 % peut réduire l'EBITDA de 25 % ou plus, faire bondir le levier et faire sauter les covenants. Elle a aussi plus de capex de maintenance, donc une moindre conversion du cash."
+    },
+    {
+     "q": "Quels sont les risques d'un LBO dans la santé ?",
+     "r": "Le risque tarifaire (prix fixés ou remboursés par la collectivité), le risque réglementaire et de réputation (qualité des soins, conformité), la pénurie de personnel soignant, et le risque d'intégration dans les stratégies de buy-and-build."
+    },
+    {
+     "q": "Deux sociétés ont le même EBITDA. Pourquoi l'une vaudrait-elle 14x et l'autre 8x ?",
+     "r": "Croissance, récurrence et visibilité du chiffre d'affaires, cyclicité, intensité capitalistique et conversion de l'EBITDA en cash, qualité du management et position concurrentielle. Une société de services récurrente à 80 % de conversion vaut plus qu'un industriel cyclique à 50 %."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Chiffre d'affaires 100 M€, coûts variables 50 %, coûts fixes 35 M€. Quel EBITDA (en M€) ?",
+     "r": 15,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "100 − 50 − 35 = 15 M€."
+    },
+    {
+     "t": "num",
+     "q": "Même société : le chiffre d'affaires baisse de 10 %. Quel nouvel EBITDA (en M€) ?",
+     "r": 10,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "90 − 45 − 35 = 10 M€, soit −33 %."
+    },
+    {
+     "t": "num",
+     "q": "Même cas : quel levier opérationnel ?",
+     "r": 3.33,
+     "tol": 0.05,
+     "u": "x",
+     "e": "−33,3 % / −10 % ≈ 3,3."
+    },
+    {
+     "t": "num",
+     "q": "200 consultants, 1 500 heures disponibles, taux d'utilisation 80 %, taux horaire 120 €. Quel chiffre d'affaires (en M€) ?",
+     "r": 28.8,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "200 × 1 500 × 80 % × 120 = 28,8 M€."
+    },
+    {
+     "t": "num",
+     "q": "EBITDA 50 M€, capex de maintenance 10 M€, impôt 8 M€, BFR stable. Quel taux de conversion du cash normatif (en %) ?",
+     "r": 64,
+     "tol": 0.1,
+     "u": "%",
+     "e": "(50 − 10 − 8) / 50 = 32 / 50 = 64 %."
+    },
+    {
+     "t": "num",
+     "q": "Chiffre d'affaires 150 M€ dont 70 % remboursés, EBITDA 30 M€. Baisse de tarifs de 2 % sur la part remboursée, coûts inchangés. Baisse de l'EBITDA (en %) ?",
+     "r": 7,
+     "tol": 0.1,
+     "u": "%",
+     "e": "150 × 70 % × 2 % = 2,1 M€ ; 2,1 / 30 = 7 %."
+    },
+    {
+     "t": "num",
+     "q": "Plateforme à 11x, add-on racheté 7x un EBITDA de 4 M€. Quelle valeur créée par l'arbitrage de multiple (en M€) ?",
+     "r": 16,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "4 × (11 − 7) = 16 M€, si l'ensemble est valorisé au multiple de la plateforme."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi raisonne-t-on sur un EBITDA normatif pour une société cyclique ?",
+     "o": [
+      "Parce que l'EBITDA comptable est faux",
+      "Pour ne pas valoriser la société sur un EBITDA de haut de cycle",
+      "Parce que la loi l'impose",
+      "Parce que les banques refusent l'EBITDA publié"
+     ],
+     "a": 1,
+     "e": "Un EBITDA moyen de cycle évite de surpayer au sommet du cycle."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel indicateur suit en priorité une société de conseil ou d'ingénierie ?",
+     "o": [
+      "Le taux de churn",
+      "Le taux d'utilisation des consultants",
+      "Le taux de remplissage des usines",
+      "Le panier moyen"
+     ],
+     "a": 1,
+     "e": "Le taux d'utilisation (heures facturées / heures disponibles) détermine directement le chiffre d'affaires et la marge."
     }
    ]
   },

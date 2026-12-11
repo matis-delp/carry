@@ -148,7 +148,7 @@ Module fr (#1e3a8a) — Spécificités France
 Module secteurs (#a16207) — Analyse sectorielle
 - [x] secteurs-1 Analyser un secteur et une entreprise (cinq forces, unit economics, moat)
 - [x] secteurs-2 Logiciel et SaaS : ARR, rétention, rule of 40
-- [ ] secteurs-3 Santé, services B2B et industrie : thèses typiques du PE
+- [x] secteurs-3 Santé, services B2B et industrie : thèses typiques du PE
 - [ ] secteurs-4 Infrastructures et transition énergétique
 
 Module culture (#57534e) — Culture PE & grands deals
