@@ -1360,7 +1360,7 @@ function lRec(i,ok){if(!LS||LS.res[i]!=null)return;LS.res[i]=ok;grade(lxid(LS.l,
  st.les[l.id]={done:!!prev.done||pass,best:Math.max(prev.best||0,sc),at:Date.now()};save();if(pass)markDay();
  const nx=LES.lessons.find(x=>x.module===l.module&&x.n===l.n+1),m=modOf(l.module);
  $("lres").innerHTML=`<div class="lres" style="background:${pass?m.col:"#12141b"}"><div class="big">${k}/${l.exos.length}</div><p class="story">${pass?"Leçon validée.":"Pas encore : il faut 70 %. Relis les sections liées à tes erreurs, puis refais la série."}</p>
-<div class="row">${pass&&nx?`<button class="btn" data-act="lopen" data-id="${nx.id}">Leçon suivante</button>`:""}<button class="btn ${pass&&nx?"ghost":""}" data-act="lexos">Refaire les exercices</button><button class="btn ghost" data-act="close">Retour aux cours</button></div></div>`;
+<div class="row">${pass&&nx?`<button class="btn" data-act="lopen" data-id="${nx.id}">Leçon suivante</button>`:""}<button class="btn ${pass&&nx?"ghost":""}" data-act="lexos">Refaire les exercices</button><button class="btn ghost" data-act="close">Retour aux cours</button></div>${(()=>{try{const t=atT(LATEL[l.id]||LMOD[l.module]);return t?`<p class="sub" style="color:#fff;opacity:.85;margin:6px 0 0">Étape suivante : fixe les formules de la leçon.</p><div class="row"><button class="btn" style="background:#fff;color:#12141b" data-act="atdrill" data-id="${t.id}">Exercices chiffrés · ${esc(t.n)}</button></div>`:""}catch(e){return""}})()}</div>`;
  setTimeout(()=>{const t=$("lres");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},400)}
 function numCheck(f,x,done){const inp=f.querySelector("input"),v=numOf(inp.value),box=f.parentNode.querySelector(".exp");
  if(!isFinite(v)){box.innerHTML="<strong>Entre un nombre.</strong>";return}
