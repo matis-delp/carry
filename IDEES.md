@@ -52,4 +52,4 @@ Classées par utilité pour la préparation aux entretiens. Une idée cochée es
 - [x] Mode chronométré par question dans l'épreuve technique (pression d'entretien) (11/12/2026)
 - [x] Cas enchaîné restructuring (VE de détresse → cascade des créanciers → recouvrement) (11/12/2026)
 - [x] Export PDF du par cœur pour réviser hors ligne sur papier (11/12/2026)
-- [ ] Leçons fonds-6, culture-3, culture-4 (laissées à la routine hebdomadaire, qui vérifie l'actualité)
+- [x] Leçons fonds-6, culture-3, culture-4 (chiffres France Invest 2025 vérifiés) (11/12/2026)

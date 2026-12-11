@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11i",
+ "version": "2026-12-11j",
  "modules": [
   {
    "id": "compta",
@@ -21067,6 +21067,418 @@
      ],
      "a": 1,
      "e": "Les fonds de dette privée ont pris le relais des banques, avec notamment la dette unitranche."
+    }
+   ]
+  },
+  {
+   "id": "culture-4",
+   "module": "culture",
+   "n": 4,
+   "titre": "Les grands acteurs mondiaux et français et leurs stratégies",
+   "sous": "Qui sont les géants du private equity, comment ils sont devenus des gestionnaires d'actifs diversifiés, et comment se positionnent les acteurs français.",
+   "duree": 17,
+   "niveau": 1,
+   "objectifs": [
+    "Connaître les grands acteurs américains et européens et leur histoire",
+    "Comprendre la transformation des fonds de LBO en plateformes multistratégies",
+    "Situer les acteurs français par stratégie et par taille",
+    "Utiliser ces connaissances pour répondre à « pourquoi ce fonds ? »"
+   ],
+   "sections": [
+    {
+     "h": "Les pionniers américains",
+     "b": [
+      "Le LBO moderne naît aux États-Unis dans les années 1970-1980. Quelques noms dominent encore l'industrie mondiale :",
+      {
+       "table": {
+        "cols": [
+         "Société",
+         "Création",
+         "À retenir"
+        ],
+        "rows": [
+         [
+          "KKR",
+          "1976",
+          "Fondée par Jerome Kohlberg, Henry Kravis et George Roberts ; symbole des LBO géants des années 1980, avec le rachat de RJR Nabisco en 1989"
+         ],
+         [
+          "Bain Capital",
+          "1984",
+          "Issue du cabinet de conseil Bain & Company ; culture de l'amélioration opérationnelle"
+         ],
+         [
+          "Blackstone",
+          "1985",
+          "Fondée par Stephen Schwarzman et Peter Peterson ; devenue le plus grand gestionnaire d'actifs alternatifs au monde, avec une place majeure dans l'immobilier"
+         ],
+         [
+          "Carlyle",
+          "1987",
+          "Basée à Washington ; forte présence dans la défense, l'aéronautique et les secteurs régulés à ses débuts"
+         ],
+         [
+          "Apollo",
+          "1990",
+          "Spécialiste historique des situations de détresse et de la dette ; aujourd'hui très orienté vers le crédit et l'assurance"
+         ],
+         [
+          "TPG",
+          "1992",
+          "Né d'opérations de retournement (Continental Airlines) ; forte présence en Asie et dans l'impact"
+         ]
+        ]
+       }
+      },
+      "Ces sociétés ont toutes fini par entrer en bourse : Blackstone en 2007, KKR en 2010, Apollo en 2011, Carlyle en 2012, TPG en 2022. La cotation a accéléré leur transformation : un gestionnaire coté valorise des revenus récurrents (les frais de gestion) davantage que des plus-values incertaines.",
+      {
+       "note": "Le rachat de RJR Nabisco par KKR en 1989, raconté dans le livre « Barbarians at the Gate », reste la référence culturelle des LBO des années 1980 : un prix record, une dette énorme et une bataille d'enchères spectaculaire."
+      }
+     ]
+    },
+    {
+     "h": "Les grands acteurs européens",
+     "b": [
+      "L'Europe a ses propres champions, souvent nés dans des banques ou des groupes industriels avant de devenir indépendants.",
+      {
+       "table": {
+        "cols": [
+         "Société",
+         "Origine",
+         "Stratégie"
+        ],
+        "rows": [
+         [
+          "CVC Capital Partners",
+          "Créée en 1981 comme branche de Citicorp (Citicorp Venture Capital), indépendante depuis 1993",
+          "LBO large cap en Europe et en Asie, sport et grandes marques ; cotée à Amsterdam depuis 2024"
+         ],
+         [
+          "EQT",
+          "Fondée en 1994 en Suède, liée à la famille Wallenberg (Investor AB)",
+          "LBO, infrastructure, croissance ; forte culture de la transformation et de la durabilité ; cotée en 2019"
+         ],
+         [
+          "Permira",
+          "Issue en 1985 de Schroders Ventures",
+          "LBO de taille importante, technologie et consommation"
+         ],
+         [
+          "Cinven",
+          "Issue en 1977 de la gestion des retraites du charbon britannique",
+          "LBO européens, santé, services, finance"
+         ],
+         [
+          "Partners Group",
+          "Fondé en 1996 en Suisse",
+          "Gestion de programmes privés pour investisseurs institutionnels et particuliers ; infrastructure, immobilier, dette"
+         ],
+         [
+          "Ardian",
+          "Issu en 2013 d'AXA Private Equity",
+          "Secondaire, fonds de fonds, LBO, infrastructure, dette ; acteur mondial basé à Paris"
+         ]
+        ]
+       }
+      },
+      "Le Royaume-Uni et la Scandinavie ont longtemps été les marchés les plus développés d'Europe ; la France, l'Allemagne, l'Italie et l'Espagne ont rattrapé leur retard, avec des équipes locales fortes dans le mid cap.",
+      {
+       "warn": "Les tailles des fonds et des actifs sous gestion évoluent vite et diffèrent selon la méthode de calcul : avant un entretien, vérifie les chiffres récents sur le site du fonds plutôt que de citer un ordre de grandeur ancien."
+      }
+     ]
+    },
+    {
+     "h": "Du fonds de LBO au gestionnaire d'actifs alternatifs",
+     "b": [
+      "Les grands acteurs ne sont plus seulement des fonds de LBO. Depuis vingt ans, ils sont devenus des **plateformes multistratégies** :",
+      {
+       "ul": [
+        "**Private equity** : LBO, croissance, fonds sectoriels, fonds de continuation.",
+        "**Immobilier** : bureaux, logistique, logement, centres de données.",
+        "**Infrastructure** : énergie, transports, télécommunications.",
+        "**Crédit** : dette privée, dette à haut rendement, financement adossé à des actifs.",
+        "**Secondaire** : rachat de parts de fonds ou de portefeuilles.",
+        "**Solutions pour l'assurance et les particuliers** : gestion d'actifs pour des compagnies d'assurance, fonds evergreen."
+       ]
+      },
+      "Le mouvement le plus marquant est le rapprochement avec l'**assurance**. Apollo a fusionné avec l'assureur-vie Athene (finalisé en 2022), KKR a racheté Global Atlantic : les primes d'assurance fournissent des capitaux longs et stables, investis notamment en crédit privé par le gestionnaire.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : pourquoi les frais de gestion pèsent autant",
+        "l": [
+         "Un gestionnaire gère 100 milliards € dans des fonds facturant en moyenne 1,2 % par an : 1,2 milliard € de frais de gestion récurrents.",
+         "Il touche aussi du carried interest, très variable : 1 milliard € une bonne année, 200 millions € une mauvaise.",
+         "Les investisseurs en bourse valorisent beaucoup plus cher les frais récurrents (prévisibles) que le carried (volatil). D'où l'intérêt de faire croître les actifs sous gestion, notamment dans des stratégies à capital permanent comme l'assurance ou les fonds evergreen."
+        ]
+       }
+      },
+      {
+       "note": "Cette évolution crée une tension : la croissance des actifs sous gestion enrichit le gestionnaire, mais les LP attendent avant tout de la performance. Les meilleurs fonds sont ceux qui croissent sans dégrader leur rendement."
+      }
+     ]
+    },
+    {
+     "h": "Les grandes stratégies de création de valeur",
+     "b": [
+      "Chaque grand acteur revendique une « marque » d'investissement, qui se retrouve dans ses deals et dans ses entretiens de recrutement.",
+      {
+       "table": {
+        "cols": [
+         "Stratégie",
+         "Principe",
+         "Ce que cela implique pour un analyste"
+        ],
+        "rows": [
+         [
+          "Sectorielle",
+          "Équipes spécialisées par secteur (santé, logiciel, services), thèses construites à l'avance",
+          "Connaître en profondeur les modèles économiques et les KPI d'un secteur"
+         ],
+         [
+          "Opérationnelle",
+          "Operating partners et experts qui pilotent la transformation (achats, prix, digital)",
+          "Savoir traduire un levier opérationnel en EBITDA et en valeur"
+         ],
+         [
+          "Buy-and-build",
+          "Plateforme puis acquisitions successives",
+          "Analyser des cibles nombreuses, modéliser des acquisitions"
+         ],
+         [
+          "Thématique",
+          "Investir sur une tendance de fond (transition énergétique, vieillissement, numérique)",
+          "Relier une tendance macroéconomique à un modèle d'affaires"
+         ],
+         [
+          "Complexité",
+          "Carve-out de filiales de grands groupes, situations spéciales, retournement",
+          "Comprendre les coûts autonomes, les contrats de services transitoires, la restructuration"
+         ]
+        ]
+       }
+      },
+      "Les **carve-outs**, c'est-à-dire le rachat de filiales non stratégiques de grands groupes, sont un terrain de prédilection des grands fonds : la filiale doit être rendue autonome (systèmes informatiques, fonctions support, gouvernance), ce qui crée de la valeur pour un acheteur capable de mener ce chantier."
+     ]
+    },
+    {
+     "h": "Les acteurs français par stratégie",
+     "b": [
+      "En France, l'écosystème couvre toutes les tailles et toutes les stratégies. Quelques repères, sans prétendre à l'exhaustivité :",
+      {
+       "ul": [
+        "**Plateformes multistratégies** : Ardian, Eurazeo et Tikehau Capital, qui combinent private equity, dette, infrastructure ou immobilier.",
+        "**LBO large et upper mid cap** : PAI Partners, issu de Paribas, ainsi que les bureaux parisiens des grands fonds anglo-saxons et européens.",
+        "**Infrastructure** : Antin Infrastructure Partners, coté depuis 2021, et les équipes infrastructure des grandes plateformes.",
+        "**Sociétés d'investissement à capital permanent** : Wendel et plusieurs holdings familiales, qui peuvent conserver leurs participations sans contrainte de durée de fonds.",
+        "**Mid et small cap** : de nombreuses équipes indépendantes ou adossées à des groupes bancaires et d'assurance, souvent implantées en région.",
+        "**Acteur public** : Bpifrance, investisseur direct et premier souscripteur de fonds français."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple : préparer « pourquoi ce fonds ? »",
+        "l": [
+         "Segment et taille : LBO mid cap, tickets de 20 à 100 M€ par exemple.",
+         "Stratégie : majoritaire, buy-and-build dans les services B2B et la santé.",
+         "Trois participations et une cession récente, avec la thèse de chacune.",
+         "Ce que tu apprendras : analyse de PME, modélisation d'acquisitions, contact avec les dirigeants.",
+         "Le lien avec ton parcours : un stage, un cours ou un intérêt pour un secteur où le fonds est actif."
+        ]
+       }
+      },
+      {
+       "warn": "N'invente jamais un chiffre ou une participation : un associé connaît son portefeuille par cœur. Mieux vaut citer moins d'éléments mais exacts, et poser une question intelligente sur la stratégie du fonds."
+      }
+     ]
+    },
+    {
+     "h": "Lire un fonds en quelques chiffres",
+     "b": [
+      "Pour comprendre un fonds, au-delà de son nom, quelques chiffres suffisent. Ils se trouvent souvent sur son site, dans la presse spécialisée ou dans les communiqués de levée.",
+      {
+       "table": {
+        "cols": [
+         "Indicateur",
+         "Ce qu'il révèle"
+        ],
+        "rows": [
+         [
+          "Taille du dernier fonds",
+          "Le segment réel (small, mid, large cap) et la capacité à faire des deals"
+         ],
+         [
+          "Ticket moyen en fonds propres",
+          "La taille des entreprises visées"
+         ],
+         [
+          "Nombre de participations par fonds",
+          "La concentration du risque et la charge de travail par équipe"
+         ],
+         [
+          "Millésime (vintage)",
+          "L'année de début d'investissement : un fonds de 2021 a investi à des prix élevés, un fonds de 2024 à des prix plus bas"
+         ],
+         [
+          "TVPI et DPI des fonds précédents",
+          "La performance passée, et surtout la part déjà rendue en cash"
+         ],
+         [
+          "Taille de l'équipe d'investissement",
+          "Le nombre de deals par personne, donc le rôle d'un stagiaire"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : déduire la stratégie de la taille du fonds",
+        "l": [
+         "Un fonds de 600 M€ réserve environ 10 % pour les frais et une réserve de suivi : environ 540 M€ à investir.",
+         "Il vise 12 participations : ticket moyen de 45 M€ en fonds propres.",
+         "Avec 50 % de fonds propres dans le prix et un multiple de 9x, une participation typique a une valeur d'entreprise d'environ 90 M€, soit un EBITDA d'environ 10 M€ : c'est un fonds de LBO mid cap.",
+         "Si l'équipe compte 12 investisseurs, chacun suit en moyenne deux ou trois participations en plus des nouveaux deals."
+        ]
+       }
+      },
+      "Ce raisonnement simple permet de poser des questions pertinentes en entretien (taille des cibles, nombre d'acquisitions par an, rôle des juniors) et de montrer que tu comprends le modèle économique du fonds, pas seulement son image. C'est aussi un bon moyen de vérifier que le fonds correspond au type d'expérience que tu recherches.",
+      {
+       "note": "Les quartiles de performance comparent un fonds à ceux du même millésime : être « premier quartile » signifie faire partie des 25 % les plus performants de sa génération. C'est l'argument central d'une levée de fonds."
+      }
+     ]
+    },
+    {
+     "h": "Les grandes tendances actuelles",
+     "b": [
+      "Plusieurs tendances traversent l'industrie mondiale, et reviennent souvent dans les questions d'actualité en entretien :",
+      {
+       "ul": [
+        "**La concentration** : les plus grands gestionnaires lèvent une part croissante des capitaux, tandis que les fonds de taille moyenne peinent à lever.",
+        "**Les sorties difficiles** depuis 2022 : stock important de participations non cédées, distributions faibles aux LP, essor des fonds de continuation et du secondaire.",
+        "**Le crédit privé** : devenu un marché mondial considérable, il concurrence les banques sur le financement des LBO.",
+        "**La « retailisation »** : ouverture aux particuliers fortunés puis plus largement, via des fonds evergreen et des produits européens comme les ELTIF.",
+        "**L'intelligence artificielle** : à la fois thème d'investissement (centres de données, énergie, logiciels) et outil interne (analyse de deals, suivi des participations), mais aussi risque de rupture pour certaines entreprises du portefeuille, notamment dans le logiciel et les services."
+       ]
+      },
+      "Ces tendances aident à comprendre les stratégies des acteurs : un grand gestionnaire coté cherche à faire croître ses actifs récurrents ; un fonds mid cap indépendant mise sur sa spécialisation et sa performance ; un acteur public oriente les capitaux vers des priorités de politique économique."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Quels fonds admires-tu et pourquoi ? », « Quelle différence entre KKR et un fonds mid cap français ? », « Pourquoi les grands fonds se diversifient-ils dans le crédit et l'assurance ? », « Quelles sont les tendances du private equity aujourd'hui ? ».",
+      "Pour « quel fonds admires-tu ? », choisis un acteur dont tu peux expliquer la stratégie et un deal précis, plutôt que le plus célèbre. Pour la diversification des grands fonds, parle des frais récurrents, de la valorisation boursière et du capital permanent de l'assurance. Pour les tendances, cite la concentration, les sorties difficiles, le crédit privé, l'ouverture aux particuliers et l'intelligence artificielle.",
+      {
+       "note": "Lis les présentations annuelles aux actionnaires des gestionnaires cotés (Blackstone, KKR, EQT, Eurazeo, Tikehau) : elles exposent clairement leur stratégie, leurs levées et leurs priorités, et fournissent d'excellents arguments d'entretien."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Pionniers américains : KKR (1976), Bain Capital (1984), Blackstone (1985), Carlyle (1987), Apollo (1990), TPG (1992).",
+    "Européens : CVC (1981), EQT (1994), Permira, Cinven, Partners Group, Ardian (2013).",
+    "Les grands fonds sont devenus des plateformes multistratégies (PE, immobilier, infrastructure, crédit, secondaire, assurance).",
+    "Les frais de gestion récurrents sont mieux valorisés que le carried : d'où la course aux actifs sous gestion.",
+    "France : plateformes (Ardian, Eurazeo, Tikehau), large cap (PAI), infrastructure (Antin), capital permanent (Wendel), mid cap régional, Bpifrance.",
+    "Tendances : concentration, sorties difficiles, crédit privé, ouverture aux particuliers, intelligence artificielle."
+   ],
+   "entretien": [
+    {
+     "q": "Pourquoi les grands fonds de LBO se diversifient-ils dans le crédit et l'assurance ?",
+     "r": "Parce que les frais de gestion récurrents sont mieux valorisés que le carried, très volatil, et que l'assurance apporte un capital long et stable à investir, notamment en crédit privé. Cela fait croître les actifs sous gestion et la valorisation boursière du gestionnaire, mais crée une tension avec l'exigence de performance des LP."
+    },
+    {
+     "q": "Quelle différence entre un grand fonds mondial et un fonds mid cap français ?",
+     "r": "Le grand fonds investit des tickets de plusieurs centaines de millions à plusieurs milliards, sur plusieurs continents, avec des équipes sectorielles et opérationnelles nombreuses et une gamme de stratégies. Le fonds mid cap investit dans des PME et ETI françaises, souvent en buy-and-build, avec une équipe réduite où l'analyste est très exposé aux dirigeants et à toutes les étapes du deal."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quel fonds a réalisé le rachat de RJR Nabisco en 1989 ?",
+     "o": [
+      "Blackstone",
+      "KKR",
+      "Carlyle",
+      "Bain Capital"
+     ],
+     "a": 1,
+     "e": "Le rachat de RJR Nabisco par KKR est l'un des LBO les plus célèbres de l'histoire."
+    },
+    {
+     "t": "qcm",
+     "q": "Avec quel assureur Apollo a-t-il fusionné ?",
+     "o": [
+      "Global Atlantic",
+      "Athene",
+      "AXA",
+      "Allianz"
+     ],
+     "a": 1,
+     "e": "Apollo a fusionné avec Athene (finalisé en 2022) ; KKR a racheté Global Atlantic."
+    },
+    {
+     "t": "qcm",
+     "q": "De quelle banque est issu CVC Capital Partners ?",
+     "o": [
+      "Citicorp",
+      "Paribas",
+      "Schroders",
+      "Lazard"
+     ],
+     "a": 0,
+     "e": "CVC signifie à l'origine Citicorp Venture Capital."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel acteur français est spécialisé dans l'infrastructure et coté depuis 2021 ?",
+     "o": [
+      "Wendel",
+      "Antin Infrastructure Partners",
+      "PAI Partners",
+      "Bpifrance"
+     ],
+     "a": 1,
+     "e": "Antin Infrastructure Partners s'est introduit en bourse en 2021."
+    },
+    {
+     "t": "num",
+     "q": "Un gestionnaire gère 80 milliards € facturés en moyenne 1,25 % par an. Quels frais de gestion annuels (en milliards €) ?",
+     "r": 1,
+     "tol": 0.01,
+     "u": "Md€",
+     "e": "80 × 1,25 % = 1,0 milliard €."
+    },
+    {
+     "t": "num",
+     "q": "Ses actifs sous gestion croissent de 15 % sans changement du taux de frais. Quels frais de gestion (en milliards €) ?",
+     "r": 1.15,
+     "tol": 0.01,
+     "u": "Md€",
+     "e": "92 × 1,25 % = 1,15 milliard €."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'un carve-out ?",
+     "o": [
+      "La cession d'une participation en bourse",
+      "Le rachat d'une filiale non stratégique d'un grand groupe, à rendre autonome",
+      "Un dividende exceptionnel financé par la dette",
+      "La sortie d'un LP d'un fonds"
+     ],
+     "a": 1,
+     "e": "Le carve-out impose de rendre la filiale autonome (systèmes, fonctions support), source de valeur pour l'acheteur."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelle tendance décrit la concentration des levées ?",
+     "o": [
+      "Les petits fonds lèvent de plus en plus",
+      "Les plus grands gestionnaires captent une part croissante des capitaux",
+      "Les LP abandonnent le private equity",
+      "Les levées se font surtout en bourse"
+     ],
+     "a": 1,
+     "e": "Les grands gestionnaires attirent une part croissante des engagements, au détriment des fonds de taille moyenne."
     }
    ]
   }
