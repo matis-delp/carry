@@ -277,6 +277,15 @@ kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);bord
 .sugg b{font-size:14px;font-weight:600}.sugg span{font-size:12px;color:var(--mute);white-space:nowrap}
 @media(max-height:740px){.cover .story{display:none}.cover .day{font-size:clamp(72px,24vw,120px)}.cover .in{gap:10px}.goal svg{width:48px;height:48px}.sugg button{min-height:40px;padding:8px 12px}}
 .sumul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px;font:400 17px/1.45 Newsreader,Georgia,serif}.sumul b{font-family:'Instrument Sans'}
+.lvlb{display:inline-block;border:1.5px solid;border-radius:99px;padding:2px 8px;font-size:11px;font-weight:700;white-space:nowrap}
+.atbar{display:block;height:5px;background:var(--ink3);border-radius:3px;overflow:hidden;margin:6px 0 4px}.atbar i{display:block;height:100%}
+.pcoeur{background:#fff8e6;color:#12141b;border-radius:16px;padding:14px;margin:0 0 16px;border:1.5px solid #f2d27a}.pcoeur>b{display:block;font-size:13px;color:#92400e;margin-bottom:8px;letter-spacing:.02em;text-transform:uppercase}
+.pcl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-top:1px solid #f1e3b8}.pcl:first-of-type{border-top:0}
+.pcn{width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/24px "Instrument Sans";text-align:center}
+.pcl small{display:block;font-size:12.5px;color:#6b5a2e;font-weight:600}.pcl p{margin:2px 0 0;font:600 15px/1.4 "Instrument Sans";color:#12141b}
+.atsteps{display:grid;gap:10px}.atstep{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:14px 16px;background:var(--ink2);color:#fff}
+.atstep small{font-size:11px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}.atstep b{font-size:18px}.atstep span{font-size:13px;opacity:.85}
+.mkq .pcoeur{background:#fff8e6}
 </style>
 </head>
 <body>
@@ -694,10 +703,212 @@ const FORM=[
 ["hurdle","Hurdle","Hurdle = capital × ((1 + 8 %)^n − 1)","Composé sur la durée d'immobilisation du capital."],
 ["cagr","TCAM","TCAM = (valeur finale / valeur initiale)^(1/n) − 1","Même formule que le TRI d'un flux unique."],
 ["bridge","Pont de valeur LBO","Gain = croissance d'EBITDA × multiple d'entrée + Δ multiple × EBITDA de sortie + désendettement","Les trois leviers à citer en entretien."]];
+/* ===== atelier technique : par cœur, puis exercices ===== */
+/* cartes : [question (recto), réponse (verso)] ; drills : g(r,ri,pk) => {t, data:[[l,v]], a, tol, u, sol, k:[indices de cartes mobilisées]} */
+const ATEL=[
+{id:"irr",n:"TRI et MOIC",col:"#1d4ed8",d:"Passer de l'un à l'autre de tête, avec les repères",
+cards:[["Formule du MOIC","MOIC = valeur rendue / capital investi"],
+["Formule du TRI à partir du MOIC (flux unique)","TRI = MOIC^(1/n) − 1"],
+["TRI d'un 2,0x en 3 ans / en 5 ans","≈ 26 % en 3 ans ; ≈ 15 % en 5 ans"],
+["TRI d'un 2,5x et d'un 3,0x en 5 ans","2,5x ≈ 20 % ; 3,0x ≈ 25 %"],
+["MOIC d'un TRI de 20 % sur 5 ans","1,2^5 ≈ 2,49x"],
+["Règle de 72","Années pour doubler ≈ 72 / taux en % (à 24 %, environ 3 ans)"],
+["Pourquoi TRI et MOIC ensemble ?","Le MOIC ignore le temps ; le TRI ignore le montant : un TRI élevé sur un petit multiple rapporte peu de cash"],
+["Effet d'un dividende intermédiaire","MOIC identique si le total est le même, mais TRI plus élevé : le cash arrive plus tôt"]],
+drills:[
+(r,ri,pk)=>{const m=pk([1.5,2,2.5,3,3.5]),n=pk([3,4,5,6]),a=100*(m**(1/n)-1);return{t:`Un fonds réalise ${f1(m,1)}x en ${n} ans. Quel est son TRI ?`,data:[["MOIC",X(m)],["Durée",n+" ans"]],a,tol:1,u:"%",k:[1,2,3],sol:`TRI = ${f1(m,1)}^(1/${n}) − 1 = <b>${f1(a)} %</b>.`}},
+(r,ri,pk)=>{const t=pk([15,18,20,22,25,30]),n=pk([3,4,5]),a=(1+t/100)**n;return{t:`Quel MOIC correspond à un TRI de ${t} % sur ${n} ans ?`,data:[["TRI",t+" %"],["Durée",n+" ans"]],a,tol:.08,u:"x",k:[4],sol:`MOIC = 1,${String(t).padStart(2,"0")}^${n} = <b>${X(a)}</b>.`}},
+(r,ri,pk)=>{const E=ri(5,30)*10,m=pk([1.8,2.2,2.6,3]),n=pk([4,5,6]),a=E*m;return{t:`Equity investi ${E} M€. Le fonds vise ${f1(m,1)}x en ${n} ans. Quel equity de sortie faut-il ?`,data:[["Equity investi",M(E)],["MOIC visé",X(m)]],a,tol:Math.max(1,a*.01),u:"M€",k:[0],sol:`Sortie = ${E} × ${f1(m,1)} = <b>${M(a)}</b>. TRI implicite ≈ ${f1(100*(m**(1/n)-1))} %.`}},
+(r,ri,pk)=>{const t=pk([6,8,9,12,18,24]),a=72/t;return{t:`À ${t} % par an, en combien d'années double-t-on sa mise (règle de 72) ?`,data:[["Taux",t+" %"]],a,tol:.5,u:"ans",k:[5],sol:`72 / ${t} ≈ <b>${f1(a,1)} ans</b>.`}},
+(r,ri,pk)=>{const I=100,d=pk([20,30,40]),y=pk([2,3]),F=pk([180,200,220]),n=5,irr=x=>{let lo=-0.5,hi=1;for(let k=0;k<80;k++){const mm=(lo+hi)/2;const v=-I+d/(1+mm)**y+(F-d)/(1+mm)**n;if(v>0)lo=mm;else hi=mm}return lo},a=100*irr();return{t:`Le fonds investit 100. Il reçoit un dividende de ${d} en année ${y}, puis ${F-d} en année 5. Quel TRI ?`,data:[["Investi (an 0)","100"],["Dividende (an "+y+")",""+d],["Sortie (an 5)",""+(F-d)]],a,tol:1,u:"%",k:[7],sol:`MOIC = ${F}/100 = ${X(F/100)} ; sans dividende le TRI serait ${f1(100*((F/100)**.2-1))} %. Avec le dividende anticipé : <b>${f1(a)} %</b>.`}}]},
+{id:"bridge",n:"Valeur d'entreprise et bridge",col:"#0f766e",d:"De la VE au prix par action, et retour",
+cards:[["Définition de la valeur d'entreprise","Valeur de l'actif économique pour tous les apporteurs de capitaux"],
+["Bridge VE → fonds propres","Fonds propres = VE − dette nette − minoritaires − éléments assimilés + participations mises en équivalence"],
+["Dette nette","Dette financière brute − trésorerie disponible"],
+["Que fait-on des minoritaires ?","On les RETIRE (la VE inclut 100 % des filiales consolidées)"],
+["Que fait-on des sociétés mises en équivalence ?","On les AJOUTE (elles ne sont pas dans l'EBITDA consolidé)"],
+["Exemples d'éléments assimilés à de la dette","Dividendes votés non versés, retraites non financées, compléments de prix, litiges probables, impôts dus"],
+["Quels multiples avec la VE ?","Ceux calculés avant intérêts : VE / CA, VE / EBITDA, VE / EBIT"],
+["Quels multiples avec les fonds propres ?","Ceux après intérêts : PER (cours / BPA), P/B"]],
+drills:[
+(r,ri,pk)=>{const eb=ri(4,20)*10,m=ri(7,13),EV=eb*m,d=Math.round(EV*(.2+r()*.3)),c=Math.round(eb*(.3+r()*.6)),a=EV-d+c;return{t:"Quelle est la valeur des fonds propres ?",data:[["EBITDA",M(eb)],["Multiple VE / EBITDA",X(m)],["Dette financière",M(d)],["Trésorerie",M(c)]],a,tol:1,u:"M€",k:[1,2],sol:`VE = ${eb} × ${m} = ${M(EV)} ; dette nette = ${d} − ${c} = ${M(d-c)} ; fonds propres = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const EV=ri(30,90)*10,nd=Math.round(EV*.3),mi=ri(2,8)*5,mee=ri(1,6)*10,sh=ri(2,8)*10,eq=EV-nd-mi+mee,a=eq/sh;return{t:"Quelle est la valeur par action ?",data:[["Valeur d'entreprise",M(EV)],["Dette nette",M(nd)],["Intérêts minoritaires",M(mi)],["Sociétés mises en équivalence",M(mee)],["Nombre d'actions",sh+" M"]],a,tol:.05,u:"€",k:[1,3,4],sol:`Fonds propres = ${EV} − ${nd} − ${mi} + ${mee} = ${M(eq)} ; par action = <b>${E2(a)}</b>. On retire les minoritaires, on ajoute la mise en équivalence.`}},
+(r,ri,pk)=>{const cap=ri(20,80)*10,d=ri(10,50)*10,c=ri(2,15)*10,mi=ri(0,6)*10,a=cap+d-c+mi;return{t:"Quelle est la valeur d'entreprise ?",data:[["Capitalisation boursière",M(cap)],["Dette financière",M(d)],["Trésorerie",M(c)],["Intérêts minoritaires",M(mi)]],a,tol:1,u:"M€",k:[1,2,3],sol:`VE = ${cap} + ${d} − ${c} + ${mi} = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const EV=ri(20,60)*10,nd=ri(5,20)*10,dv=ri(1,4)*5,rt=ri(2,6)*5,a=EV-nd-dv-rt;return{t:"Un acheteur paie une VE fixée. Quel prix des titres après les éléments assimilés à de la dette ?",data:[["Valeur d'entreprise",M(EV)],["Dette nette",M(nd)],["Dividende voté non versé",M(dv)],["Retraites non financées",M(rt)]],a,tol:1,u:"M€",k:[5],sol:`${EV} − ${nd} − ${dv} − ${rt} = <b>${M(a)}</b> : chaque élément assimilé réduit le prix euro pour euro.`}}]},
+{id:"multiples",n:"Multiples et comparables",col:"#7c3aed",d:"Calculer, choisir et appliquer un multiple",
+cards:[["Formule du multiple VE / EBITDA","VE / EBITDA"],
+["Formule du PER","Cours / BPA = capitalisation / résultat net"],
+["Pourquoi VE / EBITDA plutôt que PER ?","Il ne dépend ni de la structure financière ni de la fiscalité"],
+["Comparables boursiers vs transactions","Les transactions incluent une prime de contrôle : multiples généralement plus élevés"],
+["Lien entre PER et rendement des bénéfices","Rendement des bénéfices = 1 / PER (PER 20 → 5 %)"],
+["Ce qui justifie un multiple élevé","Croissance, récurrence, marges, conversion en cash, faible cyclicité"],
+["Piège IFRS 16","Comparer à périmètre identique : EBITDA et dette avant ou après IFRS 16, jamais mélangés"],
+["Prime de contrôle typique","Souvent 20 à 40 % au-dessus du cours avant annonce"]],
+drills:[
+(r,ri,pk)=>{const ca=ri(10,50)*10,mg=pk([10,12,15,18,20,25]),m=pk([7,8,9,10,11,12]),a=ca*mg/100*m;return{t:"Quelle valeur d'entreprise par la méthode des multiples ?",data:[["Chiffre d'affaires",M(ca)],["Marge d'EBITDA",mg+" %"],["Multiple des comparables",X(m)]],a,tol:Math.max(1,a*.01),u:"M€",k:[0],sol:`EBITDA = ${ca} × ${mg} % = ${M1(ca*mg/100)} ; VE = × ${m} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const pe=pk([10,12,15,16,20,25]),a=100/pe;return{t:`Un PER de ${pe} correspond à quel rendement des bénéfices ?`,data:[["PER",""+pe]],a,tol:.1,u:"%",k:[4],sol:`1 / ${pe} = <b>${f1(a,2)} %</b>.`}},
+(r,ri,pk)=>{const p=ri(20,80),eps=f1(p/pk([10,12,15,18,20]),2),e=parseFloat(eps.replace(",",".")),a=p/e;return{t:"Quel est le PER ?",data:[["Cours",p+" €"],["BPA",eps+" €"]],a,tol:.1,u:"x",k:[1],sol:`${p} / ${eps} = <b>${f1(a,1)}</b>.`}},
+(r,ri,pk)=>{const c=ri(20,60),pr=pk([20,25,30,35,40]),a=c*(1+pr/100);return{t:`Cours avant annonce ${c} €, prime de contrôle de ${pr} %. Quel prix d'offre par action ?`,data:[["Cours",c+" €"],["Prime",pr+" %"]],a,tol:.05,u:"€",k:[7],sol:`${c} × ${f1(1+pr/100,2)} = <b>${E2(a)}</b>.`}}]},
+{id:"dcf",n:"DCF et valeur terminale",col:"#0e7490",d:"Free cash flow, actualisation, Gordon",
+cards:[["Free cash flow pour l'entreprise","FCF = EBIT × (1 − t) + D&A − capex − Δ BFR"],
+["Valeur actuelle d'un flux","VA = flux / (1 + r)^t"],
+["Formule de Gordon","VT = FCF(n+1) / (WACC − g)"],
+["Piège de Gordon","Faire croître le dernier flux d'une année : FCF(n+1) = FCF(n) × (1 + g)"],
+["Taux d'actualisation d'un FCF entreprise","Le WACC (pas le coût des fonds propres)"],
+["Poids typique de la valeur terminale","Souvent 60 à 80 % de la VE"],
+["Limite de g","Inférieur ou égal à la croissance de long terme de l'économie (souvent 1,5 à 2,5 %)"],
+["Valeur d'une perpétuité de flux constants","VA = flux / r"]],
+drills:[
+(r,ri,pk)=>{const eb=ri(5,20)*10,da=Math.round(eb*.2),t=25,cx=Math.round(eb*.25),bfr=ri(1,5),ebit=eb-da,a=ebit*.75+da-cx-bfr;return{t:"Quel est le free cash flow de l'année ?",data:[["EBITDA",M(eb)],["D&A",M(da)],["Impôt",t+" %"],["Capex",M(cx)],["Hausse du BFR",M(bfr)]],a,tol:.5,u:"M€",k:[0],sol:`EBIT = ${ebit} ; EBIT × 0,75 = ${M1(ebit*.75)} ; + ${da} − ${cx} − ${bfr} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const f=ri(4,20)*10,w=pk([8,9,10]),g=pk([1.5,2,2.5]),a=f*(1+g/100)/((w-g)/100);return{t:"Quelle valeur terminale selon Gordon ?",data:[["FCF de l'année n",M(f)],["WACC",w+" %"],["Croissance perpétuelle",f1(g)+" %"]],a,tol:Math.max(2,a*.01),u:"M€",k:[2,3],sol:`FCF(n+1) = ${f} × ${f1(1+g/100,3)} = ${M1(f*(1+g/100))} ; VT = / (${w} − ${f1(g)}) % = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const F=ri(5,30)*10,rr=pk([6,8,10,12]),n=pk([3,4,5]),a=F/(1+rr/100)**n;return{t:"Quelle est la valeur actuelle de ce flux ?",data:[["Flux",M(F)],["Dans",n+" ans"],["Taux",rr+" %"]],a,tol:Math.max(.5,a*.01),u:"M€",k:[1],sol:`${F} / ${f1(1+rr/100,2)}^${n} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const f=[ri(8,12)*10,0,0],w=10;f[1]=Math.round(f[0]*1.08);f[2]=Math.round(f[1]*1.08);const g=2,tv=f[2]*1.02/.08,pv=f[0]/1.1+f[1]/1.21+(f[2]+tv)/1.331,a=pv;return{t:"DCF simplifié sur 3 ans : quelle valeur d'entreprise ?",data:[["FCF an 1",M(f[0])],["FCF an 2",M(f[1])],["FCF an 3",M(f[2])],["WACC","10 %"],["Croissance perpétuelle","2 %"]],a,tol:Math.max(5,a*.015),u:"M€",k:[1,2,3,4],sol:`VT (fin an 3) = ${f[2]} × 1,02 / 8 % = ${M1(tv)}. VE = ${f[0]}/1,1 + ${f[1]}/1,21 + (${f[2]} + ${f1(tv,0)})/1,331 = <b>${M1(a)}</b>. Poids de la VT : ${f1(tv/1.331/a*100,0)} %.`}}]},
+{id:"wacc",n:"WACC et MEDAF",col:"#4338ca",d:"Coût des fonds propres, de la dette, et leur moyenne",
+cards:[["Formule du MEDAF","ke = rf + β × prime de risque du marché"],
+["Formule du WACC","WACC = E/(D+E) × ke + D/(D+E) × kd × (1 − t)"],
+["Pourquoi (1 − t) sur la dette ?","Les intérêts sont déductibles : le coût réel de la dette est après impôt"],
+["Pondérations du WACC","En valeur de marché, pas en valeur comptable"],
+["Bêta désendetté (Hamada)","βu = βl / (1 + (1 − t) × D/E)"],
+["Bêta réendetté","βl = βu × (1 + (1 − t) × D/E cible)"],
+["Pourquoi ke > kd ?","L'actionnaire est payé après les créanciers et sans rendement garanti"],
+["Effet d'une hausse du taux sans risque","ke, kd et WACC montent ; la valeur baisse"]],
+drills:[
+(r,ri,pk)=>{const rf=pk([2.5,3,3.5]),b=pk([.8,1,1.2,1.4]),m=pk([5,5.5,6]),a=rf+b*m;return{t:"Quel est le coût des fonds propres ?",data:[["Taux sans risque",f1(rf)+" %"],["Bêta",f1(b,1)],["Prime de marché",f1(m)+" %"]],a,tol:.05,u:"%",k:[0],sol:`${f1(rf)} + ${f1(b,1)} × ${f1(m)} = <b>${f1(a,2)} %</b>.`}},
+(r,ri,pk)=>{const ke=pk([9,10,11,12]),kd=pk([4,5,6]),w=pk([.3,.4,.5]),a=(1-w)*ke+w*kd*.75;return{t:"Quel est le WACC ?",data:[["Coût des fonds propres",ke+" %"],["Coût de la dette avant impôt",kd+" %"],["Impôt","25 %"],["D / (D + E)",f1(w*100,0)+" %"]],a,tol:.05,u:"%",k:[1,2],sol:`${f1(100-w*100,0)} % × ${ke} % + ${f1(w*100,0)} % × ${kd} % × 0,75 = <b>${f1(a,2)} %</b>.`}},
+(r,ri,pk)=>{const bl=pk([1.1,1.2,1.3,1.5]),de=pk([.4,.5,.6,1]),a=bl/(1+.75*de);return{t:"Quel est le bêta désendetté ?",data:[["Bêta observé",f1(bl,1)],["D/E",f1(de,1)],["Impôt","25 %"]],a,tol:.02,u:"",k:[4],sol:`${f1(bl,1)} / (1 + 0,75 × ${f1(de,1)}) = <b>${f1(a,2)}</b>.`}},
+(r,ri,pk)=>{const bu=pk([.7,.8,.9,1]),de=pk([1,1.5,2]),a=bu*(1+.75*de);return{t:"Quel bêta réendetté pour la structure du LBO ?",data:[["Bêta désendetté",f1(bu,1)],["D/E cible",f1(de,1)],["Impôt","25 %"]],a,tol:.02,u:"",k:[5],sol:`${f1(bu,1)} × (1 + 0,75 × ${f1(de,1)}) = <b>${f1(a,2)}</b>.`}}]},
+{id:"etats",n:"Les trois états financiers",col:"#c2410c",d:"Faire circuler un événement dans le compte de résultat, le bilan et le cash",
+cards:[["Les trois états et leur rôle","Compte de résultat (un film), bilan (une photo), tableau de flux (le relevé bancaire)"],
+["Équation du bilan","Actif = capitaux propres + dettes"],
+["Liens entre les états","Le résultat net va dans les capitaux propres et en tête du flux d'exploitation ; la trésorerie de clôture va au bilan"],
+["Amortissement +10, impôt 25 %","Résultat net −7,5 ; trésorerie +2,5 ; immobilisations −10 ; capitaux propres −7,5"],
+["Achat de stock payé cash","Aucun effet sur le résultat ; stock +, trésorerie −"],
+["Capex de 100","Aucun effet immédiat sur le résultat ; immobilisations +100 ; trésorerie −100 ; puis amortissement"],
+["Hausse du BFR dans le flux","Elle réduit le flux d'exploitation"],
+["Remboursement de dette","Aucun effet sur le résultat ; dette − ; trésorerie − (flux de financement)"]],
+drills:[
+(r,ri,pk)=>{const x=pk([10,20,40,50]),a=x*.25;return{t:`L'amortissement augmente de ${x} M€ (impôt 25 %). De combien la trésorerie varie-t-elle ?`,data:[["Hausse de l'amortissement",M(x)],["Impôt","25 %"]],a,tol:.05,u:"M€",k:[3],sol:`Résultat net −${f1(x*.75,1)}, on rajoute l'amortissement (non décaissé) +${x} : trésorerie <b>+${f1(a,1)} M€</b> grâce à l'économie d'impôt.`}},
+(r,ri,pk)=>{const x=pk([10,20,40,50]),a=-x*.75;return{t:`L'amortissement augmente de ${x} M€ (impôt 25 %). De combien le résultat net varie-t-il (avec le signe) ?`,data:[["Hausse de l'amortissement",M(x)],["Impôt","25 %"]],a,tol:.05,u:"M€",k:[3],sol:`EBIT −${x}, impôt −${f1(x*.25,1)} : résultat net <b>${f1(a,1)} M€</b>.`}},
+(r,ri,pk)=>{const rn=ri(10,40),da=ri(5,15),bfr=ri(1,8),a=rn+da-bfr;return{t:"Quel est le flux de trésorerie d'exploitation (méthode indirecte) ?",data:[["Résultat net",M(rn)],["Amortissements",M(da)],["Hausse du BFR",M(bfr)]],a,tol:.1,u:"M€",k:[2,6],sol:`${rn} + ${da} − ${bfr} = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const s=pk([100,150,200]),p=Math.round(s*1.5),a=(p-s)*.75;return{t:`Une société achète un stock ${s} € payé cash et le revend ${p} € (impôt 25 %). Quel effet net sur la trésorerie à la fin ?`,data:[["Achat",s+" €"],["Vente",p+" €"],["Impôt","25 %"]],a,tol:.1,u:"€",k:[4],sol:`Trésorerie −${s} puis +${p} − impôt ${f1((p-s)*.25,1)} : variation nette <b>+${f1(a,1)} €</b>, égale au résultat net.`}}]},
+{id:"bfr",n:"BFR et free cash flow",col:"#a16207",d:"Délais clients, stocks, fournisseurs et conversion en cash",
+cards:[["Formule du BFR","BFR = stocks + créances clients − dettes fournisseurs"],
+["DSO (délai clients)","Créances clients / CA × 365"],
+["DIO et DPO","Calculés sur le coût des ventes : stocks / COGS × 365 ; fournisseurs / COGS × 365"],
+["Effet d'une hausse du BFR","Elle consomme du cash"],
+["BFR négatif","Les clients paient avant que la société paie ses fournisseurs : la croissance génère du cash"],
+["Taux de conversion du cash","Free cash flow / EBITDA"],
+["BFR normatif (peg)","Moyenne des 12 derniers mois ; un écart au closing ajuste le prix"],
+["Effet cash d'un BFR qui croît avec l'activité","ΔBFR ≈ BFR en % du CA × hausse du CA"]],
+drills:[
+(r,ri,pk)=>{const ca=ri(10,60)*10,cogs=Math.round(ca*.6),dso=pk([30,45,60]),dio=pk([30,45,60]),dpo=pk([30,45,60]),a=ca*dso/365+cogs*dio/365-cogs*dpo/365;return{t:"Quel est le BFR ?",data:[["CA",M(ca)],["Coût des ventes",M(cogs)],["DSO",dso+" j"],["DIO",dio+" j"],["DPO",dpo+" j"]],a,tol:Math.max(.5,Math.abs(a)*.02),u:"M€",k:[0,1,2],sol:`Clients ${M1(ca*dso/365)} + stocks ${M1(cogs*dio/365)} − fournisseurs ${M1(cogs*dpo/365)} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const ca=ri(10,50)*10,b=pk([10,15,20]),g=pk([5,10,15,20]),a=ca*b/100*g/100;return{t:`Le BFR représente ${b} % du CA. Le CA de ${ca} M€ croît de ${g} %. Combien de cash le BFR consomme-t-il ?`,data:[["CA",M(ca)],["BFR",b+" % du CA"],["Croissance",g+" %"]],a,tol:.1,u:"M€",k:[3,7],sol:`Hausse du CA = ${f1(ca*g/100,1)} ; × ${b} % = <b>${M1(a)}</b> consommés.`}},
+(r,ri,pk)=>{const eb=ri(5,20)*10,fcf=Math.round(eb*pk([.3,.4,.5,.6,.7])),a=fcf/eb*100;return{t:"Quel est le taux de conversion du cash ?",data:[["EBITDA",M(eb)],["Free cash flow",M(fcf)]],a,tol:.2,u:"%",k:[5],sol:`${fcf} / ${eb} = <b>${f1(a)} %</b>.`}},
+(r,ri,pk)=>{const v=[...Array(12)].map(()=>ri(40,70)),peg=v.reduce((s,x)=>s+x,0)/12,cl=ri(40,70),a=cl-peg;return{t:"Ajustement de prix : de combien le prix varie-t-il (avec le signe) ?",data:[["BFR mensuels",v.join(", ")],["BFR au closing",""+cl]],a,tol:.1,u:"M€",k:[6],sol:`Peg = moyenne = ${f1(peg,2)} ; ajustement = ${cl} − ${f1(peg,2)} = <b>${f1(a,2)} M€</b>.`}}]},
+{id:"lbo",n:"Structure d'un LBO",col:"#1e40af",d:"Sources et emplois, dette, equity, sortie",
+cards:[["Sources = emplois","Emplois : titres + refinancement + frais ; sources : dette + management + equity du fonds (qui équilibre)"],
+["Levier typique d'un LBO","Souvent 4 à 6x l'EBITDA"],
+["Equity de sortie","VE de sortie − dette nette restante"],
+["Effet des frais","Ils augmentent l'equity à apporter sans créer de valeur"],
+["FCF pour la dette","EBITDA − impôt − capex − ΔBFR − intérêts payés"],
+["Cash sweep","Le cash excédentaire rembourse la dette après les remboursements obligatoires"],
+["Intérêts PIK","Capitalisés : montant = principal × (1 + taux)^n"],
+["Trois sorties classiques","Industriel, autre fonds (SBO), introduction en bourse"]],
+drills:[
+(r,ri,pk)=>{const eb=ri(4,12)*10,m=pk([8,9,10,11]),lev=pk([4,4.5,5,5.5]),fees=pk([2,3]),ev=eb*m,a=ev*(1+fees/100)-eb*lev;return{t:"Quel equity le fonds apporte-t-il ?",data:[["EBITDA",M(eb)],["Prix",X(m)+" EBITDA"],["Dette",X(lev)+" EBITDA"],["Frais",fees+" % de la VE"]],a,tol:.5,u:"M€",k:[0,3],sol:`Emplois = ${M(ev)} + frais ${M1(ev*fees/100)} ; dette = ${M1(eb*lev)} ; equity = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const eb=ri(5,15)*10,m=pk([8,9,10,11]),d=ri(15,45)*10,c=ri(1,5)*10,a=eb*m-d+c;return{t:"Quel est l'equity de sortie ?",data:[["EBITDA de sortie",M(eb)],["Multiple de sortie",X(m)],["Dette restante",M(d)],["Trésorerie",M(c)]],a,tol:.5,u:"M€",k:[2],sol:`${eb} × ${m} − (${d} − ${c}) = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const eb=ri(4,10)*10,tx=Math.round(eb*.12),cx=Math.round(eb*.15),b=ri(1,4),i=Math.round(eb*.25),a=eb-tx-cx-b-i;return{t:"Quel est le cash disponible pour rembourser la dette ?",data:[["EBITDA",M(eb)],["Impôt",M(tx)],["Capex",M(cx)],["Hausse du BFR",M(b)],["Intérêts",M(i)]],a,tol:.1,u:"M€",k:[4],sol:`${eb} − ${tx} − ${cx} − ${b} − ${i} = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const p=ri(3,10)*10,t=pk([8,10,12]),n=pk([3,4,5]),a=p*(1+t/100)**n;return{t:"Quel est le montant de la dette PIK à l'échéance ?",data:[["Principal",M(p)],["Taux PIK",t+" %"],["Durée",n+" ans"]],a,tol:.3,u:"M€",k:[6],sol:`${p} × ${f1(1+t/100,2)}^${n} = <b>${M1(a)}</b>.`}}]},
+{id:"dette",n:"Dette : levier, couverture, covenants",col:"#b91c1c",d:"Les ratios que les prêteurs testent",
+cards:[["Levier net","Dette nette / EBITDA"],
+["Couverture des intérêts (ICR)","EBITDA / intérêts"],
+["DSCR","Cash-flow disponible / (intérêts + remboursements)"],
+["EBITDA minimal avant bris d'un covenant de levier","Dette nette / seuil du covenant"],
+["Maintien vs incurrence","Maintien : testé chaque trimestre ; incurrence : testé seulement lors d'une action (dette, dividende…)"],
+["Rendement approximatif d'un prêt","Taux de référence + marge + OID / durée de vie attendue"],
+["Dette maximale par la couverture","Intérêts max = EBITDA / ICR minimal ; dette max = intérêts max / taux"],
+["Coût après impôt de la dette","Taux × (1 − t), tant que les intérêts sont déductibles"]],
+drills:[
+(r,ri,pk)=>{const eb=ri(4,15)*10,d=Math.round(eb*(3+r()*3)),c=Math.round(eb*.3),a=(d-c)/eb;return{t:"Quel est le levier net ?",data:[["EBITDA",M(eb)],["Dette brute",M(d)],["Trésorerie",M(c)]],a,tol:.03,u:"x",k:[0],sol:`(${d} − ${c}) / ${eb} = <b>${X(a)}</b>.`}},
+(r,ri,pk)=>{const nd=ri(20,50)*10,eb=Math.round(nd/pk([4,4.5,5])),cov=pk([5.5,6]),mn=nd/cov,a=(eb-mn)/eb*100;return{t:"De combien (en %) l'EBITDA peut-il baisser avant le bris du covenant ?",data:[["Dette nette",M(nd)],["EBITDA",M(eb)],["Covenant de levier","≤ "+X(cov)]],a,tol:.5,u:"%",k:[3],sol:`EBITDA minimal = ${nd} / ${f1(cov,1)} = ${M1(mn)} ; marge = (${eb} − ${f1(mn,1)}) / ${eb} = <b>${f1(a)} %</b>.`}},
+(r,ri,pk)=>{const eb=ri(4,12)*10,icr=pk([2,2.5,3]),rt=pk([7,8,9]),a=eb/icr/(rt/100);return{t:"Quelle dette maximale permet la contrainte de couverture ?",data:[["EBITDA",M(eb)],["Couverture minimale",X(icr)],["Taux de la dette",rt+" %"]],a,tol:Math.max(1,a*.01),u:"M€",k:[6],sol:`Intérêts max = ${eb} / ${f1(icr,1)} = ${M1(eb/icr)} ; dette max = / ${rt} % = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const e=pk([2,2.5,3,3.5]),m=pk([3.5,4,4.5,5]),o=pk([1,2,3]),n=pk([3,4,5]),a=e+m+o/n;return{t:"Quel rendement approximatif pour ce prêt ?",data:[["Euribor",f1(e)+" %"],["Marge",f1(m)+" %"],["OID",o+" points"],["Durée de vie attendue",n+" ans"]],a,tol:.03,u:"%",k:[5],sol:`${f1(e)} + ${f1(m)} + ${o}/${n} = <b>${f1(a,2)} %</b>.`}}]},
+{id:"valeur",n:"Création de valeur en LBO",col:"#047857",d:"Croissance, multiple, désendettement",
+cards:[["Les trois moteurs","Croissance de l'EBITDA, variation du multiple, désendettement"],
+["Contribution de la croissance","(EBITDA sortie − EBITDA entrée) × multiple d'entrée"],
+["Contribution du multiple","(multiple sortie − multiple entrée) × EBITDA de sortie"],
+["Contribution du désendettement","Dette nette d'entrée − dette nette de sortie"],
+["Contrôle du pont","Somme des trois = equity de sortie − equity d'entrée"],
+["Moteur le plus robuste","La croissance de l'EBITDA (on ne contrôle pas le multiple)"],
+["Effet de levier sur le rendement des fonds propres","Positif tant que le rendement des actifs dépasse le coût de la dette"],
+["Arbitrage de multiple en build-up","Racheter à 6x des sociétés valorisées 10x dans le groupe"]],
+drills:[
+(r,ri,pk)=>{const e0=ri(4,10)*10,e1=Math.round(e0*pk([1.2,1.3,1.4,1.5])),m=pk([8,9,10]),a=(e1-e0)*m;return{t:"Combien la croissance de l'EBITDA crée-t-elle de valeur ?",data:[["EBITDA d'entrée",M(e0)],["EBITDA de sortie",M(e1)],["Multiple d'entrée",X(m)]],a,tol:.5,u:"M€",k:[1],sol:`(${e1} − ${e0}) × ${m} = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const e1=ri(5,15)*10,m0=pk([8,9,10]),m1=m0+pk([-1,1,1.5,2]),a=(m1-m0)*e1;return{t:"Combien la variation du multiple crée-t-elle de valeur (avec le signe) ?",data:[["EBITDA de sortie",M(e1)],["Multiple d'entrée",X(m0)],["Multiple de sortie",X(m1)]],a,tol:.5,u:"M€",k:[2],sol:`(${f1(m1,1)} − ${m0}) × ${e1} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const e0=50,m0=10,d0=250,e1=pk([60,65,70]),m1=pk([10,11]),d1=pk([150,180,200]),g=(e1-e0)*m0,mu=(m1-m0)*e1,de=d0-d1,a=g+mu+de;return{t:"Quel est le gain total en equity (somme des trois moteurs) ?",data:[["EBITDA entrée → sortie",e0+" → "+e1],["Multiple entrée → sortie",m0+"x → "+m1+"x"],["Dette nette entrée → sortie",d0+" → "+d1]],a,tol:.5,u:"M€",k:[1,2,3,4],sol:`Croissance ${g} + multiple ${mu} + désendettement ${de} = <b>${M(a)}</b>. Contrôle : (${e1*m1} − ${d1}) − (${e0*m0} − ${d0}) = ${e1*m1-d1-(e0*m0-d0)}.`}},
+(r,ri,pk)=>{const ra=pk([8,10,12]),kd=pk([5,6,7]),dv=pk([.5,.6,.7]),a=(ra-dv*kd)/(1-dv);return{t:"Quel rendement des fonds propres (avant impôt) ?",data:[["Rendement des actifs",ra+" %"],["Dette / actifs",f1(dv*100,0)+" %"],["Coût de la dette",kd+" %"]],a,tol:.1,u:"%",k:[6],sol:`(${ra} − ${f1(dv,1)} × ${kd}) / ${f1(1-dv,1)} = <b>${f1(a)} %</b>.`}}]},
+{id:"fonds",n:"Économie des fonds",col:"#6d28d9",d:"Frais, hurdle, carry, TVPI et DPI",
+cards:[["2 and 20","Frais de gestion ≈ 2 % par an ; carried interest ≈ 20 % des plus-values"],
+["Hurdle composé","Capital × ((1,08)^n − 1)"],
+["Zone de catch-up","x = 20 % × hurdle / (k − 20 %), k = part du GP dans la zone"],
+["Carry quand le catch-up est complet","20 % du gain total (distributions − capital)"],
+["DPI","Distributions / capital versé (le cash réellement rendu)"],
+["TVPI","DPI + RVPI = (distributions + NAV) / capital versé"],
+["Cascade européenne vs américaine","Fonds entier vs deal par deal ; clawback pour corriger un trop-perçu"],
+["KS-PME","Distributions ajustées de l'indice / appels ajustés ; > 1 : le fonds bat la bourse"]],
+drills:[
+(r,ri,pk)=>{const c=ri(5,30)*10,n=pk([3,4,5,6]),a=c*(1.08**n-1);return{t:"Quel est le montant du hurdle ?",data:[["Capital appelé",M(c)],["Durée",n+" ans"],["Hurdle","8 % composé"]],a,tol:Math.max(.3,a*.01),u:"M€",k:[1],sol:`${c} × (1,08^${n} − 1) = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const h=ri(10,60),k=pk([1,.8,.5]),a=.2*h/(k-.2);return{t:"Quelle est la taille de la zone de catch-up ?",data:[["Hurdle",M(h)],["Part du GP dans la zone",f1(k*100,0)+" %"],["Carry","20 %"]],a,tol:.2,u:"M€",k:[2],sol:`x = 0,2 × ${h} / (${f1(k,1)} − 0,2) = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const c=ri(5,30)*10,m=pk([1.8,2,2.5,3]),a=.2*(c*m-c);return{t:"Le fonds a largement dépassé son hurdle (catch-up complet). Quel carry ?",data:[["Capital",M(c)],["Distributions totales",M(c*m)]],a,tol:.5,u:"M€",k:[3],sol:`20 % × (${c*m} − ${c}) = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const pi=ri(5,20)*10,d=Math.round(pi*pk([.3,.6,.9,1.2])),nav=Math.round(pi*pk([.5,.8,1,1.2])),a=(d+nav)/pi;return{t:"Quel est le TVPI ?",data:[["Capital versé",M(pi)],["Distributions",M(d)],["NAV",M(nav)]],a,tol:.02,u:"x",k:[4,5],sol:`DPI = ${f1(d/pi,2)} ; RVPI = ${f1(nav/pi,2)} ; TVPI = <b>${f1(a,2)}x</b>.`}}]},
+{id:"ma",n:"M&A : relution, synergies, prix",col:"#be185d",d:"Les calculs d'un acquéreur",
+cards:[["Relution en actions","Relutif si le PER de l'acheteur > le PER payé pour la cible"],
+["Relution en dette","Relutif si 1 / PER payé > taux de la dette × (1 − t)"],
+["BPA combiné","(RN acheteur + RN cible − coût du financement après impôt + synergies après impôt) / (actions + actions nouvelles)"],
+["Valeur des synergies","Synergies après impôt capitalisées − coûts d'intégration"],
+["Locked box","Prix figé sur un bilan passé ; pas de leakage ; ticking fee jusqu'au closing"],
+["Completion accounts","VE − dette nette réelle ± (BFR réel − BFR normatif)"],
+["Earn-out","Complément de prix conditionnel, à probabiliser et actualiser"],
+["Franchise vs seuil (GAP)","Franchise : seul l'excédent est indemnisé ; seuil : tout est indemnisé une fois franchi"]],
+drills:[
+(r,ri,pk)=>{const ni=ri(20,60)*10,sh=ri(5,15)*10,pe=pk([12,15,18,20]),p=ni/sh*pe,tn=ri(2,8)*10,tp=pk([10,12,15,20,25]),q=tn*tp,ns=q/p,a=(ni+tn)/(sh+ns);return{t:"Acquisition payée en actions : quel BPA combiné ?",data:[["RN acheteur",M(ni)],["Actions acheteur",sh+" M"],["PER acheteur",""+pe],["RN cible",M(tn)],["Prix payé (PER "+tp+")",M(q)]],a,tol:.02,u:"€",k:[0,2],sol:`Cours = ${E2(p)} ; actions nouvelles = ${f1(ns,2)} M ; BPA = (${ni} + ${tn}) / ${f1(sh+ns,2)} = <b>${E2(a)}</b> (avant : ${E2(ni/sh)}).`}},
+(r,ri,pk)=>{const ev=ri(20,60)*10,nd=ri(5,20)*10,peg=ri(3,8)*10,cl=peg+pk([-8,-5,-3,3,5]),a=ev-nd+(cl-peg);return{t:"Completion accounts : quel prix des titres ?",data:[["VE",M(ev)],["Dette nette au closing",M(nd)],["BFR normatif",M(peg)],["BFR au closing",M(cl)]],a,tol:.1,u:"M€",k:[5],sol:`${ev} − ${nd} + (${cl} − ${peg}) = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const e=ri(2,6)*10,p=pk([.4,.5,.6,.7]),n=pk([2,3]),rr=pk([10,12]),a=e*p/(1+rr/100)**n;return{t:"Que vaut aujourd'hui cet earn-out ?",data:[["Montant",M(e)],["Probabilité",f1(p*100,0)+" %"],["Paiement dans",n+" ans"],["Taux",rr+" %"]],a,tol:.2,u:"M€",k:[6],sol:`${e} × ${f1(p*100,0)} % / ${f1(1+rr/100,2)}^${n} = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const s=ri(2,6)*10,c=pk([8,10]),ic=ri(2,6)*10,a=s*.75/(c/100)-ic;return{t:"Quelle valeur nette des synergies ?",data:[["Synergies avant impôt",M(s)+" par an"],["Impôt","25 %"],["Taux de capitalisation",c+" %"],["Coûts d'intégration",M(ic)]],a,tol:1,u:"M€",k:[3],sol:`${s} × 0,75 / ${c} % − ${ic} = <b>${M1(a)}</b>.`}}]},
+{id:"oblig",n:"Obligations et taux",col:"#0369a1",d:"Prix, rendement, duration, spread",
+cards:[["Prix d'une obligation","Σ coupons actualisés + nominal actualisé au rendement exigé"],
+["Taux et prix","Quand les taux montent, le prix baisse"],
+["Coupon > rendement","L'obligation cote au-dessus du pair"],
+["Sensibilité (duration modifiée)","ΔP/P ≈ − duration modifiée × Δy"],
+["Duration modifiée","Duration de Macaulay / (1 + y)"],
+["Spread de crédit","Rendement de l'obligation − taux sans risque"],
+["Perte attendue","Probabilité de défaut × (1 − taux de recouvrement)"],
+["Taux à terme 1 an dans 1 an","(1 + r2)² / (1 + r1) − 1"]],
+drills:[
+(r,ri,pk)=>{const c=pk([3,4,5,6]),y=pk([3,4,5,6,7]),n=pk([2,3]);let p=0;for(let t=1;t<=n;t++)p+=(t===n?100+c:c)/(1+y/100)**t;return{t:"Quel est le prix de l'obligation (nominal 100) ?",data:[["Coupon",c+" %"],["Rendement",y+" %"],["Maturité",n+" ans"]],a:p,tol:.05,u:"€",k:[0,2],sol:`Somme des flux actualisés à ${y} % = <b>${E2(p)}</b>.`}},
+(r,ri,pk)=>{const d=pk([3,5,7,9]),dy=pk([.5,1,1.5]),a=-d*dy;return{t:`Les taux montent de ${f1(dy,1)} point. Variation approximative du prix ?`,data:[["Duration modifiée",""+d],["Hausse des taux",f1(dy,1)+" pt"]],a,tol:.05,u:"%",k:[1,3],sol:`−${d} × ${f1(dy,1)} = <b>${f1(a,1)} %</b>.`}},
+(r,ri,pk)=>{const pd=pk([2,3,4,5]),rc=pk([30,40,50]),a=pd*(1-rc/100);return{t:"Quelle perte annuelle attendue ?",data:[["Probabilité de défaut",pd+" %"],["Recouvrement",rc+" %"]],a,tol:.02,u:"%",k:[6],sol:`${pd} × ${f1(1-rc/100,1)} = <b>${f1(a,2)} %</b>.`}},
+(r,ri,pk)=>{const r1=pk([2,2.5,3]),r2=r1+pk([.25,.5,-.25]),a=100*((1+r2/100)**2/(1+r1/100)-1);return{t:"Quel taux à 1 an dans 1 an implicite ?",data:[["Taux à 1 an",f1(r1,2)+" %"],["Taux à 2 ans",f1(r2,2)+" %"]],a,tol:.03,u:"%",k:[7],sol:`(1 + ${f1(r2,2)} %)² / (1 + ${f1(r1,2)} %) − 1 = <b>${f1(a,2)} %</b>.`}}]},
+{id:"compta2",n:"Compta avancée",col:"#9a3412",d:"Goodwill, PPA, impôts différés, IFRS 16",
+cards:[["Goodwill","Prix − (capitaux propres + réévaluations − impôt différé sur réévaluations)"],
+["Goodwill en IFRS","Non amorti, testé au moins une fois par an (UGT)"],
+["Valeur recouvrable","max(juste valeur nette des coûts de cession ; valeur d'utilité)"],
+["Impôt différé passif","Écart temporaire × taux d'IS (base fiscale < valeur comptable)"],
+["IFRS 16 sur l'EBITDA","+ loyers : l'EBITDA augmente ; la dette nette aussi"],
+["Dette locative à l'origine","Valeur actuelle des loyers futurs"],
+["Intérêts minoritaires au résultat","Part du résultat des filiales revenant aux tiers"],
+["Goodwill partiel vs complet","Partiel : prix − % × actif net réévalué ; complet : prix + juste valeur des minoritaires − actif net réévalué"]],
+drills:[
+(r,ri,pk)=>{const p=ri(20,80)*10,bv=Math.round(p*.35),s=Math.round(p*.15),a=p-(bv+s*.75);return{t:"Quel est le goodwill ?",data:[["Prix (100 %)",M(p)],["Capitaux propres",M(bv)],["Réévaluation des incorporels",M(s)],["IS","25 %"]],a,tol:.5,u:"M€",k:[0],sol:`Actif net réévalué = ${bv} + ${s} − ${f1(s*.25,1)} = ${M1(bv+s*.75)} ; goodwill = <b>${M1(a)}</b>.`}},
+(r,ri,pk)=>{const vc=ri(30,90)*10,vu=Math.round(vc*pk([.8,.85,.9])),jv=Math.round(vc*pk([.75,.82,.88])),a=Math.max(0,vc-Math.max(vu,jv));return{t:"Quelle dépréciation faut-il constater ?",data:[["Valeur comptable de l'UGT",M(vc)],["Valeur d'utilité",M(vu)],["Juste valeur nette",M(jv)]],a,tol:.5,u:"M€",k:[2],sol:`Valeur recouvrable = max(${vu} ; ${jv}) = ${Math.max(vu,jv)} ; dépréciation = <b>${M(a)}</b>.`}},
+(r,ri,pk)=>{const c=ri(4,20)*10,nb=pk([8,10]),nt=pk([4,5]),y=pk([1,2,3]),a=(c/nt-c/nb)*y*.25;return{t:"Quel impôt différé passif en fin d'année ?",data:[["Coût de l'actif",M(c)],["Amortissement comptable","linéaire "+nb+" ans"],["Amortissement fiscal","linéaire "+nt+" ans"],["Année",""+y],["IS","25 %"]],a,tol:.05,u:"M€",k:[3],sol:`Écart annuel = ${f1(c/nt,1)} − ${f1(c/nb,1)} = ${f1(c/nt-c/nb,2)} ; cumulé × 25 % = <b>${f1(a,2)} M€</b>.`}},
+(r,ri,pk)=>{const L=pk([10,20,30]),n=pk([4,5]),rr=pk([4,5,6]),a=L*(1-(1+rr/100)**-n)/(rr/100);return{t:"Quelle dette locative à l'origine (IFRS 16) ?",data:[["Loyer annuel",M(L)],["Durée",n+" ans"],["Taux",rr+" %"]],a,tol:.3,u:"M€",k:[5],sol:`${L} × (1 − ${f1(1+rr/100,2)}^−${n}) / ${rr} % = <b>${M1(a)}</b>.`}}]}];
+
+try{window.__carry={ATEL}}catch(e){}
 function buildQ(){for(const k in Q)delete Q[k];
  CARDS.forEach((c,i)=>Q[cid(i)]={id:cid(i),q:c[5],o:c[6],a:c[7],e:c[8],ctx:c[2],col:c[0]});
  DEALS.forEach((d,i)=>Q[did(i)]={id:did(i),q:d[4],o:d[5],a:d[6],e:d[7],ctx:d[1],col:"deals"});
- ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]});lessonQ();glossQ();FORM.forEach((f,i)=>Q["F-"+f[0]]={id:"F-"+f[0],flip:1,fi:i,ctx:"Formulaire",col:"form"});BRAIN.forEach(b=>Q["B-"+b[0]]={id:"B-"+b[0],num:1,q:b[1],r:b[2],tol:b[3],u:b[4],e:b[5],ctx:"Brainteaser",col:"brain"})}
+ ORAL.forEach((o,i)=>Q[oid(i)]={id:oid(i),oral:i,ctx:o[0]});lessonQ();glossQ();FORM.forEach((f,i)=>Q["F-"+f[0]]={id:"F-"+f[0],flip:1,fi:i,ctx:"Formulaire",col:"form"});ATEL.forEach((t,ti)=>t.cards.forEach((c,ci)=>{const id="K-"+t.id+"-"+ci;Q[id]={id,kc:1,ti,ci,ctx:"Atelier · "+t.n,col:"atel:"+t.id}}));BRAIN.forEach(b=>Q["B-"+b[0]]={id:"B-"+b[0],num:1,q:b[1],r:b[2],tol:b[3],u:b[4],e:b[5],ctx:"Brainteaser",col:"brain"})}
 /* ===== cours : données ===== */
 let LES={version:"",modules:[],lessons:[]};
 function setLessons(d){if(!d||!Array.isArray(d.lessons)||!Array.isArray(d.modules))return false;const ord=Object.fromEntries(d.modules.map((m,i)=>[m.id,i]));
@@ -864,7 +1075,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){clearInterval(dealPitch.tm);if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){if(typeof DR!=="undefined")DR=null;clearInterval(dealPitch.tm);if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -877,6 +1088,7 @@ return`<div class="slide lcard" style="background:${m.col}"><div class="in"><div
 <h2>${esc(l.titre)}</h2><p class="story">${esc(l.sous)}</p><div class="key"><b>Leçon ${l.n} · ${l.duree} min</b>Le cours complet, puis ${l.exos.length} exercices.</div>
 <div class="row" style="justify-content:flex-start"><button class="btn" data-act="lopen" data-id="${l.id}">${st.les[l.id]?"Reprendre":"Commencer"} la leçon</button></div></div><div class="hint">Glisse pour la suite de ta dose</div></div>`}
 function renderCours(){const nx=nextLesson();let h=`<h1>Cours</h1><p class="sub">Des leçons complètes, dans l'ordre : le cours d'abord, puis les exercices. 70 % de bonnes réponses valident la leçon et débloquent la suivante.</p><div class="chips" style="margin:-4px 0 18px"><button class="chip" data-act="form">Formulaire · ${FORM.length} formules</button><button class="chip" data-act="gloss">Glossaire FR / EN · ${GLOSS.length} termes</button><button class="chip" data-act="search">Rechercher</button><button class="chip" data-act="sums">Résumés des leçons</button></div>`;
+ h+=atelierCard();
  if(!LES.lessons.length)h+=`<div class="card"><h3>Chargement des leçons…</h3><p class="sub" style="margin:0">Une connexion est nécessaire au premier chargement.</p></div>`;
  else if(nx){const m=modOf(nx.module);h+=`<button class="cont" style="background:${m.col}" data-act="lopen" data-id="${nx.id}"><small>${st.les[nx.id]?"Reprendre":"Continuer"} · ${esc(m.n)}</small><b>Leçon ${nx.n} : ${esc(nx.titre)}</b><span>${nx.duree} min · ${nx.exos.length} exercices</span></button>`}
  else h+=`<div class="card"><h3>Tout est validé</h3><p class="sub" style="margin:0">De nouvelles leçons arrivent chaque semaine.</p></div>`;
@@ -940,7 +1152,7 @@ $("prep").innerHTML=`<h1>Entretien</h1><p class="sub">Tout ce qu'on te demande e
 <button style="background:#1d4ed8" data-act="market"><b>Marché</b><span>${WEEK?esc(WEEK.label):"Chiffres de la semaine"}</span></button></div>
 <button class="exitem" data-act="apps" style="width:100%;margin-top:10px;background:#d97706"><div><b>Mes candidatures</b><span style="color:rgba(255,255,255,.9)">${(()=>{const L=apps(),a=nextItw();return L.length?L.length+" suivie"+(L.length>1?"s":"")+(a?" · prochain entretien "+whenTxt(dayDiff(a.d)):""):"Fonds visés, statut, prochaine étape"})()}</span></div><em style="color:#fff">›</em></button>
 <button class="exitem" data-act="fit" style="width:100%;margin-top:10px;background:#7c3aed"><div><b>Questions de fit</b><span style="color:rgba(255,255,255,.9)">${FIT.filter(f=>fitA(f[0])).length}/${FIT.length} réponses rédigées · pourquoi le PE, pourquoi ce fonds…</span></div><em style="color:#fff">›</em></button>
-<div class="sec">Boîte à outils</div><div class="chips"><button class="chip" data-act="gloss">Glossaire FR / EN</button>${TTS?'<button class="chip" data-act="trajet">Mode trajet (audio)</button>':""}<button class="chip" data-act="form">Formulaire</button><button class="chip" data-act="est">Estimations</button><button class="chip" data-act="brain">Brainteasers · ${BRAIN.length}</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
+<div class="sec">Boîte à outils</div><div class="chips"><button class="chip" data-act="atelier" style="border-color:#0f766e">Atelier technique</button><button class="chip" data-act="gloss">Glossaire FR / EN</button>${TTS?'<button class="chip" data-act="trajet">Mode trajet (audio)</button>':""}<button class="chip" data-act="form">Formulaire</button><button class="chip" data-act="est">Estimations</button><button class="chip" data-act="brain">Brainteasers · ${BRAIN.length}</button><button class="chip" data-act="glquiz2">Quiz vocabulaire${st.gq?" · record "+st.gq+"/10":""}</button></div>
 <div class="sec">Oral par thème</div><div class="chips">${OCATS.map(c=>`<button class="chip" data-act="oral" data-c="${esc(c)}">${esc(c)} · ${oc(c)}</button>`).join("")}</div>
 <div class="sec">Exercices chiffrés</div><div class="exlist"><button class="exitem" data-act="plbo" style="background:#1d4ed8"><div><b>Paper LBO guidé</b><span style="color:rgba(255,255,255,.85)">10 étapes en saisie libre, puis le pont de création de valeur</span></div><em style="color:#fff">${st.plbo?st.plbo.best+"/10":"Nouveau"}</em></button><button class="exitem" data-act="cases" style="background:#be185d"><div><b>Études de cas</b><span style="color:rgba(255,255,255,.85)">Le cas écrit d'un recrutement PE : calculs, thèse, risques, recommandation</span></div><em style="color:#fff">${st.cases?Object.keys(st.cases).length+"/2":"Nouveau"}</em></button><button class="exitem" data-act="sim" style="background:#0f766e"><div><b>Simulateur LBO</b><span style="color:rgba(255,255,255,.85)">Curseurs : levier, croissance, multiples… TRI et pont de valeur en direct</span></div><em style="color:#fff">›</em></button><button class="exitem" data-act="dcf" style="background:#4338ca"><div><b>Simulateur DCF</b><span style="color:rgba(255,255,255,.85)">WACC, croissance perpétuelle, poids de la valeur terminale, table de sensibilité</span></div><em style="color:#fff">›</em></button>${EXS.map(e=>{const s=st.ex[e.id];return`<button class="exitem" data-act="exopen" data-id="${e.id}"><div><b>${esc(e.n)}</b><span>${esc(e.d)}</span></div><em>${s?s.ok+"/"+s.n:"—"}</em></button>`}).join("")}</div>`}
 function openOral(c){const idx=ORAL.map((_,i)=>i).filter(i=>c==="all"||ORAL[i][0]===c).sort((a,b)=>ORAL[a][1]-ORAL[b][1]);
@@ -1357,10 +1569,10 @@ function openPlan(id){const A=apps().find(a=>a.id===id);if(!A||!A.d)return rende
  openPanel("Plan d'entretien",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>${esc(A.f)}</h1><p class="sub">${esc(A.nx||"Entretien")} · ${new Date(A.d+"T12:00").toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"})} (${whenTxt(dd)}). Un plan sur 7 jours, deux tâches par jour.</p>${A.n?`<div class="card"><h3>Tes notes</h3><p class="sub" style="margin:0;white-space:pre-wrap">${esc(A.n)}</p></div>`:""}${rows}<div class="row" style="justify-content:flex-start"><button class="btn ghost" data-act="apics" data-id="${id}">Ajouter à mon calendrier</button><button class="btn ghost" data-act="apedit" data-id="${id}">Modifier la candidature</button></div></div>`,false)}
 function planGo(v){const m={apps:()=>renderApps(),mock:()=>mkIntro(),plbo:()=>{openPanel("Paper LBO","",false);plStart()},fit:()=>renderFit(),fitgo:()=>{renderFit();fitGo()},weakgo:()=>{const w=weakest();w?openWeak(w.k):startReview()},mm:()=>{openPanel("Calcul mental","",false);mmStart()},oral:()=>openOral("LBO"),mydeal:()=>renderMyDeals(),market:()=>openMarket(),favs:()=>openFavs()};(m[v]||(()=>{}))()}
 /* ===== nouveautés ===== */
-const NEWS=[["2026-12-10",[["30 nouvelles leçons","Consolidation et IFRS, cas particuliers de valorisation, due diligence, modèle LBO sur Excel, et huit nouveaux modules : Fonds (5 leçons), M&A (5), Dette (5), Taux & marchés (3), Spécificités France (3), Corporate finance (2), Analyse sectorielle et Culture PE (histoire du private equity, grands LBO et leurs leçons).","cours"],["Paper LBO guidé","10 étapes en saisie libre, puis le pont de création de valeur (Entretien › Exercices chiffrés).","plbo"],["Questions de fit","Rédige tes réponses (pourquoi le PE, pourquoi ce fonds…) et entraîne-toi en 2 minutes, en t'enregistrant.","fit"],["Candidatures et plan J-7","Suis tes fonds cibles ; avant un entretien, un plan de 7 jours apparaît sur l'écran du jour.","apps"],["Recherche et favoris","La loupe en haut cherche dans tout le contenu ; l'étoile garde une fiche de côté.","search"],["Glossaire FR / EN","181 termes, un quiz, et les termes ratés reviennent dans Réviser.","gloss"],["Écouter et mode trajet","Le bouton haut-parleur lit fiches, réponses et leçons ; le mode trajet enchaîne les questions d'oral.","trajet"],["Questions en anglais","25 questions techniques classiques des entretiens à Londres, avec réponse modèle (Entretien › Oral par thème › English).","en"],["Études de cas","Deux cas écrits complets (LBO primaire, buy-and-build) avec calculs, thèse, risques et corrigé.","cases"],["Formulaire","Les 30 formules à savoir par cœur, en cartes à retourner qui rejoignent la révision espacée (onglet Cours).","form"],["Estimations et brainteasers","8 cas de market sizing guidés et 18 énigmes classiques d'entretien.","est"],["Progrès","Objectif quotidien, points faibles par notion, calendrier de régularité, historique sur 30 jours.","me"],["Simulateurs LBO et DCF","Des curseurs pour voir en direct ce qui fait le TRI ou la valeur : levier, croissance, WACC, valeur terminale.","sim"],["6 nouveaux exercices chiffrés","Goodwill et PPA, impôts différés, waterfall avec catch-up, obligation, BFR, effet de levier.","exos"],["Révisions plus ciblées","Résumés de toutes les leçons, entraînement par module, suggestions personnalisées sur l'écran du jour, objectif quotidien.","sums"],["Notes, reprise et sauvegarde","Le crayon ✎ ajoute ta note sur une fiche ; une leçon reprend où tu l'as laissée ; la progression se sauvegarde dans un fichier (Progrès).","none"],["Sur Mac","Raccourcis clavier : 1-4 pour répondre, espace pour continuer, / pour chercher.","none"]]]];
+const NEWS=[["2026-12-11",[["Atelier technique","14 thèmes techniques (TRI, bridge, DCF, WACC, LBO, dette, fonds, M&A…) : ce qu'il faut savoir par cœur, des cartes à mémoriser, puis des exercices chiffrés infinis avec indices. Une erreur renvoie la carte en révision.","atelier"]]],["2026-12-10",[["30 nouvelles leçons","Consolidation et IFRS, cas particuliers de valorisation, due diligence, modèle LBO sur Excel, et huit nouveaux modules : Fonds (5 leçons), M&A (5), Dette (5), Taux & marchés (3), Spécificités France (3), Corporate finance (2), Analyse sectorielle et Culture PE (histoire du private equity, grands LBO et leurs leçons).","cours"],["Paper LBO guidé","10 étapes en saisie libre, puis le pont de création de valeur (Entretien › Exercices chiffrés).","plbo"],["Questions de fit","Rédige tes réponses (pourquoi le PE, pourquoi ce fonds…) et entraîne-toi en 2 minutes, en t'enregistrant.","fit"],["Candidatures et plan J-7","Suis tes fonds cibles ; avant un entretien, un plan de 7 jours apparaît sur l'écran du jour.","apps"],["Recherche et favoris","La loupe en haut cherche dans tout le contenu ; l'étoile garde une fiche de côté.","search"],["Glossaire FR / EN","181 termes, un quiz, et les termes ratés reviennent dans Réviser.","gloss"],["Écouter et mode trajet","Le bouton haut-parleur lit fiches, réponses et leçons ; le mode trajet enchaîne les questions d'oral.","trajet"],["Questions en anglais","25 questions techniques classiques des entretiens à Londres, avec réponse modèle (Entretien › Oral par thème › English).","en"],["Études de cas","Deux cas écrits complets (LBO primaire, buy-and-build) avec calculs, thèse, risques et corrigé.","cases"],["Formulaire","Les 30 formules à savoir par cœur, en cartes à retourner qui rejoignent la révision espacée (onglet Cours).","form"],["Estimations et brainteasers","8 cas de market sizing guidés et 18 énigmes classiques d'entretien.","est"],["Progrès","Objectif quotidien, points faibles par notion, calendrier de régularité, historique sur 30 jours.","me"],["Simulateurs LBO et DCF","Des curseurs pour voir en direct ce qui fait le TRI ou la valeur : levier, croissance, WACC, valeur terminale.","sim"],["6 nouveaux exercices chiffrés","Goodwill et PPA, impôts différés, waterfall avec catch-up, obligation, BFR, effet de levier.","exos"],["Révisions plus ciblées","Résumés de toutes les leçons, entraînement par module, suggestions personnalisées sur l'écran du jour, objectif quotidien.","sums"],["Notes, reprise et sauvegarde","Le crayon ✎ ajoute ta note sur une fiche ; une leçon reprend où tu l'as laissée ; la progression se sauvegarde dans un fichier (Progrès).","none"],["Sur Mac","Raccourcis clavier : 1-4 pour répondre, espace pour continuer, / pour chercher.","none"]]]];
 function newsHtml(items){return items.map(([t,d,a])=>`<div class="mydeal"><h3>${esc(t)}</h3><p class="sub" style="margin:0 0 8px">${esc(d)}</p>${a!=="none"?`<button class="chip" data-act="newsgo" data-v="${a}">Essayer</button>`:""}</div>`).join("")}
 function openNews(){const n=NEWS[0];st.news=n[0];save();openPanel("Nouveautés",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Nouveautés</h1><p class="sub">Mise à jour du ${new Date(n[0]+"T12:00").toLocaleDateString("fr-FR",{day:"numeric",month:"long"})}.</p>${newsHtml(n[1])}<button class="btn" data-act="close">C'est parti</button></div>`,false)}
-function newsGo(v){if(v==="me"||v==="exos"||v==="cours"){closePanel();go(v);return}if(v==="search")return openSearch();if(v==="gloss")return openGloss();if(v==="trajet"){openPanel("Mode trajet","",false);return trajet("")}if(v==="est")return renderEst();if(v==="sim")return openSim();if(v==="form")return openForm();if(v==="sums")return openSummaries("");if(v==="cases")return renderCases();if(v==="en")return openOral("English");if(v==="fit")return renderFit();if(v==="apps")return renderApps();if(v==="plbo"){openPanel("Paper LBO","",false);return plStart()}}
+function newsGo(v){if(v==="atelier")return openAtelier();if(v==="me"||v==="exos"||v==="cours"){closePanel();go(v);return}if(v==="search")return openSearch();if(v==="gloss")return openGloss();if(v==="trajet"){openPanel("Mode trajet","",false);return trajet("")}if(v==="est")return renderEst();if(v==="sim")return openSim();if(v==="form")return openForm();if(v==="sums")return openSummaries("");if(v==="cases")return renderCases();if(v==="en")return openOral("English");if(v==="fit")return renderFit();if(v==="apps")return renderApps();if(v==="plbo"){openPanel("Paper LBO","",false);return plStart()}}
 /* ===== simulateur LBO ===== */
 const SIMD={m0:9,lev:5,g:7,c:45,kd:7,m5:9,n:5};
 const SIMP=[["m0","Multiple d'entrée",6,15,.5,"x"],["lev","Dette d'acquisition",0,7,.5,"x EBITDA"],["g","Croissance de l'EBITDA",0,15,1,"% / an"],["c","Cash-flow avant intérêts",20,70,5,"% de l'EBITDA"],["kd","Taux de la dette",3,12,.5,"%"],["m5","Multiple de sortie",6,15,.5,"x"],["n","Durée de détention",3,7,1,"ans"]];
@@ -1463,6 +1675,7 @@ function caseTxt(){const x=CS.c.steps[CS.i];CS.res[CS.i]=$("csi").value.trim();$
 /* ===== suggestions du jour ===== */
 function suggestions(){const S=[],d=due().length;
  if(d)S.push([`${d} question${d>1?"s":""} à revoir`,"≈ "+Math.max(1,Math.round(Math.min(d,30)*.25))+" min","revgo",""]);
+ try{const w=ATEL.map(t=>[t,atStats(t)]).filter(([,x])=>x.score<55).sort((a,b)=>a[1].score-b[1].score)[0];if(w)S.push(["Atelier : "+w[0].n,w[1].lvl+" · "+w[1].score+" %","attopic",w[0].id])}catch(_){}
  try{const w=weakest();if(w)S.push(["Point faible : "+notionName(w.k),Math.round(w.r*100)+" % de réussite","weak",w.k])}catch(_){}
  const nl=typeof nextLesson==="function"&&LES.lessons.length?nextLesson():null;if(nl)S.push(["Leçon : "+nl.titre,nl.duree+" min","lopen",nl.id]);
  const fw=FIT.filter(f=>fitA(f[0])).length;if(fw<3)S.push(["Rédige tes réponses de fit",fw+"/"+FIT.length+" rédigées","fit",""]);
@@ -1477,6 +1690,52 @@ function modPractice(mid){const ls=modLessons(mid).filter(isDone);const ids=[];l
 function openSummaries(mid){const ls=LES.lessons.filter(l=>!mid||l.module===mid);
  const h=ls.map(l=>{const m=modOf(l.module);return`<div class="slide fiche" style="background:${m.col}"><div class="in"><div class="lab"><span class="pill">${esc(m.n)} · leçon ${l.n}</span><span>${isDone(l)?"✓ validée":"résumé"}</span></div><h2 style="font-size:clamp(26px,7vw,36px)">${esc(l.titre)}</h2><ul class="sumul">${l.retenir.map(r=>`<li>${fmt(r)}</li>`).join("")}</ul>${(l.entretien||[])[0]?`<div class="key"><b>Question d'entretien</b>${esc(l.entretien[0].q)}</div>`:""}<div class="row" style="justify-content:flex-start"><button class="btn" data-act="lopen" data-id="${l.id}">Ouvrir la leçon</button></div></div></div>`}).join("");
  openPanel(mid?"Résumés · "+modOf(mid).n:"Résumés des leçons",h+`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">${ls.length} leçons résumées. Idéal la veille d'un entretien.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`)}
+/* ===== atelier technique : interface ===== */
+const kid=(t,i)=>"K-"+t.id+"-"+i;
+const atT=id=>ATEL.find(t=>t.id===id);
+function atStats(t){const known=t.cards.filter((_,i)=>{const c=st.q[kid(t,i)];return c&&c.b>=2}).length,seen=t.cards.filter((_,i)=>st.q[kid(t,i)]).length,d=(st.atel||{})[t.id]||{n:0,ok:0,best:0};
+ const acc=d.n?d.ok/d.n:0,score=Math.round(50*known/t.cards.length+50*Math.min(1,d.n/10)*acc),lvl=score>=85?"Maîtrisé":score>=55?"Solide":score>=25?"En cours":"Découverte";return{known,seen,d,acc,score,lvl}}
+function sKard(ti,ci,label){const t=ATEL[ti],c=t.cards[ci],id=kid(t,ci);return`<div class="slide oral" style="background:#14161d"><div class="in"><div class="lab"><span class="pill" style="border-color:${t.col}">${label||"Par cœur"} · ${esc(t.n)}</span><span>${ci+1}/${t.cards.length}</span></div><h2>${esc(c[0])}</h2><p class="say">Dis ou écris la réponse avant de retourner la carte.</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Retourner la carte</button></div><div class="ans"><p style="font:700 18px/1.45 'Instrument Sans'">${esc(c[1])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
+function lvlBadge(s){const c={"Maîtrisé":"var(--ok)","Solide":"#60a5fa","En cours":"#fbbf24","Découverte":"var(--mute)"}[s.lvl];return`<span class="lvlb" style="color:${c};border-color:${c}">${s.lvl}</span>`}
+function openAtelier(){const S=ATEL.map(t=>[t,atStats(t)]),avg=Math.round(S.reduce((a,[,s])=>a+s.score,0)/S.length);
+ openPanel("Atelier technique",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Atelier technique</h1><p class="sub">La méthode en trois temps : <b style="color:var(--txt)">1. apprendre</b> ce qu'il faut savoir par cœur, <b style="color:var(--txt)">2. mémoriser</b> avec des cartes à retourner (elles reviennent dans Réviser), <b style="color:var(--txt)">3. mobiliser</b> dans des exercices chiffrés générés à l'infini.</p>
+ <div class="card"><h3>Maîtrise globale : ${avg} %</h3><div class="pgb" style="margin:10px 0 0"><i style="width:${avg}%;background:var(--acc)"></i></div></div>
+ <div class="exlist">${S.map(([t,s])=>`<button class="exitem" data-act="attopic" data-id="${t.id}" style="border-left:4px solid ${t.col}"><div><b>${esc(t.n)}</b><span>${esc(t.d)}</span><span class="atbar"><i style="width:${s.score}%;background:${t.col}"></i></span><span>${s.known}/${t.cards.length} cartes sues · ${s.d.n?s.d.ok+"/"+s.d.n+" exercices justes":"aucun exercice"}</span></div><em>${lvlBadge(s)}</em></button>`).join("")}</div></div>`,false)}
+function openTopic(id){const t=atT(id);if(!t)return;const s=atStats(t);
+ openPanel(t.n,`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Atelier technique ${lvlBadge(s)}</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.d)}. Maîtrise : ${s.score} %.</p>
+ <div class="pcoeur"><b>À savoir par cœur</b>${t.cards.map((c,i)=>{const q=st.q[kid(t,i)];return`<div class="pcl"><span class="pcn" style="background:${q&&q.b>=2?"var(--ok)":q?"#fbbf24":"#cfd3de"}">${i+1}</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`}).join("")}</div>
+ <div class="atsteps"><button class="atstep" data-act="atlearn" data-id="${t.id}"><small>Étape 2</small><b>Mémoriser</b><span>${t.cards.length} cartes à retourner</span></button><button class="atstep" data-act="atdrill" data-id="${t.id}" style="background:${t.col}"><small>Étape 3</small><b>S'entraîner</b><span>5 exercices, avec indices</span></button><button class="atstep" data-act="attest" data-id="${t.id}"><small>Bilan</small><b>Test sans indice</b><span>5 exercices${s.d.best?" · record "+s.d.best+"/5":""}</span></button></div>
+ <p class="note">Une erreur en exercice renvoie les cartes concernées dans ta pile de révision.</p></div>`,false)}
+function atLearn(id){const t=atT(id),ti=ATEL.indexOf(t);const ord=t.cards.map((_,i)=>i).sort((a,b)=>{const A=st.q[kid(t,a)],B=st.q[kid(t,b)];return(A?A.b:-1)-(B?B.b:-1)});
+ openPanel("Mémoriser · "+t.n,ord.map(i=>sKard(ti,i)).join("")+`<div class="slide end" style="background:${t.col}"><div class="in" style="align-items:center"><div class="big">Bien.</div><p class="story">Maintenant, mobilise ces connaissances dans des exercices.</p><div class="row"><button class="btn" data-act="atdrill" data-id="${t.id}">S'entraîner</button><button class="btn ghost" data-act="attopic" data-id="${t.id}">Retour</button></div></div></div>`)}
+let DR=null;
+function atDrill(id,test){const t=atT(id);if(!t)return;const r=rng((Math.random()*1e9)|0),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pk=a=>a[Math.floor(r()*a.length)];
+ const order=t.drills.map((_,i)=>i).sort(()=>r()-.5);const list=[];for(let k=0;k<5;k++){const g=t.drills[order[k%order.length]];try{list.push(g(r,ri,pk))}catch(e){}}
+ DR={t,test:!!test,i:0,ok:0,list,res:[],miss:new Set()};openPanel((test?"Test · ":"Exercices · ")+t.n,"",false);drShow()}
+const drFmt=(v,u)=>u==="%"?f1(v,2)+" %":u==="x"?f1(v,2)+"x":u==="M€"?f1(v,1)+" M€":u==="€"?f1(v,2)+" €":fnum(Math.round(v*100)/100)+(u?" "+u:"");
+function drShow(){const p=$("panel");if(!DR)return;if(DR.i>=DR.list.length)return drEnd();const x=DR.list[DR.i],t=DR.t;
+ p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>${DR.test?"Test":"Exercice"} ${DR.i+1}/${DR.list.length} · ${esc(t.n)}</span><span>${DR.ok} juste${DR.ok>1?"s":""}</span></div>
+ <div class="mkq"><div class="in"><h2 style="font-size:clamp(21px,5.6vw,27px)">${esc(x.t)}</h2><div class="data">${x.data.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("")}</div>
+ <form class="nf" id="drf" autocomplete="off"><input class="field" id="dri" inputmode="decimal" placeholder="Ta réponse${x.u?" ("+esc(x.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form>
+ ${DR.test?"":`<button class="chip" data-act="drhint" style="align-self:flex-start;background:#fff;color:#12141b;border-color:#cfd3de">Indice : ce qu'il faut savoir</button>`}<div id="drh"></div><div class="exp" id="drx"></div></div></div><div class="row" id="drn" style="justify-content:flex-start"><button class="btn ghost" data-act="drskip">Je ne sais pas</button></div></div>`;
+ p.scrollTop=0;$("drf").onsubmit=e=>{e.preventDefault();drCheck($("dri").value)};setTimeout(()=>{try{$("dri").focus({preventScroll:true})}catch(_){}},80)}
+function drCards(x){return(x.k||[]).map(i=>DR.t.cards[i]).filter(Boolean).map(c=>`<div class="pcl"><span class="pcn" style="background:${DR.t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}
+function drHint(){const x=DR&&DR.list[DR.i];if(!x)return;x.hinted=true;$("drh").innerHTML=`<div class="pcoeur" style="margin:0">${drCards(x)}</div>`;const b=document.querySelector('[data-act="drhint"]');if(b)b.remove()}
+function drCheck(raw){if(!DR||DR.res[DR.i]!=null)return;const x=DR.list[DR.i],skip=raw===null,v=skip?NaN:numOf(raw);if(!skip&&!isFinite(v)){$("drx").innerHTML="<strong>Entre un nombre.</strong>";return}
+ const ok=!skip&&Math.abs(v-x.a)<=x.tol+1e-9;DR.res[DR.i]=ok;if(ok)DR.ok++;logAns(ok);
+ if(!ok)(x.k||[]).forEach(i=>{grade(kid(DR.t,i),false);DR.miss.add(i)});save();
+ const inp=$("dri");if(inp)inp.disabled=true;
+ $("drx").innerHTML=`<strong>${ok?(x.hinted?"Exact, avec l'indice.":"Exact."):skip?"Correction.":"Pas tout à fait."}</strong> Réponse : ${drFmt(x.a,x.u)}. ${x.sol}${ok?"":`<div class="pcoeur" style="margin:10px 0 0"><b>À retenir pour la prochaine fois</b>${drCards(x)}</div>`}`;
+ const hb=document.querySelector('[data-act="drhint"]');if(hb)hb.remove();
+ $("drn").innerHTML=`<button class="btn" data-act="drnext">${DR.i>=DR.list.length-1?"Voir le bilan":"Exercice suivant"}</button>`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
+function drEnd(){const t=DR.t,n=DR.list.length,o=st.atel=st.atel||{},d=o[t.id]||{n:0,ok:0,best:0};d.n+=n;d.ok+=DR.ok;if(DR.test)d.best=Math.max(d.best||0,DR.ok);d.t=Date.now();o[t.id]=d;save();markDay();
+ const miss=[...DR.miss].map(i=>t.cards[i]),s=atStats(t);
+ $("panel").innerHTML=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">${DR.test?"Bilan du test":"Bilan"} · ${esc(t.n)}</div><div style="font:700 clamp(64px,20vw,96px)/1 'Instrument Sans';letter-spacing:-.04em;color:${t.col};margin:8px 0">${DR.ok}/${n}</div>
+ <p class="sub">${DR.ok===n?"Parfait. Passe au test sans indice ou à un autre thème.":DR.ok>=3?"Bonne base : revois les cartes ci-dessous, puis recommence.":"Reprends les cartes par cœur, puis refais une série."} Niveau : ${s.lvl} (${s.score} %).</p>
+ ${miss.length?`<div class="pcoeur"><b>Cartes à revoir (ajoutées à Réviser)</b>${miss.map((c,i)=>`<div class="pcl"><span class="pcn" style="background:var(--ko)">${i+1}</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}</div>`:""}
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="${DR.test?"attest":"atdrill"}" data-id="${t.id}">Nouvelle série</button>${miss.length?`<button class="btn ghost" data-act="atlearn" data-id="${t.id}">Mémoriser les cartes</button>`:""}<button class="btn ghost" data-act="attopic" data-id="${t.id}">Retour au thème</button></div></div>`;$("panel").scrollTop=0;DR=null}
+function atelierCard(){const S=ATEL.map(atStats),avg=Math.round(S.reduce((a,x)=>a+x.score,0)/S.length),mast=S.filter(x=>x.score>=55).length;return`<button class="cont" style="background:linear-gradient(135deg,#1e293b,#0f766e)" data-act="atelier"><small>Atelier technique · ${ATEL.length} thèmes</small><b>Par cœur, puis exercices</b><span>${mast}/${ATEL.length} thèmes solides · maîtrise ${avg} %</span></button>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
 const starBtn=id=>`<button class="star${isFav(id)?" on":""}" data-act="fav" data-id="${id}" aria-label="${isFav(id)?"Retirer des favoris":"Ajouter aux favoris"}" aria-pressed="${isFav(id)}">${isFav(id)?"★":"☆"}</button>`;
@@ -1497,6 +1756,7 @@ function buildIdx(){const I=[],strip=t=>String(t).replace(/\*\*/g,"");
  LES.lessons.forEach(l=>{const m=modOf(l.module);I.push({k:"Leçon · "+m.n,col:m.col,t:l.titre,x:strip(l.sous+" · "+l.objectifs.join(" · ")),a:"l",id:l.id,sec:-1});
   I.push({k:"Leçon · à retenir",col:m.col,t:l.titre+" : l'essentiel",x:strip(l.retenir.join(" · ")+" · "+(l.entretien||[]).map(e=>e.q+" "+e.r).join(" · ")),a:"l",id:l.id,sec:-1});
   l.sections.forEach((sc,j)=>I.push({k:"Leçon "+l.titre,col:m.col,t:sc.h,x:strip(sc.b.map(bt).join(" ")).replace(/\s+/g," "),a:"l",id:l.id,sec:j}))});
+ ATEL.forEach(t=>I.push({k:"Atelier technique",col:t.col,t:t.n+" : à savoir par cœur",x:t.cards.map(c=>c[0]+" : "+c[1]).join(" · "),a:"at",id:t.id}));
  FORM.forEach((f,i)=>I.push({k:"Formule",col:"#f59e0b",t:f[1],x:f[2]+" · "+f[3],a:"fo",id:"F-"+f[0]}));
  if(typeof GLOSS!=="undefined")GLOSS.forEach((g,i)=>I.push({k:"Glossaire",col:"#0ea5e9",t:g[0]+" — "+g[1],x:g[2],a:"g",id:String(i)}));
  Object.entries(st.notes||{}).forEach(([id,v])=>{if(v&&v.x&&Q[id]){const e=I.find(x=>x.id===id);if(e)e.x+=" · Ma note : "+v.x}});
@@ -1515,13 +1775,14 @@ function openSearch(){SIDX=buildIdx();const p=$("panel");openPanel("Rechercher",
 function searchOpen(a,id,sec){const q=($("sq")||{}).value||"";
  if(a==="l"){openLesson(id);if(sec!==""&&sec!=null&&+sec>=0)setTimeout(()=>{const t=$("ls"+sec);if(t)t.scrollIntoView()},380);return}
  if(a==="g"){openGloss(+id);return}
+ if(a==="at"){openTopic(id);return}
  if(a==="fo"){openPanel("Formulaire",sFlip(FORM.findIndex(f=>"F-"+f[0]===id))+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="form">Tout le formulaire</button><button class="btn" data-act="search">Retour à la recherche</button></div></div></div>`);return}
  openPanel("Recherche",favSlides(id)+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="search">Retour à la recherche</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
 /* ===== points faibles par notion ===== */
-const slideOf=(id,label)=>Q[id].flip?sFlip(Q[id].fi,label):Q[id].oral!=null?sOral(Q[id].oral,label):Q[id].num?sNum(id,label):sQ(id,label);
+const slideOf=(id,label)=>Q[id].kc?sKard(Q[id].ti,Q[id].ci,label):Q[id].flip?sFlip(Q[id].fi,label):Q[id].oral!=null?sOral(Q[id].oral,label):Q[id].num?sNum(id,label):sQ(id,label);
 const notionKey=q=>q.oral!=null?"oral:"+q.ctx:(q.col||"autre");
-function notionName(k){if(k==="form")return"Formulaire";if(k==="brain")return"Brainteasers";if(k==="gloss")return"Glossaire FR / EN";if(k.startsWith("oral:"))return"Oral · "+k.slice(5);if(k==="deals")return"Histoires & deals";if(COL[k])return COL[k].n;const m=LES.modules.find(x=>x.id===k);return m?m.n:k}
-function notionCol(k){if(k==="form")return"#f59e0b";if(k==="brain")return"#14b8a6";if(k==="gloss")return"#0ea5e9";if(k.startsWith("oral:"))return"#7c3aed";if(k==="deals")return"#ff5a4e";if(COL[k])return COL[k].col;const m=LES.modules.find(x=>x.id===k);return m?m.col:"#555"}
+function notionName(k){if(k.startsWith("atel:")){const t=ATEL.find(x=>"atel:"+x.id===k);return"Par cœur · "+(t?t.n:k)}if(k==="form")return"Formulaire";if(k==="brain")return"Brainteasers";if(k==="gloss")return"Glossaire FR / EN";if(k.startsWith("oral:"))return"Oral · "+k.slice(5);if(k==="deals")return"Histoires & deals";if(COL[k])return COL[k].n;const m=LES.modules.find(x=>x.id===k);return m?m.n:k}
+function notionCol(k){if(k.startsWith("atel:")){const t=ATEL.find(x=>"atel:"+x.id===k);return t?t.col:"#555"}if(k==="form")return"#f59e0b";if(k==="brain")return"#14b8a6";if(k==="gloss")return"#0ea5e9";if(k.startsWith("oral:"))return"#7c3aed";if(k==="deals")return"#ff5a4e";if(COL[k])return COL[k].col;const m=LES.modules.find(x=>x.id===k);return m?m.col:"#555"}
 function notionStats(){const g={};for(const[id,c]of Object.entries(st.q)){const q=Q[id];if(!q)continue;const k=notionKey(q),o=g[k]||(g[k]={k,n:0,ok:0,q:0,mast:0});o.n+=c.n||0;o.ok+=c.ok||0;o.q++;if(c.b>=4)o.mast++}
  return Object.values(g).filter(o=>o.n>0).map(o=>Object.assign(o,{r:o.ok/o.n})).sort((a,b)=>a.r-b.r||b.n-a.n)}
 function weakest(){return notionStats().filter(o=>o.n>=3&&o.r<.75)[0]||null}
@@ -1604,6 +1865,14 @@ else if(a==="weak")openWeak(b.dataset.k);
 else if(a==="fav")toggleFav(b.dataset.id);
 else if(a==="favs")openFavs();
 else if(a==="search")openSearch();
+else if(a==="atelier")openAtelier();
+else if(a==="attopic")openTopic(b.dataset.id);
+else if(a==="atlearn")atLearn(b.dataset.id);
+else if(a==="atdrill")atDrill(b.dataset.id,false);
+else if(a==="attest")atDrill(b.dataset.id,true);
+else if(a==="drhint")drHint();
+else if(a==="drskip")drCheck(null);
+else if(a==="drnext"){if(DR){DR.i++;drShow()}}
 else if(a==="sums")openSummaries(b.dataset.m||"");
 else if(a==="modpr")modPractice(b.dataset.m);
 else if(a==="modgo"){const e=$("mod-"+b.dataset.m);if(e)e.scrollIntoView({behavior:"smooth"})}
