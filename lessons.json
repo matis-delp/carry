@@ -1,5 +1,5 @@
 {
- "version": "2026-12-10s",
+ "version": "2026-12-11a",
  "modules": [
   {
    "id": "compta",
@@ -16787,6 +16787,363 @@
      "tol": 0.02,
      "u": "€",
      "e": "Fonds propres = 700 M€ ; 60 millions d'actions ; 700 / 60 ≈ 11,67 €."
+    }
+   ]
+  },
+  {
+   "id": "corp-3",
+   "module": "corp",
+   "n": 3,
+   "titre": "IPO et augmentations de capital",
+   "sous": "Introduire une société en bourse, lever des fonds propres sur le marché, et ce que cela change pour un fonds qui cherche une sortie.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Décrire les étapes d'une introduction en bourse",
+    "Distinguer augmentation de capital et cession de titres existants dans une IPO",
+    "Calculer un prix théorique après détachement du droit préférentiel de souscription",
+    "Comprendre l'IPO comme voie de sortie d'un LBO et ses contraintes"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi entrer en bourse",
+     "b": [
+      "Une **introduction en bourse** (IPO, initial public offering) consiste à proposer pour la première fois les actions d'une société à des investisseurs du marché, puis à les faire coter. Les motivations sont variées :",
+      {
+       "ul": [
+        "**Lever des fonds propres** pour financer la croissance (augmentation de capital, ou offre primaire).",
+        "**Offrir de la liquidité** aux actionnaires existants : fondateurs, fonds de private equity, salariés (cession de titres, ou offre secondaire).",
+        "**Gagner en notoriété** et en crédibilité auprès des clients, des partenaires et des futurs salariés.",
+        "**Disposer d'une monnaie d'échange** : des actions cotées pour financer des acquisitions ou des plans d'actionnariat salarié."
+       ]
+      },
+      "En contrepartie, la cotation impose des contraintes : publication régulière d'informations financières, gouvernance renforcée (administrateurs indépendants, comités), coûts récurrents, exposition aux variations du marché et à la pression des résultats trimestriels.",
+      {
+       "note": "Pour un fonds de LBO, l'IPO est l'une des trois grandes voies de sortie, avec la cession à un industriel et la cession à un autre fonds. Elle est souvent la plus valorisante quand les marchés sont porteurs, mais la plus incertaine et la plus progressive."
+      }
+     ]
+    },
+    {
+     "h": "Les étapes d'une IPO",
+     "b": [
+      {
+       "ol": [
+        "**Préparation** (plusieurs mois) : choix des banques introductrices (coordinateurs globaux et teneurs de livre), audit des comptes, mise à niveau de la gouvernance, définition de l'« equity story » (pourquoi investir dans la société).",
+        "**Document d'enregistrement et prospectus** : rédigés avec les avocats et approuvés par l'AMF ; ils décrivent l'activité, les résultats, les risques et l'opération.",
+        "**Rencontres préalables** avec les investisseurs (pre-marketing, early-look) pour tester leur intérêt et la valorisation ; les analystes des banques publient des études.",
+        "**Annonce de l'intention d'introduction** (intention to float), puis fixation d'une **fourchette de prix** indicative.",
+        "**Roadshow et constitution du livre d'ordres** (book-building) : la direction présente la société aux investisseurs institutionnels, qui passent des ordres à différents prix ; une offre aux particuliers peut être ouverte en parallèle.",
+        "**Fixation du prix** au vu de la demande, allocation des titres, puis premier jour de cotation."
+       ]
+      },
+      {
+       "def": [
+        "Investisseur d'ancrage (cornerstone)",
+        "Investisseur qui s'engage avant le lancement de l'offre à souscrire un montant important au prix de l'IPO. Il rassure le marché et sécurise une partie du placement."
+       ]
+      },
+      {
+       "warn": "Une IPO peut être reportée ou annulée jusqu'au dernier moment si les marchés se retournent ou si la demande est insuffisante. C'est pourquoi les fonds mènent souvent un « dual track » : préparation simultanée d'une IPO et d'une vente de gré à gré, pour garder l'option la plus intéressante."
+      }
+     ]
+    },
+    {
+     "h": "Primaire, secondaire et valorisation",
+     "b": [
+      "Le produit d'une IPO se partage entre la **société** (pour la partie primaire, qui crée de nouvelles actions) et les **actionnaires vendeurs** (pour la partie secondaire, qui cède des actions existantes).",
+      {
+       "ex": {
+        "t": "Exemple chiffré : la structure d'une IPO",
+        "l": [
+         "Avant l'IPO : 80 millions d'actions, toutes détenues par un fonds (70 %) et le management (30 %).",
+         "Prix d'introduction : 20 € par action. Valeur des fonds propres avant augmentation de capital : 80 × 20 = 1 600 M€.",
+         "Offre primaire : 10 millions d'actions nouvelles, soit 200 M€ pour la société, qui les utilise pour réduire sa dette.",
+         "Offre secondaire : le fonds cède 15 millions d'actions, soit 300 M€ pour lui.",
+         "Après l'IPO : 90 millions d'actions, capitalisation de 1 800 M€ ; le fonds détient 56 − 15 = 41 millions d'actions, soit environ 45,6 % : il reste le premier actionnaire et vendra le reste plus tard."
+        ]
+       }
+      },
+      "Les investisseurs exigent en général une **décote d'introduction** (IPO discount), souvent de 10 à 15 % par rapport à la valeur estimée sur la base des sociétés cotées comparables, pour compenser l'incertitude et favoriser une bonne performance après l'introduction.",
+      {
+       "def": [
+        "Option de surallocation (greenshoe)",
+        "Option, en général de 15 % de l'offre, qui permet aux banques de placer davantage d'actions si la demande est forte, et de stabiliser le cours dans les 30 jours suivant l'introduction en rachetant des actions sur le marché si le cours baisse."
+       ]
+      },
+      {
+       "note": "Après l'IPO, les actionnaires existants sont soumis à une période de conservation (lock-up), souvent de 180 jours, pendant laquelle ils ne peuvent pas vendre. Un fonds sort donc d'une société cotée en plusieurs étapes, par des placements accélérés (ABB, accelerated bookbuilding) auprès d'investisseurs institutionnels."
+      }
+     ]
+    },
+    {
+     "h": "Les augmentations de capital d'une société cotée",
+     "b": [
+      "Une société déjà cotée peut lever des fonds propres de plusieurs façons :",
+      {
+       "ul": [
+        "**Avec droit préférentiel de souscription** (DPS) : chaque actionnaire peut souscrire aux nouvelles actions en proportion de sa participation, à un prix souvent décoté. Le droit est négociable : celui qui ne souscrit pas peut le vendre.",
+        "**Sans DPS, par placement accéléré** auprès d'investisseurs institutionnels, rapide (quelques heures) mais limité en taille et encadré en prix.",
+        "**Réservée à une catégorie** d'investisseurs ou à un investisseur nommé, avec l'accord de l'assemblée générale."
+       ]
+      },
+      "Le DPS protège les actionnaires existants contre la dilution : s'ils souscrivent, ils gardent leur pourcentage ; s'ils vendent leurs droits, ils sont compensés de la baisse du cours due à l'émission à prix décoté.",
+      {
+       "formule": "Prix théorique ex-droit (TERP) = (N × cours + n × prix d'émission) / (N + n) ; valeur d'un droit (pour une action ancienne) = (TERP − prix d'émission) × n / N"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une augmentation de capital avec DPS",
+        "l": [
+         "100 millions d'actions cotées 20 €. La société émet 25 millions d'actions nouvelles à 15 € (1 nouvelle pour 4 anciennes), soit 375 M€.",
+         "Prix théorique après l'opération : (100 × 20 + 25 × 15) / 125 = 2 375 / 125 = 19,00 €.",
+         "Valeur d'un droit attaché à une action ancienne : (19 − 15) × 25 / 100 = 1,00 €.",
+         "Un actionnaire de 400 actions qui ne souscrit pas vend ses 400 droits pour 400 € : 400 × 19 + 400 = 8 000 €, exactement la valeur de ses actions avant l'opération (400 × 20)."
+        ]
+       }
+      },
+      {
+       "warn": "Une augmentation de capital importante à forte décote est souvent le signe d'une situation tendue (bilan à réparer, besoin de liquidité urgent). Le marché réagit en général négativement à l'annonce, conformément à la théorie de la hiérarchie des financements."
+      }
+     ]
+    },
+    {
+     "h": "Compter les actions : capital dilué et instruments donnant accès au capital",
+     "b": [
+      "Dès qu'une société a émis des options, des actions gratuites, des bons de souscription ou des obligations convertibles, le nombre d'actions à retenir pour calculer une valeur par action n'est plus le nombre d'actions existantes : c'est le **nombre d'actions dilué**. L'erreur est classique en entretien comme en modèle : diviser la valeur des fonds propres par le nombre d'actions de base surestime la valeur par action.",
+      {
+       "def": [
+        "Méthode du rachat d'actions (treasury stock method)",
+        "On suppose que les options dans la monnaie sont exercées et que la société utilise le produit de l'exercice pour racheter ses propres actions au cours de bourse. Seule la différence crée de nouvelles actions."
+       ]
+      },
+      {
+       "formule": "Actions nettes créées = N options × (cours − prix d'exercice) / cours, pour les seules options dont le prix d'exercice est inférieur au cours"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : du capital de base au capital dilué",
+        "l": [
+         "Une société compte 50 millions d'actions, cotées 40 €. Elle a émis 3 millions d'options au prix d'exercice de 30 € et 1 million d'options à 50 €.",
+         "Les options à 50 € sont en dehors de la monnaie : elles ne sont pas exercées et ne diluent pas.",
+         "Les options à 30 € rapportent 3 × 30 = 90 M€, qui permettent de racheter 90 / 40 = 2,25 millions d'actions. Actions nettes créées : 3 − 2,25 = 0,75 million.",
+         "Elle a aussi une obligation convertible de 100 M€ au prix de conversion de 25 € : dans la monnaie, elle est convertie en 4 millions d'actions, et la dette baisse de 100 M€.",
+         "Capital dilué : 50 + 0,75 + 4 = 54,75 millions d'actions. Une valeur des fonds propres de 2 200 M€ (convertible déjà retirée de la dette) donne environ 40,2 € par action, contre 44 € si l'on avait divisé par 50 millions."
+        ]
+       }
+      },
+      "Dans une offre publique ou une acquisition, la valeur payée pour les fonds propres s'entend toujours sur une base entièrement diluée : l'acheteur paie aussi les porteurs d'options et de convertibles qui exerceront. Comme le prix par action dépend du nombre d'actions dilué, et réciproquement, le calcul est parfois itératif dans les modèles.",
+      {
+       "warn": "Une convertible ne doit pas être comptée deux fois : soit elle est convertie (on ajoute les actions et on la retire de la dette nette), soit elle ne l'est pas (on la garde en dette et on n'ajoute pas d'actions). Jamais les deux."
+      }
+     ]
+    },
+    {
+     "h": "L'IPO comme sortie de LBO",
+     "b": [
+      "Pour un fonds, une IPO a des avantages et des inconvénients par rapport à une vente :",
+      {
+       "table": {
+        "cols": [
+         "",
+         "IPO",
+         "Vente à un industriel ou à un fonds"
+        ],
+        "rows": [
+         [
+          "Valorisation",
+          "Potentiellement élevée si les marchés sont porteurs, mais avec une décote d'introduction",
+          "Prime de contrôle et synergies possibles"
+         ],
+         [
+          "Liquidité",
+          "Progressive : une partie à l'IPO, le reste après le lock-up",
+          "Totale au closing"
+         ],
+         [
+          "Risque",
+          "Exposition au cours de bourse pendant la sortie",
+          "Prix fixé à la signature"
+         ],
+         [
+          "Contrôle",
+          "Le fonds perd progressivement le contrôle",
+          "Transfert complet"
+         ],
+         [
+          "Conditions",
+          "Taille minimale, marchés ouverts, histoire de croissance claire",
+          "Existence d'acheteurs prêts à payer"
+         ]
+        ]
+       }
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une sortie en plusieurs étapes",
+        "l": [
+         "Le fonds a investi 400 M€ et détient 70 % d'une société introduite à une valeur des fonds propres de 1 500 M€.",
+         "IPO : il cède 20 % du capital pour 300 M€.",
+         "Après le lock-up, le cours a monté de 10 % : il cède 25 % du capital pour 25 % × 1 650 = 412,5 M€.",
+         "Un an plus tard, il cède les 25 % restants par placement accéléré avec une décote de 5 % sur un cours inchangé : environ 392 M€.",
+         "Total : environ 1 105 M€, soit 2,8x sa mise, mais étalé sur près de deux ans et exposé au marché."
+        ]
+       }
+      },
+      "Les fonds suivent de près la fenêtre de marché : les IPO se concentrent dans les périodes de marchés actions porteurs et de faible volatilité, et disparaissent presque complètement quand les marchés sont agités."
+     ]
+    },
+    {
+     "h": "Après le premier jour : lock-up, stabilisation et performance",
+     "b": [
+      "L'IPO ne s'arrête pas au premier cours coté. Plusieurs mécanismes encadrent les semaines et les mois qui suivent, et ils comptent directement pour un fonds vendeur.",
+      {
+       "ul": [
+        "**Lock-up** : les actionnaires historiques (fonds, dirigeants) s'engagent à ne pas vendre de titres pendant une période, souvent de 180 jours pour un fonds et parfois de 365 jours pour les dirigeants. Le marché craint l'arrivée massive de titres à l'échéance du lock-up, ce qui pèse parfois sur le cours.",
+        "**Stabilisation** : grâce à la greenshoe, les banques ont placé 115 % de l'offre en empruntant des titres. Si le cours baisse sous le prix d'introduction, elles rachètent des actions sur le marché, ce qui soutient le cours ; s'il monte, elles exercent l'option et la société ou les vendeurs livrent les titres supplémentaires.",
+        "**Sous-évaluation du premier jour** (underpricing) : les études montrent une hausse moyenne le premier jour, liée à la décote d'introduction. Pour la société et les vendeurs, c'est de l'argent laissé sur la table ; pour les investisseurs, c'est la rémunération du risque."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le coût de la décote pour un fonds vendeur",
+        "l": [
+         "Le fonds cède 15 millions d'actions à 20 € dans l'IPO, soit 300 M€.",
+         "Le cours termine la première journée à 23 € (+15 %).",
+         "Manque à gagner théorique : 15 × 3 = 45 M€ sur la partie cédée. En contrepartie, la bonne performance facilite les ventes ultérieures des titres restants, à un cours plus élevé."
+        ]
+       }
+      },
+      "Les frais d'une IPO sont élevés : la commission des banques représente en général quelques pourcents du montant levé, à laquelle s'ajoutent les avocats, les auditeurs et la communication. Ils sont à intégrer dans le calcul du produit net pour le fonds et pour la société."
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions possibles : « Pourquoi une société entre-t-elle en bourse ? », « Quelle est la différence entre offre primaire et secondaire ? », « À quoi sert le DPS ? », « Avantages et inconvénients d'une sortie par IPO pour un fonds ? ». Montre que tu relies l'opération aux intérêts de chacun : la société lève des fonds, les actionnaires vendeurs gagnent de la liquidité, les nouveaux investisseurs exigent une décote et une histoire convaincante.",
+      {
+       "note": "Suis les introductions en bourse récentes à Paris et en Europe : les prospectus, publics, donnent les chiffres de valorisation, la répartition primaire / secondaire et la position des fonds vendeurs. Ce sont d'excellents sujets de « parle-moi d'un deal »."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Une IPO peut combiner offre primaire (nouvelles actions, fonds pour la société) et offre secondaire (cession par les actionnaires existants).",
+    "Étapes : préparation, prospectus approuvé par l'AMF, pre-marketing, fourchette de prix, roadshow et book-building, fixation du prix.",
+    "Décote d'introduction de 10 à 15 % ; greenshoe de 15 % et stabilisation ; lock-up souvent de 180 jours.",
+    "Augmentation de capital avec DPS : TERP = (N × cours + n × prix) / (N + n) ; le droit compense la dilution.",
+    "Pour un fonds, l'IPO peut valoriser fortement mais offre une sortie progressive et exposée au marché ; d'où le dual track.",
+    "Une valeur par action se calcule sur le nombre d'actions dilué : options dans la monnaie (méthode du rachat d'actions) et convertibles converties."
+   ],
+   "entretien": [
+    {
+     "q": "Quelle est la différence entre offre primaire et secondaire dans une IPO ?",
+     "r": "L'offre primaire crée des actions nouvelles : l'argent va à la société, qui l'utilise pour financer sa croissance ou réduire sa dette, et les actionnaires existants sont dilués. L'offre secondaire porte sur des actions existantes cédées par les actionnaires, comme un fonds ou des fondateurs : l'argent va aux vendeurs et le nombre d'actions ne change pas. Une IPO de sortie de LBO combine souvent les deux."
+    },
+    {
+     "q": "Pourquoi un fonds ne vend-il pas toute sa participation lors de l'IPO ?",
+     "r": "Parce que le marché ne peut absorber qu'une partie du capital à l'introduction, et que des investisseurs se méfieraient d'un fonds qui vend tout. Le fonds cède donc une partie à l'IPO, reste soumis à un lock-up, souvent de six mois, puis vend le reste par étapes, en général par placements accélérés. La sortie est plus longue et dépend du cours de bourse."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "80 millions d'actions avant IPO, prix 25 €, 12 millions d'actions nouvelles émises. Combien la société lève-t-elle (en M€) ?",
+     "r": 300,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "12 × 25 = 300 M€ d'offre primaire."
+    },
+    {
+     "t": "num",
+     "q": "Même IPO : quelle capitalisation après l'introduction (en M€) ?",
+     "r": 2300,
+     "tol": 0.1,
+     "u": "M€",
+     "e": "(80 + 12) × 25 = 2 300 M€."
+    },
+    {
+     "t": "num",
+     "q": "Offre de base de 20 millions d'actions, greenshoe de 15 %. Combien d'actions au maximum peuvent être placées ?",
+     "r": 23,
+     "tol": 0.01,
+     "u": "M d'actions",
+     "e": "20 × 1,15 = 23 millions d'actions."
+    },
+    {
+     "t": "num",
+     "q": "60 millions d'actions cotées 30 € ; émission de 20 millions d'actions nouvelles à 24 €. Quel prix théorique ex-droit (en €) ?",
+     "r": 28.5,
+     "tol": 0.01,
+     "u": "€",
+     "e": "(60 × 30 + 20 × 24) / 80 = (1 800 + 480) / 80 = 28,50 €."
+    },
+    {
+     "t": "num",
+     "q": "Même opération : quelle valeur théorique du droit attaché à une action ancienne (en €, deux décimales) ?",
+     "r": 1.5,
+     "tol": 0.01,
+     "u": "€",
+     "e": "(28,50 − 24) × 20 / 60 = 4,50 / 3 = 1,50 €."
+    },
+    {
+     "t": "num",
+     "q": "50 millions d'actions cotées 40 €, 3 millions d'options au prix d'exercice de 30 €. Combien d'actions au total selon la méthode du rachat d'actions (en millions, deux décimales) ?",
+     "r": 50.75,
+     "tol": 0.01,
+     "u": "M d'actions",
+     "e": "3 × (40 − 30) / 40 = 0,75 million d'actions nettes ; total 50,75 millions."
+    },
+    {
+     "t": "qcm",
+     "q": "À quoi sert le droit préférentiel de souscription ?",
+     "o": [
+      "À garantir le prix de l'action",
+      "À permettre aux actionnaires existants d'éviter la dilution ou d'être compensés en vendant leurs droits",
+      "À interdire les augmentations de capital",
+      "À donner un dividende supplémentaire"
+     ],
+     "a": 1,
+     "e": "Le DPS permet de souscrire en proportion de sa participation ; s'il est vendu, il compense la baisse de valeur liée à l'émission décotée."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'un dual track ?",
+     "o": [
+      "Une cotation sur deux bourses",
+      "La préparation simultanée d'une IPO et d'une vente de gré à gré",
+      "Deux classes d'actions",
+      "Un double lock-up"
+     ],
+     "a": 1,
+     "e": "Le fonds garde deux options ouvertes et choisit la plus intéressante au dernier moment."
+    },
+    {
+     "t": "num",
+     "q": "Valeur estimée par les comparables : 1 200 M€. Décote d'introduction de 12 %. Quelle valeur d'introduction (en M€) ?",
+     "r": 1056,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "1 200 × 0,88 = 1 056 M€."
+    },
+    {
+     "t": "num",
+     "q": "Mini-cas : un fonds détient 60 millions d'actions sur 100 millions avant une IPO. Il en cède 20 millions, et la société émet 10 millions d'actions nouvelles. Quel pourcentage du capital détient-il après l'IPO (en %, une décimale) ?",
+     "r": 36.4,
+     "tol": 0.1,
+     "u": "%",
+     "e": "40 millions d'actions sur 110 millions ≈ 36,4 %."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi le cours baisse-t-il parfois à l'échéance du lock-up ?",
+     "o": [
+      "Parce que la société doit rembourser sa dette",
+      "Parce que le marché anticipe des ventes massives des actionnaires historiques",
+      "Parce que la greenshoe est annulée",
+      "Parce que l'AMF suspend la cotation"
+     ],
+     "a": 1,
+     "e": "La fin du lock-up libère les fonds et dirigeants : l'offre potentielle de titres augmente, ce qui pèse sur le cours."
     }
    ]
   },
