@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11j",
+ "version": "2026-12-11k",
  "modules": [
   {
    "id": "compta",
@@ -16681,7 +16681,7 @@
       "La holding, elle, vend les titres juste après l'apport, à une valeur proche de leur valeur d'apport : elle ne réalise donc quasiment pas de plus-value. Elle dispose du produit de la vente **avant impôt**, qu'elle peut réinvestir.",
       {
        "ul": [
-        "Si la holding cède les titres **moins de trois ans** après l'apport, le report est maintenu à condition qu'elle **réinvestisse au moins 60 %** du produit dans une activité économique dans un délai de deux ans : création ou reprise d'entreprises, souscription au capital de PME, ou fonds de capital-investissement éligibles.",
+        "Si la holding cède les titres **moins de trois ans** après l'apport, le report est maintenu à condition qu'elle **réinvestisse au moins 70 %** du produit dans une activité économique dans un délai de trois ans, puis conserve ce réinvestissement au moins cinq ans (règles issues de la loi de finances pour 2026, applicables aux cessions réalisées depuis le 21 février 2026 ; auparavant : 60 % en deux ans) : création ou reprise d'entreprises, souscription au capital de PME, ou fonds de capital-investissement éligibles.",
         "Si elle les cède après trois ans, aucune obligation de réinvestissement.",
         "Le report prend fin, et l'impôt devient dû, si le dirigeant cède les titres de sa holding ou si les conditions ne sont pas respectées."
        ]
@@ -16692,7 +16692,7 @@
         "l": [
          "Même fondateur : titres valant 20 M€, plus-value latente de 19,9 M€.",
          "Il apporte ses titres à sa holding, qui les revend 20 M€ deux mois plus tard. Plus-value d'apport de 19,9 M€ en report ; aucun impôt immédiat.",
-         "La holding doit réinvestir au moins 60 % × 20 = 12 M€ dans des activités éligibles dans les deux ans ; elle peut garder 8 M€ librement (placements, réserve).",
+         "La holding doit réinvestir au moins 70 % × 20 = 14 M€ dans des activités éligibles dans les trois ans, et les conserver au moins cinq ans ; elle peut garder 6 M€ librement (placements, réserve).",
          "Comparé à une vente directe, le fondateur investit 20 M€ au lieu d'environ 13 M€ nets : il fait travailler l'impôt différé."
         ]
        }
@@ -16800,7 +16800,7 @@
    "retenir": [
     "Un vendeur personne physique raisonne en net d'impôt : PFU (31,4 % depuis 2026) et contribution sur les hauts revenus.",
     "Plus-value = prix de cession − prix d'acquisition ; option possible pour le barème.",
-    "Apport-cession : plus-value en report ; si la holding vend dans les 3 ans, elle réinvestit au moins 60 % dans les 2 ans.",
+    "Apport-cession : plus-value en report ; si la holding vend dans les 3 ans, elle réinvestit au moins 70 % dans les 3 ans et le conserve 5 ans (depuis la loi de finances pour 2026).",
     "Le réinvestissement du vendeur dans le LBO par apport de titres décale l'impôt à la sortie.",
     "Management package : plus-value si le gain reflète un risque d'investisseur ; depuis 2025, régime légal avec un plafond au-delà duquel le gain est taxé comme un salaire.",
     "Société cédante : plus-values sur titres de participation quasi exonérées (quote-part de 12 %)."
@@ -16808,7 +16808,7 @@
    "entretien": [
     {
      "q": "Qu'est-ce que l'apport-cession et pourquoi les fondateurs l'utilisent-ils ?",
-     "r": "Le dirigeant apporte ses titres à une holding qu'il contrôle avant la vente ; la plus-value d'apport est mise en report d'imposition. La holding vend ensuite les titres sans plus-value significative et dispose du produit avant impôt. Si elle vend moins de trois ans après l'apport, elle doit réinvestir au moins 60 % dans des activités économiques. Le fondateur investit ainsi un capital plus important qu'après une vente directe imposée."
+     "r": "Le dirigeant apporte ses titres à une holding qu'il contrôle avant la vente ; la plus-value d'apport est mise en report d'imposition. La holding vend ensuite les titres sans plus-value significative et dispose du produit avant impôt. Si elle vend moins de trois ans après l'apport, elle doit réinvestir au moins 70 % dans des activités économiques (60 % avant la loi de finances pour 2026). Le fondateur investit ainsi un capital plus important qu'après une vente directe imposée."
     },
     {
      "q": "Pourquoi la fiscalité du management package est-elle si discutée ?",
@@ -16835,10 +16835,10 @@
     {
      "t": "num",
      "q": "Apport-cession : la holding vend les titres 15 M€ deux ans après l'apport. Quel montant minimal doit-elle réinvestir dans une activité éligible (en M€) ?",
-     "r": 9,
+     "r": 10.5,
      "tol": 0.01,
      "u": "M€",
-     "e": "60 % × 15 = 9 M€, dans un délai de deux ans."
+     "e": "70 % × 15 = 10,5 M€ (règle de la loi de finances pour 2026 ; c'était 60 %, soit 9 M€, avant le 21 février 2026)."
     },
     {
      "t": "qcm",
