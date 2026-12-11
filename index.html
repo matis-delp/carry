@@ -1203,14 +1203,14 @@ function renderToday(){const D=pickDaily(),now=new Date(),n=streak();
 const week=[...Array(7)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-6+i);return st.days.includes(dkey(d))});
 let h=`<div class="slide cover"><div class="in"><div class="lab"><span class="pill">Ta dose du jour</span><span>${now.toLocaleDateString("fr-FR",{weekday:"long"})}</span></div>
 <div class="day">${now.getDate()}</div><div class="mon">${now.toLocaleDateString("fr-FR",{month:"long",year:"numeric"})}</div>
-<p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, un exercice.</p>
+<p class="story" style="color:var(--mute)">Ton cours, le marché, une histoire, trois fiches, une question d'oral, une formule par cœur, un exercice.</p>
 <div class="dots" aria-label="Les 7 derniers jours">${week.map(w=>`<i class="${w?"on":""}"></i>`).join("")}</div>
 ${goalHtml()}
 ${suggestHtml()}
 <div class="lab" style="color:var(--mute)">${n?`Série en cours : ${n} jour${n>1?"s":""}`:"Termine la dose pour lancer ta série"}</div>${itwBanner()}${atRisk()?`<div class="risk">Ta série de ${n} jour${n>1?"s":""} s'arrête à minuit : encore ${hoursLeft()} pour faire ta dose.</div>`:""}</div><div class="hint">Glisse vers le haut</div></div>`;
 h+=sLessonCard();h+=sMarket();h+=sDeal(D.deal)+sQ(did(D.deal),"Question");
 D.cards.forEach(i=>{h+=sFiche(i)+sQ(cid(i),"Question")});
-if(D.oral!=null&&ORAL[D.oral])h+=sOral(D.oral,"Oral du jour");h+=sEx(D.ex,D.seed,false);
+if(D.oral!=null&&ORAL[D.oral])h+=sOral(D.oral,"Oral du jour");try{const dk=dailyKard();if(dk)h+=sKard(dk[0],dk[1],"Par cœur du jour",`<button class="btn ghost" style="margin-top:12px" data-act="atdrill" data-id="${ATEL[dk[0]].id}">Mobilise-la : 5 exercices</button>`)}catch(e){}h+=sEx(D.ex,D.seed,false);
 h+=`<div class="slide end" data-end="1"><div class="in" style="align-items:center"><div class="big">C'est fait.</div><p class="story">Dose terminée. Reviens demain pour garder ta série.</p>
 <div class="row"><button class="btn" data-act="tab" data-t="cours">Suivre un cours</button><button class="btn ghost" data-act="tab" data-t="exos">Faire un exercice</button></div></div></div>`;
 $("v-today").innerHTML=h;observe($("v-today"))}
@@ -1855,8 +1855,11 @@ const kid=(t,i)=>"K-"+t.id+"-"+i;
 const atT=id=>ATEL.find(t=>t.id===id);
 function atStats(t){const known=t.cards.filter((_,i)=>{const c=st.q[kid(t,i)];return c&&c.b>=2}).length,seen=t.cards.filter((_,i)=>st.q[kid(t,i)]).length,d=(st.atel||{})[t.id]||{n:0,ok:0,best:0};
  const acc=d.n?d.ok/d.n:0,score=Math.round(50*known/t.cards.length+50*Math.min(1,d.n/10)*acc),lvl=score>=85?"Maîtrisé":score>=55?"Solide":score>=25?"En cours":"Découverte";return{known,seen,d,acc,score,lvl}}
-function sKard(ti,ci,label){const t=ATEL[ti],c=t.cards[ci],id=kid(t,ci);return`<div class="slide oral" style="background:#14161d"><div class="in"><div class="lab"><span class="pill" style="border-color:${t.col}">${label||"Par cœur"} · ${esc(t.n)}</span><span>${ci+1}/${t.cards.length}</span></div><h2>${esc(c[0])}</h2><p class="say">Dis ou écris la réponse avant de retourner la carte.</p>
-<div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Retourner la carte</button></div><div class="ans"><p style="font:700 18px/1.45 'Instrument Sans'">${esc(c[1])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div></div></div></div>`}
+function dailyKard(){if(typeof ATEL==="undefined"||!ATEL.length)return null;const s=hash(dkey());
+ const S=ATEL.map((t,i)=>[i,atStats(t).score]).sort((a,b)=>a[1]-b[1]||a[0]-b[0]),ti=S[s%Math.min(6,S.length)][0],t=ATEL[ti];
+ const un=t.cards.map((_,i)=>i).filter(i=>{const q=st.q[kid(t,i)];return!q||q.b<2});return[ti,un.length?un[s%un.length]:s%t.cards.length]}
+function sKard(ti,ci,label,extra){const t=ATEL[ti],c=t.cards[ci],id=kid(t,ci);return`<div class="slide oral" style="background:#14161d"><div class="in"><div class="lab"><span class="pill" style="border-color:${t.col}">${label||"Par cœur"} · ${esc(t.n)}</span><span>${ci+1}/${t.cards.length}</span></div><h2>${esc(c[0])}</h2><p class="say">Dis ou écris la réponse avant de retourner la carte.</p>
+<div class="row" style="justify-content:flex-start"><button class="btn" data-act="reveal">Retourner la carte</button></div><div class="ans"><p style="font:700 18px/1.45 'Instrument Sans'">${esc(c[1])}</p><div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn dark" style="background:#12141b;color:#fff" data-act="oralok" data-q="${id}">Je savais</button><button class="btn ghost" data-act="oralko" data-q="${id}">À revoir</button></div>${extra||""}</div></div></div>`}
 function lvlBadge(s){const c={"Maîtrisé":"var(--ok)","Solide":"#60a5fa","En cours":"#fbbf24","Découverte":"var(--mute)"}[s.lvl];return`<span class="lvlb" style="color:${c};border-color:${c}">${s.lvl}</span>`}
 function openAtelier(){const S=ATEL.map(t=>[t,atStats(t)]),avg=Math.round(S.reduce((a,[,s])=>a+s.score,0)/S.length);
  openPanel("Atelier technique",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Atelier technique</h1><p class="sub">La méthode en trois temps : <b style="color:var(--txt)">1. apprendre</b> ce qu'il faut savoir par cœur, <b style="color:var(--txt)">2. mémoriser</b> avec des cartes à retourner (elles reviennent dans Réviser), <b style="color:var(--txt)">3. mobiliser</b> dans des exercices chiffrés générés à l'infini.</p>
