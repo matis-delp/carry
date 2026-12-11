@@ -111,7 +111,7 @@ Module fonds (#7c3aed) — Fonds & industrie
 - [x] fonds-3 Le waterfall européen et américain, chiffré pas à pas
 - [x] fonds-4 Mesurer la performance d'un fonds (TRI net, TVPI, DPI, RVPI, courbe en J, quartiles, PME)
 - [x] fonds-5 Secondaire, continuation funds, co-investissement et NAV financing
-- [ ] fonds-6 Le paysage du private equity en France (segments, acteurs, France Invest, fonds de place)
+- [x] fonds-6 Le paysage du private equity en France (segments, acteurs, France Invest, fonds de place)
 
 Module ma (#be185d) — M&A
 - [x] ma-1 Le process de cession (mandat, teaser, mémo d'information, offres indicatives et fermes, data room, VDD)

@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11g",
+ "version": "2026-12-11h",
  "modules": [
   {
    "id": "compta",
@@ -10668,6 +10668,385 @@
      ],
      "a": 1,
      "e": "La ligne de souscription est garantie par les engagements des LP ; le NAV financing par la valeur du portefeuille."
+    }
+   ]
+  },
+  {
+   "id": "fonds-6",
+   "module": "fonds",
+   "n": 6,
+   "titre": "Le paysage du private equity en France",
+   "sous": "Les segments, les acteurs, les chiffres clés de 2025, le rôle de France Invest et de Bpifrance, et l'ouverture du non coté aux particuliers.",
+   "duree": 18,
+   "niveau": 1,
+   "objectifs": [
+    "Distinguer les segments du capital-investissement et ce qui les différencie",
+    "Situer les grandes familles d'acteurs français",
+    "Connaître les ordres de grandeur de l'activité 2025",
+    "Comprendre le rôle de l'écosystème public et l'ouverture aux particuliers"
+   ],
+   "sections": [
+    {
+     "h": "Les segments du capital-investissement",
+     "b": [
+      "En France, on parle de **capital-investissement** pour l'ensemble des investissements en fonds propres (et quasi-fonds propres) dans des sociétés non cotées. Il se découpe en segments selon la maturité de l'entreprise, chacun avec sa logique de risque et de rendement.",
+      {
+       "table": {
+        "cols": [
+         "Segment",
+         "Entreprises visées",
+         "Logique"
+        ],
+        "rows": [
+         [
+          "Capital-innovation (venture)",
+          "Start-up, de l'amorçage aux tours de croissance",
+          "Paris sur un petit nombre de très gros succès ; minoritaire, sans dette"
+         ],
+         [
+          "Capital-développement (growth)",
+          "PME et ETI rentables qui veulent accélérer",
+          "Minoritaire, financement de la croissance, peu ou pas de levier"
+         ],
+         [
+          "Capital-transmission (LBO)",
+          "Sociétés matures, rentables, génératrices de cash",
+          "Majoritaire ou minoritaire, avec dette d'acquisition"
+         ],
+         [
+          "Capital-retournement",
+          "Sociétés en difficulté",
+          "Restructurer avant de faire croître"
+         ],
+         [
+          "Infrastructure",
+          "Actifs essentiels : énergie, transports, télécoms",
+          "Flux longs, rendements plus réguliers"
+         ]
+        ]
+       }
+      },
+      "À ces segments s'ajoute la **dette privée** : des fonds qui prêtent directement aux entreprises (dette unitranche, mezzanine, financement d'acquisitions), souvent en accompagnement des LBO. Elle s'est fortement développée depuis la crise de 2008, à mesure que les banques réduisaient leur exposition aux financements à effet de levier.",
+      {
+       "note": "En entretien, précise toujours le segment du fonds que tu rencontres : on ne prépare pas de la même façon un fonds de venture (marché, produit, équipe) et un fonds de LBO (cash-flow, dette, création de valeur)."
+      }
+     ]
+    },
+    {
+     "h": "Les chiffres clés de 2025",
+     "b": [
+      "France Invest, l'association professionnelle du capital-investissement, publie chaque année avec Grant Thornton une étude d'activité. Les chiffres de 2025, publiés en mars 2026 :",
+      {
+       "table": {
+        "cols": [
+         "Indicateur",
+         "2025",
+         "Évolution sur un an"
+        ],
+        "rows": [
+         [
+          "Capitaux levés",
+          "42,9 milliards €",
+          "+10 %"
+         ],
+         [
+          "Montants investis",
+          "36,4 milliards €",
+          "−1 %"
+         ],
+         [
+          "Entreprises et projets d'infrastructure financés",
+          "2 904",
+          "—"
+         ],
+         [
+          "Cessions (au prix de revient)",
+          "14,0 milliards €",
+          "+9 % en montant, en baisse en nombre (1 232 opérations)"
+         ]
+        ]
+       }
+      },
+      "Plusieurs tendances ressortent de cette étude :",
+      {
+       "ul": [
+        "**Les fonds de continuation** sont le principal moteur de l'année : ils gonflent à la fois les montants investis, les cessions et les levées. Hors infrastructure, les investissements progressent de 11 %, mais reculent de 1 % hors fonds de continuation.",
+        "**Le capital-transmission** reste à un niveau élevé ; le capital-innovation résiste ; le capital-développement ralentit.",
+        "**L'infrastructure** investit des montants en baisse faute de très grosses opérations, mais le nombre de projets reste soutenu ; les énergies renouvelables représentent 47 % des montants investis en infrastructure.",
+        "**La concentration** des levées augmente : quelques acteurs, dont trois très grands fonds d'infrastructure, captent une part croissante des capitaux.",
+        "**Les cessions** restent jugées insuffisantes : l'écart entre les prix attendus par les vendeurs et ceux acceptés par les acheteurs freine les sorties classiques."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : lire ces chiffres",
+        "l": [
+         "Cessions de 14,0 milliards € pour 36,4 milliards € investis : le ratio est d'environ 0,38.",
+         "Autrement dit, pour 1 € investi en 2025, environ 38 centimes de participations (au prix de revient) ont été cédés.",
+         "Ce déséquilibre allonge les durées de détention, retarde les distributions aux LP, et explique le succès des fonds de continuation et du marché secondaire."
+        ]
+       }
+      },
+      {
+       "warn": "Ces montants agrègent des réalités très différentes : une seule opération d'infrastructure de plusieurs milliards peut faire varier fortement le total. Regarde toujours le nombre d'opérations et la répartition par segment, pas seulement le montant global."
+      }
+     ]
+    },
+    {
+     "h": "Pourquoi les fonds de continuation",
+     "b": [
+      "Un **fonds de continuation** permet à une société de gestion de transférer une ou plusieurs participations d'un fonds arrivé en fin de vie vers un nouveau véhicule qu'elle gère aussi, financé par des investisseurs secondaires. Les LP du fonds d'origine ont le choix : vendre leur part au prix de la transaction (et récupérer du cash) ou réinvestir dans le nouveau véhicule.",
+      {
+       "ex": {
+        "t": "Exemple chiffré : une opération de continuation",
+        "l": [
+         "Un fonds détient une société valorisée 500 M€ en fonds propres, dont il est convaincu du potentiel, mais il arrive en fin de vie.",
+         "Un fonds de continuation rachète la participation 500 M€, financé par des acheteurs secondaires (400 M€) et par les LP qui choisissent de réinvestir (100 M€).",
+         "Les LP vendeurs reçoivent leur part des 400 M€ en cash ; le gérant garde la société quatre ou cinq ans de plus, avec un nouveau carried interest."
+        ]
+       }
+      },
+      "Le mécanisme répond au manque de sorties classiques, mais pose une question de conflit d'intérêts : le gérant est à la fois vendeur (pour l'ancien fonds) et acheteur (pour le nouveau). D'où l'usage d'une évaluation indépendante et d'un processus concurrentiel pour fixer le prix."
+     ]
+    },
+    {
+     "h": "Les grandes familles d'acteurs",
+     "b": [
+      "Le paysage français est riche et varié. On peut classer les acteurs en quelques familles, avec des exemples connus (sans prétendre à l'exhaustivité) :",
+      {
+       "table": {
+        "cols": [
+         "Famille",
+         "Caractéristiques",
+         "Exemples"
+        ],
+        "rows": [
+         [
+          "Grandes plateformes multistratégies",
+          "Plusieurs dizaines de milliards sous gestion ; LBO, infrastructure, secondaire, dette, présence internationale",
+          "Ardian (issu en 2013 d'AXA Private Equity), Eurazeo, Tikehau Capital"
+         ],
+         [
+          "Fonds de LBO large cap et upper mid cap",
+          "Opérations de plusieurs centaines de millions à plusieurs milliards",
+          "PAI Partners (issu de Paribas Affaires Industrielles), et les bureaux parisiens de fonds internationaux"
+         ],
+         [
+          "Fonds de LBO mid cap et small cap",
+          "PME et ETI françaises, souvent avec une forte présence régionale",
+          "De nombreuses équipes indépendantes ou adossées à des banques et assureurs"
+         ],
+         [
+          "Investisseurs à capital permanent",
+          "Sociétés d'investissement cotées ou familiales, sans durée de vie de fonds",
+          "Wendel, les holdings familiales"
+         ],
+         [
+          "Acteur public",
+          "Fonds directs et fonds de fonds, de l'amorçage à l'ETI",
+          "Bpifrance"
+         ],
+         [
+          "Capital-innovation",
+          "Fonds spécialisés par stade et par secteur",
+          "Les fonds de venture parisiens, très actifs dans la tech et la santé"
+         ]
+        ]
+       }
+      },
+      "Pour un candidat, connaître cette cartographie permet d'expliquer pourquoi tu postules dans un segment et une taille de fonds précis. Un fonds small cap régional et une plateforme multistratégies offrent des expériences très différentes : taille des deals, place du stagiaire, exposition à la dette, international.",
+      {
+       "note": "Avant chaque entretien, retiens pour le fonds : sa taille, son segment, son ticket moyen, ses secteurs, trois participations actuelles et une cession récente. C'est la base de la question « pourquoi nous ? »."
+      }
+     ]
+    },
+    {
+     "h": "Bpifrance et l'écosystème public",
+     "b": [
+      "**Bpifrance**, la banque publique d'investissement, joue un rôle central. Elle intervient de trois façons :",
+      {
+       "ul": [
+        "**Investisseur direct** : prises de participation minoritaires dans des start-up, des PME, des ETI et des grandes entreprises jugées stratégiques.",
+        "**Fonds de fonds** : elle souscrit dans de nombreux fonds privés français, ce qui aide les équipes à lever leurs premiers véhicules et oriente les capitaux vers certains segments (amorçage, industrie, transition écologique).",
+        "**Financement et garantie** : prêts, garanties de crédits bancaires, aides à l'innovation et à l'export."
+       ]
+      },
+      "Les pouvoirs publics ont aussi mobilisé les investisseurs institutionnels. L'**initiative Tibi**, lancée en 2019, a conduit des assureurs et des investisseurs institutionnels à s'engager à financer des fonds de croissance et des fonds investissant dans les entreprises technologiques, pour faire émerger des acteurs capables d'accompagner les start-up françaises jusqu'à de très grandes tailles.",
+      {
+       "warn": "Le soutien public a un objectif de politique économique (souveraineté, innovation, emploi en région) : un fonds partiellement financé par Bpifrance peut avoir des contraintes d'investissement (en France, dans certains secteurs ou certaines tailles d'entreprises). C'est une information utile pour comprendre la stratégie d'un fonds."
+      }
+     ]
+    },
+    {
+     "h": "Qui finance les fonds : les LP",
+     "b": [
+      "Les **souscripteurs** (LP) des fonds français sont variés : assureurs et mutuelles, caisses de retraite, banques, fonds souverains et institutionnels étrangers, fonds de fonds, family offices et, de plus en plus, particuliers.",
+      "Les **investisseurs internationaux** sont nombreux, en particulier dans les grands fonds de LBO et d'infrastructure, ce qui expose l'industrie française aux arbitrages mondiaux des grands allocataires. L'étude de 2025 souligne que les levées restent longues mais que la classe d'actifs continue d'attirer des capitaux étrangers.",
+      {
+       "def": [
+        "Effet dénominateur",
+        "Quand les marchés cotés baissent, la part du non coté monte mécaniquement dans le portefeuille d'un grand investisseur, qui peut alors réduire ses nouveaux engagements dans des fonds, même s'il apprécie la classe d'actifs."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet dénominateur",
+        "l": [
+         "Un assureur gère 100 milliards € et vise 10 % de non coté, soit 10 milliards €.",
+         "Les actions cotées baissent : son portefeuille total tombe à 90 milliards €, mais le non coté, valorisé avec retard, reste à 10 milliards €.",
+         "Sa part de non coté passe à 10 / 90 = 11,1 % : il est au-dessus de sa cible et ralentit ses nouveaux engagements dans les fonds."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "L'ouverture du non coté aux particuliers",
+     "b": [
+      "Historiquement, les particuliers accédaient au non coté par des véhicules fiscaux : **FCPI** (innovation), **FIP** (proximité régionale) et **FCPR**, avec des réductions d'impôt en contrepartie d'un blocage de l'épargne pendant plusieurs années.",
+      "Plusieurs évolutions ont élargi cet accès :",
+      {
+       "ul": [
+        "La **loi PACTE (2019)** puis la **loi Industrie verte (2023)** ont facilité la présence de fonds non cotés dans l'**assurance-vie** et l'**épargne retraite** (PER), notamment en gestion pilotée.",
+        "Le règlement européen **ELTIF 2.0**, applicable depuis janvier 2024, a assoupli le régime des fonds européens d'investissement de long terme pour les rendre plus accessibles aux particuliers.",
+        "De nombreux gérants ont lancé des **fonds evergreen** (semi-liquides, sans date de fin, avec des fenêtres de rachat périodiques et plafonnées) destinés à la clientèle patrimoniale."
+       ]
+      },
+      {
+       "warn": "Le non coté reste illiquide et risqué : les fonds semi-liquides peuvent suspendre ou limiter les rachats si trop d'investisseurs veulent sortir en même temps, et les frais sont souvent plus élevés que pour des fonds cotés. En entretien, montre que tu comprends à la fois l'intérêt (diversification, rendement de long terme) et les limites (liquidité, valorisation, frais)."
+      }
+     ]
+    },
+    {
+     "h": "France Invest et les engagements de place",
+     "b": [
+      "**France Invest** regroupe la grande majorité des sociétés de gestion françaises de capital-investissement, ainsi que des conseils et prestataires. Elle représente la profession auprès des pouvoirs publics, publie les études d'activité et de performance, et porte des engagements collectifs.",
+      {
+       "ul": [
+        "**Partage de la valeur** : la profession encourage le partage de la plus-value avec l'ensemble des salariés lors des cessions ; la loi sur le partage de la valeur de 2023 a renforcé les dispositifs existants.",
+        "**Parité** : des objectifs de féminisation des équipes d'investissement et des comités de direction des participations.",
+        "**ESG et climat** : reporting extra-financier, trajectoires de décarbonation des participations, conformité au règlement européen SFDR."
+       ]
+      },
+      "Ces sujets sont de plus en plus présents dans les entretiens, notamment dans les fonds qui se positionnent sur l'impact ou la transition écologique.",
+      {
+       "note": "Les études de performance de France Invest comparent le rendement du capital-investissement français à celui des marchés cotés sur longue période. Connaître l'ordre de grandeur et la méthode (TRI net, comparaison avec un indice dividendes réinvestis) est un bon réflexe."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Comment se porte le private equity en France ? », « Quels sont les grands acteurs ? », « Pourquoi le small cap plutôt que le large cap ? », « Qu'est-ce qu'un fonds de continuation et pourquoi en parle-t-on autant ? », « Quel rôle joue Bpifrance ? ».",
+      "Pour la question de marché, une bonne réponse combine les chiffres (levées de 42,9 milliards € en 2025, investissements stables à 36,4 milliards €, cessions de 14 milliards € jugées insuffisantes) et l'explication : taux encore élevés, écart de prix entre vendeurs et acheteurs, recours aux fonds de continuation, concentration des levées vers les grands acteurs.",
+      {
+       "note": "Mets à jour ces chiffres avant chaque entretien : France Invest publie une étude semestrielle (à l'automne) et une étude annuelle (au printemps)."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Segments : capital-innovation, développement, transmission (LBO), retournement, infrastructure ; plus la dette privée.",
+    "2025 : 42,9 Md€ levés (+10 %), 36,4 Md€ investis (−1 %) dans 2 904 entreprises et projets, 14,0 Md€ de cessions.",
+    "Les fonds de continuation ont porté l'activité 2025 ; les cessions restent insuffisantes.",
+    "Bpifrance : investisseur direct, fonds de fonds et financeur ; initiative Tibi lancée en 2019.",
+    "Ouverture aux particuliers : FCPI, FIP, FCPR, assurance-vie et PER (lois PACTE et Industrie verte), ELTIF 2.0, fonds evergreen.",
+    "France Invest : association professionnelle, études d'activité, engagements de partage de la valeur, parité et climat."
+   ],
+   "entretien": [
+    {
+     "q": "Comment se porte le private equity en France ?",
+     "r": "Les levées ont progressé de 10 % en 2025 à 42,9 milliards €, les investissements sont stables à 36,4 milliards €, mais les cessions, à 14 milliards €, restent insuffisantes : l'écart de prix entre vendeurs et acheteurs freine les sorties. Les fonds de continuation ont porté l'activité, et les levées se concentrent sur les grands acteurs."
+    },
+    {
+     "q": "Quel est le rôle de Bpifrance dans le capital-investissement ?",
+     "r": "Investisseur direct en minoritaire, fonds de fonds qui souscrit dans de nombreux fonds privés français, et financeur par prêts et garanties. Elle oriente les capitaux vers l'amorçage, l'industrie ou la transition écologique et aide les nouvelles équipes à lever leurs premiers fonds."
+    },
+    {
+     "q": "Pourquoi le non coté s'ouvre-t-il aux particuliers, et quelles sont les limites ?",
+     "r": "Pour élargir la base d'investisseurs et orienter l'épargne vers les entreprises, via l'assurance-vie, le PER, les ELTIF et les fonds evergreen. Les limites : illiquidité, rachats plafonnés ou suspendus en cas de stress, valorisations moins fréquentes, frais élevés."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "En 2025, 14,0 Md€ de cessions pour 36,4 Md€ investis. Quel ratio cessions / investissements (en %, arrondi) ?",
+     "r": 38.5,
+     "tol": 0.5,
+     "u": "%",
+     "e": "14,0 / 36,4 ≈ 38,5 %."
+    },
+    {
+     "t": "num",
+     "q": "Les levées ont atteint 42,9 Md€ en 2025, en hausse de 10 %. Quel montant en 2024 environ (en Md€, une décimale) ?",
+     "r": 39,
+     "tol": 0.2,
+     "u": "Md€",
+     "e": "42,9 / 1,10 ≈ 39,0 Md€."
+    },
+    {
+     "t": "num",
+     "q": "Un assureur de 200 Md€ vise 8 % de non coté (16 Md€). Ses actifs cotés baissent et son total passe à 180 Md€, le non coté restant à 16 Md€. Quelle part de non coté (en %, une décimale) ?",
+     "r": 8.9,
+     "tol": 0.05,
+     "u": "%",
+     "e": "16 / 180 ≈ 8,9 % : au-dessus de sa cible, d'où l'effet dénominateur."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel segment finance des PME rentables en minoritaire, sans dette d'acquisition, pour accélérer leur croissance ?",
+     "o": [
+      "Le capital-transmission",
+      "Le capital-développement",
+      "Le capital-retournement",
+      "La dette privée"
+     ],
+     "a": 1,
+     "e": "Le capital-développement accompagne la croissance de sociétés déjà rentables, en minoritaire."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qui a principalement porté l'activité du capital-investissement français en 2025 ?",
+     "o": [
+      "Les introductions en bourse",
+      "Les fonds de continuation",
+      "La baisse des levées",
+      "Les fonds fiscaux FIP"
+     ],
+     "a": 1,
+     "e": "Selon l'étude France Invest / Grant Thornton, les fonds de continuation ont porté les investissements, les cessions et les levées."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce qu'un fonds evergreen ?",
+     "o": [
+      "Un fonds dédié aux énergies renouvelables",
+      "Un fonds sans date de fin, avec des souscriptions et des rachats périodiques et plafonnés",
+      "Un fonds de fonds public",
+      "Un fonds de dette à taux fixe"
+     ],
+     "a": 1,
+     "e": "Le fonds evergreen est semi-liquide : il accueille des capitaux en continu et permet des rachats limités."
+    },
+    {
+     "t": "num",
+     "q": "Les renouvelables représentent 47 % des montants investis en infrastructure. Si l'infrastructure a investi 10 Md€, combien dans les renouvelables (en Md€) ?",
+     "r": 4.7,
+     "tol": 0.05,
+     "u": "Md€",
+     "e": "10 × 47 % = 4,7 Md€ (exemple illustratif sur une base de 10 Md€)."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel règlement européen, applicable depuis janvier 2024, facilite l'accès des particuliers aux fonds de long terme ?",
+     "o": [
+      "SFDR",
+      "MiFID 1",
+      "ELTIF 2.0",
+      "Bâle III"
+     ],
+     "a": 2,
+     "e": "ELTIF 2.0 a assoupli le régime des fonds européens d'investissement de long terme."
     }
    ]
   },
