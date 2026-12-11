@@ -282,7 +282,7 @@ kbd{font:600 12px "Instrument Sans";background:var(--ink3);color:var(--txt);bord
 .pcoeur{background:#fff8e6;color:#12141b;border-radius:16px;padding:14px;margin:0 0 16px;border:1.5px solid #f2d27a}.pcoeur>b{display:block;font-size:13px;color:#92400e;margin-bottom:8px;letter-spacing:.02em;text-transform:uppercase}
 .pcl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:7px 0;border-top:1px solid #f1e3b8}.pcl:first-of-type{border-top:0}
 .pcn{width:24px;height:24px;border-radius:50%;color:#fff;font:700 12px/24px "Instrument Sans";text-align:center}
-.pcl small{display:block;font-size:12.5px;color:#6b5a2e;font-weight:600}.pcl p{margin:2px 0 0;font:600 15px/1.4 "Instrument Sans";color:#12141b}
+.pmask .pcl p{filter:blur(6px);cursor:pointer;transition:filter .2s;user-select:none}.pmask .pcl.rv p{filter:none}.pcl small{display:block;font-size:12.5px;color:#6b5a2e;font-weight:600}.pcl p{margin:2px 0 0;font:600 15px/1.4 "Instrument Sans";color:#12141b}
 .atsteps{display:grid;gap:10px}.atstep{display:flex;flex-direction:column;gap:2px;text-align:left;border:0;border-radius:16px;padding:14px 16px;background:var(--ink2);color:#fff}
 .atstep small{font-size:11px;font-weight:700;opacity:.75;text-transform:uppercase;letter-spacing:.04em}.atstep b{font-size:18px}.atstep span{font-size:13px;opacity:.85}
 .mkq .pcoeur{background:#fff8e6}
@@ -1812,6 +1812,7 @@ function openAtelier(){const S=ATEL.map(t=>[t,atStats(t)]),avg=Math.round(S.redu
  openPanel("Atelier technique",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Atelier technique</h1><p class="sub">La méthode en trois temps : <b style="color:var(--txt)">1. apprendre</b> ce qu'il faut savoir par cœur, <b style="color:var(--txt)">2. mémoriser</b> avec des cartes à retourner (elles reviennent dans Réviser), <b style="color:var(--txt)">3. mobiliser</b> dans des exercices chiffrés générés à l'infini.</p>
  <div class="card"><h3>Maîtrise globale : ${avg} %</h3><div class="pgb" style="margin:10px 0 0"><i style="width:${avg}%;background:var(--acc)"></i></div></div>
  <button class="cont" style="background:linear-gradient(135deg,#7f1d1d,#ff5a4e);margin-bottom:14px" data-act="atmix"><small>Épreuve technique · 10 questions, sans indice</small><b>Tous les thèmes mélangés</b><span>${st.atmix?"Record "+st.atmix.best+"/10 · "+st.atmix.n+" épreuve"+(st.atmix.n>1?"s":""):"Comme un vrai tour technique : priorité à tes thèmes faibles"}</span></button>
+ <div class="row" style="justify-content:flex-start;margin:-4px 0 14px"><button class="btn ghost" data-act="atpar">Tout le par cœur sur une page</button></div>
  <div class="exlist">${S.map(([t,s])=>`<button class="exitem" data-act="attopic" data-id="${t.id}" style="border-left:4px solid ${t.col}"><div><b>${esc(t.n)}</b><span>${esc(t.d)}</span><span class="atbar"><i style="width:${s.score}%;background:${t.col}"></i></span><span>${s.known}/${t.cards.length} cartes sues · ${s.d.n?s.d.ok+"/"+s.d.n+" exercices justes":"aucun exercice"}</span></div><em>${lvlBadge(s)}</em></button>`).join("")}</div></div>`,false)}
 function openTopic(id){const t=atT(id);if(!t)return;const s=atStats(t);
  openPanel(t.n,`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Atelier technique ${lvlBadge(s)}</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.d)}. Maîtrise : ${s.score} %.</p>
@@ -1846,6 +1847,11 @@ function drEnd(){if(DR.mix)return mixEnd();const t=DR.t,n=DR.list.length,o=st.at
  <p class="sub">${DR.ok===n?"Parfait. Passe au test sans indice ou à un autre thème.":DR.ok>=3?"Bonne base : revois les cartes ci-dessous, puis recommence.":"Reprends les cartes par cœur, puis refais une série."} Niveau : ${s.lvl} (${s.score} %).</p>
  ${miss.length?`<div class="pcoeur"><b>Cartes à revoir (ajoutées à Réviser)</b>${miss.map((c,i)=>`<div class="pcl"><span class="pcn" style="background:var(--ko)">${i+1}</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}</div>`:""}
  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="${DR.test?"attest":"atdrill"}" data-id="${t.id}">Nouvelle série</button>${miss.length?`<button class="btn ghost" data-act="atlearn" data-id="${t.id}">Mémoriser les cartes</button>`:""}<button class="btn ghost" data-act="attopic" data-id="${t.id}">Retour au thème</button></div></div>`;$("panel").scrollTop=0;DR=null}
+let PCM=false;
+function openPar(){const tot=ATEL.reduce((a,t)=>a+t.cards.length,0);
+ openPanel("Tout le par cœur",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Tout le par cœur</h1><p class="sub">${tot} formules et définitions, ${ATEL.length} thèmes. Masque les réponses pour te tester : touche une ligne pour la révéler.</p>
+ <div class="row" style="justify-content:flex-start;position:sticky;top:calc(var(--top) + 58px);z-index:3;margin-bottom:12px"><button class="btn" id="pmb" data-act="parmask">${PCM?"Afficher les réponses":"Masquer les réponses"}</button></div>
+ <div id="parw" class="${PCM?"pmask":""}">${ATEL.map(t=>`<div class="pcoeur"><b style="color:${t.col}">${esc(t.n)}</b>${t.cards.map((c,i)=>{const q=st.q[kid(t,i)];return`<div class="pcl" data-act="parrv"><span class="pcn" style="background:${q&&q.b>=2?"var(--ok)":q?"#fbbf24":"#cfd3de"}">${i+1}</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`}).join("")}<div class="row" style="justify-content:flex-start;margin-top:8px"><button class="chip" data-act="atdrill" data-id="${t.id}" style="background:#fff;color:#12141b;border-color:#cfd3de">Exercices</button><button class="chip" data-act="atlearn" data-id="${t.id}" style="background:#fff;color:#12141b;border-color:#cfd3de">Cartes</button></div></div>`).join("")}</div></div>`,false)}
 const MIXT={id:"mix",n:"Épreuve technique",col:"#ff5a4e",cards:[]};
 function atMix(){const r=rng((Math.random()*1e9)|0),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pk=a=>a[Math.floor(r()*a.length)];
  const S=ATEL.map(t=>[t,atStats(t).score+r()*40]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]).sort(()=>r()-.5),list=[];
@@ -1996,7 +2002,7 @@ else if(a==="search")openSearch();
 else if(a==="atelier")openAtelier();
 else if(a==="attopic")openTopic(b.dataset.id);
 else if(a==="atlearn")atLearn(b.dataset.id);
-else if(a==="atdrill")atDrill(b.dataset.id,false);else if(a==="atmix")atMix();
+else if(a==="atdrill")atDrill(b.dataset.id,false);else if(a==="atmix")atMix();else if(a==="atpar")openPar();else if(a==="parmask"){PCM=!PCM;const w=$("parw");if(w){w.classList.toggle("pmask",PCM);w.querySelectorAll(".pcl.rv").forEach(e=>e.classList.remove("rv"))}b.textContent=PCM?"Afficher les réponses":"Masquer les réponses"}else if(a==="parrv"){if(PCM)b.classList.toggle("rv")}
 else if(a==="attest")atDrill(b.dataset.id,true);
 else if(a==="drhint")drHint();
 else if(a==="drskip")drCheck(null);
