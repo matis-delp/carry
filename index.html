@@ -215,6 +215,7 @@ input.field{font-size:18px}
 .lx h3{margin:0;font-size:17px;line-height:1.45;font-weight:600}
 .lx .opt{background:#f6f7fb}
 .lnf,.nf{display:flex;gap:8px;flex-wrap:wrap}
+.pmb{display:none}@media (pointer:coarse){form.lnf .field,form.nf .field{flex:1 1 90px!important;min-width:0;width:auto}.pmb{display:inline-flex;align-items:center;justify-content:center;flex:0 0 52px;min-height:52px;border-radius:14px;border:1.5px solid #cfd3de;background:#fff;color:#12141b;font:700 22px "Instrument Sans";padding:0}}
 .lnf .field,.nf .field{flex:1 1 150px;background:#fff;color:#12141b;border-color:#cfd3de;font-size:18px;min-height:52px}
 .lnf .field:disabled,.nf .field:disabled{opacity:.7}
 .lres{border-radius:20px;padding:20px;color:#fff;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
@@ -1382,7 +1383,7 @@ function lRec(i,ok){if(!LS||LS.res[i]!=null)return;LS.res[i]=ok;grade(lxid(LS.l,
  setTimeout(()=>{const t=$("lres");if(t)t.scrollIntoView({behavior:"smooth",block:"center"})},400)}
 function numCheck(f,x,done){const inp=f.querySelector("input"),v=numOf(inp.value),box=f.parentNode.querySelector(".exp");
  if(!isFinite(v)){box.innerHTML="<strong>Entre un nombre.</strong>";return}
- const ok=Math.abs(v-x.r)<=x.tol+1e-9;inp.disabled=true;f.querySelector("button").disabled=true;inp.style.borderColor=ok?"#16a34a":"#e11d48";
+ const ok=Math.abs(v-x.r)<=x.tol+1e-9;inp.disabled=true;f.querySelectorAll("button").forEach(x=>x.disabled=true);inp.style.borderColor=ok?"#16a34a":"#e11d48";
  box.innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> Réponse : ${fnum(x.r)}${x.u?" "+esc(x.u):""}. ${fmt(x.e)}`;done(ok)}
 document.addEventListener("submit",e=>{const f=e.target;
  if(f.classList.contains("lnf")){e.preventDefault();const i=+f.dataset.i;if(!LS||LS.res[i]!=null)return;numCheck(f,LS.l.exos[i],ok=>lRec(i,ok))}
@@ -2206,7 +2207,9 @@ function go(t){tab=t;if(typeof stopSpeak==="function")stopSpeak();document.query
 function refresh(){if(tab==="today"){try{const g=document.querySelector("#v-today .sugg");if(g){const d=document.createElement("div");d.innerHTML=suggestHtml();g.replaceWith(...(d.firstChild?[d.firstChild]:[]))}}catch(_){}}if(tab==="cours")renderCours();if(tab==="exos")renderExos();if(tab==="review")renderReview();if(tab==="me")renderMe();renderFlame();renderBadge()}
 
 /* ===== interactions ===== */
-document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data-tab]");if(!b)return;
+function addPM(root){try{(root.querySelectorAll?root:document).querySelectorAll('form.nf input[inputmode="decimal"],form.lnf input[inputmode="decimal"]').forEach(i=>{if(i.dataset.pm)return;i.dataset.pm="1";const b=document.createElement("button");b.type="button";b.className="pmb";b.textContent="±";b.setAttribute("aria-label","Changer le signe");b.dataset.act="pmsign";i.insertAdjacentElement("afterend",b)})}catch(e){}}
+try{new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1&&n.querySelector&&n.querySelector('input[inputmode="decimal"]'))addPM(n)}).observe(document.body,{childList:true,subtree:true});addPM(document)}catch(e){}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-act],[data-tab]");if(!b)return;if(b.dataset.act==="pmsign"){const i=b.previousElementSibling;if(i&&i.tagName==="INPUT"&&!i.disabled){const v=i.value.trim();i.value=/^[-−]/.test(v)?v.slice(1):"-"+v;try{i.focus()}catch(_){}}return}
 if(b.dataset.tab){if($("panel").classList.contains("on"))closePanel();go(b.dataset.tab);return}
 const a=b.dataset.act;
 if(a==="ans"){const q=Q[b.dataset.q],box=b.closest(".in"),i=+b.dataset.i,ok=i===q.a;box.querySelectorAll(".opt").forEach(x=>{x.disabled=true;if(+x.dataset.i===q.a)x.classList.add("good")});if(!ok)b.classList.add("bad");grade(q.id,ok);box.querySelector(".exp").innerHTML=`<strong>${ok?"Exact.":"Raté."}</strong> ${esc(q.e)}`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
