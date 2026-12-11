@@ -154,7 +154,7 @@ Module secteurs (#a16207) — Analyse sectorielle
 Module culture (#57534e) — Culture PE & grands deals
 - [x] culture-1 Histoire du private equity, des bootstrap acquisitions aux mégafonds
 - [x] culture-2 Les grands LBO et leurs leçons (succès et faillites)
-- [ ] culture-3 Le private equity en France depuis les années 1980
+- [x] culture-3 Le private equity en France depuis les années 1980
 - [ ] culture-4 Les grands acteurs mondiaux et français et leurs stratégies
 
 ## Synchronisation entre appareils (Supabase)

@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11h",
+ "version": "2026-12-11i",
  "modules": [
   {
    "id": "compta",
@@ -20756,6 +20756,317 @@
      "tol": 0.02,
      "u": "x",
      "e": "500 / 75 ≈ 6,67x, au-delà d'un covenant à 6,0x."
+    }
+   ]
+  },
+  {
+   "id": "culture-3",
+   "module": "culture",
+   "n": 3,
+   "titre": "Le private equity en France depuis les années 1980",
+   "sous": "Des premiers fonds adossés aux banques aux grandes plateformes indépendantes : les étapes, les lois et les deals qui ont façonné l'industrie française.",
+   "duree": 17,
+   "niveau": 1,
+   "objectifs": [
+    "Retracer les grandes étapes du capital-investissement français",
+    "Relier ces étapes au cadre légal et fiscal (FCPR, FCPI, FIP, Bpifrance)",
+    "Tirer les leçons des cycles : bulles, crises, restructurations",
+    "Raconter cette histoire en deux minutes en entretien"
+   ],
+   "sections": [
+    {
+     "h": "Les origines : banques, État et premiers fonds (années 1970-1980)",
+     "b": [
+      "Le capital-investissement français naît dans un environnement où l'État et les grandes banques jouent un rôle dominant. Dans les années 1970, des structures comme l'**Institut de développement industriel (IDI)**, créé en 1970 à l'initiative des pouvoirs publics, prennent des participations dans des entreprises industrielles pour les aider à se développer et à se restructurer.",
+      "Les banques d'affaires, en particulier **Paribas** avec sa direction des affaires industrielles (l'ancêtre de PAI Partners), et des établissements comme Indosuez ou la Compagnie financière de Suez, détiennent des participations industrielles importantes. Le métier n'est pas encore celui d'un fonds indépendant qui lève des capitaux auprès d'investisseurs tiers.",
+      "Deux jalons structurent la décennie suivante :",
+      {
+       "ul": [
+        "La **loi du 3 janvier 1983** crée le **fonds commun de placement à risques (FCPR)**, véhicule juridique adapté à l'investissement dans des sociétés non cotées.",
+        "En **1984** est fondée l'**AFIC** (Association française des investisseurs en capital), qui deviendra **France Invest** en 2018 : la profession s'organise."
+       ]
+      },
+      "Les premiers **LMBO** (leveraged management buy-out), où les dirigeants rachètent leur entreprise avec l'aide de dette et d'investisseurs, se développent dans la seconde moitié des années 1980, souvent pour résoudre des successions d'entreprises familiales ou des cessions de filiales de grands groupes.",
+      {
+       "note": "La question de la transmission des PME familiales est un fil rouge de l'histoire française du LBO : elle explique la profondeur du marché small et mid cap, encore aujourd'hui l'un des plus actifs d'Europe."
+      }
+     ]
+    },
+    {
+     "h": "Les années 1990 : apprentissage et professionnalisation",
+     "b": [
+      "Le début des années 1990 est difficile : la récession de 1992-1993 met en difficulté des LBO montés à la fin des années 1980 avec trop de dette. L'industrie apprend, souvent douloureusement, l'importance d'un levier adapté à la capacité de remboursement.",
+      "La seconde moitié de la décennie voit une **professionnalisation** rapide :",
+      {
+       "ul": [
+        "Des équipes s'autonomisent de leurs banques ou assureurs d'origine, ou créent des sociétés de gestion indépendantes.",
+        "Les grands fonds anglo-saxons ouvrent des bureaux à Paris et participent aux plus grosses opérations.",
+        "L'assureur AXA crée en 1996 **AXA Private Equity**, qui deviendra l'un des plus grands acteurs européens.",
+        "Le **FCPI** (fonds commun de placement dans l'innovation), créé en 1997, ouvre aux particuliers l'investissement dans les sociétés innovantes, avec une réduction d'impôt en contrepartie."
+       ]
+      },
+      "La bulle internet de la fin des années 1990 attire massivement les capitaux vers le capital-risque technologique ; son éclatement en 2000-2001 provoque de lourdes pertes et un assainissement du secteur."
+     ]
+    },
+    {
+     "h": "2000-2007 : l'âge d'or du LBO",
+     "b": [
+      "La période 2003-2007 est celle de l'abondance : taux d'intérêt bas, dette bancaire disponible, essor des dettes subordonnées et des montages à plusieurs étages. Les montants et les multiples atteignent des sommets.",
+      {
+       "ul": [
+        "Création d'**Eurazeo** en 2001, issue du rapprochement de Gaz et Eaux et d'Eurafrance, liée à Lazard : une société d'investissement cotée.",
+        "Création du **FIP** (fonds d'investissement de proximité) en 2003, pour orienter l'épargne vers les PME régionales.",
+        "En 2007, la loi TEPA crée la réduction d'**ISF-PME**, qui oriente une partie importante de l'épargne des contribuables vers le capital des PME, directement ou via des fonds ; ce dispositif disparaîtra avec la suppression de l'ISF en 2018.",
+        "Multiplication des **LBO secondaires, tertiaires, voire quaternaires** : une même entreprise passe d'un fonds à l'autre, avec à chaque fois plus de dette."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : la mécanique des LBO successifs",
+        "l": [
+         "Une société est achetée 8x un EBITDA de 50 M€ (400 M€) avec 4x de dette (200 M€).",
+         "Cinq ans plus tard, l'EBITDA atteint 70 M€ ; un deuxième fonds la rachète 9x (630 M€) avec 5x de dette (350 M€).",
+         "Si la croissance s'essouffle ensuite et que l'EBITDA retombe à 55 M€, le levier remonte à 350 / 55 ≈ 6,4x : la société est fragilisée, même si elle reste rentable.",
+         "C'est le scénario de plusieurs LBO français des années 2000, qui ont dû être restructurés après la crise."
+        ]
+       }
+      },
+      {
+       "warn": "Un même actif passé de fonds en fonds n'est pas un problème en soi : chaque fonds peut apporter un levier de création de valeur différent. Le risque vient de l'accumulation de dette sans création de valeur opérationnelle suffisante."
+      }
+     ]
+    },
+    {
+     "h": "La crise de 2008 et ses suites",
+     "b": [
+      "La crise financière de 2008 ferme brutalement le marché de la dette. Les nouvelles opérations s'effondrent, et plusieurs sociétés sous LBO, achetées au sommet avec beaucoup de dette, doivent renégocier avec leurs créanciers.",
+      "Les réponses de l'État et du marché changent durablement le paysage :",
+      {
+       "ul": [
+        "Création en 2008 du **Fonds stratégique d'investissement (FSI)**, investisseur public en fonds propres dans les entreprises jugées stratégiques.",
+        "Création de **Bpifrance** fin 2012, qui regroupe OSEO, CDC Entreprises et le FSI : un acteur public unique pour le financement et l'investissement, devenu un pilier de l'écosystème.",
+        "Essor de la **dette privée** : des fonds prennent le relais des banques pour financer les LBO, notamment avec la dette unitranche.",
+        "Réforme des procédures collectives, qui donne plus de place aux créanciers dans les restructurations et facilite les conversions de dette en capital."
+       ]
+      },
+      "Certaines restructurations deviennent des cas d'école : des groupes de distribution textile et des enseignes de commerce rachetées avec beaucoup de dette avant 2008, confrontés ensuite à la concurrence du commerce en ligne, enchaînent les restructurations financières, et certains finissent en liquidation au début des années 2020 (Camaïeu en 2022, par exemple)."
+     ]
+    },
+    {
+     "h": "Les années 2010 : indépendance et internationalisation",
+     "b": [
+      "La décennie 2010 est marquée par la montée en puissance d'acteurs français indépendants de taille mondiale et par l'essor de la French Tech.",
+      {
+       "ul": [
+        "En **2013**, AXA Private Equity devient indépendant sous le nom d'**Ardian**, aujourd'hui l'un des grands acteurs mondiaux du non coté, très présent dans le secondaire et les fonds de fonds.",
+        "**Tikehau Capital**, créé en 2004, se développe dans la dette privée et l'investissement multistratégies, et entre en bourse en 2017.",
+        "**Antin Infrastructure Partners**, spécialiste de l'infrastructure, s'introduit en bourse en 2021.",
+        "Le label **French Tech** (2013) et l'**initiative Tibi** (2019) structurent le financement des start-up ; les levées de fonds de la tech française atteignent des records en 2021, avant de se replier avec la remontée des taux."
+       ]
+      },
+      "Le marché français du LBO mid cap devient l'un des plus profonds d'Europe, avec de nombreuses équipes régionales et spécialisées. Les stratégies de **buy-and-build** se généralisent, notamment dans la santé, les services aux entreprises et le logiciel."
+     ]
+    },
+    {
+     "h": "Depuis 2022 : taux, sorties difficiles et nouveaux outils",
+     "b": [
+      "La remontée rapide des taux à partir de 2022 renchérit la dette, fait baisser les multiples et creuse l'écart entre les prix attendus par les vendeurs et ceux que les acheteurs acceptent de payer. Les cessions ralentissent, les durées de détention s'allongent et les distributions aux LP diminuent.",
+      "L'industrie s'adapte avec de nouveaux outils :",
+      {
+       "ul": [
+        "Les **fonds de continuation**, qui ont porté une grande partie de l'activité française en 2025 selon l'étude de France Invest.",
+        "Le **marché secondaire**, où les LP vendent leurs parts de fonds pour retrouver de la liquidité.",
+        "Le **NAV financing**, des prêts adossés au portefeuille d'un fonds.",
+        "L'ouverture aux **particuliers** (assurance-vie, PER, ELTIF, fonds evergreen)."
+       ]
+      },
+      {
+       "note": "Cette histoire montre une constante : chaque période d'abondance de dette se termine par une phase de restructuration, et chaque crise fait naître de nouveaux outils (dette privée après 2008, fonds de continuation après 2022). Savoir le raconter montre une vraie culture du métier."
+      }
+     ]
+    },
+    {
+     "h": "La spécificité française : le marché des PME et ETI",
+     "b": [
+      "Si la France compte quelques acteurs mondiaux, sa véritable singularité est la profondeur de son marché **small et mid cap**. Plusieurs raisons l'expliquent.",
+      {
+       "ul": [
+        "**La transmission d'entreprises familiales** : de nombreux dirigeants fondateurs cherchent une solution pour céder tout ou partie de leur société, et le LBO permet d'associer les cadres au capital (LMBO) ou de préparer une transmission progressive.",
+        "**Des équipes régionales** : beaucoup de fonds sont implantés à Lyon, Lille, Nantes, Bordeaux, Marseille ou Toulouse, proches des dirigeants qu'ils accompagnent.",
+        "**Un cadre fiscal et juridique adapté** : holding de reprise avec intégration fiscale, régime de l'apport-cession pour les dirigeants, management packages, SAS très souple pour organiser la gouvernance.",
+        "**L'appui public** : Bpifrance co-investit et souscrit dans de nombreux fonds régionaux et sectoriels."
+       ]
+      },
+      "Ce tissu explique aussi la popularité du **buy-and-build** : une PME leader dans sa niche rachète des concurrents régionaux pour constituer un groupe national, puis européen, que le fonds revend à un acteur plus grand.",
+      {
+       "note": "Pour un stage en small ou mid cap, tu analyseras surtout des PME familiales, avec un dirigeant fondateur, des comptes parfois peu détaillés et une forte dimension humaine. C'est une excellente école de l'analyse financière et de la relation avec les dirigeants."
+      }
+     ]
+    },
+    {
+     "h": "Comment le métier a changé",
+     "b": [
+      "Entre les premiers LMBO et les fonds d'aujourd'hui, le métier d'investisseur a profondément évolué. Dans les années 1990 et 2000, une part importante de la performance venait de l'**ingénierie financière** : le levier, l'optimisation des structures de dette et la hausse générale des multiples.",
+      "Avec des taux plus élevés et des prix d'entrée exigeants, la performance doit désormais venir surtout de la **création de valeur opérationnelle** :",
+      {
+       "ul": [
+        "Des **équipes opérationnelles** (operating partners, experts en achats, en digital, en ressources humaines) qui accompagnent les participations.",
+        "Des plans de **transformation** formalisés dès l'acquisition (plan de 100 jours), avec des indicateurs suivis chaque mois.",
+        "L'intégration de critères **ESG** et de trajectoires climat, devenue une attente forte des LP.",
+        "Le **partage de la valeur** avec les salariés, encouragé par la profession et par la loi."
+       ]
+      },
+      "Pour un candidat, cela change la façon de préparer les entretiens : connaître les formules ne suffit plus, il faut montrer qu'on comprend comment une entreprise gagne de l'argent et comment un actionnaire peut l'aider à en gagner davantage."
+     ]
+    },
+    {
+     "h": "Ce qu'il faut en retenir pour un entretien",
+     "b": [
+      "Un recruteur ne te demandera pas de dates précises, mais il appréciera que tu situes le métier dans son histoire et que tu en tires des leçons.",
+      {
+       "table": {
+        "cols": [
+         "Période",
+         "Ce qu'il faut savoir dire"
+        ],
+        "rows": [
+         [
+          "1970-1980",
+          "Des débuts adossés à l'État et aux banques ; FCPR (1983) ; AFIC (1984) ; premiers LMBO"
+         ],
+         [
+          "1990",
+          "Leçon de la récession : le levier doit suivre le cash ; professionnalisation ; FCPI (1997)"
+         ],
+         [
+          "2000-2007",
+          "Âge d'or du LBO ; LBO successifs ; FIP, ISF-PME"
+         ],
+         [
+          "2008-2012",
+          "Crise de la dette, restructurations, FSI puis Bpifrance, essor de la dette privée"
+         ],
+         [
+          "2013-2021",
+          "Acteurs français mondiaux (Ardian), French Tech, buy-and-build, taux bas"
+         ],
+         [
+          "Depuis 2022",
+          "Taux élevés, sorties difficiles, fonds de continuation, secondaire, ouverture aux particuliers"
+         ]
+        ]
+       }
+      },
+      "Et une phrase de conclusion possible : « Le private equity français est passé d'une activité de banques et d'État à une industrie indépendante et internationale ; sa force reste le marché des PME et ETI, et son défi actuel est de retrouver des sorties dans un monde de taux plus élevés. »"
+     ]
+    }
+   ],
+   "retenir": [
+    "1983 : création du FCPR ; 1984 : création de l'AFIC, devenue France Invest en 2018.",
+    "Années 1990 : récession, leçon sur le levier, professionnalisation ; FCPI créé en 1997.",
+    "2003-2007 : âge d'or du LBO, LBO successifs, FIP (2003), ISF-PME (2007, supprimé en 2018).",
+    "Après 2008 : restructurations, FSI (2008) puis Bpifrance (fin 2012), essor de la dette privée.",
+    "2013 : AXA Private Equity devient Ardian ; essor de la French Tech, initiative Tibi en 2019.",
+    "Depuis 2022 : taux élevés, sorties difficiles, fonds de continuation et secondaire."
+   ],
+   "entretien": [
+    {
+     "q": "Raconte-moi en deux minutes l'histoire du private equity en France.",
+     "r": "Des débuts adossés à l'État et aux banques dans les années 1970-1980, avec la création du FCPR en 1983 et de l'AFIC en 1984. Une professionnalisation dans les années 1990, un âge d'or du LBO avant 2008, puis la crise de la dette, les restructurations, la naissance de Bpifrance et de la dette privée. Les années 2010 voient émerger des acteurs mondiaux comme Ardian et l'essor de la French Tech ; depuis 2022, les taux élevés compliquent les sorties et favorisent les fonds de continuation."
+    },
+    {
+     "q": "Quelle leçon tires-tu des LBO de 2005-2007 ?",
+     "r": "Que le levier doit être adapté à la capacité de remboursement et à la cyclicité de l'entreprise : les LBO successifs empilant la dette sans création de valeur opérationnelle n'ont pas résisté à la crise et à la transformation de leur marché. La création de valeur doit venir de la croissance et des opérations, pas seulement du levier."
+    }
+   ],
+   "exos": [
+    {
+     "t": "qcm",
+     "q": "Quelle loi crée le FCPR ?",
+     "o": [
+      "La loi PACTE de 2019",
+      "La loi du 3 janvier 1983",
+      "La loi TEPA de 2007",
+      "La loi Industrie verte de 2023"
+     ],
+     "a": 1,
+     "e": "Le FCPR est créé par la loi du 3 janvier 1983."
+    },
+    {
+     "t": "qcm",
+     "q": "Sous quel nom l'AFIC est-elle connue depuis 2018 ?",
+     "o": [
+      "Bpifrance",
+      "France Invest",
+      "France Digitale",
+      "Invest Europe"
+     ],
+     "a": 1,
+     "e": "L'Association française des investisseurs en capital est devenue France Invest en 2018."
+    },
+    {
+     "t": "qcm",
+     "q": "De quelle structure est issu Ardian ?",
+     "o": [
+      "Paribas Affaires Industrielles",
+      "AXA Private Equity",
+      "CDC Entreprises",
+      "Eurafrance"
+     ],
+     "a": 1,
+     "e": "AXA Private Equity est devenu indépendant en 2013 sous le nom d'Ardian."
+    },
+    {
+     "t": "qcm",
+     "q": "Quelles entités ont été regroupées dans Bpifrance ?",
+     "o": [
+      "OSEO, CDC Entreprises et le FSI",
+      "AXA, Paribas et Suez",
+      "L'IDI et l'AFIC",
+      "La Banque de France et la Caisse des dépôts"
+     ],
+     "a": 0,
+     "e": "Bpifrance, créée fin 2012, regroupe OSEO, CDC Entreprises et le Fonds stratégique d'investissement."
+    },
+    {
+     "t": "num",
+     "q": "Une société est achetée 9x un EBITDA de 70 M€ avec 5x de dette. L'EBITDA retombe ensuite à 50 M€, la dette restant inchangée. Quel levier (en x, une décimale) ?",
+     "r": 7,
+     "tol": 0.05,
+     "u": "x",
+     "e": "Dette 5 × 70 = 350 M€ ; 350 / 50 = 7,0x."
+    },
+    {
+     "t": "num",
+     "q": "Même société : quel était le prix payé (VE, en M€) ?",
+     "r": 630,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "9 × 70 = 630 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel dispositif fiscal, créé en 2007, a orienté l'épargne vers le capital des PME avant de disparaître en 2018 ?",
+     "o": [
+      "Le PEA-PME",
+      "La réduction ISF-PME",
+      "Le FIP",
+      "Le crédit d'impôt recherche"
+     ],
+     "a": 1,
+     "e": "La réduction d'ISF-PME, créée par la loi TEPA, a disparu avec la suppression de l'ISF en 2018."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel outil s'est particulièrement développé après la crise de 2008 pour financer les LBO ?",
+     "o": [
+      "Les obligations d'État",
+      "La dette privée (dont l'unitranche)",
+      "Les FCPI",
+      "Les introductions en bourse"
+     ],
+     "a": 1,
+     "e": "Les fonds de dette privée ont pris le relais des banques, avec notamment la dette unitranche."
     }
    ]
   }
