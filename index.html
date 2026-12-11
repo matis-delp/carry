@@ -2070,7 +2070,7 @@ function buildIdx(){const I=[],strip=t=>String(t).replace(/\*\*/g,"");
  LES.lessons.forEach(l=>{const m=modOf(l.module);I.push({k:"Leçon · "+m.n,col:m.col,t:l.titre,x:strip(l.sous+" · "+l.objectifs.join(" · ")),a:"l",id:l.id,sec:-1});
   I.push({k:"Leçon · à retenir",col:m.col,t:l.titre+" : l'essentiel",x:strip(l.retenir.join(" · ")+" · "+(l.entretien||[]).map(e=>e.q+" "+e.r).join(" · ")),a:"l",id:l.id,sec:-1});
   l.sections.forEach((sc,j)=>I.push({k:"Leçon "+l.titre,col:m.col,t:sc.h,x:strip(sc.b.map(bt).join(" ")).replace(/\s+/g," "),a:"l",id:l.id,sec:j}))});
- ATEL.forEach(t=>I.push({k:"Atelier technique",col:t.col,t:t.n+" : à savoir par cœur",x:t.cards.map(c=>c[0]+" : "+c[1]).join(" · "),a:"at",id:t.id}));
+ ATEL.forEach(t=>{I.push({k:"Atelier technique",col:t.col,t:t.n+" : à savoir par cœur",x:t.d+" · "+t.cards.map(c=>c[0]).join(" · "),a:"at",id:t.id});t.cards.forEach((c,ci)=>I.push({k:"Par cœur · "+t.n,col:t.col,t:c[0],x:c[1],a:"ak",id:kid(t,ci)}))});
  FORM.forEach((f,i)=>I.push({k:"Formule",col:"#f59e0b",t:f[1],x:f[2]+" · "+f[3],a:"fo",id:"F-"+f[0]}));
  if(typeof GLOSS!=="undefined")GLOSS.forEach((g,i)=>I.push({k:"Glossaire",col:"#0ea5e9",t:g[0]+" — "+g[1],x:g[2],a:"g",id:String(i)}));
  Object.entries(st.notes||{}).forEach(([id,v])=>{if(v&&v.x&&Q[id]){const e=I.find(x=>x.id===id);if(e)e.x+=" · Ma note : "+v.x}});
@@ -2090,6 +2090,7 @@ function searchOpen(a,id,sec){const q=($("sq")||{}).value||"";
  if(a==="l"){openLesson(id);if(sec!==""&&sec!=null&&+sec>=0)setTimeout(()=>{const t=$("ls"+sec);if(t)t.scrollIntoView()},380);return}
  if(a==="g"){openGloss(+id);return}
  if(a==="at"){openTopic(id);return}
+ if(a==="ak"){const e=Q[id];if(e&&e.kc){const t=ATEL[e.ti];openPanel("Par cœur",sKard(e.ti,e.ci)+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="atdrill" data-id="${t.id}">Exercices : ${esc(t.n)}</button><button class="btn ghost" data-act="attopic" data-id="${t.id}">Le thème</button><button class="btn ghost" data-act="search">Retour à la recherche</button></div></div></div>`)}return}
  if(a==="fo"){openPanel("Formulaire",sFlip(FORM.findIndex(f=>"F-"+f[0]===id))+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="form">Tout le formulaire</button><button class="btn" data-act="search">Retour à la recherche</button></div></div></div>`);return}
  openPanel("Recherche",favSlides(id)+`<div class="slide end"><div class="in" style="align-items:center"><div class="row"><button class="btn" data-act="search">Retour à la recherche</button><button class="btn ghost" data-act="close">Fermer</button></div></div></div>`)}
 /* ===== points faibles par notion ===== */
