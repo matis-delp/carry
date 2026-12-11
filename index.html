@@ -1291,7 +1291,7 @@ else{CARDS.map((c,i)=>i).filter(i=>CARDS[i][0]===id).sort((a,b)=>CARDS[a][1]-CAR
 h+=`<div class="slide end"><div class="in" style="align-items:center"><div class="big">Fin.</div><p class="story">Tu as parcouru tout le thème. Les questions ratées t'attendent dans Réviser.</p><div class="row"><button class="btn" data-act="close">Fermer</button></div></div></div>`;
 openPanel(id==="deals"?"Histoires & deals":COL[id].n,h)}
 function openPanel(title,html,feed=true){const p=$("panel");p.onscroll=null;p.classList.toggle("feed",feed);p.innerHTML=html;p.scrollTop=0;p.classList.add("on");$("close").classList.add("on");$("ptitle").textContent=title;$("ptitle").classList.add("on");observe(p)}
-function closePanel(){if(typeof DR!=="undefined")DR=null;if(typeof QZ!=="undefined")QZ=null;clearInterval(dealPitch.tm);if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
+function closePanel(){if(typeof DR!=="undefined")DR=null;if(typeof DRT!=="undefined")clearInterval(DRT);if(typeof QZ!=="undefined")QZ=null;clearInterval(dealPitch.tm);if(typeof MM!=="undefined"&&MM){clearInterval(MM.tm);MM.done=true}recStop();trajetStop();fitSaveOpen();if(FT){clearInterval(FT.tm);FT=null}PL=null;GQ=null;if(typeof MK!=="undefined"&&MK){clearInterval(MK.tm);MK=null}$("panel").classList.remove("on");$("close").classList.remove("on");$("ptitle").classList.remove("on");refresh()}
 
 /* ===== cours : affichage ===== */
 const modOf=id=>LES.modules.find(m=>m.id===id)||{id,n:id,d:"",col:"#333"};
@@ -1929,7 +1929,7 @@ function openAtelier(){const S=ATEL.map(t=>[t,atStats(t)]),avg=Math.round(S.redu
  <div class="card"><h3>Maîtrise globale : ${avg} %</h3><div class="pgb" style="margin:10px 0 0"><i style="width:${avg}%;background:var(--acc)"></i></div></div>
  ${(()=>{const w=atWeakList();return w.length?`<button class="cont" style="background:linear-gradient(135deg,#78350f,#d97706);margin-bottom:14px" data-act="atweak"><small>À retravailler</small><b>${w.length} formule${w.length>1?"s":""} ratée${w.length>1?"s":""}</b><span>Les cartes que tu as manquées en exercice ou en révision, les plus fragiles en premier</span></button>`:""})()}
  <button class="cont" style="background:linear-gradient(135deg,#7f1d1d,#ff5a4e);margin-bottom:14px" data-act="atmix"><small>Épreuve technique · 10 questions, sans indice</small><b>Tous les thèmes mélangés</b><span>${st.atmix?"Record "+st.atmix.best+"/10 · "+st.atmix.n+" épreuve"+(st.atmix.n>1?"s":""):"Comme un vrai tour technique : priorité à tes thèmes faibles"}</span></button>
- <div class="row" style="justify-content:flex-start;margin:-4px 0 14px"><button class="btn ghost" data-act="atpar">Tout le par cœur sur une page</button><button class="btn ghost" data-act="atchains">Cas enchaînés</button></div>
+ <div class="row" style="justify-content:flex-start;margin:-4px 0 14px"><button class="btn ghost" data-act="atmix" data-timed="1">Épreuve chronométrée (90 s par question)</button><button class="btn ghost" data-act="atpar">Tout le par cœur sur une page</button><button class="btn ghost" data-act="atchains">Cas enchaînés</button></div>
  ${ATG.map(([g,ids])=>{const L=ids.map(id=>S.find(([t])=>t.id===id)).filter(Boolean);return L.length?`<div class="sec">${esc(g)}</div><div class="exlist">${L.map(([t,s])=>atItem(t,s)).join("")}</div>`:""}).join("")}${(()=>{const all=ATG.flatMap(x=>x[1]),L=S.filter(([t])=>!all.includes(t.id));return L.length?`<div class="sec">Autres</div><div class="exlist">${L.map(([t,s])=>atItem(t,s)).join("")}</div>`:""})()}</div>`,false)}
 const ATG=[["Les bases",["calc","trap","etats","bfr","rent"]],["Valorisation",["bridge","multiples","dcf","wacc","mkt"]],["LBO et private equity",["irr","lbo","dette","valeur","fonds","mgmt"]],["Comptabilité avancée",["compta2","conso"]],["Corporate finance et M&A",["ma","ctrl","aug","hyb","oblig","restr"]],["Secteurs",["sect","saas","infra"]]];
 function atItem(t,s){return`<button class="exitem" data-act="attopic" data-id="${t.id}" style="border-left:4px solid ${t.col}"><div><b>${esc(t.n)}</b><span>${esc(t.d)}</span><span class="atbar"><i style="width:${s.score}%;background:${t.col}"></i></span><span>${s.known}/${t.cards.length} cartes sues · ${s.d.n?s.d.ok+"/"+s.d.n+" exercices justes":"aucun exercice"}</span></div><em>${lvlBadge(s)}</em></button>`}
@@ -1964,15 +1964,15 @@ function atDrill(id,test){const t=atT(id);if(!t)return;const r=rng((Math.random(
  DR={t,test:!!test,i:0,ok:0,list,res:[],miss:new Set()};openPanel((test?"Test · ":"Exercices · ")+t.n,"",false);drShow()}
 const drFmt=(v,u)=>u==="%"?f1(v,2)+" %":u==="x"?f1(v,2)+"x":u==="M€"?f1(v,1)+" M€":u==="€"?f1(v,2)+" €":fnum(Math.round(v*100)/100)+(u?" "+u:"");
 function drShow(){const p=$("panel");if(!DR)return;if(DR.i>=DR.list.length)return drEnd();const x=DR.list[DR.i],t=x.tt||DR.t;
- p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>${DR.chain?"Cas":DR.mix?"Épreuve":DR.test?"Test":"Exercice"} ${DR.i+1}/${DR.list.length} · ${esc(t.n)}</span><span>${DR.ok} juste${DR.ok>1?"s":""}</span></div>
+ p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>${DR.chain?"Cas":DR.mix?"Épreuve":DR.test?"Test":"Exercice"} ${DR.i+1}/${DR.list.length} · ${esc(t.n)}</span><span>${DR.timed?`<b id="drt" style="color:var(--acc)">1:30</b> · `:""}${DR.ok} juste${DR.ok>1?"s":""}</span></div>
  <div class="mkq"><div class="in"><h2 style="font-size:clamp(21px,5.6vw,27px)">${esc(x.t)}</h2><div class="data">${x.data.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("")}</div>
  <form class="nf" id="drf" autocomplete="off"><input class="field" id="dri" inputmode="decimal" placeholder="Ta réponse${x.u?" ("+esc(x.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form>
  ${DR.test?"":`<button class="chip" data-act="drhint" style="align-self:flex-start;background:#fff;color:#12141b;border-color:#cfd3de">Indice : ce qu'il faut savoir</button>`}<div id="drh"></div><div class="exp" id="drx"></div></div></div><div class="row" id="drn" style="justify-content:flex-start"><button class="btn ghost" data-act="drskip">Je ne sais pas</button></div></div>`;
- p.scrollTop=0;$("drf").onsubmit=e=>{e.preventDefault();drCheck($("dri").value)};setTimeout(()=>{try{$("dri").focus({preventScroll:true})}catch(_){}},80)}
+ p.scrollTop=0;$("drf").onsubmit=e=>{e.preventDefault();drCheck($("dri").value)};clearInterval(DRT);if(DR.timed){let left=90;const me=DR.i;DRT=setInterval(()=>{const el=$("drt");if(!DR||DR.i!==me||!el||DR.res[me]!=null){clearInterval(DRT);return}left--;el.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");if(left<=15)el.style.color="var(--ko)";if(left<=0){clearInterval(DRT);drCheck(null)}},1000)}setTimeout(()=>{try{$("dri").focus({preventScroll:true})}catch(_){}},80)}
 function drCards(x){const t=x.tt||DR.t;return(x.k||[]).map(i=>t.cards[i]).filter(Boolean).map(c=>`<div class="pcl"><span class="pcn" style="background:${t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}
 function drHint(){const x=DR&&DR.list[DR.i];if(!x)return;x.hinted=true;$("drh").innerHTML=`<div class="pcoeur" style="margin:0">${drCards(x)}</div>`;const b=document.querySelector('[data-act="drhint"]');if(b)b.remove()}
 function drCheck(raw){if(!DR||DR.res[DR.i]!=null)return;const x=DR.list[DR.i],skip=raw===null,v=skip?NaN:numOf(raw);if(!skip&&!isFinite(v)){$("drx").innerHTML="<strong>Entre un nombre.</strong>";return}
- const ok=!skip&&Math.abs(v-x.a)<=x.tol+1e-9;DR.res[DR.i]=ok;if(ok)DR.ok++;logAns(ok);
+ clearInterval(DRT);const ok=!skip&&Math.abs(v-x.a)<=x.tol+1e-9;DR.res[DR.i]=ok;if(ok)DR.ok++;logAns(ok);
  if(!ok){const t=x.tt||DR.t;(x.k||[]).forEach(i=>{grade(kid(t,i),false);DR.miss.add(DR.mix?ATEL.indexOf(t)+"|"+i:i)})}save();
  const inp=$("dri");if(inp)inp.disabled=true;
  $("drx").innerHTML=`<strong>${ok?(x.hinted?"Exact, avec l'indice.":"Exact."):skip?"Correction.":"Pas tout à fait."}</strong> Réponse : ${drFmt(x.a,x.u)}. ${x.sol}${ok?"":`<div class="pcoeur" style="margin:10px 0 0"><b>À retenir pour la prochaine fois</b>${drCards(x)}</div>`}`;
@@ -2043,10 +2043,11 @@ function atChain(id){const c=CHAINS.find(x=>x.id===id);if(!c)return;const r=rng(
  try{list=c.g(r,ri,pk).filter(x=>x.tt&&isFinite(x.a))}catch(e){list=[]}if(!list.length)return;
  DR={t:{id:"chain",n:c.n,col:"#ff5a4e",cards:[]},test:false,mix:true,chain:c.id,i:0,ok:0,list,res:[],miss:new Set(),t0:Date.now()};openPanel(c.n,"",false);drShow()}
 const MIXT={id:"mix",n:"Épreuve technique",col:"#ff5a4e",cards:[]};
-function atMix(){const r=rng((Math.random()*1e9)|0),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pk=a=>a[Math.floor(r()*a.length)];
+let DRT=null;
+function atMix(timed){const r=rng((Math.random()*1e9)|0),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pk=a=>a[Math.floor(r()*a.length)];
  const S=ATEL.map(t=>[t,atStats(t).score+r()*40]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]).sort(()=>r()-.5),list=[];
  for(const t of S){try{const x=pk(t.drills)(r,ri,pk);x.tt=t;list.push(x)}catch(e){}}
- DR={t:MIXT,test:true,mix:true,i:0,ok:0,list,res:[],miss:new Set(),t0:Date.now()};openPanel("Épreuve technique","",false);drShow()}
+ DR={t:MIXT,test:true,mix:true,timed:!!timed,i:0,ok:0,list,res:[],miss:new Set(),t0:Date.now()};openPanel(timed?"Épreuve chronométrée":"Épreuve technique","",false);drShow()}
 function mixEnd(){const n=DR.list.length,o=st.atel=st.atel||{},sec=Math.round((Date.now()-DR.t0)/1000);
  DR.list.forEach((x,i)=>{const d=o[x.tt.id]||{n:0,ok:0,best:0};d.n++;if(DR.res[i])d.ok++;d.t=Date.now();o[x.tt.id]=d});
  let m;if(DR.chain){const o2=st.atchain=st.atchain||{};m=o2[DR.chain]||{n:0,best:0};m.n++;m.best=Math.max(m.best||0,DR.ok);m.t=Date.now();o2[DR.chain]=m}else{m=st.atmix||{n:0,best:0};m.n++;m.best=Math.max(m.best||0,DR.ok);m.last={s:DR.ok,n,t:sec,d:dkey()};st.atmix=m}save();markDay();
@@ -2193,7 +2194,7 @@ else if(a==="search")openSearch();
 else if(a==="atelier")openAtelier();
 else if(a==="attopic")openTopic(b.dataset.id);
 else if(a==="atlearn")atLearn(b.dataset.id);
-else if(a==="atdrill")atDrill(b.dataset.id,false);else if(a==="atmix")atMix();else if(a==="atpar")openPar();else if(a==="atquiz")atQuiz(b.dataset.id);else if(a==="qzans")qzAns(+b.dataset.j);else if(a==="qznext"){if(QZ){QZ.i++;qzShow()}}else if(a==="atweak")atWeak();else if(a==="atchains")openChains();else if(a==="atchain")atChain(b.dataset.id);else if(a==="parmask"){PCM=!PCM;const w=$("parw");if(w){w.classList.toggle("pmask",PCM);w.querySelectorAll(".pcl.rv").forEach(e=>e.classList.remove("rv"))}b.textContent=PCM?"Afficher les réponses":"Masquer les réponses"}else if(a==="parrv"){if(PCM)b.classList.toggle("rv")}
+else if(a==="atdrill")atDrill(b.dataset.id,false);else if(a==="atmix")atMix(b.dataset.timed==="1");else if(a==="atpar")openPar();else if(a==="atquiz")atQuiz(b.dataset.id);else if(a==="qzans")qzAns(+b.dataset.j);else if(a==="qznext"){if(QZ){QZ.i++;qzShow()}}else if(a==="atweak")atWeak();else if(a==="atchains")openChains();else if(a==="atchain")atChain(b.dataset.id);else if(a==="parmask"){PCM=!PCM;const w=$("parw");if(w){w.classList.toggle("pmask",PCM);w.querySelectorAll(".pcl.rv").forEach(e=>e.classList.remove("rv"))}b.textContent=PCM?"Afficher les réponses":"Masquer les réponses"}else if(a==="parrv"){if(PCM)b.classList.toggle("rv")}
 else if(a==="attest")atDrill(b.dataset.id,true);
 else if(a==="drhint")drHint();
 else if(a==="drskip")drCheck(null);
