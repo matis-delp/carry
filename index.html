@@ -1363,6 +1363,8 @@ function syncMerge(o){const ob=x=>x&&typeof x==="object"&&!Array.isArray(x)?x:{}
  if(Array.isArray(o.apps)){st.apps=st.apps||[];for(const v of o.apps){if(!v||!v.id)continue;const i=st.apps.findIndex(x=>x.id===v.id);if(i<0){st.apps.push(v);add++}else if((v.t||0)>(st.apps[i].t||0))st.apps[i]=v}}
  if(o.fit){st.fit=st.fit||{};for(const[k,v]of Object.entries(ob(o.fit))){const c=st.fit[k];if(!c||(v&&v.t>c.t)){st.fit[k]=v;if(!c)add++}}}
  if(o.goal&&!st.goal)st.goal=o.goal;
+ if(o.atel){st.atel=st.atel||{};for(const[k,v]of Object.entries(ob(o.atel))){const c=st.atel[k];if(!c||(v&&(v.n||0)>(c.n||0))){st.atel[k]=v;if(!c)add++}}}
+ if(o.atmix){const c=st.atmix,v=ob(o.atmix);if(!c||(v.n||0)>(c.n||0))st.atmix=v;if(st.atmix&&c)st.atmix.best=Math.max(c.best||0,v.best||0)}
  if(o.lpos){st.lpos=st.lpos||{};for(const[k,v]of Object.entries(ob(o.lpos))){const c=st.lpos[k];if(!c||(v&&v.t>c.t))st.lpos[k]=v}}
  if(o.notes){st.notes=st.notes||{};for(const[k,v]of Object.entries(ob(o.notes))){const c=st.notes[k];if(!c||(v&&v.t>c.t))st.notes[k]=v}}
  if(o.cases){st.cases=st.cases||{};for(const[k,v]of Object.entries(ob(o.cases))){const c=st.cases[k];if(!c||(v&&v.t>c.t))st.cases[k]=v}}
@@ -1794,6 +1796,7 @@ function lvlBadge(s){const c={"Maîtrisé":"var(--ok)","Solide":"#60a5fa","En co
 function openAtelier(){const S=ATEL.map(t=>[t,atStats(t)]),avg=Math.round(S.reduce((a,[,s])=>a+s.score,0)/S.length);
  openPanel("Atelier technique",`<div class="page" style="padding-top:calc(var(--top) + 70px)"><h1>Atelier technique</h1><p class="sub">La méthode en trois temps : <b style="color:var(--txt)">1. apprendre</b> ce qu'il faut savoir par cœur, <b style="color:var(--txt)">2. mémoriser</b> avec des cartes à retourner (elles reviennent dans Réviser), <b style="color:var(--txt)">3. mobiliser</b> dans des exercices chiffrés générés à l'infini.</p>
  <div class="card"><h3>Maîtrise globale : ${avg} %</h3><div class="pgb" style="margin:10px 0 0"><i style="width:${avg}%;background:var(--acc)"></i></div></div>
+ <button class="cont" style="background:linear-gradient(135deg,#7f1d1d,#ff5a4e);margin-bottom:14px" data-act="atmix"><small>Épreuve technique · 10 questions, sans indice</small><b>Tous les thèmes mélangés</b><span>${st.atmix?"Record "+st.atmix.best+"/10 · "+st.atmix.n+" épreuve"+(st.atmix.n>1?"s":""):"Comme un vrai tour technique : priorité à tes thèmes faibles"}</span></button>
  <div class="exlist">${S.map(([t,s])=>`<button class="exitem" data-act="attopic" data-id="${t.id}" style="border-left:4px solid ${t.col}"><div><b>${esc(t.n)}</b><span>${esc(t.d)}</span><span class="atbar"><i style="width:${s.score}%;background:${t.col}"></i></span><span>${s.known}/${t.cards.length} cartes sues · ${s.d.n?s.d.ok+"/"+s.d.n+" exercices justes":"aucun exercice"}</span></div><em>${lvlBadge(s)}</em></button>`).join("")}</div></div>`,false)}
 function openTopic(id){const t=atT(id);if(!t)return;const s=atStats(t);
  openPanel(t.n,`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Atelier technique ${lvlBadge(s)}</div><h1>${esc(t.n)}</h1><p class="sub">${esc(t.d)}. Maîtrise : ${s.score} %.</p>
@@ -1807,27 +1810,41 @@ function atDrill(id,test){const t=atT(id);if(!t)return;const r=rng((Math.random(
  const order=t.drills.map((_,i)=>i).sort(()=>r()-.5);const list=[];for(let k=0;k<5;k++){const g=t.drills[order[k%order.length]];try{list.push(g(r,ri,pk))}catch(e){}}
  DR={t,test:!!test,i:0,ok:0,list,res:[],miss:new Set()};openPanel((test?"Test · ":"Exercices · ")+t.n,"",false);drShow()}
 const drFmt=(v,u)=>u==="%"?f1(v,2)+" %":u==="x"?f1(v,2)+"x":u==="M€"?f1(v,1)+" M€":u==="€"?f1(v,2)+" €":fnum(Math.round(v*100)/100)+(u?" "+u:"");
-function drShow(){const p=$("panel");if(!DR)return;if(DR.i>=DR.list.length)return drEnd();const x=DR.list[DR.i],t=DR.t;
- p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>${DR.test?"Test":"Exercice"} ${DR.i+1}/${DR.list.length} · ${esc(t.n)}</span><span>${DR.ok} juste${DR.ok>1?"s":""}</span></div>
+function drShow(){const p=$("panel");if(!DR)return;if(DR.i>=DR.list.length)return drEnd();const x=DR.list[DR.i],t=x.tt||DR.t;
+ p.innerHTML=`<div class="mm mkw"><div class="lab" style="color:var(--mute);justify-content:space-between"><span>${DR.mix?"Épreuve":DR.test?"Test":"Exercice"} ${DR.i+1}/${DR.list.length} · ${esc(t.n)}</span><span>${DR.ok} juste${DR.ok>1?"s":""}</span></div>
  <div class="mkq"><div class="in"><h2 style="font-size:clamp(21px,5.6vw,27px)">${esc(x.t)}</h2><div class="data">${x.data.map(d=>`<div><small>${esc(d[0])}</small><b>${esc(d[1])}</b></div>`).join("")}</div>
  <form class="nf" id="drf" autocomplete="off"><input class="field" id="dri" inputmode="decimal" placeholder="Ta réponse${x.u?" ("+esc(x.u)+")":""}" aria-label="Ta réponse"><button class="btn ink" type="submit">Valider</button></form>
  ${DR.test?"":`<button class="chip" data-act="drhint" style="align-self:flex-start;background:#fff;color:#12141b;border-color:#cfd3de">Indice : ce qu'il faut savoir</button>`}<div id="drh"></div><div class="exp" id="drx"></div></div></div><div class="row" id="drn" style="justify-content:flex-start"><button class="btn ghost" data-act="drskip">Je ne sais pas</button></div></div>`;
  p.scrollTop=0;$("drf").onsubmit=e=>{e.preventDefault();drCheck($("dri").value)};setTimeout(()=>{try{$("dri").focus({preventScroll:true})}catch(_){}},80)}
-function drCards(x){return(x.k||[]).map(i=>DR.t.cards[i]).filter(Boolean).map(c=>`<div class="pcl"><span class="pcn" style="background:${DR.t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}
+function drCards(x){const t=x.tt||DR.t;return(x.k||[]).map(i=>t.cards[i]).filter(Boolean).map(c=>`<div class="pcl"><span class="pcn" style="background:${t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}
 function drHint(){const x=DR&&DR.list[DR.i];if(!x)return;x.hinted=true;$("drh").innerHTML=`<div class="pcoeur" style="margin:0">${drCards(x)}</div>`;const b=document.querySelector('[data-act="drhint"]');if(b)b.remove()}
 function drCheck(raw){if(!DR||DR.res[DR.i]!=null)return;const x=DR.list[DR.i],skip=raw===null,v=skip?NaN:numOf(raw);if(!skip&&!isFinite(v)){$("drx").innerHTML="<strong>Entre un nombre.</strong>";return}
  const ok=!skip&&Math.abs(v-x.a)<=x.tol+1e-9;DR.res[DR.i]=ok;if(ok)DR.ok++;logAns(ok);
- if(!ok)(x.k||[]).forEach(i=>{grade(kid(DR.t,i),false);DR.miss.add(i)});save();
+ if(!ok){const t=x.tt||DR.t;(x.k||[]).forEach(i=>{grade(kid(t,i),false);DR.miss.add(DR.mix?ATEL.indexOf(t)+"|"+i:i)})}save();
  const inp=$("dri");if(inp)inp.disabled=true;
  $("drx").innerHTML=`<strong>${ok?(x.hinted?"Exact, avec l'indice.":"Exact."):skip?"Correction.":"Pas tout à fait."}</strong> Réponse : ${drFmt(x.a,x.u)}. ${x.sol}${ok?"":`<div class="pcoeur" style="margin:10px 0 0"><b>À retenir pour la prochaine fois</b>${drCards(x)}</div>`}`;
  const hb=document.querySelector('[data-act="drhint"]');if(hb)hb.remove();
  $("drn").innerHTML=`<button class="btn" data-act="drnext">${DR.i>=DR.list.length-1?"Voir le bilan":"Exercice suivant"}</button>`;if(navigator.vibrate)try{navigator.vibrate(ok?15:[30,40,30])}catch(_){}}
-function drEnd(){const t=DR.t,n=DR.list.length,o=st.atel=st.atel||{},d=o[t.id]||{n:0,ok:0,best:0};d.n+=n;d.ok+=DR.ok;if(DR.test)d.best=Math.max(d.best||0,DR.ok);d.t=Date.now();o[t.id]=d;save();markDay();
+function drEnd(){if(DR.mix)return mixEnd();const t=DR.t,n=DR.list.length,o=st.atel=st.atel||{},d=o[t.id]||{n:0,ok:0,best:0};d.n+=n;d.ok+=DR.ok;if(DR.test)d.best=Math.max(d.best||0,DR.ok);d.t=Date.now();o[t.id]=d;save();markDay();
  const miss=[...DR.miss].map(i=>t.cards[i]),s=atStats(t);
  $("panel").innerHTML=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">${DR.test?"Bilan du test":"Bilan"} · ${esc(t.n)}</div><div style="font:700 clamp(64px,20vw,96px)/1 'Instrument Sans';letter-spacing:-.04em;color:${t.col};margin:8px 0">${DR.ok}/${n}</div>
  <p class="sub">${DR.ok===n?"Parfait. Passe au test sans indice ou à un autre thème.":DR.ok>=3?"Bonne base : revois les cartes ci-dessous, puis recommence.":"Reprends les cartes par cœur, puis refais une série."} Niveau : ${s.lvl} (${s.score} %).</p>
  ${miss.length?`<div class="pcoeur"><b>Cartes à revoir (ajoutées à Réviser)</b>${miss.map((c,i)=>`<div class="pcl"><span class="pcn" style="background:var(--ko)">${i+1}</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}</div>`:""}
  <div class="row" style="justify-content:flex-start"><button class="btn" data-act="${DR.test?"attest":"atdrill"}" data-id="${t.id}">Nouvelle série</button>${miss.length?`<button class="btn ghost" data-act="atlearn" data-id="${t.id}">Mémoriser les cartes</button>`:""}<button class="btn ghost" data-act="attopic" data-id="${t.id}">Retour au thème</button></div></div>`;$("panel").scrollTop=0;DR=null}
+const MIXT={id:"mix",n:"Épreuve technique",col:"#ff5a4e",cards:[]};
+function atMix(){const r=rng((Math.random()*1e9)|0),ri=(a,b)=>a+Math.floor(r()*(b-a+1)),pk=a=>a[Math.floor(r()*a.length)];
+ const S=ATEL.map(t=>[t,atStats(t).score+r()*40]).sort((a,b)=>a[1]-b[1]).slice(0,10).map(x=>x[0]).sort(()=>r()-.5),list=[];
+ for(const t of S){try{const x=pk(t.drills)(r,ri,pk);x.tt=t;list.push(x)}catch(e){}}
+ DR={t:MIXT,test:true,mix:true,i:0,ok:0,list,res:[],miss:new Set(),t0:Date.now()};openPanel("Épreuve technique","",false);drShow()}
+function mixEnd(){const n=DR.list.length,o=st.atel=st.atel||{},sec=Math.round((Date.now()-DR.t0)/1000);
+ DR.list.forEach((x,i)=>{const d=o[x.tt.id]||{n:0,ok:0,best:0};d.n++;if(DR.res[i])d.ok++;d.t=Date.now();o[x.tt.id]=d});
+ const m=st.atmix||{n:0,best:0};m.n++;m.best=Math.max(m.best||0,DR.ok);m.last={s:DR.ok,n,t:sec,d:dkey()};st.atmix=m;save();markDay();
+ const miss=[...DR.miss].map(k=>{const[a,b]=String(k).split("|");const t=ATEL[+a];return t&&t.cards[+b]?[t,t.cards[+b]]:null}).filter(Boolean),pct=n?DR.ok/n:0;
+ $("panel").innerHTML=`<div class="page" style="padding-top:calc(var(--top) + 70px)"><div class="lab" style="color:var(--mute)">Bilan de l'épreuve · ${Math.floor(sec/60)} min ${String(sec%60).padStart(2,"0")} s</div><div style="font:700 clamp(64px,20vw,96px)/1 'Instrument Sans';letter-spacing:-.04em;color:${pct>=.8?"var(--ok)":pct>=.5?"#fbbf24":"var(--ko)"};margin:8px 0">${DR.ok}/${n}</div>
+ <p class="sub">${pct>=.8?"Niveau entretien : tu mobilises les formules sans aide.":pct>=.5?"Correct, mais des trous sur certains thèmes : travaille-les ci-dessous.":"Reprends les thèmes ratés dans l'ordre : cartes par cœur, puis exercices."} Record : ${m.best}/${n}.</p>
+ <div class="exlist">${DR.list.map((x,i)=>`<button class="exitem" data-act="attopic" data-id="${x.tt.id}" style="border-left:4px solid ${DR.res[i]?"var(--ok)":"var(--ko)"}"><div><b>${esc(x.tt.n)}</b><span>${esc(x.t)}</span></div><em>${DR.res[i]?"✓":"✗"}</em></button>`).join("")}</div>
+ ${miss.length?`<div class="pcoeur"><b>Cartes à revoir (ajoutées à Réviser)</b>${miss.map(([t,c])=>`<div class="pcl"><span class="pcn" style="background:${t.col}">!</span><div><small>${esc(c[0])}</small><p>${esc(c[1])}</p></div></div>`).join("")}</div>`:""}
+ <div class="row" style="justify-content:flex-start"><button class="btn" data-act="atmix">Nouvelle épreuve</button><button class="btn ghost" data-act="atelier">Atelier</button></div></div>`;$("panel").scrollTop=0;DR=null}
 function atelierCard(){const S=ATEL.map(atStats),avg=Math.round(S.reduce((a,x)=>a+x.score,0)/S.length),mast=S.filter(x=>x.score>=55).length;return`<button class="cont" style="background:linear-gradient(135deg,#1e293b,#0f766e)" data-act="atelier"><small>Atelier technique · ${ATEL.length} thèmes</small><b>Par cœur, puis exercices</b><span>${mast}/${ATEL.length} thèmes solides · maîtrise ${avg} %</span></button>`}
 /* ===== favoris ===== */
 const isFav=id=>!!(st.fav&&st.fav[id]&&st.fav[id].on);
@@ -1964,7 +1981,7 @@ else if(a==="search")openSearch();
 else if(a==="atelier")openAtelier();
 else if(a==="attopic")openTopic(b.dataset.id);
 else if(a==="atlearn")atLearn(b.dataset.id);
-else if(a==="atdrill")atDrill(b.dataset.id,false);
+else if(a==="atdrill")atDrill(b.dataset.id,false);else if(a==="atmix")atMix();
 else if(a==="attest")atDrill(b.dataset.id,true);
 else if(a==="drhint")drHint();
 else if(a==="drskip")drCheck(null);
