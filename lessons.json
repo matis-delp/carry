@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11k",
+ "version": "2026-12-11l",
  "modules": [
   {
    "id": "compta",
@@ -10970,9 +10970,9 @@
    "exos": [
     {
      "t": "num",
-     "q": "En 2025, 14,0 Md€ de cessions pour 36,4 Md€ investis. Quel ratio cessions / investissements (en %, arrondi) ?",
+     "q": "En 2025, 14,0 Md€ de cessions pour 36,4 Md€ investis. Quel ratio cessions / investissements (en %, une décimale) ?",
      "r": 38.5,
-     "tol": 0.5,
+     "tol": 0.6,
      "u": "%",
      "e": "14,0 / 36,4 ≈ 38,5 %."
     },
@@ -16239,9 +16239,9 @@
    "exos": [
     {
      "t": "num",
-     "q": "Un PER de marché de 16. Quel rendement des bénéfices (en %, une décimale) ?",
+     "q": "Un PER de marché de 16. Quel rendement des bénéfices (en %, deux décimales) ?",
      "r": 6.25,
-     "tol": 0.05,
+     "tol": 0.06,
      "u": "%",
      "e": "1 / 16 = 6,25 %."
     },
