@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11c",
+ "version": "2026-12-11d",
  "modules": [
   {
    "id": "compta",
@@ -15237,6 +15237,367 @@
      "tol": 0.02,
      "u": "x",
      "e": "Coût fixe : 2,0 % + 4,5 % = 6,5 % ; intérêts : 19,5 M€ ; 75 / 19,5 ≈ 3,85x."
+    }
+   ]
+  },
+  {
+   "id": "taux-4",
+   "module": "taux",
+   "n": 4,
+   "titre": "Marchés actions et indices : ce qu'un financier doit suivre",
+   "sous": "Comment un indice se calcule, ce que mesure le PER du marché, comment en déduire une prime de risque, et quels chiffres connaître avant un entretien.",
+   "duree": 17,
+   "niveau": 2,
+   "objectifs": [
+    "Expliquer la construction d'un indice pondéré par la capitalisation flottante",
+    "Distinguer indice de prix et indice de rentabilité totale",
+    "Déduire une prime de risque implicite du niveau de valorisation du marché",
+    "Savoir quels indicateurs suivre et pourquoi ils comptent pour un fonds"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi un investisseur en non coté suit la bourse",
+     "b": [
+      "Un fonds de private equity investit dans des sociétés non cotées, mais il ne peut pas ignorer les marchés actions. Ils influencent presque chaque étape d'un deal.",
+      {
+       "ul": [
+        "**Valorisation d'entrée et de sortie** : les multiples des sociétés cotées comparables servent de référence ; quand la bourse baisse, les vendeurs et les acheteurs révisent leurs attentes, avec quelques mois de décalage.",
+        "**Fenêtre d'introduction en bourse** : une IPO n'est possible que si les marchés sont calmes et porteurs.",
+        "**Valorisation des portefeuilles** : les fonds valorisent leurs participations chaque trimestre, souvent par référence à des multiples de comparables cotés ; une baisse des marchés réduit la NAV publiée aux investisseurs.",
+        "**Coût du capital** : le taux sans risque et la prime de risque des actions entrent dans le WACC et donc dans les DCF.",
+        "**Effet dénominateur** : quand les actions cotées baissent, la part du non coté dans le portefeuille des grands investisseurs (assureurs, fonds de pension) monte mécaniquement, ce qui peut freiner leurs nouveaux engagements dans les fonds."
+       ]
+      },
+      {
+       "note": "En entretien, on attend d'un candidat qu'il connaisse l'ordre de grandeur des grands indices, des taux et des devises, et qu'il sache expliquer en deux phrases ce qui les a fait bouger récemment. Vérifie toujours les niveaux la veille : ces chiffres changent chaque jour."
+      }
+     ]
+    },
+    {
+     "h": "Qu'est-ce qu'un indice boursier",
+     "b": [
+      "Un **indice** mesure l'évolution d'un panier d'actions. Il sert de baromètre, de référence pour juger un gérant (benchmark) et de sous-jacent pour des produits financiers (ETF, contrats à terme, options).",
+      {
+       "table": {
+        "cols": [
+         "Indice",
+         "Composition",
+         "À savoir"
+        ],
+        "rows": [
+         [
+          "CAC 40",
+          "Les 40 plus grandes capitalisations de la bourse de Paris, selon la capitalisation flottante et la liquidité",
+          "Base 1 000 au 31 décembre 1987 ; poids d'une valeur plafonné à 15 % ; composition revue chaque trimestre"
+         ],
+         [
+          "SBF 120",
+          "Les 120 premières valeurs parisiennes",
+          "Contient le CAC 40, plus des valeurs moyennes"
+         ],
+         [
+          "Euro Stoxx 50",
+          "50 grandes valeurs de la zone euro",
+          "Référence pour les produits dérivés européens"
+         ],
+         [
+          "Stoxx Europe 600",
+          "600 valeurs européennes, zone euro et hors zone euro",
+          "Large, représentatif de toute l'Europe"
+         ],
+         [
+          "S&P 500",
+          "500 grandes valeurs américaines",
+          "La référence mondiale ; très concentré sur les grandes valeurs technologiques"
+         ],
+         [
+          "MSCI World",
+          "Grandes et moyennes valeurs des pays développés",
+          "Indice de référence des investisseurs internationaux"
+         ]
+        ]
+       }
+      },
+      "La plupart des grands indices sont **pondérés par la capitalisation flottante** : le poids d'une société est proportionnel à la valeur de ses actions réellement disponibles sur le marché, hors blocs détenus durablement par une famille, un État ou un actionnaire de contrôle.",
+      {
+       "def": [
+        "Flottant (free float)",
+        "Part du capital librement négociable en bourse. Une société dont 60 % du capital appartient à une famille a un flottant d'environ 40 %."
+       ]
+      },
+      {
+       "warn": "Un indice pondéré par la capitalisation peut devenir très concentré : quelques valeurs géantes pèsent alors une grande part de la performance. C'est pour cela que certains indices plafonnent le poids d'une valeur."
+      }
+     ]
+    },
+    {
+     "h": "Comment on calcule un indice",
+     "b": [
+      "Un indice pondéré par la capitalisation se calcule comme la capitalisation flottante totale du panier, divisée par un **diviseur**. Le diviseur est ajusté à chaque changement de composition ou opération sur le capital (augmentation de capital, rachat d'actions, entrée ou sortie d'une valeur) pour que ces événements ne créent pas de saut artificiel de l'indice.",
+      {
+       "formule": "Indice = Σ (cours × nombre d'actions × facteur de flottant) / diviseur"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un indice de trois valeurs",
+        "l": [
+         "Société A : cours 100 €, 10 millions d'actions, flottant 100 % : capitalisation flottante 1 000 M€.",
+         "Société B : cours 50 €, 40 millions d'actions, flottant 50 % : 1 000 M€.",
+         "Société C : cours 20 €, 100 millions d'actions, flottant 100 % : 2 000 M€.",
+         "Total : 4 000 M€. Avec un diviseur de 4 M, l'indice vaut 1 000.",
+         "Le lendemain, A monte de 10 % et C baisse de 5 % : capitalisation 1 100 + 1 000 + 1 900 = 4 000 M€. L'indice reste à 1 000 : la hausse de A (poids 25 %) compense exactement la baisse de C (poids 50 %)."
+        ]
+       }
+      },
+      "La performance de l'indice est donc la moyenne des performances des valeurs, pondérée par leur poids de début de période. Une valeur qui pèse 15 % de l'indice et monte de 10 % fait monter l'indice de 1,5 point à elle seule."
+     ]
+    },
+    {
+     "h": "Indice de prix et indice de rentabilité totale",
+     "b": [
+      "Un indice de **prix** ne tient compte que des cours. Or une partie importante de la rémunération d'un actionnaire vient des dividendes. Les indices de **rentabilité totale** (total return) réinvestissent les dividendes dans l'indice.",
+      {
+       "def": [
+        "Indice brut (gross return) et net (net return)",
+        "Le premier réinvestit les dividendes bruts ; le second, les dividendes nets d'une retenue à la source standard. Le CAC 40 « classique » est un indice de prix ; le CAC 40 GR est sa version dividendes réinvestis."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : l'effet des dividendes sur dix ans",
+        "l": [
+         "Un indice de prix progresse de 4 % par an pendant dix ans : 1,04^10 ≈ 1,48, soit +48 %.",
+         "Le rendement du dividende est de 3 % par an, réinvesti : la rentabilité totale est d'environ 1,04 × 1,03 − 1 ≈ 7,1 % par an.",
+         "Sur dix ans : 1,071^10 ≈ 1,99, soit environ +99 %. Les dividendes réinvestis doublent presque la performance."
+        ]
+       }
+      },
+      {
+       "warn": "Comparer la performance d'un fonds de private equity à un indice de prix est trompeur : il faut comparer à un indice de rentabilité totale. C'est ce que font les méthodes de type PME (public market equivalent), qui investissent virtuellement les flux du fonds dans un indice dividendes réinvestis."
+      }
+     ]
+    },
+    {
+     "h": "Le marché est-il cher ? PER et prime de risque implicite",
+     "b": [
+      "Le niveau de valorisation d'un marché se lit d'abord avec son **PER** : capitalisation totale divisée par les bénéfices totaux, souvent sur les bénéfices attendus des douze prochains mois (PER prospectif). Son inverse est le **rendement des bénéfices** (earnings yield).",
+      {
+       "formule": "Rendement des bénéfices = 1 / PER ; un PER de 15 correspond à 6,7 %"
+      },
+      "On peut en déduire une **prime de risque implicite** : le supplément de rendement que le marché exige par rapport au taux sans risque, compte tenu des prix actuels. Une approche simple part du modèle de Gordon appliqué au marché entier.",
+      {
+       "formule": "Rendement attendu des actions ≈ rendement du dividende (ou des distributions, rachats inclus) + croissance à long terme ; prime de risque ≈ ce rendement − taux sans risque"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : une prime de risque implicite",
+        "l": [
+         "Le marché distribue 3,5 % de sa valeur chaque année (dividendes et rachats d'actions).",
+         "Croissance nominale attendue des bénéfices à long terme : 3,5 %.",
+         "Rendement attendu des actions : 3,5 + 3,5 = 7 %.",
+         "Taux sans risque (emprunt d'État à 10 ans) : 3 %. Prime de risque implicite : 7 − 3 = 4 %.",
+         "Si les cours montent de 20 % sans changement des distributions, le rendement des distributions tombe à 3,5 / 1,2 ≈ 2,9 % : la prime implicite baisse à environ 3,4 %. Le marché est devenu plus cher."
+        ]
+       }
+      },
+      "Une prime de risque basse signifie des valorisations élevées et des rendements futurs attendus plus faibles ; une prime élevée, l'inverse. Pour un fonds, une prime basse sur les marchés cotés pousse les multiples de transaction vers le haut, à l'entrée comme à la sortie.",
+      {
+       "warn": "Le PER d'un indice dépend de sa composition : un indice riche en valeurs technologiques à forte croissance aura naturellement un PER plus élevé qu'un indice riche en banques et en énergie. Comparer le PER du S&P 500 et celui du CAC 40 sans corriger de cet effet mène à de fausses conclusions."
+      }
+     ]
+    },
+    {
+     "h": "Volatilité, bêta et indicateurs de stress",
+     "b": [
+      "La **volatilité** mesure l'amplitude des variations : c'est l'écart-type annualisé des rendements. Une volatilité de 20 % signifie, grossièrement, que deux années sur trois la performance se situe à plus ou moins 20 points autour de la moyenne.",
+      {
+       "formule": "Volatilité annuelle ≈ volatilité quotidienne × √252 (nombre de jours de bourse)"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : annualiser une volatilité",
+        "l": [
+         "L'écart-type des rendements quotidiens est de 1,2 %.",
+         "Volatilité annuelle : 1,2 % × √252 ≈ 1,2 × 15,9 ≈ 19 %."
+        ]
+       }
+      },
+      "Les indices de **volatilité implicite** mesurent la volatilité attendue par le marché, déduite des prix des options : le **VIX** sur le S&P 500, le **VSTOXX** sur l'Euro Stoxx 50. Ils montent fortement dans les crises : on les appelle les « indices de la peur ».",
+      "Le **bêta** d'une action mesure sa sensibilité au marché : un bêta de 1,3 signifie qu'une hausse de 1 % de l'indice s'accompagne en moyenne d'une hausse de 1,3 % de l'action. C'est le bêta qui entre dans le MEDAF pour calculer le coût des fonds propres.",
+      {
+       "note": "Un fonds de LBO surveille aussi les **spreads de crédit à haut rendement** (high yield) : quand ils s'écartent, le financement des LBO devient plus cher et plus rare, et l'activité de deals ralentit. C'est souvent un meilleur indicateur avancé de l'activité de private equity que les indices actions eux-mêmes."
+      }
+     ]
+    },
+    {
+     "h": "Le tableau de bord du financier",
+     "b": [
+      "Avant un entretien, et idéalement chaque matin, un candidat sérieux connaît l'ordre de grandeur et la tendance récente des indicateurs suivants.",
+      {
+       "table": {
+        "cols": [
+         "Indicateur",
+         "Pourquoi il compte"
+        ],
+        "rows": [
+         [
+          "CAC 40, Euro Stoxx 50, S&P 500",
+          "Le niveau et la performance depuis le début de l'année : sentiment général, valorisation des comparables"
+         ],
+         [
+          "Taux de l'OAT et du Bund à 10 ans, écart entre les deux",
+          "Taux sans risque des DCF ; l'écart OAT-Bund mesure le risque perçu sur la France"
+         ],
+         [
+          "Taux directeurs de la BCE et de la Fed, Euribor 3 mois",
+          "Coût de la dette des LBO, presque toujours à taux variable"
+         ],
+         [
+          "Spreads high yield européens",
+          "Coût et disponibilité du financement à effet de levier"
+         ],
+         [
+          "EUR/USD",
+          "Valorisation des sociétés exportatrices et des actifs américains"
+         ],
+         [
+          "Pétrole (Brent), gaz",
+          "Inflation, marges des industriels, secteurs de l'énergie"
+         ],
+         [
+          "VIX ou VSTOXX",
+          "Niveau de stress des marchés, fenêtre d'IPO"
+         ]
+        ]
+       }
+      },
+      "Il ne s'agit pas d'apprendre des chiffres par cœur une fois pour toutes, mais de construire une routine : un coup d'œil quotidien à une application de marché et à la presse financière, et une phrase d'explication pour chaque mouvement important.",
+      {
+       "warn": "Ne cite jamais un niveau de mémoire ancienne en entretien. Si tu n'es pas sûr, donne un ordre de grandeur et la tendance (« le CAC est autour de tel niveau, en hausse depuis le début de l'année, porté par… ») : c'est la compréhension qui est évaluée."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Où en est le CAC 40 ? », « Comment se calcule un indice ? », « Pourquoi le S&P 500 a-t-il surperformé l'Europe ? », « Le marché te paraît-il cher ? », « Quel lien entre la bourse et l'activité de private equity ? ».",
+      "Une bonne réponse sur la valorisation combine un chiffre (PER prospectif, rendement des bénéfices), une comparaison (historique, autres marchés, taux sans risque) et une nuance (composition sectorielle, qualité des bénéfices). Sur le lien avec le private equity, cite l'effet sur les multiples, la fenêtre d'IPO, le coût du financement et l'effet dénominateur.",
+      {
+       "note": "Prépare une phrase sur l'actualité de marché de la semaine : une décision de banque centrale, une publication de résultats marquante, une grosse IPO ou une opération de M&A. C'est une excellente transition vers « parle-moi d'un deal »."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Les grands indices sont pondérés par la capitalisation flottante, avec un diviseur ajusté lors des opérations sur le capital.",
+    "Indice de prix : cours seuls ; rentabilité totale : dividendes réinvestis. On compare un fonds à un indice dividendes réinvestis.",
+    "Rendement des bénéfices = 1 / PER.",
+    "Prime de risque implicite ≈ rendement des distributions + croissance − taux sans risque.",
+    "Volatilité annuelle ≈ volatilité quotidienne × √252.",
+    "Pour le PE : multiples, fenêtre d'IPO, coût du financement (spreads high yield) et effet dénominateur."
+   ],
+   "entretien": [
+    {
+     "q": "Comment se calcule le CAC 40 ?",
+     "r": "C'est un indice de prix pondéré par la capitalisation flottante des 40 principales valeurs de Paris, choisies selon la taille et la liquidité, avec un poids plafonné à 15 %. Il vaut la somme des capitalisations flottantes divisée par un diviseur, ajusté lors des opérations sur le capital. Base 1 000 fin 1987."
+    },
+    {
+     "q": "Le marché actions te paraît-il cher ?",
+     "r": "Je regarde le PER prospectif par rapport à son historique et aux taux : le rendement des bénéfices comparé au taux sans risque donne une prime de risque implicite. Je corrige ensuite de la composition sectorielle : un indice plus technologique justifie un PER plus élevé."
+    },
+    {
+     "q": "Pourquoi une baisse de la bourse ralentit-elle le private equity ?",
+     "r": "Les multiples de référence baissent et les vendeurs refusent de vendre moins cher ; la fenêtre d'IPO se ferme ; les spreads de crédit s'écartent ; et l'effet dénominateur pousse les grands investisseurs à réduire leurs engagements dans de nouveaux fonds."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Un PER de marché de 16. Quel rendement des bénéfices (en %, une décimale) ?",
+     "r": 6.25,
+     "tol": 0.05,
+     "u": "%",
+     "e": "1 / 16 = 6,25 %."
+    },
+    {
+     "t": "num",
+     "q": "Rendement des distributions 3 %, croissance à long terme 4 %, taux sans risque 3,5 %. Quelle prime de risque implicite (en %) ?",
+     "r": 3.5,
+     "tol": 0.05,
+     "u": "%",
+     "e": "3 + 4 − 3,5 = 3,5 %."
+    },
+    {
+     "t": "num",
+     "q": "Une valeur pèse 12 % d'un indice et monte de 5 %, toutes les autres étant stables. De combien l'indice monte-t-il (en %) ?",
+     "r": 0.6,
+     "tol": 0.01,
+     "u": "%",
+     "e": "12 % × 5 % = 0,6 %."
+    },
+    {
+     "t": "num",
+     "q": "Indice composé de A (capitalisation flottante 600 M€) et B (400 M€), diviseur 1 M. Quelle valeur de l'indice ?",
+     "r": 1000,
+     "tol": 0.5,
+     "u": "",
+     "e": "(600 + 400) / 1 = 1 000."
+    },
+    {
+     "t": "num",
+     "q": "Même indice : A monte de 10 %, B baisse de 10 %. Quelle nouvelle valeur ?",
+     "r": 1020,
+     "tol": 0.5,
+     "u": "",
+     "e": "660 + 360 = 1 020 : A pèse plus lourd que B."
+    },
+    {
+     "t": "num",
+     "q": "Une société a 50 millions d'actions cotées 30 €, dont 40 % détenues par une famille. Quelle capitalisation flottante (en M€) ?",
+     "r": 900,
+     "tol": 0.5,
+     "u": "M€",
+     "e": "50 × 30 × 60 % = 900 M€."
+    },
+    {
+     "t": "num",
+     "q": "Volatilité quotidienne de 1,5 %. Quelle volatilité annuelle approximative (en %, avec √252 ≈ 15,9) ?",
+     "r": 23.8,
+     "tol": 0.3,
+     "u": "%",
+     "e": "1,5 × 15,9 ≈ 23,8 %."
+    },
+    {
+     "t": "num",
+     "q": "Un indice de prix progresse de 5 % sur un an et verse 3 % de dividendes. Quelle rentabilité totale approximative (en %, deux décimales) ?",
+     "r": 8.15,
+     "tol": 0.1,
+     "u": "%",
+     "e": "1,05 × 1,03 − 1 = 8,15 % (environ 8 % en additionnant)."
+    },
+    {
+     "t": "qcm",
+     "q": "Pourquoi compare-t-on un fonds de PE à un indice dividendes réinvestis ?",
+     "o": [
+      "Parce que les fonds de PE ne versent pas de dividendes",
+      "Parce que l'actionnaire coté reçoit aussi les dividendes : un indice de prix sous-estime la performance du marché",
+      "Parce que c'est imposé par l'AMF",
+      "Parce que les indices de prix n'existent plus"
+     ],
+     "a": 1,
+     "e": "Le dividende fait partie de la rentabilité de l'actionnaire ; l'omettre favorise artificiellement le fonds."
+    },
+    {
+     "t": "qcm",
+     "q": "Qu'est-ce que l'effet dénominateur ?",
+     "o": [
+      "La baisse du nombre d'actions d'un indice",
+      "La hausse mécanique de la part du non coté dans un portefeuille quand les actions cotées baissent",
+      "La dilution liée à une augmentation de capital",
+      "La baisse du diviseur d'un indice"
+     ],
+     "a": 1,
+     "e": "Le poids du non coté monte sans nouvel investissement, ce qui peut pousser l'investisseur à réduire ses engagements."
     }
    ]
   },
