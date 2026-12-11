@@ -1,5 +1,5 @@
 {
- "version": "2026-12-11e",
+ "version": "2026-12-11f",
  "modules": [
   {
    "id": "compta",
@@ -12405,6 +12405,353 @@
      "tol": 0.01,
      "u": "M€",
      "e": "1 × 55 = 55 M€ de prix en plus, à financer en dette et en fonds propres."
+    }
+   ]
+  },
+  {
+   "id": "ma-6",
+   "module": "ma",
+   "n": 6,
+   "titre": "Contrôle des concentrations et des investissements étrangers",
+   "sous": "Quand une opération doit-elle être autorisée, par qui, en combien de temps, et comment cela se traduit dans le calendrier et le SPA.",
+   "duree": 18,
+   "niveau": 3,
+   "objectifs": [
+    "Vérifier si une opération dépasse les seuils de contrôle européens ou français",
+    "Calculer des parts de marché et un indice de concentration (HHI)",
+    "Connaître les étapes, délais et issues possibles d'un contrôle",
+    "Comprendre le contrôle des investissements étrangers et ses effets sur un deal"
+   ],
+   "sections": [
+    {
+     "h": "Pourquoi les opérations sont contrôlées",
+     "b": [
+      "Une fusion ou une acquisition peut réduire la concurrence : si deux concurrents importants s'unissent, ils peuvent augmenter les prix, réduire la qualité ou l'innovation. Les autorités de concurrence examinent donc à l'avance les opérations les plus significatives : c'est le **contrôle des concentrations**.",
+      "Indépendamment de la concurrence, un État peut aussi vouloir contrôler l'arrivée d'investisseurs étrangers dans des secteurs sensibles (défense, énergie, santé, technologies critiques) : c'est le **contrôle des investissements étrangers**.",
+      {
+       "def": [
+        "Concentration",
+        "Opération par laquelle une ou plusieurs entreprises acquièrent le contrôle d'une autre, seules ou à plusieurs (contrôle conjoint), ou fusionnent. Le contrôle s'entend comme la possibilité d'exercer une influence déterminante, ce qui peut exister sans majorité du capital (droits de veto sur le budget, le business plan ou la nomination des dirigeants)."
+       ]
+      },
+      "Pour un fonds, le sujet est très concret : l'acquisition d'une société par un fonds est une concentration, même si le fonds n'a aucune activité concurrente, car le fonds et toutes les sociétés qu'il contrôle forment un même groupe pour le calcul des seuils.",
+      {
+       "note": "La plupart des LBO sont autorisés rapidement, souvent en procédure simplifiée. Mais l'autorisation est une condition suspensive du closing : elle fixe le calendrier de l'opération."
+      }
+     ]
+    },
+    {
+     "h": "Qui est compétent : Bruxelles ou Paris",
+     "b": [
+      "Le principe est le **guichet unique** : si l'opération a une dimension européenne, seule la Commission européenne est compétente ; sinon, chaque État membre applique ses propres seuils, et une même opération peut devoir être notifiée dans plusieurs pays.",
+      {
+       "table": {
+        "cols": [
+         "Niveau",
+         "Seuils (chiffres d'affaires)",
+         "Autorité"
+        ],
+        "rows": [
+         [
+          "Union européenne (seuils principaux)",
+          "Plus de 5 milliards € au niveau mondial pour l'ensemble des parties, et plus de 250 M€ dans l'UE pour au moins deux d'entre elles",
+          "Commission européenne"
+         ],
+         [
+          "Union européenne (seuils alternatifs)",
+          "Plus de 2,5 milliards € au niveau mondial, plus de 100 M€ dans au moins trois États membres, avec au moins deux parties réalisant chacune plus de 25 M€ dans ces trois États, et plus de 100 M€ dans l'UE pour au moins deux parties",
+          "Commission européenne"
+         ],
+         [
+          "France (régime général)",
+          "Plus de 250 M€ au niveau mondial pour l'ensemble des parties, et plus de 80 M€ en France pour au moins deux d'entre elles",
+          "Autorité de la concurrence"
+         ],
+         [
+          "France (commerce de détail)",
+          "Plus de 100 M€ au niveau mondial et plus de 20 M€ en France pour au moins deux parties",
+          "Autorité de la concurrence"
+         ]
+        ]
+       }
+      },
+      "Les seuils français ont été relevés par la loi de simplification de la vie économique de 2026 : ils étaient auparavant de 150 M€ et 50 M€ (75 M€ et 15 M€ dans le commerce de détail). Les nouveaux seuils s'appliquent aux opérations notifiées depuis le 1er septembre 2026. Des seuils spécifiques, plus bas, existent pour les opérations dans les départements et collectivités d'outre-mer.",
+      {
+       "warn": "Une règle européenne de « deux tiers » renvoie l'opération aux autorités nationales si chacune des parties réalise plus des deux tiers de son chiffre d'affaires européen dans un seul et même État membre, même si les seuils européens sont franchis."
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : un fonds rachète une PME française",
+        "l": [
+         "Le fonds contrôle un portefeuille de sociétés qui réalisent ensemble 2 milliards € de chiffre d'affaires mondial, dont 600 M€ en France et 900 M€ dans l'UE.",
+         "La cible réalise 90 M€ de chiffre d'affaires, entièrement en France.",
+         "Seuils européens : le mondial cumulé (2,09 milliards €) est sous les 5 milliards ; les seuils alternatifs exigent 2,5 milliards : pas de compétence européenne.",
+         "Seuils français : 2,09 milliards > 250 M€ ; le fonds (600 M€) et la cible (90 M€) dépassent chacun 80 M€ en France : notification obligatoire à l'Autorité de la concurrence.",
+         "Si la cible ne réalisait que 70 M€ en France, l'opération ne serait plus notifiable en France depuis le relèvement des seuils (elle l'était sous les anciens seuils de 50 M€)."
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "h": "Mesurer la concentration d'un marché : parts de marché et HHI",
+     "b": [
+      "L'analyse de fond commence par la **définition du marché pertinent** : un marché de produits (quels produits sont substituables du point de vue du client) et un marché géographique (local, national, européen, mondial). Plus le marché est défini étroitement, plus les parts de marché des parties sont élevées.",
+      "Ensuite, on mesure la concentration. L'indicateur de référence est l'**indice de Herfindahl-Hirschman (HHI)**.",
+      {
+       "formule": "HHI = somme des carrés des parts de marché (en %) de toutes les entreprises du marché ; il va de près de 0 (marché atomisé) à 10 000 (monopole)"
+      },
+      {
+       "formule": "Variation du HHI due à une fusion (delta) = 2 × part de A × part de B"
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le HHI avant et après une fusion",
+        "l": [
+         "Quatre acteurs : A 30 %, B 20 %, C 25 %, D 25 %.",
+         "HHI avant : 30² + 20² + 25² + 25² = 900 + 400 + 625 + 625 = 2 550.",
+         "A rachète B : nouvelle part 50 %. HHI après : 50² + 25² + 25² = 2 500 + 625 + 625 = 3 750.",
+         "Delta : 3 750 − 2 550 = 1 200, soit bien 2 × 30 × 20.",
+         "Avec un HHI après opération supérieur à 2 000 et un delta très supérieur à 150, l'opération posera des questions sérieuses de concurrence."
+        ]
+       }
+      },
+      "Les lignes directrices de la Commission donnent des repères : il est peu probable qu'une opération pose problème si le HHI après opération est inférieur à 1 000, ou compris entre 1 000 et 2 000 avec un delta inférieur à 250, ou supérieur à 2 000 avec un delta inférieur à 150. Une part de marché combinée inférieure à 25 % est aussi un indice d'absence de problème.",
+      {
+       "warn": "Les parts de marché et le HHI ne sont qu'un filtre. L'autorité regarde aussi la proximité concurrentielle des parties, les barrières à l'entrée, le pouvoir des acheteurs, les effets verticaux (accès aux intrants ou aux clients pour les concurrents) et congloméraux."
+      }
+     ]
+    },
+    {
+     "h": "La procédure : délais, suspension et issues possibles",
+     "b": [
+      "Une opération notifiable ne peut pas être réalisée avant l'autorisation : c'est l'**effet suspensif**. La réaliser trop tôt (gun jumping) expose à de lourdes amendes, même si l'opération est finalement autorisée. Cela vaut aussi pour des comportements qui anticipent le closing : l'acheteur ne peut pas diriger la cible ni accéder à ses informations commerciales sensibles avant l'autorisation.",
+      {
+       "ol": [
+        "**Pré-notification** : échanges informels avec l'autorité sur le dossier, parfois plusieurs semaines.",
+        "**Notification** : dépôt d'un formulaire complet (description des parties, marchés, parts de marché).",
+        "**Phase 1** : 25 jours ouvrés en France comme à Bruxelles, prolongeables si des engagements sont proposés. La très grande majorité des opérations est autorisée à ce stade, souvent en procédure simplifiée.",
+        "**Phase 2** (examen approfondi) : environ 65 jours ouvrés en France et 90 jours ouvrés à Bruxelles, prolongeables.",
+        "**Décision** : autorisation simple, autorisation sous engagements, ou interdiction."
+       ]
+      },
+      {
+       "table": {
+        "cols": [
+         "Type d'engagement",
+         "Exemple"
+        ],
+        "rows": [
+         [
+          "Structurel",
+          "Céder une activité, des magasins ou une marque là où les parties se chevauchent"
+         ],
+         [
+          "Comportemental",
+          "S'engager à fournir des concurrents à des conditions non discriminatoires, ou à ne pas lier des ventes"
+         ]
+        ]
+       }
+      },
+      "Les autorités préfèrent les remèdes structurels, plus simples à contrôler. Une cession imposée doit souvent être réalisée au profit d'un acheteur agréé par l'autorité, parfois avant le closing de l'opération principale (« upfront buyer »).",
+      {
+       "note": "Un fonds est souvent un acheteur naturel des actifs cédés à titre de remède : il n'a pas de chevauchement concurrentiel. Les cessions imposées par Bruxelles ou par l'Autorité sont ainsi une source régulière de deals pour le private equity."
+      }
+     ]
+    },
+    {
+     "h": "Le contrôle dans le calendrier et dans le SPA",
+     "b": [
+      "Le risque concurrence se traduit directement dans la documentation du deal.",
+      {
+       "ul": [
+        "**Condition suspensive** : le closing est subordonné à l'obtention des autorisations listées.",
+        "**Date butoir** (long stop date) : si les autorisations ne sont pas obtenues à cette date, chaque partie peut renoncer à l'opération.",
+        "**Clause d'efforts** : de « meilleurs efforts » à « hell or high water », où l'acheteur s'engage à accepter tous les remèdes nécessaires, y compris des cessions.",
+        "**Indemnité de rupture** (reverse break fee) : l'acheteur paie une somme au vendeur si l'opération échoue pour des raisons de concurrence.",
+        "**Ticking fee** : le prix augmente avec le temps qui s'écoule entre signing et closing, pour compenser le vendeur du délai."
+       ]
+      },
+      {
+       "ex": {
+        "t": "Exemple chiffré : le coût d'un retard de closing",
+        "l": [
+         "Prix de 600 M€ en locked box au 31 décembre, avec un ticking fee de 8 % par an sur le prix des titres à compter du 1er avril.",
+         "Le closing intervient le 30 septembre, après une phase 2 : six mois de ticking fee.",
+         "Supplément de prix : 600 × 8 % × 6 / 12 = 24 M€.",
+         "Pour un fonds acheteur, ce surcoût et l'incertitude pèsent sur le TRI : d'où l'intérêt d'une analyse concurrence précoce et d'une stratégie de remèdes préparée."
+        ]
+       }
+      },
+      {
+       "warn": "Dans une enchère, un acheteur qui présente un risque concurrence élevé (un industriel concurrent) peut perdre face à un fonds au prix légèrement inférieur mais à la certitude d'exécution bien plus grande. La « deal certainty » est un argument de prix à part entière."
+      }
+     ]
+    },
+    {
+     "h": "Le contrôle des investissements étrangers en France",
+     "b": [
+      "Le **contrôle des investissements étrangers en France** (IEF) soumet à autorisation préalable du ministre de l'Économie certaines prises de participation dans des sociétés françaises exerçant des activités sensibles : défense, sécurité, énergie, eau, transports, santé, alimentation, médias, technologies critiques (cybersécurité, semi-conducteurs, intelligence artificielle, etc.).",
+      {
+       "table": {
+        "cols": [
+         "Déclencheur",
+         "Investisseurs concernés"
+        ],
+        "rows": [
+         [
+          "Prise de contrôle d'une société française",
+          "Tout investisseur étranger, y compris européen"
+         ],
+         [
+          "Franchissement de 25 % des droits de vote d'une société non cotée",
+          "Investisseurs hors Union européenne et Espace économique européen"
+         ],
+         [
+          "Franchissement de 10 % des droits de vote d'une société cotée",
+          "Investisseurs hors UE et EEE ; depuis août 2026, quelle que soit la place de cotation"
+         ],
+         [
+          "Acquisition d'une branche d'activité sensible",
+          "Tout investisseur étranger"
+         ]
+        ]
+       }
+      },
+      "La notion d'investisseur étranger s'apprécie en remontant la chaîne de contrôle : un fonds français dont le gérant ou les investisseurs de contrôle sont étrangers peut être considéré comme un investisseur étranger. Pour les fonds, la question de la nationalité de la société de gestion et des LP qui exercent une influence est donc centrale.",
+      "La procédure comprend une première phase d'examen de 30 jours ouvrés, puis, si nécessaire, une seconde phase de 45 jours ouvrés. Le ministre peut autoriser, autoriser sous conditions (maintien des activités et des savoir-faire en France, protection des informations sensibles, gouvernance) ou refuser. Réaliser l'opération sans autorisation expose à l'annulation de l'opération et à de fortes amendes.",
+      {
+       "ex": {
+        "t": "Les chiffres du contrôle en 2025",
+        "l": [
+         "418 dossiers déposés en 2025, contre 392 en 2024 et 309 en 2023.",
+         "Sur les opérations entrant dans le champ du contrôle, près de la moitié des autorisations ont été assorties de conditions.",
+         "Les refus restent rares : sept sur les quatre dernières années, selon le rapport annuel du Trésor."
+        ]
+       }
+      },
+      {
+       "note": "Au niveau européen, d'autres contrôles s'ajoutent : le règlement sur les subventions étrangères impose une notification à la Commission lorsque la cible réalise au moins 500 M€ de chiffre d'affaires dans l'UE et que les parties ont reçu plus de 50 M€ de contributions financières d'États tiers sur trois ans. Les fonds dont les investisseurs incluent des fonds souverains y sont très attentifs."
+      }
+     ]
+    },
+    {
+     "h": "En entretien",
+     "b": [
+      "Questions fréquentes : « Une acquisition par un fonds est-elle une concentration ? », « Quels sont les seuils de notification en France ? », « Qu'est-ce que le HHI ? », « Comment le risque concurrence apparaît-il dans un SPA ? », « Qu'est-ce que le contrôle IEF et pourquoi concerne-t-il les fonds ? ».",
+      "Montre que tu relies le droit à l'économie du deal : le contrôle fixe le calendrier (conditions suspensives, date butoir), il a un coût (ticking fee, remèdes, risque d'échec) et il peut décider du vainqueur d'une enchère (certitude d'exécution).",
+      {
+       "note": "Pour te préparer, lis une décision récente de l'Autorité de la concurrence concernant un fonds : les décisions de procédure simplifiée, courtes, montrent comment le groupe du fonds est pris en compte et comment les chevauchements avec les participations existantes sont analysés."
+      }
+     ]
+    }
+   ],
+   "retenir": [
+    "Une acquisition par un fonds est une concentration ; le chiffre d'affaires de tout son portefeuille contrôlé compte pour les seuils.",
+    "UE : plus de 5 milliards € mondial cumulé et plus de 250 M€ dans l'UE pour au moins deux parties (seuils principaux).",
+    "France depuis septembre 2026 : plus de 250 M€ mondial cumulé et plus de 80 M€ en France pour au moins deux parties (100 M€ et 20 M€ dans le commerce de détail).",
+    "HHI = somme des carrés des parts de marché ; delta d'une fusion = 2 × part A × part B.",
+    "Effet suspensif : pas de closing avant autorisation ; phase 1 de 25 jours ouvrés.",
+    "IEF : contrôle par le ministre de l'Économie ; 25 % des droits de vote (10 % pour une société cotée) pour un investisseur hors UE/EEE, ou prise de contrôle."
+   ],
+   "entretien": [
+    {
+     "q": "Pourquoi l'acquisition d'une PME par un fonds doit-elle parfois être notifiée alors que le fonds n'a pas d'activité concurrente ?",
+     "r": "Parce que le fonds et les sociétés qu'il contrôle forment un groupe : leurs chiffres d'affaires s'additionnent pour les seuils. Si le groupe et la cible dépassent les seuils, l'opération est notifiable, même sans chevauchement ; elle est alors souvent traitée en procédure simplifiée."
+    },
+    {
+     "q": "Qu'est-ce que le HHI et comment l'utilise-t-on ?",
+     "r": "La somme des carrés des parts de marché. On calcule le HHI après opération et sa variation, égale à 2 fois le produit des parts des deux parties. Un HHI inférieur à 1 000, ou un delta faible, indique que l'opération pose peu de problèmes de concurrence."
+    },
+    {
+     "q": "Comment un SPA traite-t-il le risque concurrence ?",
+     "r": "Par une condition suspensive d'autorisation, une date butoir, une clause d'efforts (jusqu'au « hell or high water »), parfois une indemnité de rupture payée par l'acheteur et un ticking fee qui rémunère le vendeur pendant le délai."
+    }
+   ],
+   "exos": [
+    {
+     "t": "num",
+     "q": "Parts de marché : 40 %, 30 %, 20 %, 10 %. Quel est le HHI ?",
+     "r": 3000,
+     "tol": 0.5,
+     "u": "",
+     "e": "1 600 + 900 + 400 + 100 = 3 000."
+    },
+    {
+     "t": "num",
+     "q": "Même marché : les acteurs à 20 % et 10 % fusionnent. Quelle variation du HHI ?",
+     "r": 400,
+     "tol": 0.5,
+     "u": "",
+     "e": "2 × 20 × 10 = 400."
+    },
+    {
+     "t": "num",
+     "q": "Dix concurrents de 10 % chacun. Quel est le HHI ?",
+     "r": 1000,
+     "tol": 0.5,
+     "u": "",
+     "e": "10 × 10² = 1 000."
+    },
+    {
+     "t": "qcm",
+     "q": "Un fonds dont le portefeuille réalise 1,5 milliard € (dont 300 M€ en France) rachète une société réalisant 60 M€ en France. Faut-il notifier en France depuis septembre 2026 ?",
+     "o": [
+      "Oui, car le mondial cumulé dépasse 250 M€",
+      "Non, car la cible ne dépasse pas 80 M€ en France",
+      "Oui, car le fonds dépasse 80 M€ en France",
+      "Non, car c'est la Commission qui est compétente"
+     ],
+     "a": 1,
+     "e": "Il faut que deux parties dépassent chacune 80 M€ en France ; la cible n'en réalise que 60 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Que signifie l'effet suspensif du contrôle des concentrations ?",
+     "o": [
+      "L'autorité peut suspendre les dirigeants",
+      "L'opération ne peut pas être réalisée avant l'autorisation",
+      "Le prix est suspendu jusqu'à la décision",
+      "Les négociations doivent s'arrêter"
+     ],
+     "a": 1,
+     "e": "Réaliser l'opération avant l'autorisation (gun jumping) est sanctionné."
+    },
+    {
+     "t": "num",
+     "q": "Prix des titres 400 M€, ticking fee de 6 % par an, closing retardé de 4 mois. Quel supplément de prix (en M€) ?",
+     "r": 8,
+     "tol": 0.05,
+     "u": "M€",
+     "e": "400 × 6 % × 4 / 12 = 8 M€."
+    },
+    {
+     "t": "qcm",
+     "q": "Quel engagement est structurel ?",
+     "o": [
+      "S'engager à ne pas augmenter les prix",
+      "Céder une activité où les parties se chevauchent",
+      "Fournir les concurrents à des conditions non discriminatoires",
+      "Publier ses tarifs"
+     ],
+     "a": 1,
+     "e": "Un remède structurel modifie la structure du marché, typiquement par une cession."
+    },
+    {
+     "t": "num",
+     "q": "Un investisseur hors UE vise une société française cotée active dans la cybersécurité. À partir de quel pourcentage des droits de vote le contrôle IEF s'applique-t-il (en %) ?",
+     "r": 10,
+     "tol": 0,
+     "u": "%",
+     "e": "10 % des droits de vote pour une société cotée (25 % pour une société non cotée), en plus de toute prise de contrôle."
+    },
+    {
+     "t": "num",
+     "q": "A détient 35 % et B 15 % d'un marché dont le HHI est de 2 200. Quel HHI après leur fusion ?",
+     "r": 3250,
+     "tol": 0.5,
+     "u": "",
+     "e": "Delta = 2 × 35 × 15 = 1 050 ; HHI après = 2 200 + 1 050 = 3 250."
     }
    ]
   },

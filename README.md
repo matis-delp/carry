@@ -119,7 +119,7 @@ Module ma (#be185d) — M&A
 - [x] ma-3 Le SPA : prix, locked box vs completion accounts, earn-out, garantie d'actif et de passif, W&I
 - [x] ma-4 Synergies, relution/dilution et financement d'une acquisition
 - [x] ma-5 Les offres publiques en France (OPA, OPE, AMF, seuils, retrait obligatoire, garantie de cours)
-- [ ] ma-6 Contrôle des concentrations et des investissements étrangers (Commission, Autorité de la concurrence, contrôle IEF)
+- [x] ma-6 Contrôle des concentrations et des investissements étrangers (Commission, Autorité de la concurrence, contrôle IEF)
 
 Module dette (#b91c1c) — Dette & financement
 - [x] dette-1 Le marché du leveraged finance : banques, dette privée, syndication
